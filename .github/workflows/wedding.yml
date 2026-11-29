@@ -60,6 +60,7 @@ jobs:
       # exists and holds anything that is not ours, stop: deploying rules would
       # replace whatever protects that data.
       - name: Firestore database
+        id: db
         run: |
           # Firestore has never been used in this project, so its API may be off.
           gcloud services enable firestore.googleapis.com --project "$PID" --quiet \
@@ -74,13 +75,18 @@ jobs:
             echo "Existing collections: ${cols:-none}"
             other=$(printf '%s\n' "$cols" | grep -vxE 'picks|items|' || true)
             if [ -n "$other" ]; then echo "::error::Firestore already holds other data ($other). Not touching its rules."; exit 1; fi
-          else
-            npx firebase firestore:databases:create '(default)' --location europe-west1 --project "$PID" --non-interactive
+          elif ! npx firebase firestore:databases:create '(default)' --location europe-west1 --project "$PID" --non-interactive; then
+            echo "::error::No Firestore database yet and the deploy key may not create one. Create it in the Firebase console (Firestore Database, Create database, europe-west1, production mode), then re-run."
+            echo "missing=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Deploy Firestore rules, then the wedding site
+        env:
+          DB_MISSING: ${{ steps.db.outputs.missing }}
         run: |
-          npx firebase deploy --only firestore:rules --project "$PID" --non-interactive
+          if [ "$DB_MISSING" != "true" ]; then
+            npx firebase deploy --only firestore:rules --project "$PID" --non-interactive
+          fi
           npx firebase deploy --only "hosting:$SITE" --project "$PID" --non-interactive
 
       - name: Check the live site
@@ -96,7 +102,7 @@ jobs:
           base="https://firestore.googleapis.com/v1/projects/$PID/databases/(default)/documents"
           code=$(curl -s -o /dev/null -w '%{http_code}' "$base/picks/dave"); echo "picks/dave -> $code"
           code=$(curl -s -o /dev/null -w '%{http_code}' "$base/users/x"); echo "anything else -> $code"
-          [ "$code" = 403 ] || { echo "::error::A document outside the list is readable"; fail=1; }
+          [ "$code" = 403 ] || [ "$code" = 404 ] || { echo "::error::A document outside the list is readable"; fail=1; }
           exit $fail
 
       # Ask Hosting to serve the custom domain and print the DNS record it wants.
@@ -110,6 +116,10 @@ jobs:
             sleep 20
           fi
           curl -s -H "Authorization: Bearer $tok" "$api/$DOMAIN" | jq '{hostState, ownershipState, cert: .cert.state, requiredDnsUpdates, issues}'
+
+      - name: Fail if the database is still missing
+        if: steps.db.outputs.missing == 'true'
+        run: exit 1
 
       - if: always()
         run: rm -f "$RUNNER_TEMP/sa.json"

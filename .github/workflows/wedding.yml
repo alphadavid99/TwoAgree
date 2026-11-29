@@ -50,11 +50,23 @@ jobs:
           npm install --no-audit --no-fund
           npm test
 
+      - name: Hosting site
+        run: |
+          if ! npx firebase hosting:sites:list --project "$PID" --non-interactive | grep -qw "$SITE"; then
+            npx firebase hosting:sites:create "$SITE" --project "$PID" --non-interactive
+          fi
+
       # Create the Firestore database if the project has none. If one already
       # exists and holds anything that is not ours, stop: deploying rules would
       # replace whatever protects that data.
       - name: Firestore database
         run: |
+          # Firestore has never been used in this project, so its API may be off.
+          gcloud services enable firestore.googleapis.com --project "$PID" --quiet \
+            || echo "::warning::Could not switch the Firestore API on with the deploy key."
+          for i in 1 2 3 4 5 6; do
+            npx firebase firestore:databases:list --project "$PID" --non-interactive >/dev/null 2>&1 && break; sleep 20
+          done
           if npx firebase firestore:databases:list --project "$PID" --non-interactive | grep -q '(default)'; then
             cols=$(curl -sf -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" \
               "https://firestore.googleapis.com/v1/projects/$PID/databases/(default)/documents:listCollectionIds" \
@@ -64,12 +76,6 @@ jobs:
             if [ -n "$other" ]; then echo "::error::Firestore already holds other data ($other). Not touching its rules."; exit 1; fi
           else
             npx firebase firestore:databases:create '(default)' --location europe-west1 --project "$PID" --non-interactive
-          fi
-
-      - name: Hosting site
-        run: |
-          if ! npx firebase hosting:sites:list --project "$PID" --non-interactive | grep -qw "$SITE"; then
-            npx firebase hosting:sites:create "$SITE" --project "$PID" --non-interactive
           fi
 
       - name: Deploy Firestore rules, then the wedding site

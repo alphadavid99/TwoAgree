@@ -1,17 +1,19 @@
 name: Deploy wedding list
 
-# The wedding wish list (wedding-site/) is a separate little site in its OWN
-# Firebase project. It shares nothing with TwoAgree except the domain name, and
-# this workflow can never deploy to the TwoAgree project (see the guard below).
-#
-# ONE-TIME SETUP: add a repo secret WEDDING_FIREBASE_SERVICE_ACCOUNT holding a
-# service-account JSON key from the WEDDING Firebase project. The project id is
-# read from that key. Until the secret exists this job no-ops.
+# The wedding wish list (wedding-site/) is a second Hosting SITE inside the
+# twoagreeapp project, with its data in Firestore, which the TwoAgree app does
+# not use. This workflow only ever touches that site and the Firestore rules.
+# It never deploys the TwoAgree site, its database rules or its functions.
 on:
   workflow_dispatch:
   push:
     branches: [ccr-5bb3dd2d-yfmpbu]
     paths: ['wedding-site/**', '.github/workflows/wedding.yml']
+
+env:
+  PID: twoagreeapp
+  SITE: twoagree-wedding
+  DOMAIN: wedding.twoagree.app
 
 jobs:
   deploy:
@@ -24,78 +26,84 @@ jobs:
 
       - id: gate
         env:
-          SA: ${{ secrets.WEDDING_FIREBASE_SERVICE_ACCOUNT }}
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
-          if [ -z "$SA" ]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::WEDDING_FIREBASE_SERVICE_ACCOUNT is not set yet, skipping."
-            exit 0
-          fi
-          printf '%s' "$SA" > "$RUNNER_TEMP/wedding-sa.json"
-          PID=$(jq -r .project_id "$RUNNER_TEMP/wedding-sa.json")
-          case "$PID" in
-            ""|null) echo "::error::The secret is not a service-account JSON key."; exit 1 ;;
-            twoagreeapp|aligned-9f843) echo "::error::That key belongs to the TwoAgree project. The wedding list needs its own project."; exit 1 ;;
-          esac
-          echo "ready=true" >> "$GITHUB_OUTPUT"
-          echo "pid=$PID" >> "$GITHUB_OUTPUT"
-          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/wedding-sa.json" >> "$GITHUB_ENV"
+          if [ -z "$SA" ]; then echo "::error::FIREBASE_SERVICE_ACCOUNT is not set."; exit 1; fi
+          # Hosting must be pinned to the wedding site, never the TwoAgree one.
+          [ "$(jq -r .hosting.site firebase.json)" = "$SITE" ] || { echo "::error::firebase.json is not pinned to $SITE"; exit 1; }
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/sa.json" --quiet
 
-      - if: steps.gate.outputs.ready == 'true'
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
 
       # The Firestore emulator needs JDK 21+.
-      - if: steps.gate.outputs.ready == 'true'
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
       - name: Rules tests (emulator)
-        if: steps.gate.outputs.ready == 'true'
         run: |
           npm install --no-audit --no-fund
           npm test
 
-      # Hosting's /__/firebase/init.js needs a web app registered in the project.
-      - name: Make sure a web app exists
-        if: steps.gate.outputs.ready == 'true'
-        continue-on-error: true
-        env:
-          PID: ${{ steps.gate.outputs.pid }}
+      # Create the Firestore database if the project has none. If one already
+      # exists and holds anything that is not ours, stop: deploying rules would
+      # replace whatever protects that data.
+      - name: Firestore database
         run: |
-          if ! npx firebase apps:list WEB --project "$PID" --non-interactive | grep -q ':web:'; then
-            npx firebase apps:create WEB "Wedding list" --project "$PID" --non-interactive
+          if npx firebase firestore:databases:list --project "$PID" --non-interactive | grep -q '(default)'; then
+            cols=$(curl -sf -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+              "https://firestore.googleapis.com/v1/projects/$PID/databases/(default)/documents:listCollectionIds" \
+              | jq -r '(.collectionIds // [])[]')
+            echo "Existing collections: ${cols:-none}"
+            other=$(printf '%s\n' "$cols" | grep -vxE 'picks|items|' || true)
+            if [ -n "$other" ]; then echo "::error::Firestore already holds other data ($other). Not touching its rules."; exit 1; fi
+          else
+            npx firebase firestore:databases:create '(default)' --location europe-west1 --project "$PID" --non-interactive
           fi
 
-      - name: Deploy Firestore rules, then Hosting
-        if: steps.gate.outputs.ready == 'true'
-        env:
-          PID: ${{ steps.gate.outputs.pid }}
+      - name: Hosting site
+        run: |
+          if ! npx firebase hosting:sites:list --project "$PID" --non-interactive | grep -qw "$SITE"; then
+            npx firebase hosting:sites:create "$SITE" --project "$PID" --non-interactive
+          fi
+
+      - name: Deploy Firestore rules, then the wedding site
         run: |
           npx firebase deploy --only firestore:rules --project "$PID" --non-interactive
-          npx firebase deploy --only hosting --project "$PID" --non-interactive
+          npx firebase deploy --only "hosting:$SITE" --project "$PID" --non-interactive
 
       - name: Check the live site
-        if: steps.gate.outputs.ready == 'true'
-        env:
-          PID: ${{ steps.gate.outputs.pid }}
         run: |
-          site="https://$PID.web.app"
+          site="https://$SITE.web.app"
           fail=0
           curl -sI "$site/" | grep -i '^x-robots-tag: noindex, nofollow' || { echo "::error::noindex header missing"; fail=1; }
-          for f in app auth firestore; do
+          for f in app firestore; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$site/__/firebase/10.14.1/firebase-$f-compat.js")
             echo "SDK $f -> $code"; [ "$code" = 200 ] || fail=1
           done
-          # The web config is public by design (it is served to every visitor).
-          curl -s "$site/__/firebase/init.json" | jq '{projectId, apiKey, appId}'
-          curl -s "$site/__/firebase/init.json" | jq -e '.apiKey and .projectId' >/dev/null || { echo "::error::No web config: register a web app in the project."; fail=1; }
-          code=$(curl -s -o /dev/null -w '%{http_code}' "https://firestore.googleapis.com/v1/projects/$PID/databases/(default)/documents/picks/dave")
-          echo "picks/dave without a token -> $code"; [ "$code" = 403 ] || { echo "::error::Unsigned read was not refused"; fail=1; }
+          curl -s "$site/__/firebase/init.json" | jq -e '.projectId' || { echo "::error::No web config served"; fail=1; }
+          base="https://firestore.googleapis.com/v1/projects/$PID/databases/(default)/documents"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$base/picks/dave"); echo "picks/dave -> $code"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$base/users/x"); echo "anything else -> $code"
+          [ "$code" = 403 ] || { echo "::error::A document outside the list is readable"; fail=1; }
           exit $fail
 
+      # Ask Hosting to serve the custom domain and print the DNS record it wants.
+      - name: Custom domain
+        continue-on-error: true
+        run: |
+          api="https://firebasehosting.googleapis.com/v1beta1/projects/$PID/sites/$SITE/customDomains"
+          tok=$(gcloud auth print-access-token)
+          if ! curl -sf -H "Authorization: Bearer $tok" "$api/$DOMAIN" >/dev/null; then
+            curl -s -X POST -H "Authorization: Bearer $tok" -H 'Content-Type: application/json' -d '{}' "$api?customDomainId=$DOMAIN" | jq .
+            sleep 20
+          fi
+          curl -s -H "Authorization: Bearer $tok" "$api/$DOMAIN" | jq '{hostState, ownershipState, cert: .cert.state, requiredDnsUpdates, issues}'
+
       - if: always()
-        run: rm -f "$RUNNER_TEMP/wedding-sa.json"
+        run: rm -f "$RUNNER_TEMP/sa.json"

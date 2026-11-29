@@ -14,20 +14,10 @@ before(async () => {
 after(() => env.cleanup());
 beforeEach(() => env.clearFirestore());
 
-const visitor = () => env.authenticatedContext("anon-1", { firebase: { sign_in_provider: "anonymous" } }).firestore();
-const stranger = () => env.unauthenticatedContext().firestore();
+const anyone = () => env.unauthenticatedContext().firestore();
 
-test("no token: reads and writes nothing", async () => {
-  const db = stranger();
-  await assertFails(db.doc("picks/dave").get());
-  await assertFails(db.collection("picks").get());
-  await assertFails(db.doc("picks/dave").set({ c: { a: "yes" } }, { merge: true }));
-  await assertFails(db.collection("items").get());
-  await assertFails(db.doc("items/x").set({ title: "x" }));
-});
-
-test("signed-in visitor: reads and writes both people's picks and items", async () => {
-  const db = visitor();
+test("anyone with the link reads and writes both people's picks and items", async () => {
+  const db = anyone();
   await assertSucceeds(db.doc("picks/dave").set({ c: { a: "yes" }, at: "t" }, { merge: true }));
   await assertSucceeds(db.doc("picks/marilou").set({ n: { a: "note" }, at: "t" }, { merge: true }));
   await assertSucceeds(db.doc("picks/dave").set({ c: { b: "no" } }, { merge: true }));
@@ -37,13 +27,25 @@ test("signed-in visitor: reads and writes both people's picks and items", async 
   await assertSucceeds(db.doc("items/x").delete());
 });
 
-test("nobody: writes another picks doc, deletes picks, or touches anything else", async () => {
-  const db = visitor();
+test("picks: no other person, no deleting, no stray fields", async () => {
+  const db = anyone();
   await db.doc("picks/dave").set({ c: { a: "yes" } });
   await assertFails(db.doc("picks/someone").set({ c: { a: "yes" } }));
   await assertFails(db.doc("picks/dave").delete());
-  await assertFails(db.doc("_pinAttempts/_all").get());
-  await assertFails(db.doc("_pinAttempts/anon-1").set({ count: 0 }));
+  await assertFails(db.doc("picks/dave").set({ junk: "x" }, { merge: true }));
+});
+
+test("items: only the list's own shape", async () => {
+  const db = anyone();
+  await assertFails(db.doc("items/x").set({ title: "x", blob: "y" }));
+  await assertFails(db.doc("items/x").set({ title: "x".repeat(201) }));
+  await assertFails(db.doc("items/x").set({ title: 5 }));
+});
+
+test("everything else is closed", async () => {
+  const db = anyone();
   await assertFails(db.doc("other/thing").set({ a: 1 }));
   await assertFails(db.doc("other/thing").get());
+  await assertFails(db.doc("users/abc").get());
+  await assertFails(db.doc("picks/dave/sub/x").set({ a: 1 }));
 });

@@ -1,24 +1,26 @@
 rules_version = '2';
 
-// No PIN (Dave's choice, Nov 2026): anyone who opens the page is signed in
-// anonymously and can read and write the list. Nothing else is reachable.
+// Wedding wish list. No PIN and no sign-in (Dave's choice, Nov 2026): anyone
+// with the link can read and write the list, and nothing else.
+// These are the Firestore rules of the twoagreeapp project. The TwoAgree app
+// keeps its data in the Realtime Database and never uses Firestore.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function allowed() {
-      return request.auth != null;
-    }
-
     // One document per person holding all of their answers and notes.
     match /picks/{who} {
-      allow read: if allowed();
-      allow create, update: if allowed() && who in ['dave', 'marilou'];
+      allow read: if true;
+      allow create, update: if who in ['dave', 'marilou']
+        && request.resource.data.keys().hasOnly(['c', 'n', 'at']);
       allow delete: if false;
     }
 
     // Lines the two of them add to the list themselves.
     match /items/{itemId} {
-      allow read, create, update, delete: if allowed();
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['title', 'group', 'by', 'custom', 'at'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 200;
     }
 
     // Everything else is closed.

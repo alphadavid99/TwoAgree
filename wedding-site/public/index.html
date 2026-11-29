@@ -355,7 +355,6 @@ Cette page est privée. Utilisez le code que vous avez reçu.</p>
 
 <!-- Firebase SDK and project config, served by Firebase Hosting itself (no keys in this file) -->
 <script src="/__/firebase/10.14.1/firebase-app-compat.js"></script>
-<script src="/__/firebase/10.14.1/firebase-auth-compat.js"></script>
 <script src="/__/firebase/10.14.1/firebase-firestore-compat.js"></script>
 <script src="/__/firebase/init.js"></script>
 <script>
@@ -1241,10 +1240,8 @@ async function lockOut(){
   var fb = window.firebase, auth, fdb, fns, user, tok;
   if (!fb || !fb.apps || !fb.apps.length) return offline();
   try {
-    auth = fb.auth(); fdb = fb.firestore(); fns = null;   // no PIN: any visitor who is signed in (anonymously) gets in
+    fdb = fb.firestore(); fns = null; user = null;   // no PIN and no sign-in: the page opens for anyone with the link
     try { await fdb.enablePersistence({ synchronizeTabs:true }); } catch (e) {}
-    user = await new Promise(function(res){ var un = auth.onAuthStateChanged(function(u){ un(); res(u); }); });
-    if (!user) user = (await auth.signInAnonymously()).user;
   } catch (e) { return offline(); }
   $("gate").hidden = true;
   fbUser = user; fbFns = fns; db = fdb; mode = "shared";

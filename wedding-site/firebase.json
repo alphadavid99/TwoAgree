@@ -1,14 +1,28 @@
 {
   "hosting": {
+    "site": "twoagree-wedding",
     "public": "public",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "headers": [
       {
         "source": "**",
         "headers": [
-          { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-          { "key": "Cache-Control", "value": "no-cache" },
-          { "key": "Referrer-Policy", "value": "no-referrer" }
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          }
         ]
       }
     ]
@@ -17,10 +31,15 @@
     "rules": "firestore.rules"
   },
   "emulators": {
-    "auth": { "port": 9199 },
-    "firestore": { "port": 8180 },
-    "hosting": { "port": 5055 },
-    "ui": { "enabled": false },
+    "firestore": {
+      "port": 8180
+    },
+    "hosting": {
+      "port": 5055
+    },
+    "ui": {
+      "enabled": false
+    },
     "singleProjectMode": true
   }
 }

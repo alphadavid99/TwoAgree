@@ -12,7 +12,7 @@ on:
 
 env:
   PID: twoagreeapp
-  SITE: weds
+  SITE: twoagree-wedding
 
 jobs:
   deploy:
@@ -104,17 +104,6 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' "$base/users/x"); echo "anything else -> $code"
           [ "$code" = 403 ] || [ "$code" = 404 ] || { echo "::error::A document outside the list is readable"; fail=1; }
           exit $fail
-
-      # One-off tidy-up: the site first went out under another name.
-      - name: Remove the old site name
-        continue-on-error: true
-        run: |
-          old=twoagree-wedding
-          if npx firebase hosting:sites:list --project "$PID" --non-interactive | grep -qw "$old"; then
-            curl -s -X DELETE -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-              "https://firebasehosting.googleapis.com/v1beta1/projects/$PID/sites/$old/customDomains/wedding.twoagree.app" | jq -c .
-            npx firebase hosting:sites:delete "$old" --project "$PID" --force --non-interactive
-          fi
 
       - name: Fail if the database is still missing
         if: steps.db.outputs.missing == 'true'

@@ -38,6 +38,8 @@ jobs:
         with:
           node-version: 22
 
+      - run: npm install --no-audit --no-fund
+
       - name: Hosting site
         run: |
           if ! npx firebase hosting:sites:list --project "$PID" --non-interactive | grep -qw "$SITE"; then
@@ -52,7 +54,6 @@ jobs:
 
       - name: Rules tests (emulator)
         run: |
-          npm install --no-audit --no-fund
           npm test
 
       # Create the Firestore database if the project has none. If one already

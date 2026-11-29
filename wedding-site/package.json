@@ -2,7 +2,7 @@
   "name": "wedding-list",
   "private": true,
   "scripts": {
-    "test": "firebase emulators:exec --only firestore --project demo-wedding \"node --test test/rules.test.js\""
+    "test": "firebase emulators:exec --only firestore --project demo-wedding \"node --test test/rules.js\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^3.0.4",

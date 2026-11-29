@@ -12,8 +12,7 @@ on:
 
 env:
   PID: twoagreeapp
-  SITE: twoagree-wedding
-  DOMAIN: wedding.twoagree.app
+  SITE: weds
 
 jobs:
   deploy:
@@ -39,6 +38,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Hosting site
+        run: |
+          if ! npx firebase hosting:sites:list --project "$PID" --non-interactive | grep -qw "$SITE"; then
+            npx firebase hosting:sites:create "$SITE" --project "$PID" --non-interactive
+          fi
+
       # The Firestore emulator needs JDK 21+.
       - uses: actions/setup-java@v4
         with:
@@ -49,12 +54,6 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm test
-
-      - name: Hosting site
-        run: |
-          if ! npx firebase hosting:sites:list --project "$PID" --non-interactive | grep -qw "$SITE"; then
-            npx firebase hosting:sites:create "$SITE" --project "$PID" --non-interactive
-          fi
 
       # Create the Firestore database if the project has none. If one already
       # exists and holds anything that is not ours, stop: deploying rules would
@@ -105,17 +104,16 @@ jobs:
           [ "$code" = 403 ] || [ "$code" = 404 ] || { echo "::error::A document outside the list is readable"; fail=1; }
           exit $fail
 
-      # Ask Hosting to serve the custom domain and print the DNS record it wants.
-      - name: Custom domain
+      # One-off tidy-up: the site first went out under another name.
+      - name: Remove the old site name
         continue-on-error: true
         run: |
-          api="https://firebasehosting.googleapis.com/v1beta1/projects/$PID/sites/$SITE/customDomains"
-          tok=$(gcloud auth print-access-token)
-          if ! curl -sf -H "Authorization: Bearer $tok" "$api/$DOMAIN" >/dev/null; then
-            curl -s -X POST -H "Authorization: Bearer $tok" -H 'Content-Type: application/json' -d '{}' "$api?customDomainId=$DOMAIN" | jq .
-            sleep 20
+          old=twoagree-wedding
+          if npx firebase hosting:sites:list --project "$PID" --non-interactive | grep -qw "$old"; then
+            curl -s -X DELETE -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+              "https://firebasehosting.googleapis.com/v1beta1/projects/$PID/sites/$old/customDomains/wedding.twoagree.app" | jq -c .
+            npx firebase hosting:sites:delete "$old" --project "$PID" --force --non-interactive
           fi
-          curl -s -H "Authorization: Bearer $tok" "$api/$DOMAIN" | jq '{hostState, ownershipState, cert: .cert.state, requiredDnsUpdates, issues}'
 
       - name: Fail if the database is still missing
         if: steps.db.outputs.missing == 'true'

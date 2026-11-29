@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "twoagree-wedding",
+    "site": "weds",
     "public": "public",
     "ignore": [
       "firebase.json",

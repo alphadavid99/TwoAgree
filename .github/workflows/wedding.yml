@@ -105,6 +105,15 @@ jobs:
           [ "$code" = 403 ] || [ "$code" = 404 ] || { echo "::error::A document outside the list is readable"; fail=1; }
           exit $fail
 
+      # wedding.twoagree.app was requested once through the Hosting API. This
+      # only reports where it has got to (DNS record seen, certificate issued).
+      - name: Custom domain status
+        continue-on-error: true
+        run: |
+          curl -s -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+            "https://firebasehosting.googleapis.com/v1beta1/projects/$PID/sites/$SITE/customDomains/wedding.twoagree.app" \
+            | jq '{hostState, ownershipState, cert: .cert.state, requiredDnsUpdates: .requiredDnsUpdates.desired, issues}'
+
       - name: Fail if the database is still missing
         if: steps.db.outputs.missing == 'true'
         run: exit 1

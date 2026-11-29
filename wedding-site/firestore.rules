@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// No PIN (Dave's choice, Nov 2026): anyone who opens the page is signed in
+// anonymously and can read and write the list. Nothing else is reachable.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function allowed() {
+      return request.auth != null;
+    }
+
+    // One document per person holding all of their answers and notes.
+    match /picks/{who} {
+      allow read: if allowed();
+      allow create, update: if allowed() && who in ['dave', 'marilou'];
+      allow delete: if false;
+    }
+
+    // Lines the two of them add to the list themselves.
+    match /items/{itemId} {
+      allow read, create, update, delete: if allowed();
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

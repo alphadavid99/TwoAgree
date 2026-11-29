@@ -1,0 +1,101 @@
+name: Deploy wedding list
+
+# The wedding wish list (wedding-site/) is a separate little site in its OWN
+# Firebase project. It shares nothing with TwoAgree except the domain name, and
+# this workflow can never deploy to the TwoAgree project (see the guard below).
+#
+# ONE-TIME SETUP: add a repo secret WEDDING_FIREBASE_SERVICE_ACCOUNT holding a
+# service-account JSON key from the WEDDING Firebase project. The project id is
+# read from that key. Until the secret exists this job no-ops.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ccr-5bb3dd2d-yfmpbu]
+    paths: ['wedding-site/**', '.github/workflows/wedding.yml']
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: wedding-site
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: gate
+        env:
+          SA: ${{ secrets.WEDDING_FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::WEDDING_FIREBASE_SERVICE_ACCOUNT is not set yet, skipping."
+            exit 0
+          fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/wedding-sa.json"
+          PID=$(jq -r .project_id "$RUNNER_TEMP/wedding-sa.json")
+          case "$PID" in
+            ""|null) echo "::error::The secret is not a service-account JSON key."; exit 1 ;;
+            twoagreeapp|aligned-9f843) echo "::error::That key belongs to the TwoAgree project. The wedding list needs its own project."; exit 1 ;;
+          esac
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "pid=$PID" >> "$GITHUB_OUTPUT"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/wedding-sa.json" >> "$GITHUB_ENV"
+
+      - if: steps.gate.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The Firestore emulator needs JDK 21+.
+      - if: steps.gate.outputs.ready == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Rules tests (emulator)
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+
+      # Hosting's /__/firebase/init.js needs a web app registered in the project.
+      - name: Make sure a web app exists
+        if: steps.gate.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          PID: ${{ steps.gate.outputs.pid }}
+        run: |
+          if ! npx firebase apps:list WEB --project "$PID" --non-interactive | grep -q ':web:'; then
+            npx firebase apps:create WEB "Wedding list" --project "$PID" --non-interactive
+          fi
+
+      - name: Deploy Firestore rules, then Hosting
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          PID: ${{ steps.gate.outputs.pid }}
+        run: |
+          npx firebase deploy --only firestore:rules --project "$PID" --non-interactive
+          npx firebase deploy --only hosting --project "$PID" --non-interactive
+
+      - name: Check the live site
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          PID: ${{ steps.gate.outputs.pid }}
+        run: |
+          site="https://$PID.web.app"
+          fail=0
+          curl -sI "$site/" | grep -i '^x-robots-tag: noindex, nofollow' || { echo "::error::noindex header missing"; fail=1; }
+          for f in app auth firestore; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$site/__/firebase/10.14.1/firebase-$f-compat.js")
+            echo "SDK $f -> $code"; [ "$code" = 200 ] || fail=1
+          done
+          # The web config is public by design (it is served to every visitor).
+          curl -s "$site/__/firebase/init.json" | jq '{projectId, apiKey, appId}'
+          curl -s "$site/__/firebase/init.json" | jq -e '.apiKey and .projectId' >/dev/null || { echo "::error::No web config: register a web app in the project."; fail=1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://firestore.googleapis.com/v1/projects/$PID/databases/(default)/documents/picks/dave")
+          echo "picks/dave without a token -> $code"; [ "$code" = 403 ] || { echo "::error::Unsigned read was not refused"; fail=1; }
+          exit $fail
+
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/wedding-sa.json"

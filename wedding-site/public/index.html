@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Dave &amp; Marilou's Wedding</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: phone-first single column app. A cobalt azulejo-tiled header carries the names, the
+   countdown and each person's progress; a sticky filter bar sits under it; the list is grouped
+   blocks where every line has your three-way answer (yes / maybe / no) and shows the other's. */
+:root{
+  --bg:#F3F6FB; --surface:#FFFFFF; --ink:#152242; --muted:#5A6786; --line:#DCE3F0;
+  --tile:#1E4BA6; --tile-soft:#E4ECFB; --on-solid:#FFFFFF;
+  --hero:#173B87; --hero-ink:#FFFFFF; --hero-dim:rgba(255,255,255,.76);
+  --hero-line:rgba(255,255,255,.10); --hero-track:rgba(255,255,255,.20);
+  --h-yes:#7BE3B0; --h-maybe:#F5CE78; --h-no:rgba(255,255,255,.55); --h-diff:#FFA193;
+  --yes:#1B8A57; --yes-soft:#E1F3EA; --maybe:#A96A0C; --maybe-soft:#FAEFD6;
+  --no:#77819A; --no-soft:#EAEEF5; --diff:#B3362B; --diff-soft:#FBE6E3; --danger:#B3362B;
+  --scrim:rgba(10,18,40,.5); --shadow:0 8px 24px rgba(21,34,66,.22);
+  --font-display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --font-ui:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1322; --surface:#141D31; --ink:#E7ECF7; --muted:#98A4C0; --line:#25304C;
+    --tile:#86A8F5; --tile-soft:#1A2948; --on-solid:#0C1322;
+    --hero:#102A62;
+    --yes:#49C489; --yes-soft:#133324; --maybe:#E2B255; --maybe-soft:#372B10;
+    --no:#8792AB; --no-soft:#1D2740; --diff:#F08A7E; --diff-soft:#3B1B18; --danger:#F08A7E;
+    --scrim:rgba(0,0,0,.6); --shadow:0 8px 24px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1322; --surface:#141D31; --ink:#E7ECF7; --muted:#98A4C0; --line:#25304C;
+  --tile:#86A8F5; --tile-soft:#1A2948; --on-solid:#0C1322;
+  --hero:#102A62;
+  --yes:#49C489; --yes-soft:#133324; --maybe:#E2B255; --maybe-soft:#372B10;
+  --no:#8792AB; --no-soft:#1D2740; --diff:#F08A7E; --diff-soft:#3B1B18; --danger:#F08A7E;
+  --scrim:rgba(0,0,0,.6); --shadow:0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--tile);outline-offset:2px}
+.hero :focus-visible{outline-color:var(--hero-ink)}
+.wrap{max-width:720px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- header ---------- */
+.hero{
+  color:var(--hero-ink);background-color:var(--hero);
+  background-image:
+    radial-gradient(circle at 50% 50%,transparent 0 8px,var(--hero-line) 8px 9.5px,transparent 10px),
+    radial-gradient(circle at 0 0,transparent 0 17px,var(--hero-line) 17px 18.5px,transparent 19px),
+    radial-gradient(circle at 100% 0,transparent 0 17px,var(--hero-line) 17px 18.5px,transparent 19px),
+    radial-gradient(circle at 0 100%,transparent 0 17px,var(--hero-line) 17px 18.5px,transparent 19px),
+    radial-gradient(circle at 100% 100%,transparent 0 17px,var(--hero-line) 17px 18.5px,transparent 19px),
+    linear-gradient(var(--hero-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.hero-in{padding-block:22px 20px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-dim)}
+.hero-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px}
+h1{margin:0;font-family:var(--font-display);font-style:italic;font-weight:600;font-size:clamp(2.5rem,10vw,3.5rem);line-height:.95;letter-spacing:-.01em;text-wrap:balance}
+h1 .amp{color:var(--h-maybe);font-weight:500}
+.count{display:flex;align-items:baseline;gap:8px}
+.count-n{font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.count-l{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-dim)}
+.who{align-self:flex-start;display:flex;align-items:center;gap:10px;border:1.5px solid var(--hero-track);background:var(--hero-line);color:var(--hero-ink);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600}
+.who-c{font-size:13px;color:var(--h-maybe)}
+.ppl{display:flex;flex-direction:column;gap:8px}
+.pp{display:grid;grid-template-columns:4.4rem minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px;color:var(--hero-dim);font-variant-numeric:tabular-nums}
+.pp.me{color:var(--hero-ink);font-weight:600}
+.bar{display:block;height:8px;border-radius:99px;overflow:hidden;background:var(--hero-track)}
+.bar i{display:block;height:100%;width:0;background:var(--hero-dim);transition:width .3s ease}
+.pp.me .bar i{background:var(--hero-ink)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--hero-dim);font-variant-numeric:tabular-nums}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend b{color:var(--hero-ink);font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;display:block}
+.d-yes{background:var(--h-yes)} .d-maybe{background:var(--h-maybe)} .d-no{background:var(--h-no)} .d-diff{background:var(--h-diff)}
+
+/* ---------- sticky tools ---------- */
+.tools{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools-in{padding-block:10px;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:7px;border-radius:99px;padding:8px 14px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;white-space:nowrap}
+.chip span{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed="true"] span{color:var(--bg);opacity:.75}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:0 12px;min-width:0}
+.search:focus-within{border-color:var(--tile)}
+.search svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:transparent;height:42px;font-size:16px;outline:none}
+.search input::placeholder{color:var(--muted)}
+svg path,svg circle{fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- list ---------- */
+main{padding-block:16px 8px;display:flex;flex-direction:column;gap:22px}
+#list{display:flex;flex-direction:column;gap:22px}
+.banner{margin:0;padding:10px 14px;border-radius:12px;background:var(--maybe-soft);color:var(--ink);font-size:14px;border:1px solid var(--line)}
+.how{margin:0;color:var(--muted);font-size:14px;max-width:62ch}
+.grp{display:flex;flex-direction:column;gap:8px;min-width:0}
+.grp-hh{margin:0;font-size:inherit}
+.grp-h{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 2px;text-align:left;border-radius:8px}
+.grp-t{flex:1;min-width:0;font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.grp-c{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp-h svg{width:18px;height:18px;flex:none;color:var(--muted);transition:transform .2s ease}
+.grp-h[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.rows{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:9px 10px 9px 14px;border-top:1px solid var(--line)}
+.row:first-child,.row.first{border-top:0}
+.row-main{min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;background:none;border:0;padding:5px 0;border-radius:6px}
+.row-t{font-size:15.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.tag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:99px;background:var(--tile-soft);color:var(--tile);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+.row-h{font-size:13px;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.row-st{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--muted);line-height:1.35}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 7px;border-radius:99px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
+.p-bothyes{background:var(--yes-soft)} .p-bothyes::before{background:var(--yes)}
+.p-bothmaybe{background:var(--maybe-soft)} .p-bothmaybe::before{background:var(--maybe)}
+.p-bothno{background:var(--no-soft)} .p-bothno::before{background:var(--no)}
+.p-differ{background:var(--diff-soft)} .p-differ::before{background:var(--diff)}
+.their{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.their::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:var(--no)}
+.their.t-yes::before{background:var(--yes)} .their.t-maybe::before{background:var(--maybe)}
+.row-notes{display:flex;flex-direction:column;gap:2px}
+.row-n{font-size:13px;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.row-n b{color:var(--tile);font-weight:700}
+.row.open .row-n.mine{display:none}
+.row[data-o="bothno"] .row-t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--no);font-weight:500}
+.row[data-o="bothno"] .row-h{display:none}
+.pick{display:flex;gap:6px}
+.pk{width:38px;height:38px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);transition:transform .12s ease,background-color .15s ease,opacity .15s ease}
+.pk svg{width:17px;height:17px}
+.pk .q{font-weight:700;font-size:17px;line-height:1}
+.pk:active{transform:scale(.9)}
+.row:not([data-s=""]) .pk[aria-pressed="false"]{opacity:.42}
+.pk-yes[aria-pressed="true"]{background:var(--yes);border-color:var(--yes);color:var(--on-solid)}
+.pk-maybe[aria-pressed="true"]{background:var(--maybe);border-color:var(--maybe);color:var(--on-solid)}
+.pk-no[aria-pressed="true"]{background:var(--no);border-color:var(--no);color:var(--on-solid)}
+.row-x{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:6px 4px 6px 0}
+.row-x textarea{width:100%;min-height:64px;resize:vertical;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 11px;font-size:16px;line-height:1.4}
+.row-x textarea:focus{outline:none;border-color:var(--tile)}
+.link{background:none;border:0;padding:4px 0;font-size:14px;font-weight:600;color:var(--tile);border-radius:6px}
+.link.danger{color:var(--danger)}
+.row-x .danger{display:none}
+body.shared .row-x .danger{display:inline-block}
+.empty{margin:0;padding:28px 16px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:16px}
+
+/* ---------- footer, add button, sheets ---------- */
+footer{padding-block:20px 104px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;color:var(--muted);font-size:13.5px}
+footer p{margin:0;max-width:62ch}
+.foot-a{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border-radius:12px;padding:11px 16px;font-weight:600;font-size:15px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--tile);border-color:var(--tile);color:var(--on-solid)}
+.btn.big{padding:18px 12px;font-size:17px;font-weight:700}
+.only-device,.only-shared{display:none}
+body.device .only-device,body.shared .only-shared{display:inline-block}
+.fab{position:fixed;z-index:20;right:max(calc(16px + env(safe-area-inset-right,0px)),calc(50% - 344px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:8px;border:0;border-radius:99px;padding:14px 20px 14px 16px;background:var(--tile);color:var(--on-solid);font-weight:700;font-size:15px;box-shadow:var(--shadow)}
+body.shared .fab{display:flex}
+.fab svg{width:18px;height:18px}
+.fab:active{transform:scale(.96)}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.sheet-p{width:100%;max-width:520px;max-height:90%;overflow-y:auto;background:var(--surface);border-radius:20px 20px 0 0;padding-block:20px calc(20px + env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.sheet-p h2{margin:0;font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.sheet-t{margin:0;color:var(--muted);font-size:14.5px}
+.who-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.warn{margin:0;font-size:13.5px;color:var(--danger)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px;font-weight:400;width:100%}
+.field textarea{height:180px;padding:10px 12px;line-height:1.4}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--tile)}
+.sheet-a{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media (min-width:640px){.sheet{align-items:center}.sheet-p{border-radius:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.chip b{font-weight:inherit}
+.guide{margin:0;width:100%;padding:10px 12px;border-radius:10px;background:var(--tile-soft);color:var(--ink);font-size:14px;line-height:1.45}
+.guide b{display:block;margin-bottom:3px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--tile)}
+.set-l{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.set-box{display:flex;flex-direction:column;gap:10px}
+.sheet-t{white-space:pre-line}
+.who-row .btn[aria-pressed="true"]{border-color:var(--tile);background:var(--tile-soft)}
+.devbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;background:var(--diff-soft);border-top:2px solid var(--diff);color:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+.devbar.on{display:block}
+.devbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;font-weight:700;font-size:14.5px}
+.devbar-in .btn{flex:none;padding:10px 14px}
+
+/* ---------- PIN gate ---------- */
+.gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background-color:var(--hero);color:var(--hero-ink)}
+.gate-p{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px;padding:26px 22px;border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.gate-n{margin:0;font-family:var(--font-display);font-style:italic;font-weight:600;font-size:2.2rem;line-height:1;color:var(--tile)}
+.gate-p h2{margin:0;font-size:1.15rem;font-weight:700}
+.gate-p input{height:52px;width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:22px;letter-spacing:.3em;text-align:center}
+.gate-p input:focus{outline:none;border-color:var(--tile)}
+.gate-load{margin:0;font-size:15px;color:var(--hero-dim)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <p class="eyebrow" data-i18n="eyebrow"></p>
+    <div class="hero-top">
+      <h1>Dave <span class="amp">&amp;</span> Marilou</h1>
+      <div class="count"><span class="count-n" id="days"></span><span class="count-l" id="daysLabel"></span></div>
+    </div>
+    <button type="button" class="who" id="whoBtn"><span id="whoText"></span><span class="who-c" data-i18n="settings"></span></button>
+    <div class="ppl">
+      <div class="pp" data-w="dave"><span>Dave</span><span class="bar"><i></i></span><span class="pp-c"></span></div>
+      <div class="pp" data-w="marilou"><span>Marilou</span><span class="bar"><i></i></span><span class="pp-c"></span></div>
+    </div>
+    <ul class="legend">
+      <li><i class="dot d-yes"></i><b id="nBothyes">0</b> <span data-i18n="lBothyes"></span></li>
+      <li><i class="dot d-diff"></i><b id="nDiffer">0</b> <span data-i18n="lDiffer"></span></li>
+      <li><i class="dot d-maybe"></i><b id="nBothmaybe">0</b> <span data-i18n="lBothmaybe"></span></li>
+      <li><i class="dot d-no"></i><b id="nBothno">0</b> <span data-i18n="lBothno"></span></li>
+    </ul>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="wrap tools-in">
+    <div class="chips" id="chips" role="group">
+      <button type="button" class="chip" data-f="all" aria-pressed="true"><b data-i18n="fAll"></b> <span id="cAll"></span></button>
+      <button type="button" class="chip" data-f="todo" aria-pressed="false"><b data-i18n="fTodo"></b> <span id="cTodo"></span></button>
+      <button type="button" class="chip" data-f="differ" aria-pressed="false"><b data-i18n="fDiffer"></b> <span id="cDiffer"></span></button>
+      <button type="button" class="chip" data-f="bothyes" aria-pressed="false"><b data-i18n="fBothyes"></b> <span id="cBothyes"></span></button>
+      <button type="button" class="chip" data-f="bothmaybe" aria-pressed="false"><b data-i18n="fBothmaybe"></b> <span id="cBothmaybe"></span></button>
+      <button type="button" class="chip" data-f="bothno" aria-pressed="false"><b data-i18n="fBothno"></b> <span id="cBothno"></span></button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="q" type="search" data-ph="search" data-al="search" autocomplete="off">
+    </label>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="banner" id="banner" hidden></p>
+  <p class="how" data-i18n="how"></p>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden></p>
+</main>
+
+<footer class="wrap">
+  <div class="foot-a">
+    <button type="button" class="btn" id="copyBtn" data-i18n="copyList"></button>
+    <button type="button" class="btn only-device" id="exportBtn" data-i18n="copyMine"></button>
+  </div>
+  <p id="status"></p>
+  <p data-i18n="footNote"></p>
+  <button type="button" class="link only-shared" id="importBtn" data-i18n="importLink"></button>
+</footer>
+
+<button type="button" class="fab" id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="add"></span></button>
+
+<div class="devbar" id="devBarBox">
+  <div class="wrap devbar-in"><span id="devCount"></span><button type="button" class="btn primary" id="devCopy" data-i18n="copyMine"></button></div>
+</div>
+
+<div class="sheet" id="devSheet" hidden>
+  <div class="sheet-p">
+    <h2 data-i18n="devTitle"></h2>
+    <p class="sheet-t" data-i18n="devText"></p>
+    <div class="sheet-a"><button type="button" class="btn primary" data-close data-i18n="devOk"></button></div>
+  </div>
+</div>
+
+<div class="sheet" id="whoSheet" hidden>
+  <div class="sheet-p">
+    <h2 id="setTitle"></h2>
+    <p class="set-l" id="whoQ" data-i18n="whoQ"></p>
+    <p class="sheet-t" id="whoHelp"></p>
+    <div class="who-row">
+      <button type="button" class="btn big" data-who="dave" aria-pressed="false">I'm Dave</button>
+      <button type="button" class="btn big" data-who="marilou" aria-pressed="false">Je suis Marilou</button>
+    </div>
+    <p class="warn" id="whoWarn" hidden></p>
+    <div class="set-box" id="langBox" hidden>
+      <p class="set-l" data-i18n="langQ"></p>
+      <div class="who-row">
+        <button type="button" class="btn" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="btn" data-lang="fr" aria-pressed="false">Français</button>
+      </div>
+    </div>
+    <div class="sheet-a" id="whoCancel" hidden><button type="button" class="btn primary" data-close data-i18n="done"></button></div>
+  </div>
+</div>
+
+<div class="sheet" id="addSheet" hidden>
+  <form class="sheet-p" id="addForm" autocomplete="off">
+    <h2 data-i18n="addTitle"></h2>
+    <label class="field"><span data-i18n="addWhat"></span>
+      <input id="newTitle" type="text" maxlength="120" data-ph="addPh" required>
+    </label>
+    <label class="field"><span data-i18n="addWhere"></span>
+      <select id="newGroup"></select>
+    </label>
+    <div class="sheet-a">
+      <button type="button" class="btn" data-close data-i18n="cancel"></button>
+      <button type="submit" class="btn primary" data-i18n="addGo"></button>
+    </div>
+  </form>
+</div>
+
+<div class="sheet" id="copySheet" hidden>
+  <div class="sheet-p">
+    <h2 id="copyTitle"></h2>
+    <label class="field"><span data-i18n="copySel"></span>
+      <textarea id="copyText" readonly></textarea>
+    </label>
+    <div class="sheet-a"><button type="button" class="btn primary" data-close data-i18n="done"></button></div>
+  </div>
+</div>
+
+<div class="sheet" id="importSheet" hidden>
+  <form class="sheet-p" id="importForm" autocomplete="off">
+    <h2 data-i18n="impTitle"></h2>
+    <p class="sheet-t" data-i18n="impHelp"></p>
+    <label class="field"><span data-i18n="impLabel"></span>
+      <textarea id="importText" placeholder="WEDDING-ANSWERS:..." required></textarea>
+    </label>
+    <p class="sheet-t" id="importMsg" hidden></p>
+    <div class="sheet-a">
+      <button type="button" class="btn" data-close data-i18n="close"></button>
+      <button type="submit" class="btn primary" data-i18n="impSave"></button>
+    </div>
+  </form>
+</div>
+
+<div class="gate" id="gate">
+  <p class="gate-load" id="gateLoad">Loading · Chargement</p>
+  <form class="gate-p" id="gateForm" autocomplete="off" hidden>
+    <p class="gate-n">Dave &amp; Marilou</p>
+    <h2>Enter the PIN · Entrez le code</h2>
+    <p class="sheet-t">This page is private. Use the PIN you were sent.
+Cette page est privée. Utilisez le code que vous avez reçu.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required aria-label="PIN">
+    <p class="warn" id="gateMsg" hidden></p>
+    <button type="submit" class="btn primary big" id="gateGo">Open · Ouvrir</button>
+  </form>
+</div>
+
+<!-- Firebase SDK and project config, served by Firebase Hosting itself (no keys in this file) -->
+<script src="/__/firebase/10.14.1/firebase-app-compat.js"></script>
+<script src="/__/firebase/10.14.1/firebase-auth-compat.js"></script>
+<script src="/__/firebase/10.14.1/firebase-firestore-compat.js"></script>
+<script src="/__/firebase/init.js"></script>
+<script>
+(function(){
+"use strict";
+
+var WEDDING_UTC = Date.UTC(2027, 3, 16);
+var EXTRA_GROUP = "Our additions";
+var PEOPLE = { dave:"Dave", marilou:"Marilou" };
+
+/* Each line: [English, French, kind (d decide, t organise, w want), hint EN, hint FR, guidance EN, guidance FR] */
+var CATALOG = [
+["Big decisions", "Les grandes décisions", [
+  ["Overall budget and who is contributing", "Budget global et qui contribue", "d", "", "", "Yes means you want to agree a budget together. Put the total you would like to spend in your note, and who you imagine contributing. A rough figure is fine.", "Oui : vous voulez fixer un budget ensemble. Mets dans ta note le total que tu aimerais dépenser et qui, selon toi, y contribuerait. Un montant approximatif suffit."],
+  ["How many guests", "Combien d'invités", "d", "", "", "Yes means the size of the wedding matters to you. Put the number you picture in your note, for example 60 or 120.", "Oui : la taille du mariage compte pour toi. Mets dans ta note le nombre que tu imagines, par exemple 60 ou 120.", "guest-count-ceiling"],
+  ["Top three priorities each", "Nos trois priorités chacun", "d", "What each of you cares about most, before the list grows", "Ce qui compte le plus pour chacun, avant que la liste ne s'allonge", "Yes means you each name the three things that matter most to you, so the budget follows them. Write yours in your note.", "Oui : chacun nomme les trois choses qui comptent le plus pour lui, pour que le budget suive. Écris les tiennes dans ta note."],
+  ["Wedding style and mood", "Style et ambiance du mariage", "d", "Formal, relaxed, rustic, modern", "Chic, décontracté, champêtre, moderne", "Yes means you want to agree an overall feel. Describe yours in a few words in your note.", "Oui : vous voulez vous mettre d'accord sur une ambiance générale. Décris la tienne en quelques mots dans ta note."],
+  ["Colour palette", "Palette de couleurs", "d", "", "", "Yes means you want a set of colours running through the flowers, stationery and outfits. Note any colours you love or want to avoid.", "Oui : vous voulez des couleurs qui se retrouvent dans les fleurs, la papeterie et les tenues. Note les couleurs que tu adores ou que tu veux éviter."],
+  ["Wedding planner or coordinator", "Wedding planner ou coordinateur", "w", "Plans with you from now until the day", "Organise avec vous d'ici le jour J", "Yes means you would pay someone to plan with you from now until the day. Maybe if it depends on the price.", "Oui : vous paieriez quelqu'un pour organiser avec vous d'ici le jour J. Peut-être si cela dépend du prix."],
+  ["On-the-day coordinator only", "Coordinateur le jour J seulement", "w", "Someone who runs the day so you two do not have to", "Quelqu'un qui gère la journée à votre place"],
+  ["Someone local in Portugal to find and liaise with suppliers", "Quelqu'un sur place au Portugal pour trouver et gérer les prestataires", "w", "Helps with the language and can visit the villa for you", "Aide pour la langue et peut se rendre à la villa pour vous", "", "", "local-fixer-in-northern-portugal"],
+  ["Wedding insurance", "Assurance mariage", "w", "", "", "Yes means you want cover in case a supplier lets you down or the weekend has to be cancelled or moved.", "Oui : vous voulez être couverts si un prestataire fait défaut ou si le week-end doit être annulé ou déplacé."]
+]],
+["Venue and stay", "Lieu et hébergement", [
+  ["Ceremony spot in the garden", "Emplacement de la cérémonie dans le jardin", "d", "", "", "The ceremony is in the main villa's garden. Yes means the exact spot matters to you. Note what you picture, for example under a tree or facing the view.", "La cérémonie a lieu dans le jardin de la villa principale. Oui : l'emplacement exact compte pour toi. Note ce que tu imagines, par exemple sous un arbre ou face à la vue.", "ceremony-spot-at-the-venue"],
+  ["Dinner and party set-up in the garden", "Installation du dîner et de la fête dans le jardin", "d", "", "", "The reception is in the garden too. Yes means the set-up matters to you. Note how you picture it, for example one long table or round tables, open air or under cover.", "La réception se tient aussi dans le jardin. Oui : l'installation compte pour toi. Note comment tu l'imagines, par exemple une grande tablée ou des tables rondes, en plein air ou sous abri.", "dinner-and-party-space"],
+  ["Covered area or marquee in case of rain", "Espace couvert ou chapiteau en cas de pluie", "w", "April in northern Portugal can bring showers", "En avril, le nord du Portugal peut être pluvieux", "With everything in the garden, this is your plan B. Yes means you want proper cover arranged in case it rains.", "Comme tout se passe dans le jardin, c'est votre plan B. Oui : tu veux un vrai abri prévu en cas de pluie."],
+  ["Heaters or blankets for the evening", "Chauffages ou plaids pour la soirée", "w", "April evenings outdoors get cool", "Les soirées d'avril en extérieur sont fraîches"],
+  ["Extra nights in Portugal for the two of us", "Nuits supplémentaires au Portugal pour nous deux", "w", "Before the Friday or after the Sunday check-out", "Avant le vendredi ou après le départ du dimanche", "", "", "extra-nights-for-us-before-or-after"]
+]],
+["Guests and invitations", "Invités et faire-part", [
+  ["Plus-one policy", "Règle pour les accompagnants", "d", "", "", "Yes means you want guests to be able to bring a partner. Note any limit, for example only partners you have both met. No means named guests only.", "Oui : tu veux que les invités puissent venir accompagnés. Note une limite éventuelle, par exemple seulement les conjoints que vous connaissez tous les deux. Non : uniquement les invités nommés."],
+  ["Children invited or adults only", "Enfants invités ou adultes seulement", "d", "", "", "Yes means children are welcome. No means adults only. Maybe if you would invite family children only.", "Oui : les enfants sont les bienvenus. Non : adultes seulement. Peut-être si tu n'inviterais que les enfants de la famille."],
+  ["Save-the-dates", "Save-the-date", "w", "A heads-up so guests can book travel early", "Pour que les invités réservent leur voyage tôt"],
+  ["Wedding website", "Site du mariage", "w", "Schedule, travel, FAQ and RSVP in English and French", "Programme, trajet, FAQ et réponses, en français et en anglais"],
+  ["Invitations: paper, digital or both", "Faire-part : papier, numérique ou les deux", "d", "", "", "Yes means you want proper invitations sent. Note the format you prefer.", "Oui : tu veux envoyer de vrais faire-part. Note le format que tu préfères."],
+  ["Invitations and printed items in English and French", "Faire-part et imprimés en français et en anglais", "w", "", "", "Yes means everything guests read is written in both languages: save-the-dates, invitations, menus and signs. No means one language is enough.", "Oui : tout ce que lisent les invités est rédigé dans les deux langues : save-the-date, faire-part, menus et panneaux. Non : une seule langue suffit.", "bilingual-wording"],
+  ["Guest WhatsApp group or broadcast list", "Groupe WhatsApp ou liste de diffusion pour les invités", "w"],
+  ["Guest info pack", "Guide pratique pour les invités", "w", "What to wear, weather, what to bring, what is paid for", "Tenue, météo, quoi apporter, ce qui est pris en charge"],
+  ["Dress code for guests", "Dress code des invités", "d", "", "", "Yes means you want to set a dress code. Note what you imagine, for example cocktail or black tie. No means guests wear what they like.", "Oui : vous voulez fixer un dress code. Note ce que tu imagines, par exemple tenue de cocktail ou de soirée. Non : chacun s'habille comme il veut."]
+]],
+["Guest travel", "Voyage des invités", [
+  ["Airport coach or transfers from Porto", "Navette ou transferts depuis Porto", "w", "", "", "Yes means you would organise shared transport from Porto airport. Note whether you would pay for it or ask guests to.", "Oui : vous organiseriez un transport groupé depuis l'aéroport de Porto. Note si vous le paieriez ou si les invités le régleraient."],
+  ["Shuttles between the hotel, the villas and the main villa", "Navettes entre l'hôtel, les villas et la villa principale", "w", "So nobody has to drive after the party", "Pour que personne ne conduise après la fête"],
+  ["What we pay for and what guests cover", "Ce qu'on prend en charge et ce que paient les invités", "d", "", "", "Yes means you would like to cover at least part of your guests' costs. Note what, for example rooms, meals or transfers.", "Oui : tu aimerais prendre en charge au moins une partie des frais des invités. Note quoi, par exemple chambres, repas ou transferts.", "clear-note-on-who-pays-for-rooms-meals-and-transfers"],
+  ["Welcome bags in the villas and hotel rooms", "Sacs de bienvenue dans les villas et les chambres d'hôtel", "w", "Water, snacks, the schedule, something local", "Eau, encas, programme, une spécialité locale", "", "", "welcome-bags-in-rooms"],
+  ["Transfers back to Porto airport on Sunday", "Transferts retour vers l'aéroport de Porto le dimanche", "w", "", "", "", "", "return-transfers-on-sunday"]
+]],
+["Weekend events", "Temps forts du week-end", [
+  ["Friday dinner at the hotel", "Dîner du vendredi à l'hôtel", "d", "The evening everyone arrives", "Le soir où tout le monde arrive", "The Friday dinner at the hotel is already the plan. Yes means how it goes matters to you. Note what you picture, for example all guests or close family only, seated or casual.", "Le dîner du vendredi à l'hôtel est déjà prévu. Oui : son déroulement compte pour toi. Note ce que tu imagines, par exemple tous les invités ou seulement les proches, assis ou décontracté.", "friday-welcome-dinner-or-drinks"],
+  ["Our two families meeting before the wedding weekend", "Rencontre de nos deux familles avant le week-end du mariage", "w", "", "", "Yes means you would like your parents and close family to meet before April, in person or on a video call.", "Oui : tu aimerais que vos parents et proches se rencontrent avant avril, en personne ou en visio.", "families-meeting-before-the-weekend"],
+  ["Ceremony rehearsal on Friday evening or Saturday morning", "Répétition de la cérémonie vendredi soir ou samedi matin", "w", "", "", "Villa check-in is 5pm on Friday and dinner is at the hotel, so this would be a short run-through before dinner or on Saturday morning. Yes means you want one.", "L'arrivée à la villa est à 17h le vendredi et le dîner se fait à l'hôtel : ce serait donc un court filage avant le dîner ou le samedi matin. Oui : tu en veux un.", "rehearsal-or-walkthrough"],
+  ["Ceremony time on Saturday", "Heure de la cérémonie le samedi", "d", "", "", "Yes means the time of day matters to you. Note the time you picture, for example mid-afternoon so there is daylight for photos before dinner.", "Oui : le moment de la journée compte pour toi. Note l'heure que tu imagines, par exemple en milieu d'après-midi pour avoir de la lumière pour les photos avant le dîner.", "saturday-ceremony"],
+  ["Cocktail hour", "Vin d'honneur", "w", "Drinks and canapés between the ceremony and dinner", "Verres et canapés entre la cérémonie et le dîner"],
+  ["Dancing after dinner", "Soirée dansante après le dîner", "w", "", "", "", "", "dancing-and-party"],
+  ["Music and dancing late into the night", "Musique et danse jusque tard dans la nuit", "w", "Depends on the villa's rules and the neighbours", "Selon les règles de la villa et le voisinage", "Yes means a late finish matters to you. Note the time you would want the music to run until.", "Oui : finir tard compte pour toi. Note jusqu'à quelle heure tu voudrais de la musique."],
+  ["After-party once the music stops", "After une fois la musique arrêtée", "w", "Carrying on at the villa for those still standing", "On continue à la villa pour les plus motivés", "", "", "after-party"],
+  ["Sunday farewell breakfast or brunch", "Petit-déjeuner ou brunch d'au revoir le dimanche", "w", "Villa check-out is 11am, so early at the villa or later at the hotel", "Départ de la villa à 11h : tôt à la villa ou plus tard à l'hôtel", "", "", "sunday-farewell-brunch"],
+  ["Hen and stag celebrations before the wedding", "Enterrements de vie de jeune fille et de garçon avant le mariage", "w", "EVJF and EVG on the French side", "EVJF et EVG", "", "", "hen-and-stag-celebrations"]
+]],
+["Ceremony", "Cérémonie", [
+  ["Ceremony style", "Style de cérémonie", "d", "A symbolic ceremony, so the format is yours to shape", "Une cérémonie symbolique : vous êtes libres du format", "Yes means you want to agree what kind of ceremony it is, for example religious, secular or a mix. Note what you picture.", "Oui : vous voulez vous accorder sur le type de cérémonie, par exemple religieuse, laïque ou un mélange. Note ce que tu imagines."],
+  ["Officiant or celebrant", "Officiant ou célébrant", "d", "A friend, a professional or a minister", "Un ami, un professionnel ou un ministre du culte", "Yes means who leads the ceremony matters to you. Note anyone you have in mind.", "Oui : la personne qui célèbre compte pour toi. Note à qui tu penses."],
+  ["Marriage preparation sessions", "Préparation au mariage", "w", "", "", "Yes means you would like some sessions together before the wedding, with a minister, a counsellor or a course.", "Oui : vous aimeriez quelques séances à deux avant le mariage, avec un ministre du culte, un conseiller ou dans le cadre d'un parcours."],
+  ["Bilingual ceremony or printed translations", "Cérémonie bilingue ou traductions imprimées", "d", "", "", "Yes means you want both languages covered. Note which you prefer: everything said twice, or one language spoken with a printed translation.", "Oui : vous voulez que les deux langues soient présentes. Note ta préférence : tout dire deux fois, ou une langue à l'oral avec une traduction imprimée."],
+  ["Vows: our own or traditional", "Vœux : personnels ou traditionnels", "d", "", "", "Yes means you want to exchange vows. Note whether you would write your own.", "Oui : vous voulez échanger des vœux. Note si tu écrirais les tiens."],
+  ["Readings and readers", "Lectures et lecteurs", "w", "Poems, scripture or other texts read by friends or family", "Poèmes, textes sacrés ou autres, lus par des proches"],
+  ["Music for walking in, the signing and walking out", "Musiques d'entrée, de signature et de sortie", "w", "", "", "", "", "processional-signing-and-recessional-music"],
+  ["Live musician for the ceremony", "Musicien en direct pour la cérémonie", "w"],
+  ["Ring exchange", "Échange des alliances", "w"],
+  ["Ring bearer or flower girl", "Porteur d'alliances ou petite fille d'honneur", "w"],
+  ["Who walks whom down the aisle", "Qui accompagne qui jusqu'à l'autel", "d"],
+  ["Unity ritual", "Rituel d'union", "w", "", "", "A symbolic act during the ceremony, such as lighting a candle together, mixing sand or tying hands. Yes means you would like one.", "Un geste symbolique pendant la cérémonie : allumer une bougie ensemble, mélanger du sable ou se lier les mains. Oui : vous en aimeriez un."],
+  ["Traditions from both families in the ceremony", "Traditions de nos deux familles dans la cérémonie", "w", "", "", "Yes means you want customs from each side included. Note the ones that matter to you or your family.", "Oui : vous voulez intégrer des coutumes de chaque côté. Note celles qui comptent pour toi ou ta famille.", "traditions-from-both-families"],
+  ["Order of service booklets", "Livrets de cérémonie", "w"],
+  ["Aisle decoration", "Décoration de l'allée", "w", "", "", "", "", "chairs-and-aisle-decor"],
+  ["Arch or backdrop", "Arche ou décor de fond", "w"],
+  ["Confetti or petal toss", "Lancer de confettis ou de pétales", "w"],
+  ["Symbolic certificate signing", "Signature symbolique d'un certificat", "w"],
+  ["Reserved seats for family", "Places réservées pour la famille", "w"],
+  ["A moment for loved ones who cannot be there", "Un moment pour les proches absents", "w", "A reading, a candle or a few words", "Une lecture, une bougie ou quelques mots"],
+  ["Unplugged ceremony", "Cérémonie sans téléphones", "w", "No phones until the photographer is done", "Pas de téléphones tant que le photographe travaille"]
+]],
+["Wedding party and family", "Cortège et famille", [
+  ["Best man and maid of honour", "Témoins", "d", "Témoins", "Best man et maid of honour côté anglais", "Yes means you each want to name one. Note who you are thinking of.", "Oui : chacun veut en choisir un. Note à qui tu penses."],
+  ["Groomsmen and bridesmaids", "Garçons et demoiselles d'honneur", "d", "", "", "Yes means you want a group standing with you. Note how many and who.", "Oui : vous voulez un groupe à vos côtés. Note combien et qui."],
+  ["Roles for parents and siblings", "Rôles pour les parents et les frères et sœurs", "d", "", "", "Yes means you want parents or siblings to have a named part, such as a reading, a speech, walking you in or a blessing. Note who and what.", "Oui : tu veux que parents ou frères et sœurs aient un rôle précis : lecture, discours, entrée à tes côtés ou bénédiction. Note qui et quoi."],
+  ["Ushers", "Placeurs", "w", "", "", "People who greet guests and show them to their seats. Yes means you want some.", "Des personnes qui accueillent les invités et les placent. Oui : vous en voulez."],
+  ["Bilingual MC", "Maître de cérémonie bilingue", "w", "", "", "Someone who announces each part of the evening in both languages. Yes means you want one. Note anyone who could do it.", "Quelqu'un qui annonce chaque moment de la soirée dans les deux langues. Oui : vous en voulez un. Note qui pourrait le faire."],
+  ["Wedding party outfits", "Tenues du cortège", "d", "", "", "Yes means you want matching or coordinated outfits. Note whether you would choose them, and who pays.", "Oui : vous voulez des tenues assorties ou coordonnées. Note si vous les choisiriez, et qui paie."],
+  ["Gifts for the wedding party", "Cadeaux pour le cortège", "w"],
+  ["Gifts for parents", "Cadeaux pour les parents", "w"]
+]],
+["Outfits and beauty", "Tenues et beauté", [
+  ["Keeping our outfits a surprise from each other until the ceremony", "Garder nos tenues secrètes l'un pour l'autre jusqu'à la cérémonie", "w"],
+  ["Second outfit for the party", "Deuxième tenue pour la soirée", "w"],
+  ["Traditional or cultural outfits", "Tenues traditionnelles ou culturelles", "w", "", "", "Yes means one or both of you would like to wear traditional dress for part of the weekend. Note when, for example the Friday dinner or a change during the party.", "Oui : l'un de vous ou les deux aimeraient porter une tenue traditionnelle pendant une partie du week-end. Note à quel moment, par exemple le dîner du vendredi ou un changement pendant la soirée."],
+  ["Professional hair stylist on the day", "Coiffeur professionnel le jour J", "w", "", "", "", "", "hair-stylist"],
+  ["Professional makeup artist on the day", "Maquilleur professionnel le jour J", "w", "", "", "", "", "makeup-artist"],
+  ["Hair and makeup trial", "Essai coiffure et maquillage", "w"],
+  ["Barber or grooming session before the wedding", "Barbier ou séance de soins avant le mariage", "w", "", "", "", "", "barber-and-grooming"],
+  ["Spa or pampering session before the wedding", "Spa ou moment de détente avant le mariage", "w", "", "", "", "", "skincare-nails-and-spa-beforehand"],
+  ["Matching robes or outfits for getting ready", "Peignoirs ou tenues assortis pour les préparatifs", "w", "", "", "", "", "getting-ready-robes-or-outfits"],
+  ["Separate rooms for each of us to get ready", "Une pièce chacun pour se préparer", "w", "", "", "", "", "getting-ready-rooms"]
+]],
+["Food and drink", "Repas et boissons", [
+  ["Breakfast and snacks while getting ready on Saturday", "Petit-déjeuner et encas pendant les préparatifs du samedi", "w", "", "", "", "", "food-on-the-morning"],
+  ["Who cooks: caterer, private chef or local restaurant", "Qui cuisine : traiteur, chef à domicile ou restaurant local", "d", "", "", "At a villa the food is brought in, so the choice is yours. Yes means it matters to you. Note what you picture.", "Dans une villa, le repas vient de l'extérieur : à vous de choisir. Oui : cela compte pour toi. Note ce que tu imagines."],
+  ["Menu tasting", "Dégustation du menu", "w", "", "", "Yes means you want to taste the dishes before the menu is fixed.", "Oui : tu veux goûter les plats avant d'arrêter le menu."],
+  ["Service style", "Type de service", "d", "Plated, buffet, sharing platters or stations", "À l'assiette, buffet, plats à partager ou ateliers", "Yes means how dinner is served matters to you. Note the style you prefer.", "Oui : la façon de servir le dîner compte pour toi. Note le style que tu préfères."],
+  ["Canapés during the cocktail hour", "Canapés pendant le vin d'honneur", "w", "", "", "", "", "canapes"],
+  ["Local Portuguese dishes", "Plats portugais locaux", "w"],
+  ["Dishes from both our cultures", "Plats de nos deux cultures", "w", "", "", "Yes means you want food from each of your backgrounds on the menu. Note the dishes you would love to see.", "Oui : vous voulez des plats de chacune de vos cultures au menu. Note ceux que tu adorerais y voir."],
+  ["Children's meals", "Repas pour les enfants", "w"],
+  ["Wedding cake", "Gâteau de mariage", "w", "A tiered cake, a French pièce montée or something else", "Gâteau à étages, pièce montée ou autre", "Yes means you want a proper cake to cut. No means desserts instead.", "Oui : tu veux un vrai gâteau à couper. Non : plutôt des desserts."],
+  ["Cake tasting", "Dégustation de gâteaux", "w", "Try flavours and fillings before choosing", "Goûter parfums et garnitures avant de choisir"],
+  ["Cake cutting moment", "Moment de la découpe du gâteau", "w", "When it happens and what music plays", "À quel moment et sur quelle musique"],
+  ["Dessert table", "Table de desserts", "w", "Pastéis de nata would be on theme", "Des pastéis de nata seraient dans le thème"],
+  ["Cheese course or cheese table", "Fromage : plateau ou buffet", "w"],
+  ["Open bar or limited bar", "Open bar ou bar limité", "d", "", "", "Yes means an open bar where guests drink freely all night. No means a limited bar, for example wine, beer and one cocktail. Maybe if it depends on the price.", "Oui : un open bar où les invités boivent librement toute la soirée. Non : un bar limité, par exemple vin, bière et un cocktail. Peut-être si cela dépend du prix."],
+  ["The wines we serve", "Les vins qu'on sert", "d", "Vinho verde from Basto, Douro reds, port", "Vinho verde de Basto, rouges du Douro, porto", "Yes means the wines matter to you. Note what you would love to serve.", "Oui : les vins comptent pour toi. Note ce que tu adorerais servir.", "wine-selection"],
+  ["Wine and drinks tasting", "Dégustation des vins et boissons", "w", "Taste the wines and cocktails before fixing the bar list", "Goûter vins et cocktails avant d'arrêter la carte du bar"],
+  ["Sparkling wine for toasts", "Vin pétillant pour les toasts", "w"],
+  ["Signature cocktails", "Cocktails signature", "w"],
+  ["Alcohol-free cocktails and drinks", "Cocktails et boissons sans alcool", "w", "", "", "", "", "alcohol-free-options"],
+  ["Coffee and tea station", "Coin café et thé", "w"],
+  ["Late-night food", "Encas de fin de soirée", "w", "Something to eat around midnight to keep the party going", "De quoi manger vers minuit pour tenir jusqu'au bout"]
+]],
+["Music and entertainment", "Musique et animations", [
+  ["DJ", "DJ", "w"],
+  ["Live band", "Groupe en direct", "w"],
+  ["Must-play and do-not-play lists", "Listes des titres à passer et à éviter", "w"],
+  ["Music that gets both families dancing", "Musique qui fait danser nos deux familles", "w", "", "", "Yes means you want the playlist to mix music from both sides. Note the styles or songs your family would expect.", "Oui : vous voulez une playlist qui mélange les musiques des deux côtés. Note les styles ou les titres que ta famille attendrait."],
+  ["First dance song", "Chanson de la première danse", "d", "", "", "Yes means you want a first dance. Note any song ideas.", "Oui : vous voulez une première danse. Note tes idées de chansons."],
+  ["Dance lessons before the wedding", "Cours de danse avant le mariage", "w", "", "", "", "", "dance-lessons"],
+  ["Entrance song as we walk into dinner", "Chanson pour notre entrée au dîner", "w", "", "", "", "", "entrance-song"],
+  ["Parent dances", "Danses avec les parents", "w"],
+  ["Speeches: who speaks and when", "Discours : qui parle et quand", "d", "", "", "Yes means you want speeches. Note who you would like to speak and whether it happens before, during or after dinner.", "Oui : vous voulez des discours. Note qui tu aimerais entendre et si c'est avant, pendant ou après le dîner."],
+  ["Speech translations", "Traduction des discours", "w", "Printed cards or a short summary in the other language", "Cartes imprimées ou court résumé dans l'autre langue"],
+  ["Games", "Jeux", "w", "Shoe game, quiz, table challenges", "Jeu des chaussures, quiz, défis par table"],
+  ["Photo booth", "Photobooth", "w"],
+  ["Sparklers or fireworks", "Cierges magiques ou feu d'artifice", "w", "Check venue and local fire rules first", "Vérifier d'abord les règles du lieu et les risques d'incendie"],
+  ["A surprise act for the guests", "Une surprise ou un numéro pour les invités", "w", "A singer, dancers or a choreographed moment", "Un chanteur, des danseurs ou une chorégraphie", "", "", "surprise-performance"],
+  ["A laid dance floor in the garden", "Une piste de danse installée dans le jardin", "w", "", "", "", "", "dance-floor"],
+  ["Lighting for the garden and dance floor at night", "Éclairage du jardin et de la piste le soir", "w", "", "", "", "", "party-lighting"]
+]],
+["Photo and video", "Photo et vidéo", [
+  ["Photography style: natural, posed or editorial", "Style de photo : naturel, posé ou éditorial", "d", "", "", "Yes means the style of the photos matters to you. Note what you like, or a photographer whose work you love.", "Oui : le style des photos compte pour toi. Note ce que tu aimes, ou un photographe dont tu adores le travail.", "photographer"],
+  ["Second photographer", "Deuxième photographe", "w"],
+  ["Videographer", "Vidéaste", "w"],
+  ["Drone footage", "Images au drone", "w"],
+  ["Couple photo shoot before the wedding", "Séance photo de couple avant le mariage", "w", "", "", "", "", "pre-wedding-shoot"],
+  ["Formal family group photos", "Photos de groupe posées en famille", "w", "", "", "", "", "family-group-shot-list"],
+  ["Getting-ready photos", "Photos des préparatifs", "w"],
+  ["A first look before the ceremony", "Un first look avant la cérémonie", "w", "A private moment to see each other before the guests do", "Un moment à deux pour se découvrir avant les invités", "Yes means you would like to see each other privately before the ceremony, usually with the photographer there. No means you first see each other at the ceremony.", "Oui : tu aimerais que vous vous découvriez en privé avant la cérémonie, en général avec le photographe. Non : vous vous découvrez à la cérémonie."],
+  ["Golden hour couple portraits", "Portraits de couple à l'heure dorée", "w", "Sunset is around 8:15pm in mid-April", "Coucher du soleil vers 20h15 mi-avril"],
+  ["Shared guest photo album", "Album photo partagé avec les invités", "w", "A QR code on the tables works well", "Un QR code sur les tables fonctionne bien"],
+  ["Disposable cameras on tables", "Appareils jetables sur les tables", "w"],
+  ["Content creator for social clips", "Créateur de contenu pour les réseaux", "w", "", "", "Someone who films short phone clips through the day and sends them within a day or two. Yes means you would like one.", "Quelqu'un qui filme de courtes vidéos au téléphone tout au long de la journée et les envoie sous un jour ou deux. Oui : vous en aimeriez un."],
+  ["Photographer for the Friday dinner and Sunday morning too", "Photographe aussi pour le dîner du vendredi et le dimanche matin", "w", "", "", "Yes means paying the photographer or videographer to cover the Friday dinner and the Sunday farewell as well as Saturday.", "Oui : payer le photographe ou le vidéaste pour couvrir aussi le dîner du vendredi et l'au revoir du dimanche, en plus du samedi.", "coverage-of-friday-and-sunday"],
+  ["Album and prints afterwards", "Album et tirages après le mariage", "w"]
+]],
+["Flowers and decor", "Fleurs et décoration", [
+  ["Flower style and colours", "Style et couleurs des fleurs", "d", "", "", "Yes means the flowers matter to you. Note the flowers, colours or feel you like.", "Oui : les fleurs comptent pour toi. Note les fleurs, les couleurs ou l'ambiance que tu aimes.", "florist"],
+  ["Bridesmaid bouquets", "Bouquets des demoiselles d'honneur", "w"],
+  ["Buttonholes", "Boutonnières", "w"],
+  ["Ceremony flowers", "Fleurs pour la cérémonie", "w"],
+  ["Table centrepieces", "Centres de table", "w"],
+  ["Candles and lanterns", "Bougies et lanternes", "w"],
+  ["Choosing our own table linen, tableware and glassware", "Choisir nous-mêmes nappes, vaisselle et verres", "w", "", "", "At a villa, tableware comes from the caterer or a hire company. Yes means the look matters to you and you want a say in it.", "Dans une villa, la vaisselle vient du traiteur ou d'un loueur. Oui : son style compte pour toi et tu veux avoir ton mot à dire.", "tableware-and-glassware"],
+  ["Seating plan and display", "Plan de table et affichage", "d", "", "", "Yes means assigned seats or tables. No means guests sit where they like.", "Oui : places ou tables attribuées. Non : les invités s'installent où ils veulent."],
+  ["Place cards", "Marque-places", "w"],
+  ["Table names or numbers", "Noms ou numéros de tables", "w"],
+  ["Printed menus", "Menus imprimés", "w"],
+  ["Welcome sign", "Panneau de bienvenue", "w"],
+  ["Signs for bar, schedule and directions", "Panneaux pour le bar, le programme et les directions", "w"],
+  ["String lights", "Guirlandes lumineuses", "w"],
+  ["Lounge seating area in the garden", "Coin salon dans le jardin", "w", "", "", "", "", "lounge-seating"],
+  ["Guest book", "Livre d'or", "w"],
+  ["Card box", "Urne", "w", "Where guests leave cards and envelopes", "Où les invités déposent cartes et enveloppes"],
+  ["Favours for guests to take home", "Cadeaux à emporter pour les invités", "w", "", "", "", "", "favours"]
+]],
+["Gifts and money", "Cadeaux et argent", [
+  ["Gift list or registry", "Liste de mariage", "d", "", "", "Yes means you want a list of gifts guests can choose from. No means no list.", "Oui : vous voulez une liste de cadeaux parmi lesquels les invités choisissent. Non : pas de liste."],
+  ["Honeymoon or cash fund", "Cagnotte ou voyage de noces", "d", "", "", "Yes means you would rather guests contribute money, for example towards the honeymoon. Many couples offer this instead of a gift list.", "Oui : vous préférez que les invités participent en argent, par exemple pour le voyage de noces. Beaucoup de couples le proposent à la place d'une liste."],
+  ["Thank-you cards", "Cartes de remerciement", "w"]
+]],
+["Afterwards", "Après le mariage", [
+  ["Honeymoon or minimoon", "Voyage de noces ou mini-lune de miel", "w", "", "", "Yes means you want a trip after the wedding. Note where and when, even roughly.", "Oui : vous voulez partir en voyage après le mariage. Note où et quand, même approximativement."],
+  ["Dress cleaning and preserving", "Nettoyage et conservation de la robe", "w"],
+  ["Sharing photos and video with guests", "Partager photos et vidéo avec les invités", "w"],
+  ["Celebration at home for those who could not travel", "Fête à la maison pour ceux qui n'ont pas pu venir", "w"]
+]]
+];
+
+var STR = {
+en: {
+  eyebrow:"16 to 18 April 2027 · Mondim de Basto, Portugal",
+  days:"days to go", day:"day to go", weekend:"It is the weekend", married:"Married",
+  whoNone:"Choose who is answering", whoAs:"Answering as {0}", settings:"Settings", of:"{0} of {1}",
+  lBothyes:"both yes", lDiffer:"differed", lBothmaybe:"both maybe", lBothno:"both no",
+  fAll:"All", fTodo:"To answer", fDiffer:"Differed", fBothyes:"Both yes", fBothmaybe:"Both maybe", fBothno:"Both no",
+  search:"Search the list",
+  how:"This is your wish list. Go through it and say what you want your wedding to include. Yes means you want it. No means leave it out. Maybe means you are open to it. Tap any line for guidance and to note what you picture. You each see the other's answers. To-dos and tracking come later, once you agree on what you want.",
+  copyList:"Copy our shortlist", copyMine:"Copy my answers", copied:"Copied",
+  footNote:"The sections are loose groupings for now. Once you agree on what you want, the next stage turns it into a plan with tasks, owners, dates and costs.",
+  importLink:"Add answers sent as a code", add:"Add item",
+  setTitle:"Settings", whoQ:"Who is answering?",
+  whoHelp:"Go through the list in your own time and answer for yourself. You both see each other's answers, and the Differed filter gathers the lines where they don't match.",
+  langQ:"Language", close:"Close", done:"Done", cancel:"Cancel",
+  whoWarn:"{0}'s answers were started from a different account. Tap again if you really are {0}.",
+  addTitle:"Add something we missed", addWhat:"What is it?", addPh:"e.g. Babysitter for the evening", addWhere:"Where does it sit?", addGo:"Add to the list",
+  copySel:"Select all and copy", copyT1:"Your shortlist", copyT2:"Your answers as a code",
+  impTitle:"Add answers sent as a code",
+  impHelp:"If one of you could not reach the shared list, they can tap Copy my answers and send you the code. Paste it here to add their answers.",
+  impLabel:"Answers code", impSave:"Save answers",
+  impNoShare:"This device is not connected to the shared list, so the code cannot be saved from here.",
+  impBad:"That does not look like an answers code. Paste the whole message.",
+  impBroken:"That code is incomplete. Ask for it to be copied and sent again.",
+  impOk:"Added {0} answers for {1}.",
+  yes:"Yes", maybe:"Maybe", no:"No", vyes:"yes", vmaybe:"maybe", vno:"no", colon:": ",
+  ansFor:"Your answer for {0}", notePh:"Your note on this one", noteFor:"Your note for {0}",
+  remove:"Remove this item", removeAgain:"Tap again to remove", addedBy:"Added by {0}", added:"Added",
+  waiting:"Waiting for {0}",
+  pBothyes:"Both yes", pBothmaybe:"Both maybe", pBothno:"Both no", pDiffer:"Differed",
+  eSearch:"Nothing matches that search.", eTodo:"You have answered every line. Nice work.", eTodoNone:"Choose who is answering to start.",
+  eDiffer:"No differences so far. Lines where your answers don't match land here.",
+  eBothyes:"Nothing here yet. Lines you both say yes to land here.",
+  eBothmaybe:"Nothing here yet. Lines you both mark as maybe land here.",
+  eBothno:"Nothing here yet. Lines you both say no to land here.", eNone:"Nothing to show.",
+  sSaving:"Saving…", sShared:"Your answers save to the shared list as you go.", sDevice:"Your answers are on this device only. They have not been sent.", sConnecting:"Connecting…",
+  bDeviceDb:"This device cannot reach the shared list right now, so your answers are NOT being sent. Check your connection and reload the page.",
+  bDeviceOff:"This device cannot reach the shared list right now, so your answers are NOT being sent. Check your connection and reload the page. If it keeps happening, tap Copy my answers and send the code.",
+  bRetry:"Some answers have not saved yet. They will try again in a moment.",
+  bSlow:"Still trying to reach the shared list. What you see may be out of date.", bRefused:"The shared list refused this device. Reload the page; if it keeps happening, tell Dave.",
+  bAddFail:"That item could not be added. Check your connection and try again.",
+  kd:"What do we want here?", kt:"To organise", kw:"Do we want this?",
+  gd:"Yes means this matters to you. Write what you would want in your note, so you can compare.",
+  gt:"Yes means this needs doing and should go on your plan. You are not marking it as done. No means it does not apply to you.",
+  gw:"Yes means you would like this at your wedding. No means skip it. Maybe means you are open to it, depending on the cost or what the other thinks.",
+  gc:"One of you added this. Yes means you want it on the plan.",
+  shortTitle:"Dave & Marilou wedding shortlist", sBothyes:"BOTH YES", sDiffer:"DIFFERED", sBothmaybe:"BOTH MAYBE", nothing:"(nothing yet)",
+  devTitle:"This device cannot reach the shared list", devText:"Anything you answer now stays on this device and is not sent.\\n\\nCheck your connection and reload the page. Your answers are sent automatically once the list is reachable again.\\n\\nIf it keeps happening, tap Copy my answers and send the code.", devOk:"I understand", devBar:"{0} answers not sent", devBarLost:"{0} answers held only in this open page", extra:"Our additions", filterLabel:"Filter the list"
+},
+fr: {
+  eyebrow:"Du 16 au 18 avril 2027 · Mondim de Basto, Portugal",
+  days:"jours restants", day:"jour restant", weekend:"C'est le grand week-end", married:"Mariés",
+  whoNone:"Choisir qui répond", whoAs:"Réponses de {0}", settings:"Réglages", of:"{0} sur {1}",
+  lBothyes:"oui tous les deux", lDiffer:"avis différents", lBothmaybe:"peut-être tous les deux", lBothno:"non tous les deux",
+  fAll:"Tout", fTodo:"À répondre", fDiffer:"Avis différents", fBothyes:"Oui tous les deux", fBothmaybe:"Peut-être tous les deux", fBothno:"Non tous les deux",
+  search:"Rechercher dans la liste",
+  how:"Voici votre liste d'envies. Parcours-la et dis ce que tu veux pour votre mariage. Oui : tu le veux. Non : on laisse de côté. Peut-être : pourquoi pas. Touche une ligne pour voir un repère et noter ce que tu imagines. Chacun voit les réponses de l'autre. Les tâches et le suivi viendront ensuite, une fois d'accord sur ce que vous voulez.",
+  copyList:"Copier notre sélection", copyMine:"Copier mes réponses", copied:"Copié",
+  footNote:"Les rubriques sont provisoires. Une fois d'accord sur ce que vous voulez, l'étape suivante en fera un plan avec tâches, responsables, dates et coûts.",
+  importLink:"Ajouter des réponses reçues par code", add:"Ajouter",
+  setTitle:"Réglages", whoQ:"Qui répond ?",
+  whoHelp:"Parcours la liste à ton rythme et réponds pour toi. Chacun voit les réponses de l'autre, et le filtre Avis différents rassemble les lignes où elles ne concordent pas.",
+  langQ:"Langue", close:"Fermer", done:"OK", cancel:"Annuler",
+  whoWarn:"Les réponses de {0} ont été commencées depuis un autre compte. Touche encore si tu es bien {0}.",
+  addTitle:"Ajouter ce qu'on a oublié", addWhat:"De quoi s'agit-il ?", addPh:"ex. Baby-sitter pour la soirée", addWhere:"Dans quelle rubrique ?", addGo:"Ajouter à la liste",
+  copySel:"Tout sélectionner et copier", copyT1:"Votre sélection", copyT2:"Tes réponses sous forme de code",
+  impTitle:"Ajouter des réponses reçues par code",
+  impHelp:"Si l'un de vous n'a pas pu joindre la liste partagée, il peut toucher Copier mes réponses et t'envoyer le code. Colle-le ici pour ajouter ses réponses.",
+  impLabel:"Code de réponses", impSave:"Enregistrer",
+  impNoShare:"Cet appareil n'est pas connecté à la liste partagée : le code ne peut pas être enregistré d'ici.",
+  impBad:"Ça ne ressemble pas à un code de réponses. Colle le message en entier.",
+  impBroken:"Ce code est incomplet. Demande qu'il soit copié et envoyé à nouveau.",
+  impOk:"{0} réponses ajoutées pour {1}.",
+  yes:"Oui", maybe:"Peut-être", no:"Non", vyes:"oui", vmaybe:"peut-être", vno:"non", colon:" : ",
+  ansFor:"Ta réponse pour {0}", notePh:"Ta note sur ce point", noteFor:"Ta note pour {0}",
+  remove:"Supprimer cet élément", removeAgain:"Touche encore pour supprimer", addedBy:"Ajouté par {0}", added:"Ajouté",
+  waiting:"En attente de {0}",
+  pBothyes:"Oui tous les deux", pBothmaybe:"Peut-être tous les deux", pBothno:"Non tous les deux", pDiffer:"Avis différents",
+  eSearch:"Aucun résultat pour cette recherche.", eTodo:"Tu as répondu à toutes les lignes. Bravo.", eTodoNone:"Choisis qui répond pour commencer.",
+  eDiffer:"Aucun désaccord pour l'instant. Les lignes où vos réponses diffèrent apparaîtront ici.",
+  eBothyes:"Rien ici pour l'instant. Les lignes où vous dites oui tous les deux apparaîtront ici.",
+  eBothmaybe:"Rien ici pour l'instant. Les lignes où vous dites peut-être tous les deux apparaîtront ici.",
+  eBothno:"Rien ici pour l'instant. Les lignes où vous dites non tous les deux apparaîtront ici.", eNone:"Rien à afficher.",
+  sSaving:"Enregistrement…", sShared:"Tes réponses s'enregistrent dans la liste partagée au fur et à mesure.", sDevice:"Tes réponses sont sur cet appareil seulement. Elles n'ont pas été envoyées.", sConnecting:"Connexion…",
+  bDeviceDb:"Cet appareil ne peut pas joindre la liste partagée pour l'instant : tes réponses ne sont PAS envoyées. Vérifie ta connexion et recharge la page.",
+  bDeviceOff:"Cet appareil ne peut pas joindre la liste partagée pour l'instant : tes réponses ne sont PAS envoyées. Vérifie ta connexion et recharge la page. Si cela continue, touche Copier mes réponses et envoie le code.",
+  bRetry:"Certaines réponses ne sont pas encore enregistrées. Nouvel essai dans un instant.",
+  bSlow:"Connexion à la liste partagée en cours. Ce que tu vois n'est peut-être pas à jour.", bRefused:"La liste partagée a refusé cet appareil. Recharge la page ; si cela continue, préviens Dave.",
+  bAddFail:"Impossible d'ajouter cet élément. Vérifie ta connexion et réessaie.",
+  kd:"Qu'est-ce qu'on veut ici ?", kt:"À organiser", kw:"On le veut ?",
+  gd:"Oui : c'est important pour toi. Écris ce que tu voudrais dans ta note, pour comparer vos envies.",
+  gt:"Oui : il faut s'en occuper et l'ajouter au plan. Tu n'indiques pas que c'est fait. Non : cela ne vous concerne pas.",
+  gw:"Oui : tu aimerais l'avoir à votre mariage. Non : on s'en passe. Peut-être : pourquoi pas, selon le coût ou l'avis de l'autre.",
+  gc:"L'un de vous a ajouté cette ligne. Oui : tu veux la garder au plan.",
+  shortTitle:"Sélection du mariage de Dave & Marilou", sBothyes:"OUI TOUS LES DEUX", sDiffer:"AVIS DIFFÉRENTS", sBothmaybe:"PEUT-ÊTRE TOUS LES DEUX", nothing:"(rien pour l'instant)",
+  devTitle:"Cet appareil ne peut pas joindre la liste partagée", devText:"Ce que tu réponds maintenant reste sur cet appareil et n'est pas envoyé.\\n\\nVérifie ta connexion et recharge la page. Tes réponses seront envoyées automatiquement dès que la liste sera de nouveau joignable.\\n\\nSi cela continue, touche Copier mes réponses et envoie le code.", devOk:"J'ai compris", devBar:"{0} réponses non envoyées", devBarLost:"{0} réponses gardées seulement dans cette page ouverte", extra:"Nos ajouts", filterLabel:"Filtrer la liste"
+}
+};
+
+/* ---------- helpers ---------- */
+var NS = "http://www.w3.org/2000/svg";
+var ICON = { yes:"M5 12.5l4.5 4.5L19 7.5", no:"M6.5 6.5l11 11M17.5 6.5l-11 11", chev:"M6 9l6 6 6-6" };
+var VALS = ["yes", "maybe", "no"];
+function $(id){ return document.getElementById(id); }
+function h(tag, attrs){
+  var e = document.createElement(tag), k, v, i;
+  for (k in (attrs || {})) {
+    v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (i = 2; i < arguments.length; i++) if (arguments[i] != null) e.append(arguments[i]);
+  return e;
+}
+function svg(d){
+  var s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+  p.setAttribute("d", d); s.append(p); return s;
+}
+function slug(t){
+  return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+}
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+function has(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
+function keys(o){ return Object.keys(o); }
+function iso(){ return new Date().toISOString(); }
+function b64e(s){ var b = new TextEncoder().encode(s), o = "", i; for (i = 0; i < b.length; i++) o += String.fromCharCode(b[i]); return btoa(o); }
+function b64d(s){ var r = atob(s), b = new Uint8Array(r.length), i; for (i = 0; i < r.length; i++) b[i] = r.charCodeAt(i); return new TextDecoder().decode(b); }
+
+/* ---------- state ---------- */
+function blank(){ return { c:{}, n:{}, uid:"", exists:false }; }
+function noPend(){ return { c:{}, n:{}, uid:"" }; }
+var meta = new Map();        // built-in line id -> its catalogue entry
+var rows = new Map();        // id -> <li>
+var groups = new Map();      // group name (English) -> {sec, ul, btn, count}
+var customs = new Map(), localCustom = new Map(), gone = new Set();
+var remote = { dave:blank(), marilou:blank() };       // last saved answers per person
+var pend = { dave:noPend(), marilou:noPend() };       // changes not yet saved
+var inflight = { dave:false, marilou:false }, again = { dave:false, marilou:false }, retry = {};
+var dev = { c:{}, n:{} };    // this person's answers kept on this device (device mode)
+var db = null, myUid = null, mode = "pending", ready = false, bannerKey = "";
+var me = PEOPLE[lsGet("wed-who")] ? lsGet("wed-who") : null;
+var lang = "en";
+var filter = "all", query = "";
+var collapsed = new Set();
+try { collapsed = new Set(JSON.parse(lsGet("wed-collapsed") || "[]")); } catch (e) {}
+
+CATALOG.forEach(function(g){
+  g[2].forEach(function(it){
+    meta.set(it[7] || slug(it[0]), { en:it[0], fr:it[1], kind:it[2], hEn:it[3] || "", hFr:it[4] || "", gEn:it[5] || "", gFr:it[6] || "", group:g[0] });
+  });
+});
+
+function pickLang(){
+  var s = me ? lsGet("wed-lang-" + me) : null;
+  if (s !== "en" && s !== "fr") s = me ? (me === "marilou" ? "fr" : "en") : (/^fr/i.test(navigator.language || "") ? "fr" : "en");
+  lang = s;
+}
+function T(k, a, b){
+  var s = STR[lang][k]; if (s == null) s = STR.en[k] || k;
+  return s.replace(/\{0\}/g, function(){ return a == null ? "" : a; }).replace(/\{1\}/g, function(){ return b == null ? "" : b; });
+}
+function L(en, fr){ return lang === "fr" && fr ? fr : en; }
+function other(){ return me === "dave" ? "marilou" : me === "marilou" ? "dave" : null; }
+function val(kind, who, id){
+  if (!who) return "";
+  if (has(pend[who][kind], id)) return pend[who][kind][id];
+  if (who === me && mode === "device" && has(dev[kind], id)) return dev[kind][id];
+  return remote[who][kind][id] || "";
+}
+function cleanPicks(x){
+  var o = blank(), k; x = x || {};
+  if (x.c && typeof x.c === "object") for (k in x.c) if (VALS.indexOf(x.c[k]) >= 0) o.c[k] = x.c[k];
+  if (x.n && typeof x.n === "object") for (k in x.n) if (typeof x.n[k] === "string" && x.n[k]) o.n[k] = x.n[k].slice(0, 600);
+  if (typeof x.uid === "string") o.uid = x.uid;
+  return o;
+}
+function outcome(a, b){
+  if (!a) return "todo";
+  if (!b) return "waiting";
+  return a === b ? "both" + a : "differ";
+}
+function loadDev(){
+  dev = { c:{}, n:{} };
+  if (!me) return;
+  try { var o = JSON.parse(lsGet("wed-answers-" + me) || "{}"), k;
+    for (k in (o.c || {})) if (o.c[k] === "" || VALS.indexOf(o.c[k]) >= 0) dev.c[k] = o.c[k];
+    for (k in (o.n || {})) if (typeof o.n[k] === "string") dev.n[k] = o.n[k].slice(0, 600);
+  } catch (e) {}
+}
+var keepOk = true, devWarned = false;
+function saveDev(){
+  if (!me) return;
+  var s = JSON.stringify(dev);
+  lsSet("wed-answers-" + me, s);
+  keepOk = lsGet("wed-answers-" + me) === s;
+}
+function warnDevice(){
+  if (mode !== "device" || !me || devWarned) return;
+  devWarned = true; $("devSheet").hidden = false;
+}
+
+/* ---------- build the list ---------- */
+function buildGroup(name, label){
+  var btn = h("button", { type:"button", class:"grp-h", "aria-expanded":"true" },
+    h("span", { class:"grp-t", text:label }), h("span", { class:"grp-c" }), svg(ICON.chev));
+  var ul = h("ul", { class:"rows" });
+  var sec = h("section", { class:"grp" }, h("h2", { class:"grp-hh" }, btn), ul);
+  sec.dataset.g = name;
+  groups.set(name, { sec:sec, ul:ul, btn:btn, count:btn.querySelector(".grp-c") });
+  $("list").append(sec);
+  $("newGroup").append(h("option", { value:name, text:label }));
+}
+function buildRow(id, m, cu){
+  var title = cu ? cu.title : L(m.en, m.fr), hint = cu ? "" : L(m.hEn, m.hFr);
+  var t = h("span", { class:"row-t", text:title });
+  if (cu) t.append(h("span", { class:"tag", text: PEOPLE[cu.by] ? T("addedBy", PEOPLE[cu.by]) : T("added") }));
+  var main = h("button", { type:"button", class:"row-main", "aria-expanded":"false", "aria-controls":"x-" + id }, t,
+    hint ? h("span", { class:"row-h", text:hint }) : null,
+    h("span", { class:"row-st", hidden:true }), h("span", { class:"row-notes", hidden:true }));
+  var pick = h("div", { class:"pick", role:"group", "aria-label":T("ansFor", title) });
+  VALS.forEach(function(v){
+    var b = h("button", { type:"button", class:"pk pk-" + v, "aria-pressed":"false", "aria-label":T(v), title:T(v) },
+      v === "maybe" ? h("span", { class:"q", text:"?" }) : svg(ICON[v]));
+    b.dataset.v = v; pick.append(b);
+  });
+  var guide = cu ? h("p", { class:"guide", text:T("gc") })
+                 : h("p", { class:"guide" }, h("b", { text:T("k" + m.kind) }), L(m.gEn, m.gFr) || T("g" + m.kind));
+  var x = h("div", { class:"row-x", id:"x-" + id, hidden:true }, guide,
+    h("textarea", { id:"n-" + id, rows:"2", maxlength:"600", placeholder:T("notePh"), "aria-label":T("noteFor", title) }),
+    cu ? h("button", { type:"button", class:"link danger", text:T("remove") }) : null);
+  var li = h("li", { class:"row" }, main, pick, x);
+  li.dataset.id = id; li.dataset.s = ""; li.dataset.o = "todo"; li.dataset.title = title;
+  li.dataset.text = (cu ? cu.title : m.en + " " + m.fr + " " + m.hEn + " " + m.hFr).toLowerCase();
+  if (cu) li.dataset.custom = "1";
+  return li;
+}
+function buildList(){
+  $("list").textContent = ""; $("newGroup").textContent = "";
+  rows.clear(); groups.clear();
+  CATALOG.forEach(function(g){
+    buildGroup(g[0], L(g[0], g[1]));
+    g[2].forEach(function(it){
+      var id = it[7] || slug(it[0]), li = buildRow(id, meta.get(id));
+      rows.set(id, li); groups.get(g[0]).ul.append(li);
+    });
+  });
+  buildGroup(EXTRA_GROUP, T("extra"));
+  $("newGroup").value = EXTRA_GROUP;
+}
+
+/* ---------- render ---------- */
+function noteLine(name, text, mine){
+  return h("span", { class:"row-n" + (mine ? " mine" : "") }, h("b", { text:name + T("colon") }), text);
+}
+function applyRow(id){
+  var li = rows.get(id); if (!li) return;
+  var o = other(), a = val("c", me, id), b = val("c", o, id), oc = outcome(a, b);
+  var sig = JSON.stringify([me, a, b, val("n", me, id), val("n", o, id)]);
+  if (li._sig === sig) return;
+  li._sig = sig;
+  li.dataset.s = a; li.dataset.o = oc;
+  li.querySelectorAll(".pk").forEach(function(k){ k.setAttribute("aria-pressed", String(k.dataset.v === a)); });
+  var st = li.querySelector(".row-st"); st.textContent = "";
+  if (oc === "differ" || oc.indexOf("both") === 0) st.append(h("span", { class:"pill p-" + oc, text:T("p" + oc.charAt(0).toUpperCase() + oc.slice(1)) }));
+  if (o && b && oc.indexOf("both") !== 0) st.append(h("span", { class:"their t-" + b, text:PEOPLE[o] + T("colon") + T("v" + b) }));
+  if (oc === "waiting") st.append(h("span", { text:T("waiting", PEOPLE[o]) }));
+  st.hidden = !st.firstChild;
+  var nb = li.querySelector(".row-notes"), mn = val("n", me, id), on = val("n", o, id);
+  nb.textContent = "";
+  if (mn) nb.append(noteLine(PEOPLE[me], mn, true));
+  if (on) nb.append(noteLine(PEOPLE[o], on, false));
+  nb.hidden = !nb.firstChild;
+  li.dataset.notes = (mn + " " + on).toLowerCase();
+  var ta = li.querySelector("textarea");
+  if (document.activeElement !== ta && ta.value !== mn) ta.value = mn;
+}
+function syncCustom(){
+  var want = new Map(), changed = false;
+  customs.forEach(function(v, id){ if (!gone.has(id)) want.set(id, v); });
+  localCustom.forEach(function(v, id){ if (!gone.has(id)) want.set(id, v); });
+  want.forEach(function(v, id){
+    if (rows.has(id) || meta.has(id)) return;
+    var g = groups.get(v.group) || groups.get(EXTRA_GROUP);
+    var li = buildRow(id, null, v);
+    rows.set(id, li); g.ul.append(li); changed = true;
+  });
+  rows.forEach(function(li, id){
+    if (li.dataset.custom && !want.has(id)) { li.remove(); rows.delete(id); changed = true; }
+  });
+  return changed;
+}
+function updateCounts(){
+  var n = rows.size, cnt = { dave:0, marilou:0 };
+  var oc = { todo:0, waiting:0, bothyes:0, bothmaybe:0, bothno:0, differ:0 };
+  rows.forEach(function(li, id){
+    if (val("c", "dave", id)) cnt.dave++;
+    if (val("c", "marilou", id)) cnt.marilou++;
+    oc[li.dataset.o]++;
+  });
+  document.querySelectorAll(".pp").forEach(function(p){
+    var w = p.dataset.w;
+    p.classList.toggle("me", w === me);
+    p.querySelector(".pp-c").textContent = T("of", cnt[w], n);
+    p.querySelector("i").style.width = (n ? cnt[w] / n * 100 : 0) + "%";
+  });
+  $("nBothyes").textContent = oc.bothyes; $("nDiffer").textContent = oc.differ;
+  $("nBothmaybe").textContent = oc.bothmaybe; $("nBothno").textContent = oc.bothno;
+  $("cAll").textContent = n; $("cTodo").textContent = oc.todo; $("cDiffer").textContent = oc.differ;
+  $("cBothyes").textContent = oc.bothyes; $("cBothmaybe").textContent = oc.bothmaybe; $("cBothno").textContent = oc.bothno;
+  groups.forEach(function(g){
+    var all = g.ul.children.length, d = 0, i;
+    for (i = 0; i < all; i++) if (g.ul.children[i].dataset.s) d++;
+    g.count.textContent = T("of", d, all);
+  });
+  $("whoText").textContent = me ? T("whoAs", PEOPLE[me]) : T("whoNone");
+  var nd = 0, k;
+  if (mode === "device" && me) for (k in dev.c) if (dev.c[k] && rows.has(k)) nd++;
+  $("devCount").textContent = T(keepOk ? "devBar" : "devBarLost", nd);
+  $("devBarBox").classList.toggle("on", mode === "device" && !!me && nd > 0);
+}
+function emptyText(){
+  if (query) return T("eSearch");
+  if (filter === "todo") return me ? T("eTodo") : T("eTodoNone");
+  if (filter === "differ") return T("eDiffer");
+  if (filter === "bothyes") return T("eBothyes");
+  if (filter === "bothmaybe") return T("eBothmaybe");
+  if (filter === "bothno") return T("eBothno");
+  return T("eNone");
+}
+function applyFilter(){
+  var any = false;
+  groups.forEach(function(g, name){
+    var vis = 0, i, li, ok, first = true;
+    for (i = 0; i < g.ul.children.length; i++) {
+      li = g.ul.children[i];
+      ok = filter === "all" || li.dataset.o === filter;
+      if (ok && query) ok = (li.dataset.text + " " + (li.dataset.notes || "")).indexOf(query) >= 0;
+      li.hidden = !ok;
+      li.classList.toggle("first", ok && first);
+      if (ok) { vis++; first = false; }
+    }
+    g.sec.hidden = vis === 0;
+    var open = query ? true : !collapsed.has(name);
+    g.ul.hidden = !open; g.btn.setAttribute("aria-expanded", String(open));
+    if (vis) any = true;
+  });
+  var e = $("empty"); e.hidden = any;
+  if (!any) e.textContent = emptyText();
+}
+function refreshAll(){
+  syncCustom();
+  rows.forEach(function(li, id){ applyRow(id); });
+  updateCounts();
+}
+function renderCountdown(){
+  var now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var d = Math.round((WEDDING_UTC - today) / 864e5);
+  $("days").textContent = d >= 1 ? d : "";
+  $("daysLabel").textContent = d > 1 ? T("days") : d === 1 ? T("day") : d >= -2 ? T("weekend") : T("married");
+}
+function renderSettings(){
+  $("setTitle").textContent = me ? T("setTitle") : "Who is answering? · Qui répond ?";
+  $("whoQ").hidden = !me;
+  $("whoHelp").textContent = me ? T("whoHelp") : STR.en.whoHelp + "\n\n" + STR.fr.whoHelp;
+  $("langBox").hidden = !me;
+  $("whoCancel").hidden = !me;
+  document.querySelectorAll("[data-who]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.who === me)); });
+  document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+}
+function renderLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(e){ e.textContent = T(e.dataset.i18n); });
+  document.querySelectorAll("[data-ph]").forEach(function(e){ e.placeholder = T(e.dataset.ph); });
+  document.querySelectorAll("[data-al]").forEach(function(e){ e.setAttribute("aria-label", T(e.dataset.al)); });
+  $("chips").setAttribute("aria-label", T("filterLabel"));
+  buildList(); refreshAll(); applyFilter(); renderCountdown(); renderSettings(); setStatusLine();
+}
+
+/* ---------- saving ---------- */
+function busyNow(){
+  var w;
+  for (w in PEOPLE) if (inflight[w] || pend[w].uid || keys(pend[w].c).length || keys(pend[w].n).length) return true;
+  return false;
+}
+function setStatusLine(){
+  var s = $("status"), b = $("banner"), msg = "";
+  document.body.classList.toggle("shared", mode === "shared");
+  document.body.classList.toggle("device", mode === "device");
+  if (mode === "shared") { s.textContent = busyNow() ? T("sSaving") : T("sShared"); msg = bannerKey ? T(bannerKey) : ""; }
+  else if (mode === "device") { s.textContent = T("sDevice"); msg = db ? T("bDeviceDb") : T("bDeviceOff"); }
+  else s.textContent = T("sConnecting");
+  b.hidden = !msg; b.textContent = msg;
+}
+function toDevice(){
+  var w;
+  mode = "device";
+  loadDev();
+  if (me) { for (w in pend[me].c) dev.c[w] = pend[me].c[w]; for (w in pend[me].n) dev.n[w] = pend[me].n[w]; saveDev(); }
+  for (w in PEOPLE) { pend[w] = noPend(); clearTimeout(retry[w]); }
+  setTimeout(warnDevice, 0);
+}
+/* answers kept on this device move to the shared list as soon as this account can write */
+var adopting = null;
+function adoptDev(){
+  if (mode !== "shared" || !ready || !me) return;
+  loadDev();
+  var k, any = false;
+  for (k in dev.c) { if (!has(pend[me].c, k)) pend[me].c[k] = dev.c[k]; any = true; }
+  for (k in dev.n) { if (!has(pend[me].n, k)) pend[me].n[k] = dev.n[k]; any = true; }
+  if (any) { adopting = me; flush(me); }
+}
+function setMine(kind, id, v, delay){
+  if (!me) return;
+  if (mode === "device") { dev[kind][id] = v; saveDev(); setTimeout(updateCounts, 0); return; }
+  var who = me;
+  pend[who][kind][id] = v;
+  clearTimeout(retry[who]);
+  retry[who] = setTimeout(function(){ flush(who); }, delay || 250);
+  setStatusLine();
+}
+function transient(c){ return c === "unavailable" || c === "resource-exhausted" || c === "deadline-exceeded" || c === "aborted" || c === "internal" || c === "cancelled"; }
+function denied(c){ return c === "permission-denied" || c === "unauthenticated"; }
+function flush(who){
+  if (mode !== "shared" || !ready) return;
+  var p = pend[who], c = Object.assign({}, p.c), n = Object.assign({}, p.n), body = { at: iso() }, k;
+  if (!keys(c).length && !keys(n).length) { setStatusLine(); return; }
+  if (keys(c).length) body.c = c;
+  if (keys(n).length) body.n = n;
+  for (k in c) { if (c[k]) remote[who].c[k] = c[k]; else delete remote[who].c[k]; }
+  for (k in n) { if (n[k]) remote[who].n[k] = n[k]; else delete remote[who].n[k]; }
+  pend[who] = noPend();
+  inflight[who] = (inflight[who] || 0) + 1; setStatusLine();
+  db.doc("picks/" + who).set(body, { merge:true }).then(function(){
+    inflight[who]--; bannerKey = "";
+    if (adopting === who) { adopting = null; lsSet("wed-answers-" + who, "{}"); dev = { c:{}, n:{} }; }
+    setStatusLine();
+  }, function(e){
+    inflight[who]--;
+    if (denied(e && e.code)) lockOut();
+    else {
+      for (k in c) if (!has(pend[who].c, k)) pend[who].c[k] = c[k];
+      for (k in n) if (!has(pend[who].n, k)) pend[who].n[k] = n[k];
+      bannerKey = "bRetry";
+      clearTimeout(retry[who]); retry[who] = setTimeout(function(){ flush(who); }, 8000);
+    }
+    setStatusLine();
+  });
+}
+
+/* ---------- settings: who is answering, language ---------- */
+function openWho(){
+  $("whoWarn").hidden = true;
+  document.querySelectorAll("[data-who]").forEach(function(b){ delete b.dataset.armed; });
+  renderSettings();
+  $("whoSheet").hidden = false;
+}
+function claim(){
+  if (mode !== "shared" || !ready || !me || !myUid) return;
+  if (remote[me].uid || pend[me].uid || remote[other()].uid === myUid) return;
+  pend[me].uid = myUid; flush(me);
+}
+function chooseWho(who){
+  me = who; lsSet("wed-who", who);
+  if (mode === "device") loadDev();
+  $("whoSheet").hidden = true;
+  pickLang(); claim(); adoptDev(); renderLang(); warnDevice();
+}
+function identify(){
+  var w, found = false;
+  if (!me && myUid) for (w in PEOPLE) if (remote[w].uid === myUid) { me = w; lsSet("wed-who", w); found = true; }
+  if (found) { pickLang(); renderLang(); }
+  if (me) { claim(); adoptDev(); } else openWho();
+}
+$("whoBtn").addEventListener("click", openWho);
+$("whoSheet").addEventListener("click", function(ev){
+  var b = ev.target.closest("[data-lang]");
+  if (b) { if (!me) return; lang = b.dataset.lang; lsSet("wed-lang-" + me, lang); renderLang(); return; }
+  b = ev.target.closest("[data-who]"); if (!b) return;
+  var w = b.dataset.who, r = remote[w];
+  if (r.uid && myUid && r.uid !== myUid && !b.dataset.armed) {
+    b.dataset.armed = "1";
+    $("whoWarn").textContent = T("whoWarn", PEOPLE[w]);
+    $("whoWarn").hidden = false; return;
+  }
+  chooseWho(w);
+});
+
+/* ---------- keeping the list steady ---------- */
+function keepPlace(fn){
+  var el = document.elementFromPoint(Math.min(window.innerWidth - 30, 60), Math.round(window.innerHeight / 2));
+  var row = el && el.closest ? el.closest(".row, .grp-h") : null, top = row ? row.getBoundingClientRect().top : 0;
+  fn();
+  if (row && row.isConnected && !row.hidden) {
+    var d = row.getBoundingClientRect().top - top;
+    if (Math.abs(d) > 1) window.scrollBy(0, d);
+  }
+}
+/* a tap only counts if it lands on the line the finger went down on, and that line has not moved */
+var down = null;
+$("list").addEventListener("pointerdown", function(ev){
+  var li = ev.target.closest ? ev.target.closest(".row") : null;
+  down = li ? { id: li.dataset.id, top: li.getBoundingClientRect().top } : null;
+}, { passive:true });
+
+/* ---------- interactions ---------- */
+$("list").addEventListener("click", function(ev){
+  var t = ev.target, b, li, id;
+  if ((b = t.closest(".grp-h"))) {
+    var name = b.closest(".grp").dataset.g;
+    if (collapsed.has(name)) collapsed.delete(name); else collapsed.add(name);
+    lsSet("wed-collapsed", JSON.stringify(Array.from(collapsed)));
+    applyFilter(); return;
+  }
+  li = t.closest(".row"); if (!li) return; id = li.dataset.id;
+  if (!me && t.closest(".pk, .row-main")) { openWho(); return; }
+  if ((b = t.closest(".pk"))) {
+    var d0 = down; down = null;
+    if (ev.detail !== 0 && d0 && (d0.id !== id || Math.abs(li.getBoundingClientRect().top - d0.top) > 10)) return;
+    setMine("c", id, val("c", me, id) === b.dataset.v ? "" : b.dataset.v);
+    applyRow(id); updateCounts(); return;
+  }
+  if ((b = t.closest(".danger"))) {
+    if (mode !== "shared") return;
+    if (b.dataset.armed) {
+      gone.add(id); localCustom.delete(id);
+      db.doc("items/" + id).delete().catch(function(){ gone.delete(id); refreshAll(); applyFilter(); });
+      refreshAll(); applyFilter();
+    } else {
+      b.dataset.armed = "1"; b.textContent = T("removeAgain");
+      setTimeout(function(){ delete b.dataset.armed; b.textContent = T("remove"); }, 3500);
+    }
+    return;
+  }
+  if ((b = t.closest(".row-main"))) {
+    var x = li.querySelector(".row-x"), open = x.hidden;
+    x.hidden = !open; li.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open));
+  }
+});
+$("list").addEventListener("input", function(ev){
+  var ta = ev.target; if (ta.tagName !== "TEXTAREA") return;
+  setMine("n", ta.closest(".row").dataset.id, ta.value.slice(0, 600), 800);
+});
+$("list").addEventListener("focusout", function(ev){
+  var ta = ev.target; if (ta.tagName !== "TEXTAREA") return;
+  var who = me;
+  if (who && mode === "shared") { clearTimeout(retry[who]); flush(who); }
+  applyRow(ta.closest(".row").dataset.id);
+});
+function setFilter(f){
+  filter = f;
+  document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c.dataset.f === f)); });
+  applyFilter();
+}
+$("chips").addEventListener("click", function(ev){
+  var b = ev.target.closest(".chip"); if (b) setFilter(b.dataset.f);
+});
+$("q").addEventListener("input", function(){ query = this.value.trim().toLowerCase(); applyFilter(); });
+
+function closeSheets(){
+  $("addSheet").hidden = true; $("copySheet").hidden = true; $("importSheet").hidden = true; $("devSheet").hidden = true;
+  if (me) $("whoSheet").hidden = true;
+}
+document.addEventListener("click", function(ev){
+  if (ev.target.closest("[data-close]") || ev.target.classList.contains("sheet")) closeSheets();
+});
+document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeSheets(); });
+
+$("fab").addEventListener("click", function(){
+  if (!me) { openWho(); return; }
+  $("addSheet").hidden = false; $("newTitle").focus();
+});
+$("addForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var title = $("newTitle").value.trim().slice(0, 120); if (!title || !me || mode !== "shared") return;
+  var id = "x-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), group = $("newGroup").value;
+  localCustom.set(id, { title:title, group:group, by:me });
+  db.doc("items/" + id).set({ title:title, group:group, by:me, custom:true, at:iso() }).catch(function(e){
+    localCustom.delete(id);
+    if (denied(e && e.code)) lockOut(); else bannerKey = "bAddFail";
+    refreshAll(); applyFilter(); setStatusLine();
+  });
+  setMine("c", id, "yes");
+  $("newTitle").value = ""; closeSheets();
+  collapsed.delete(group);
+  if (filter !== "all") setFilter("all");
+  refreshAll(); applyFilter();
+  var li = rows.get(id); if (li) li.scrollIntoView({ block:"center", behavior:"smooth" });
+});
+
+function copyOut(text, btn, title){
+  var label = btn.textContent;
+  function fallback(){ $("copyTitle").textContent = title; $("copyText").value = text; $("copySheet").hidden = false; $("copyText").focus(); $("copyText").select(); }
+  try {
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent = T("copied"); setTimeout(function(){ btn.textContent = label; }, 1800);
+    }, fallback);
+  } catch (e) { fallback(); }
+}
+function shortlistText(){
+  var out = [T("shortTitle"), ""];
+  [["bothyes","sBothyes"],["differ","sDiffer"],["bothmaybe","sBothmaybe"]].forEach(function(p){
+    var lines = [];
+    groups.forEach(function(g){
+      var part = [], i, li, id;
+      for (i = 0; i < g.ul.children.length; i++) {
+        li = g.ul.children[i]; if (li.dataset.o !== p[0]) continue; id = li.dataset.id;
+        part.push("- " + li.dataset.title + (p[0] === "differ"
+          ? " (Dave" + T("colon") + T("v" + val("c", "dave", id)) + ", Marilou" + T("colon") + T("v" + val("c", "marilou", id)) + ")" : ""));
+      }
+      if (part.length) lines.push(g.btn.querySelector(".grp-t").textContent, part.join("\n"), "");
+    });
+    out.push(T(p[1]), lines.length ? lines.join("\n") : T("nothing") + "\n");
+  });
+  return out.join("\n");
+}
+$("copyBtn").addEventListener("click", function(){ copyOut(shortlistText(), this, T("copyT1")); });
+function doExport(btn){
+  if (!me) { openWho(); return; }
+  var o = { c:{}, n:{} };
+  rows.forEach(function(li, id){ var c = val("c", me, id), n = val("n", me, id); if (c) o.c[id] = c; if (n) o.n[id] = n; });
+  copyOut("WEDDING-ANSWERS:" + me + ":" + b64e(JSON.stringify(o)), btn, T("copyT2"));
+}
+$("exportBtn").addEventListener("click", function(){ doExport(this); });
+$("devCopy").addEventListener("click", function(){ doExport(this); });
+$("importBtn").addEventListener("click", function(){ $("importMsg").hidden = true; $("importSheet").hidden = false; $("importText").focus(); });
+$("importForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var msg = $("importMsg"), m = /WEDDING-ANSWERS:(dave|marilou):([A-Za-z0-9+\/=]+)/.exec($("importText").value), data, who, n = 0, k;
+  msg.hidden = false;
+  if (mode !== "shared") { msg.textContent = T("impNoShare"); return; }
+  if (!m) { msg.textContent = T("impBad"); return; }
+  try { data = cleanPicks(JSON.parse(b64d(m[2]))); }
+  catch (e) { msg.textContent = T("impBroken"); return; }
+  who = m[1];
+  for (k in data.c) { pend[who].c[k] = data.c[k]; n++; }
+  for (k in data.n) pend[who].n[k] = data.n[k];
+  flush(who); refreshAll(); applyFilter(); setStatusLine();
+  msg.textContent = T("impOk", n, PEOPLE[who]);
+  $("importText").value = "";
+});
+
+pickLang(); renderLang();
+
+/* ---------- connect: Firebase sign-in, PIN gate, live data ---------- */
+var REGION = "europe-west2";   // keep in step with REGION in functions/index.js
+var fbUser = null, fbFns = null, locking = false;
+function offline(){
+  db = null; toDevice();
+  $("gate").hidden = true;
+  if (!me) openWho();
+  refreshAll(); applyFilter(); setStatusLine();
+}
+function gateMsg(t){ var m = $("gateMsg"); m.textContent = t; m.hidden = !t; }
+function askPin(user, fns){
+  return new Promise(function(resolve){
+    $("gateLoad").hidden = true; $("gateForm").hidden = false; $("gate").hidden = false;
+    $("pin").focus();
+    $("gateForm").onsubmit = async function(ev){
+      ev.preventDefault();
+      var pin = $("pin").value.trim(); if (!pin) return;
+      $("gateGo").disabled = true; gateMsg("");
+      try {
+        await fns.httpsCallable("enterPin")({ pin: pin });
+        await user.getIdToken(true);
+        resolve();
+      } catch (e) {
+        var c = String((e && e.code) || "");
+        gateMsg(c.indexOf("permission-denied") >= 0 ? "Wrong PIN. · Code incorrect."
+          : c.indexOf("resource-exhausted") >= 0 ? "Too many tries. Wait 15 minutes. · Trop d'essais. Patientez 15 minutes."
+          : "Could not check the PIN. Try again. · Vérification impossible. Réessayez.");
+        $("pin").value = ""; $("pin").focus();
+      }
+      $("gateGo").disabled = false;
+    };
+  });
+}
+/* the server refused us: ask for the PIN again if access has gone, otherwise say so and stop */
+async function lockOut(){
+  if (locking) return; locking = true;
+  bannerKey = "bRefused"; setStatusLine();
+}
+(async function(){
+  var fb = window.firebase, auth, fdb, fns, user, tok;
+  if (!fb || !fb.apps || !fb.apps.length) return offline();
+  try {
+    auth = fb.auth(); fdb = fb.firestore(); fns = null;   // no PIN: any visitor who is signed in (anonymously) gets in
+    try { await fdb.enablePersistence({ synchronizeTabs:true }); } catch (e) {}
+    user = await new Promise(function(res){ var un = auth.onAuthStateChanged(function(u){ un(); res(u); }); });
+    if (!user) user = (await auth.signInAnonymously()).user;
+  } catch (e) { return offline(); }
+  $("gate").hidden = true;
+  fbUser = user; fbFns = fns; db = fdb; mode = "shared";
+  refreshAll(); setStatusLine();
+  setTimeout(function(){ if (!me && $("whoSheet").hidden) openWho(); }, 4000);
+  var slow = setTimeout(function(){ bannerKey = "bSlow"; setStatusLine(); }, 10000);
+  function dead(e){
+    clearTimeout(slow);
+    if (e && denied(e.code)) { lockOut(); return; }
+    bannerKey = "bSlow"; setStatusLine();
+  }
+  db.collection("picks").onSnapshot(function(snap){
+    if (!snap.metadata || !snap.metadata.fromCache) { clearTimeout(slow); if (bannerKey === "bSlow") bannerKey = ""; }
+    var seen = {}, w, first = !ready;
+    snap.docs.forEach(function(d){
+      var x = d.data();
+      if (!PEOPLE[d.id] || !x) return;
+      remote[d.id] = cleanPicks(x); remote[d.id].exists = true; seen[d.id] = 1;
+    });
+    for (w in PEOPLE) if (!seen[w] && !inflight[w]) remote[w] = blank();
+    ready = true;
+    if (first) { identify(); for (w in PEOPLE) flush(w); }
+    keepPlace(function(){ refreshAll(); if (first) applyFilter(); });
+    setStatusLine();
+  }, dead);
+  db.collection("items").onSnapshot(function(snap){
+    var ids = new Set();
+    customs.clear();
+    snap.docs.forEach(function(d){
+      var x = d.data();
+      if (!x || meta.has(d.id) || typeof x.title !== "string" || !x.title.trim()) return;
+      if (!(x.custom === true || PEOPLE[x.by])) return;
+      ids.add(d.id);
+      customs.set(d.id, { title:x.title.slice(0, 140), group: typeof x.group === "string" ? x.group : "", by: PEOPLE[x.by] ? x.by : "" });
+    });
+    localCustom.forEach(function(v, id){ if (ids.has(id)) localCustom.delete(id); });
+    gone.forEach(function(id){ if (!ids.has(id)) gone.delete(id); });
+    keepPlace(function(){ var changed = syncCustom(); refreshAll(); if (changed) applyFilter(); });
+  }, dead);
+})();
+
+})();
+</script>
+</body>
+</html>

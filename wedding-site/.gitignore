@@ -1,0 +1,7 @@
+node_modules/
+.firebase/
+.firebaserc
+*.log
+.env*
+# Dave's answers are private and this repo is public: never commit them.
+seed/

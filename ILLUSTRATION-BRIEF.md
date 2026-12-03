@@ -14,6 +14,24 @@ The brief for TwoAgree's first set of illustrations. Dave generates the images i
 - **No art** on question, guess and disclosure screens, the reveal and its result card, results and scores, Waiting and Ready to open (the two discs are the picture), sign-up and account screens, or the ten old Path landmarks.
 - **One variant each.** The app has no dark theme (`color-scheme: light`), so there are no dark versions.
 
+## Chosen set (3 Dec 2026)
+
+All nine are generated and Dave has picked one option for each. The other option's prompt stays below for the record.
+
+| # | Picture | Chosen | Note |
+|---|---|---|---|
+| 1 | Welcome gate | the gate | Style reference. |
+| 2 | Dating hill | A, picnic under the tree | |
+| 3 | Engaged hill | A, house frame | |
+| 4 | Married hill | B, home in the morning | Dusk was much darker than the set. |
+| 5 | Friends object | B, bench, two cups, rucksack | The bicycles read a little like a couple. |
+| 6 | Dating object | A, rug and cups | Came out 4:3: crop square. |
+| 7 | Engaged object | A, house frame | Regenerated without the sun; it now has a lit lantern on the post. Came out 4:3: crop square. |
+| 8 | Married object | A, lit home | |
+| 9 | Home invite | A, two lanterns | |
+
+Each stage's object matches its hill (picnic, house frame, home). The 2K originals are on Dave's machine and still need to go into `docs/illustration/source/`.
+
 ## Not built yet
 
 Pictures 2 to 8 are for screens that do not exist. Friends is not a stage in the code (`OnbStage` is dating / engaged / married; `Stage` adds blended), and the four-stage picker, the Road and stage change are items 11, 13 and 15 of `docs/split/DECISIONS.md`. Only Welcome (1) and the Home lamps (9) can ship today. File names use the code's stage keys: `dating` is In a relationship.

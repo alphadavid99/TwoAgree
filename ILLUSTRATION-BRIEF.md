@@ -30,7 +30,7 @@ All nine are generated and Dave has picked one option for each. The other option
 | 8 | Married object | A, lit home | |
 | 9 | Home invite | A, two lanterns | |
 
-Each stage's object matches its hill (picnic, house frame, home). The 2K originals are on Dave's machine and still need to go into `docs/illustration/source/`.
+Each stage's object matches its hill (picnic, house frame, home). The originals are in `docs/illustration/source/`, named as in the asset spec.
 
 ## Not built yet
 

@@ -274,7 +274,9 @@ Flat paper-cut art compresses well; start at WebP quality 82 and raise it only i
 
 **Alt text:** all nine are decorative. Use `alt=""` and `aria-hidden="true"`. Every one sits beside words that already say what it means (the verse, the stage's name, "Invite your partner"), and the Path's steps are real buttons with their own names.
 
-## Integration notes (for a later session)
+## Integration notes
+
+Pictures 1 (Welcome gate) and 9 (Home lanterns) are wired in: `src/brand/illustrations.ts`, `src/components/Illustration.tsx`. The rest wait for their screens.
 
 - **Follow the existing registry pattern.** Icons and scenes are wired as: a string key, one file that maps key to asset, one component (`DECK_GLYPHS` and `DeckIcon` in `src/components/icons.tsx`, `LANDMARKS` and `PathScene` in `src/components/PathScene.tsx`). Add `src/brand/illustrations.ts` mapping each name to its two files, intrinsic width and height, and an `<Illustration name>` component. Swapping a picture is then a one-line change.
 - **Self-hosted only.** Import the files from `src/assets/illustrations/`. Never link to Higgsfield or any other host.

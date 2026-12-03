@@ -1,3 +1,4 @@
+import { Illustration } from "../components/Illustration";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   signInAnonymously,
@@ -455,6 +456,9 @@ export default function Onboarding({
   if (stepA === "welcome") {
     return shell(
       <>
+        {/* The gate is the screen: the words sit in its sky and the buttons
+            stand on its hill (ILLUSTRATION-BRIEF.md, picture 1). */}
+        <Illustration name="welcome-gate" className="obwel-art" sizes="(min-width: 440px) 440px, 100vw" eager />
         <div className="obwelcome">
           <p className="verse serif center" style={{ marginTop: 24 }}>
             {t(

@@ -1,3 +1,4 @@
+import { Illustration } from "../components/Illustration";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import { nLevels, lvlQs, partName } from "../lib/leveling";
 import { curLevel, doneInLevel, catComplete, levelDone, levelComplete } from "../lib/progress";
@@ -162,6 +163,7 @@ export default function HomeScreen({
       <div className="card hhero">
         <span className="hkind">{t("Invite your partner", "Invitez votre partenaire")}</span>
         <span className="hero-body">
+          <Illustration name="home-invite-lamps" className="hinvite-art" sizes="120px" />
           <h2 className="hero-nm hero-nm-sm">{t("Do this together", "Faites-le à deux")}</h2>
           <span className="hero-sub">
             {t("Share your code so they can join. Your answers stay private until you've both finished a part.", "Partagez votre code pour qu’il ou elle vous rejoigne. Vos réponses restent privées jusqu’à ce que vous ayez tous deux terminé une partie.")}

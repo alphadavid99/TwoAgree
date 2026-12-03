@@ -96,6 +96,9 @@
   --scene-water:      #C3DBE0;
   --scene-rose:       #D98BA6;
   --scene-peak:       #C7839E;
+  /* Sampled from the paper-cut illustrations (ILLUSTRATION-BRIEF.md): the
+     claret foreground hill, for anything that stands on it. */
+  --art-claret:       #5C203C;
 
   /* The ground: one calm near-white (Nov 2026). The colour lives in the
      flowing waves at the top of each screen (components/Flux.tsx). */

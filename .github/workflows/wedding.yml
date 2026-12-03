@@ -73,7 +73,7 @@ jobs:
               "https://firestore.googleapis.com/v1/projects/$PID/databases/(default)/documents:listCollectionIds" \
               | jq -r '(.collectionIds // [])[]')
             echo "Existing collections: ${cols:-none}"
-            other=$(printf '%s\n' "$cols" | grep -vxE 'picks|items|' || true)
+            other=$(printf '%s\n' "$cols" | grep -vxE 'picks|items|tasks|costs|guests|timeline|plan|' || true)
             if [ -n "$other" ]; then echo "::error::Firestore already holds other data ($other). Not touching its rules."; exit 1; fi
           elif ! npx firebase firestore:databases:create '(default)' --location europe-west1 --project "$PID" --non-interactive; then
             echo "::error::No Firestore database yet and the deploy key may not create one. Create it in the Firebase console (Firestore Database, Create database, europe-west1, production mode), then re-run."
@@ -94,7 +94,7 @@ jobs:
           site="https://$SITE.web.app"
           fail=0
           curl -sI "$site/" | grep -i '^x-robots-tag: noindex, nofollow' || { echo "::error::noindex header missing"; fail=1; }
-          for path in plan app.css catalog.js; do
+          for path in plan invite fonts/pinyon-script-latin-400-normal.woff2 app.css catalog.js; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$site/$path")
             echo "/$path -> $code"; [ "$code" = 200 ] || { echo "::error::/$path is not served"; fail=1; }
           done

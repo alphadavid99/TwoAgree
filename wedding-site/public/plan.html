@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Dave &amp; Marilou's Wedding · Planner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/app.css">
+<style>
+/* Planner-only pieces. Everything else comes from app.css, shared with the wish list. */
+.stats{display:flex;flex-direction:column;gap:8px}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:center;gap:12px;font-size:14px;color:var(--hero-ink);font-variant-numeric:tabular-nums}
+.stat .bar i{background:var(--hero-ink)}
+.stat.over .bar i{background:var(--h-diff)}
+.tabs .chip{font-size:14.5px}
+.sec{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h2 .link{font-size:13.5px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 16px;margin:0}
+.nums div{display:flex;flex-direction:column;gap:1px}
+.nums dt{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.nums dd{margin:0;font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.nums dd.bad{color:var(--danger)}
+.mini{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mini li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px}
+.mini li:first-child{border-top:0}
+.mini .r{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+.cat:first-child{border-top:0}
+.cat .r{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.cat .bar{grid-column:1/-1;height:6px;background:var(--tile-soft)}
+.cat .bar i{background:var(--tile)}
+/* rows */
+.trow{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 12px;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.tick{width:30px;height:30px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:transparent}
+.tick svg{width:16px;height:16px}
+.tick[aria-pressed="true"]{background:var(--yes);border-color:var(--yes);color:var(--on-solid)}
+.tmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left;background:none;border:0;padding:3px 0;border-radius:6px}
+.tt{font-size:15.5px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.trow.done .tt{color:var(--muted);text-decoration:line-through;font-weight:500}
+.tm{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:13px;color:var(--muted);line-height:1.35}
+.tm .late{color:var(--danger);font-weight:700}
+.tm .mine{color:var(--tile);font-weight:700}
+.amt{flex:none;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.amt small{font-weight:500;font-size:12.5px;color:var(--muted)}
+.time{flex:none;width:3.4rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tile)}
+.st{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 6px;border-radius:99px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%}
+.st-idea,.st-wait{background:var(--no-soft)} .st-idea::before,.st-wait::before{background:var(--no)}
+.st-asked{background:var(--maybe-soft)} .st-asked::before{background:var(--maybe)}
+.st-booked,.st-yes{background:var(--yes-soft)} .st-booked::before,.st-yes::before{background:var(--yes)}
+.st-paid{background:var(--tile-soft)} .st-paid::before{background:var(--tile)}
+.st-no{background:var(--diff-soft)} .st-no::before{background:var(--diff)}
+.note{margin:0;font-size:13.5px;color:var(--muted)}
+.ctx{margin:0;width:100%;padding:10px 12px;border-radius:10px;background:var(--tile-soft);font-size:14px;line-height:1.45;white-space:pre-line}
+.ctx b{display:block;margin-bottom:3px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--tile)}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink)}
+.check input{width:22px;height:22px;accent-color:var(--tile)}
+.field textarea.short{height:96px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet-a .danger{margin-right:auto}
+.fab{display:flex}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-in">
+    <nav class="pages"><a href="/" data-i18n="navList"></a><a href="/plan" aria-current="page" data-i18n="navPlan"></a></nav>
+    <p class="eyebrow" data-i18n="eyebrow"></p>
+    <div class="hero-top">
+      <h1>Dave <span class="amp">&amp;</span> Marilou</h1>
+      <div class="count"><span class="count-n" id="days"></span><span class="count-l" id="daysLabel"></span></div>
+    </div>
+    <button type="button" class="who" id="whoBtn"><span id="whoText"></span><span class="who-c" data-i18n="settings"></span></button>
+    <div class="stats">
+      <div class="stat" id="statTodo"><span></span><span class="bar"><i></i></span></div>
+      <div class="stat" id="statMoney"><span></span><span class="bar"><i></i></span></div>
+      <div class="stat" id="statGuests"><span></span><span class="bar"><i></i></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="wrap tools-in">
+    <div class="chips tabs" id="tabs" role="tablist">
+      <button type="button" class="chip" role="tab" data-tab="home" data-i18n="tHome"></button>
+      <button type="button" class="chip" role="tab" data-tab="todo"><b data-i18n="tTodo"></b> <span id="cTodo"></span></button>
+      <button type="button" class="chip" role="tab" data-tab="money" data-i18n="tMoney"></button>
+      <button type="button" class="chip" role="tab" data-tab="guests"><b data-i18n="tGuests"></b> <span id="cGuests"></span></button>
+      <button type="button" class="chip" role="tab" data-tab="days" data-i18n="tDays"></button>
+    </div>
+    <div class="chips" id="filters" role="group" hidden></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="banner" id="banner" hidden></p>
+  <div id="view" class="sec"></div>
+</main>
+
+<footer class="wrap">
+  <p id="status"></p>
+</footer>
+
+<button type="button" class="fab" id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="add"></span></button>
+
+<div class="sheet" id="whoSheet" hidden>
+  <div class="sheet-p">
+    <h2 data-i18n="whoQ"></h2>
+    <div class="who-row">
+      <button type="button" class="btn big" data-who="dave" aria-pressed="false">I'm Dave</button>
+      <button type="button" class="btn big" data-who="marilou" aria-pressed="false">Je suis Marilou</button>
+    </div>
+    <div class="set-box">
+      <p class="set-l" data-i18n="langQ"></p>
+      <div class="who-row">
+        <button type="button" class="btn" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="btn" data-lang="fr" aria-pressed="false">Français</button>
+      </div>
+    </div>
+    <div class="sheet-a" id="whoDone" hidden><button type="button" class="btn primary" data-close data-i18n="done"></button></div>
+  </div>
+</div>
+
+<div class="sheet" id="editSheet" hidden>
+  <form class="sheet-p" id="editForm" autocomplete="off" novalidate></form>
+</div>
+
+<script src="/__/firebase/10.14.1/firebase-app-compat.js"></script>
+<script src="/__/firebase/10.14.1/firebase-firestore-compat.js"></script>
+<script src="/__/firebase/init.js"></script>
+<script src="/catalog.js"></script>
+<script>
+(function(){
+"use strict";
+
+var WEEKEND = ["2027-04-16", "2027-04-17", "2027-04-18"], DAY = "2027-04-17";
+var PEOPLE = { dave:"Dave", marilou:"Marilou" };
+
+/* ---------- words ---------- */
+var STR = {
+en: {
+  navList:"Wish list", navPlan:"Planner", eyebrow:"16 to 18 April 2027 · Mondim de Basto, Portugal",
+  days:"days to go", day:"day to go", weekend:"It's the weekend", married:"Married",
+  settings:"Settings", whoAs:"I'm {0}", whoNone:"Who's using this phone?", whoQ:"Who's using this phone?", langQ:"Language", done:"Done",
+  tHome:"Overview", tTodo:"To-do", tMoney:"Budget", tGuests:"Guests", tDays:"Weekend",
+  sTodo:"{0} of {1} to-dos done", sMoney:"{0} planned of {1}", sMoneyNone:"{0} planned · no budget set", sGuests:"{0} coming of {1} invited", sGuestsNone:"No guests added yet",
+  add:"Add", save:"Save", cancel:"Cancel", del:"Delete", close:"Close",
+  /* overview */
+  oNext:"Next up", oAll:"All to-dos", oNothing:"Nothing due. Enjoy it.", oPay:"Next payments", oNoPay:"No payments with a date yet.", oMoney:"Budget", oGuests:"Guests", oOpen:"Open",
+  /* to-do */
+  howTodo:"Everything you both said yes to on the wish list is here as a to-do, with a suggested date, plus the planning jobs every wedding abroad needs. Tick things off, give each one an owner, change the dates, and add your own.",
+  fOpen:"To do", fMine:"Mine", fLate:"Overdue", fDone:"Done", fGone:"Removed",
+  bLate:"Overdue", bWeekend:"Wedding weekend", bAfter:"After the wedding", bNone:"No date",
+  kd:"Decide together", kw:"Book or arrange", kt:"Organise", kg:"Planning", kc:"Added by {0}", kc0:"Added",
+  notAgreed:"Not agreed yet", due:"by {0}", unassigned:"No owner yet", both:"Both of us",
+  eOpen:"Nothing left to do here.", eMine:"Nothing is yours yet. Open a to-do to give it an owner.", eLate:"Nothing overdue.", eDone:"Nothing ticked off yet.", eGone:"Nothing removed.",
+  edTask:"To-do", newTask:"New to-do", fTitle:"What needs doing", fDue:"Due by", fWho:"Who's doing it", fNote:"Notes", fDoneCb:"Done",
+  ctxWhat:"What it is", ctxNotes:"Your wish list notes", ctxHelp:"Good to know",
+  remove:"Remove from the list", restore:"Put back on the list",
+  /* money */
+  howMoney:"Add each supplier or cost as quotes come in. Totals use the final price where you have one and the estimate where you don't.",
+  mBudget:"Budget", mPlanned:"Planned", mPaid:"Paid", mToPay:"Still to pay", mLeft:"Left in budget", mOver:"Over budget", mSet:"Set budget", byCat:"By category",
+  edCost:"Cost or supplier", newCost:"New cost or supplier", fCostTitle:"Supplier or item", fCat:"Category", fStatus:"Status", fEst:"Estimate", fCost:"Final price", fPaid:"Paid so far", fPayDue:"Next payment due", fContact:"Contact details",
+  paid:"{0} paid", eMoney:"No costs yet. Tap Add to put in your first quote or booking.",
+  sIdea:"Idea", sAsked:"Quote asked", sBooked:"Booked", sPaid:"Paid in full",
+  edSettings:"Budget and currency", fBudget:"Total budget", fCur:"Currency",
+  /* guests */
+  howGuests:"Add guests one at a time, or paste a list with one name per line.",
+  privacy:"Anyone with this link can see this list, so keep it to names, replies and practical notes. No addresses or phone numbers.",
+  gInvited:"Invited", gYes:"Coming", gNo:"Not coming", gWait:"Waiting", gKids:"Children", gAll:"All", gDave:"Dave's side", gMarilou:"Marilou's side",
+  edGuest:"Guest", newGuest:"New guests", fName:"Name", fNames:"Names, one per line", fSide:"Side", fRsvp:"Reply", fPlus:"Bringing a plus-one", fKid:"Child", fStay:"Staying at", fDiet:"Dietary needs",
+  sideDave:"Dave", sideMarilou:"Marilou", sideBoth:"Both",
+  rWait:"Waiting", rYes:"Coming", rNo:"Not coming",
+  stay0:"Not decided", stayVilla:"The villas", stayHotel:"The hotel", stayOwn:"Their own place",
+  plusTag:"+1", kidTag:"Child", eGuests:"No guests yet.", eGuestsF:"Nobody here.",
+  /* weekend */
+  howDays:"The running order for the weekend, to share with suppliers and whoever helps on the day.",
+  dFri:"Friday 16 April", dSat:"Saturday 17 April", dSun:"Sunday 18 April",
+  edSlot:"Timeline item", newSlot:"New timeline item", fDay:"Day", fTime:"Time", fWhat:"What happens", fWhere:"Where", fWhoText:"Who's involved",
+  suggest:"Start from a suggested timeline", suggestNote:"Times are a starting point. Change anything that doesn't fit.", eDays:"Nothing planned yet.",
+  /* status */
+  stLive:"Saved and shared live.", stOff:"Offline. Changes stay on this phone and sync when you reconnect.", stNoDb:"Can't reach the database. Reload to try again.", stSaveFail:"That didn't save. Check your connection and try again.",
+  need:"Please fill this in."
+},
+fr: {
+  navList:"Liste d'envies", navPlan:"Organisation", eyebrow:"Du 16 au 18 avril 2027 · Mondim de Basto, Portugal",
+  days:"jours restants", day:"jour restant", weekend:"C'est le week-end", married:"Mariés",
+  settings:"Réglages", whoAs:"Je suis {0}", whoNone:"Qui utilise ce téléphone ?", whoQ:"Qui utilise ce téléphone ?", langQ:"Langue", done:"OK",
+  tHome:"Aperçu", tTodo:"Tâches", tMoney:"Budget", tGuests:"Invités", tDays:"Week-end",
+  sTodo:"Tâches faites : {0} sur {1}", sMoney:"{0} prévus sur {1}", sMoneyNone:"{0} prévus · pas de budget fixé", sGuests:"Présents : {0} sur {1} invités", sGuestsNone:"Aucun invité ajouté",
+  add:"Ajouter", save:"Enregistrer", cancel:"Annuler", del:"Supprimer", close:"Fermer",
+  oNext:"À venir", oAll:"Toutes les tâches", oNothing:"Rien à faire pour l'instant.", oPay:"Prochains paiements", oNoPay:"Aucun paiement daté pour l'instant.", oMoney:"Budget", oGuests:"Invités", oOpen:"Ouvrir",
+  howTodo:"Tout ce que vous avez voulu tous les deux dans la liste d'envies est ici sous forme de tâche, avec une date suggérée, ainsi que l'organisation qu'exige tout mariage à l'étranger. Coche au fur et à mesure, attribue chaque tâche, change les dates et ajoute les tiennes.",
+  fOpen:"À faire", fMine:"Les miennes", fLate:"En retard", fDone:"Faites", fGone:"Retirées",
+  bLate:"En retard", bWeekend:"Week-end du mariage", bAfter:"Après le mariage", bNone:"Sans date",
+  kd:"À décider ensemble", kw:"À réserver ou organiser", kt:"À organiser", kg:"Organisation", kc:"Ajoutée par {0}", kc0:"Ajoutée",
+  notAgreed:"Pas encore d'accord", due:"pour le {0}", unassigned:"Personne pour l'instant", both:"Tous les deux",
+  eOpen:"Plus rien à faire ici.", eMine:"Rien ne t'est attribué pour l'instant. Ouvre une tâche pour lui donner un responsable.", eLate:"Rien en retard.", eDone:"Rien de coché pour l'instant.", eGone:"Rien de retiré.",
+  edTask:"Tâche", newTask:"Nouvelle tâche", fTitle:"Ce qu'il faut faire", fDue:"Pour le", fWho:"Qui s'en charge", fNote:"Notes", fDoneCb:"Faite",
+  ctxWhat:"C'est quoi ?", ctxNotes:"Vos notes de la liste d'envies", ctxHelp:"Bon à savoir",
+  remove:"Retirer de la liste", restore:"Remettre dans la liste",
+  howMoney:"Ajoute chaque prestataire ou dépense au fil des devis. Les totaux prennent le prix final quand il est connu, sinon l'estimation.",
+  mBudget:"Budget", mPlanned:"Prévu", mPaid:"Payé", mToPay:"Reste à payer", mLeft:"Reste dans le budget", mOver:"Au-dessus du budget", mSet:"Fixer le budget", byCat:"Par catégorie",
+  edCost:"Dépense ou prestataire", newCost:"Nouvelle dépense ou prestataire", fCostTitle:"Prestataire ou dépense", fCat:"Catégorie", fStatus:"Statut", fEst:"Estimation", fCost:"Prix final", fPaid:"Déjà payé", fPayDue:"Prochain paiement le", fContact:"Coordonnées",
+  paid:"{0} payé", eMoney:"Aucune dépense pour l'instant. Touche Ajouter pour saisir un premier devis ou une réservation.",
+  sIdea:"Idée", sAsked:"Devis demandé", sBooked:"Réservé", sPaid:"Soldé",
+  edSettings:"Budget et devise", fBudget:"Budget total", fCur:"Devise",
+  howGuests:"Ajoute les invités un par un, ou colle une liste avec un nom par ligne.",
+  privacy:"Toute personne qui a ce lien peut voir cette liste : limite-toi aux noms, aux réponses et aux notes pratiques. Ni adresses ni numéros de téléphone.",
+  gInvited:"Invités", gYes:"Présents", gNo:"Absents", gWait:"En attente", gKids:"Enfants", gAll:"Tous", gDave:"Côté Dave", gMarilou:"Côté Marilou",
+  edGuest:"Invité", newGuest:"Nouveaux invités", fName:"Nom", fNames:"Noms, un par ligne", fSide:"Côté", fRsvp:"Réponse", fPlus:"Vient accompagné(e)", fKid:"Enfant", fStay:"Logement", fDiet:"Régime alimentaire",
+  sideDave:"Dave", sideMarilou:"Marilou", sideBoth:"Les deux",
+  rWait:"En attente", rYes:"Présent", rNo:"Absent",
+  stay0:"Pas décidé", stayVilla:"Les villas", stayHotel:"L'hôtel", stayOwn:"Par ses propres moyens",
+  plusTag:"+1", kidTag:"Enfant", eGuests:"Aucun invité pour l'instant.", eGuestsF:"Personne ici.",
+  howDays:"Le déroulé du week-end, à partager avec les prestataires et ceux qui aident le jour J.",
+  dFri:"Vendredi 16 avril", dSat:"Samedi 17 avril", dSun:"Dimanche 18 avril",
+  edSlot:"Moment du programme", newSlot:"Nouveau moment", fDay:"Jour", fTime:"Heure", fWhat:"Ce qui se passe", fWhere:"Où", fWhoText:"Qui est concerné",
+  suggest:"Partir d'un déroulé suggéré", suggestNote:"Les horaires sont un point de départ. Modifie tout ce qui ne convient pas.", eDays:"Rien de prévu pour l'instant.",
+  stLive:"Enregistré et partagé en direct.", stOff:"Hors ligne. Les modifications restent sur ce téléphone et se synchronisent au retour du réseau.", stNoDb:"Base de données injoignable. Recharge la page pour réessayer.", stSaveFail:"Ce n'est pas enregistré. Vérifie la connexion et réessaie.",
+  need:"Merci de remplir ce champ."
+}};
+
+var CATS = [
+  ["venue","Venue and stay","Lieu et hébergement"], ["food","Food and drink","Repas et boissons"], ["photo","Photo and video","Photo et vidéo"],
+  ["flowers","Flowers and decor","Fleurs et décoration"], ["music","Music and entertainment","Musique et animation"], ["attire","Outfits and beauty","Tenues et beauté"],
+  ["rings","Rings","Alliances"], ["paper","Stationery and website","Papeterie et site"], ["travel","Guest travel","Transport des invités"],
+  ["ceremony","Ceremony","Cérémonie"], ["help","Planner and helpers","Organisation et aide"], ["gifts","Gifts and favours","Cadeaux"],
+  ["honeymoon","Honeymoon","Voyage de noces"], ["other","Other","Autre"]
+];
+var STATUSES = ["idea","asked","booked","paid"];
+var CURS = ["EUR","GBP"];
+
+/* When each wish-list section is usually sorted, with the exceptions that need to happen sooner or later. */
+var GROUP_DUE = {
+  "Big decisions":"2026-12-20", "Venue and stay":"2027-01-31", "Guests and invitations":"2027-01-15", "Guest travel":"2027-02-28",
+  "Weekend events":"2027-02-15", "Ceremony":"2027-02-28", "Wedding party and family":"2027-01-15", "Outfits and beauty":"2027-01-31",
+  "Food and drink":"2027-01-31", "Music and entertainment":"2027-01-31", "Photo and video":"2027-01-10", "Flowers and decor":"2027-02-15",
+  "Gifts and money":"2027-01-31", "Afterwards":"2027-02-28"
+};
+var LINE_DUE = {
+  "wedding-planner-or-coordinator":"2026-12-15", "on-the-day-coordinator-only":"2027-01-15", "local-fixer-in-northern-portugal":"2026-12-20", "wedding-insurance":"2027-01-15",
+  "covered-area-or-marquee-in-case-of-rain":"2027-01-31", "extra-nights-for-us-before-or-after":"2027-01-15",
+  "save-the-dates":"2026-12-15", "wedding-website":"2027-01-10", "invitations-paper-digital-or-both":"2027-01-31", "bilingual-wording":"2027-01-10",
+  "guest-whatsapp-group-or-broadcast-list":"2027-03-15", "guest-info-pack":"2027-03-01", "dress-code-for-guests":"2027-01-10",
+  "welcome-bags-in-rooms":"2027-03-31", "friday-welcome-dinner-or-drinks":"2027-01-31", "families-meeting-before-the-weekend":"2027-03-15",
+  "rehearsal-or-walkthrough":"2027-03-31", "saturday-ceremony":"2027-01-15", "music-and-dancing-late-into-the-night":"2026-12-20", "hen-and-stag-celebrations":"2027-02-01",
+  "officiant-or-celebrant":"2027-01-15", "marriage-preparation-sessions":"2027-01-15", "vows-our-own-or-traditional":"2027-03-31", "readings-and-readers":"2027-03-15",
+  "processional-signing-and-recessional-music":"2027-03-15", "order-of-service-booklets":"2027-03-31", "confetti-or-petal-toss":"2027-03-31", "reserved-seats-for-family":"2027-03-31",
+  "a-moment-for-loved-ones-who-cannot-be-there":"2027-03-31", "unplugged-ceremony":"2027-03-31",
+  "wedding-party-outfits":"2027-02-15", "gifts-for-the-wedding-party":"2027-03-31", "gifts-for-parents":"2027-03-31",
+  "hair-and-makeup-trial":"2027-03-01", "barber-and-grooming":"2027-04-10", "skincare-nails-and-spa-beforehand":"2027-04-10", "getting-ready-robes-or-outfits":"2027-03-15", "getting-ready-rooms":"2027-03-15",
+  "food-on-the-morning":"2027-03-31", "menu-tasting":"2027-02-28", "cake-tasting":"2027-02-28", "wine-and-drinks-tasting":"2027-02-28", "children-s-meals":"2027-03-26",
+  "must-play-and-do-not-play-lists":"2027-03-31", "first-dance-song":"2027-03-01", "dance-lessons":"2027-01-31", "entrance-song":"2027-03-31", "parent-dances":"2027-03-31",
+  "speeches-who-speaks-and-when":"2027-02-28", "speech-translations":"2027-04-05", "games":"2027-03-31",
+  "photographer":"2026-12-31", "videographer":"2027-01-10", "family-group-shot-list":"2027-03-31", "shared-guest-photo-album":"2027-03-31", "disposable-cameras-on-tables":"2027-03-31",
+  "album-and-prints-afterwards":"2027-06-30",
+  "florist":"2027-01-31", "seating-plan-and-display":"2027-04-03", "place-cards":"2027-04-03", "table-names-or-numbers":"2027-03-31", "printed-menus":"2027-03-31",
+  "welcome-sign":"2027-03-31", "signs-for-bar-schedule-and-directions":"2027-03-31", "guest-book":"2027-03-15", "card-box":"2027-03-15", "favours":"2027-03-15",
+  "gift-list-or-registry":"2027-01-10", "honeymoon-or-cash-fund":"2027-01-10", "thank-you-cards":"2027-06-30",
+  "honeymoon-or-minimoon":"2027-01-31", "dress-cleaning-and-preserving":"2027-05-31", "sharing-photos-and-video-with-guests":"2027-06-30", "celebration-at-home-for-those-who-could-not-travel":"2027-06-30"
+};
+
+/* Planning jobs every wedding abroad needs, whatever is on the wish list. [key, due, English, French, help EN, help FR] */
+var GENERAL = [
+  ["legal", "2026-12-20", "Book the legal marriage at home", "Réserver le mariage civil chez nous", "The ceremony in Portugal is symbolic, so the legal marriage happens separately. Ask your register office or mairie how much notice they need and which documents to bring.", "La cérémonie au Portugal est symbolique : le mariage légal se fait à part. Demande à la mairie ou au bureau d'état civil quel délai et quels documents il faut."],
+  ["passports", "2026-12-15", "Check both passports and ID cards are valid well beyond April 2027", "Vérifier que nos passeports et cartes d'identité sont valides bien après avril 2027", "", ""],
+  ["villa-rules", "2026-12-20", "Get the villa's rules in writing", "Obtenir par écrit le règlement de la villa", "Music curfew, outside suppliers, decorations, candles, set-up and clear-up times, and any extra fees.", "Heure de fin de la musique, prestataires extérieurs, décoration, bougies, horaires d'installation et de rangement, et frais supplémentaires."],
+  ["guest-list", "2026-12-15", "Draft the guest list for both sides", "Établir la liste des invités des deux côtés", "Use the Guests tab. Start wide, then trim to the number you agreed.", "Utilise l'onglet Invités. Commence large, puis réduis au nombre convenu."],
+  ["contacts", "2026-12-31", "Collect guests' emails or addresses for the invitations", "Rassembler les e-mails ou adresses des invités pour les faire-part", "Keep these off this site, in your own phone or a private document.", "Garde-les hors de ce site, dans ton téléphone ou un document privé."],
+  ["our-flights", "2027-01-15", "Book our own flights and car hire to Porto", "Réserver nos vols et une voiture pour Porto", "", ""],
+  ["guest-stay", "2027-01-15", "Tell guests where they can stay and how to book", "Dire aux invités où loger et comment réserver", "", ""],
+  ["travel-insurance", "2027-01-31", "Take out travel insurance for the trip", "Souscrire une assurance voyage", "", ""],
+  ["payments", "2027-01-31", "Put every deposit and payment date in the Budget tab", "Noter chaque acompte et date de paiement dans l'onglet Budget", "", ""],
+  ["rings", "2027-01-31", "Choose and order the wedding rings", "Choisir et commander les alliances", "Allow time for sizing and engraving.", "Prévoir le temps de la mise à taille et de la gravure."],
+  ["outfits", "2027-01-15", "Choose and order our wedding outfits", "Choisir et commander nos tenues de mariage", "Allow time for delivery and alterations.", "Prévoir le temps de livraison et des retouches."],
+  ["contracts", "2027-02-28", "Get a written contract or confirmation from every booked supplier", "Obtenir un contrat ou une confirmation écrite de chaque prestataire réservé", "", ""],
+  ["rooms", "2027-02-15", "Decide who sleeps in which villa room and at the hotel", "Décider qui dort dans quelle chambre des villas et à l'hôtel", "", ""],
+  ["rsvp-chase", "2027-03-01", "Chase the replies still missing", "Relancer les réponses manquantes", "", ""],
+  ["photo-list", "2027-03-31", "Write the must-have photo list for the photographer", "Écrire la liste des photos indispensables pour le photographe", "", ""],
+  ["fittings", "2027-03-31", "Final outfit fittings", "Derniers essayages des tenues", "", ""],
+  ["final-numbers", "2027-03-26", "Give final numbers and dietary needs to the caterer", "Donner le nombre final et les régimes alimentaires au traiteur", "", ""],
+  ["run-sheet", "2027-04-02", "Finish the weekend running order and send it to suppliers", "Finaliser le déroulé du week-end et l'envoyer aux prestataires", "Use the Weekend tab.", "Utilise l'onglet Week-end."],
+  ["outfits-travel", "2027-04-02", "Plan how the outfits travel to Portugal", "Prévoir comment les tenues voyagent jusqu'au Portugal", "Hand luggage, not the hold.", "En bagage cabine, pas en soute."],
+  ["confirm", "2027-04-09", "Confirm times and arrival with every supplier", "Confirmer les horaires et l'arrivée avec chaque prestataire", "", ""],
+  ["final-payments", "2027-04-09", "Pay the final balances that are due before the day", "Payer les soldes dus avant le jour J", "", ""],
+  ["day-contact", "2027-04-09", "Give one helper all the supplier phone numbers for the day", "Confier à une personne tous les numéros des prestataires pour le jour J", "So nobody calls the two of you.", "Pour que personne ne vous appelle."],
+  ["cash", "2027-04-12", "Prepare envelopes for tips and payments on the day", "Préparer des enveloppes pour les pourboires et paiements du jour", "", ""],
+  ["kit", "2027-04-12", "Pack an emergency kit", "Préparer une trousse de secours", "Sewing kit, safety pins, plasters, painkillers, phone chargers, tissues.", "Kit de couture, épingles, pansements, antidouleurs, chargeurs, mouchoirs."],
+  ["weather", "2027-04-13", "Check the forecast and agree the rain plan", "Vérifier la météo et valider le plan B en cas de pluie", "", ""],
+  ["pack", "2027-04-14", "Pack the rings, vows, outfits and documents", "Mettre dans les bagages alliances, vœux, tenues et documents", "", ""],
+  ["return-hire", "2027-04-30", "Return hired items and get deposits back", "Rendre le matériel loué et récupérer les cautions", "", ""],
+  ["reviews", "2027-05-31", "Thank and review the suppliers", "Remercier les prestataires et laisser un avis", "", ""],
+  ["name-change", "2027-05-31", "Update names on documents, if either of you is changing yours", "Mettre à jour les noms sur les documents, si l'un de vous en change", "", ""]
+];
+
+/* A starting point for the Weekend tab. [day, time, EN, FR, where EN, where FR] */
+var SUGGEST = [
+  ["2027-04-16","17:00","Check in to the villas","Arrivée dans les villas","Villas","Villas"],
+  ["2027-04-16","19:30","Welcome dinner","Dîner de bienvenue","Hotel","Hôtel"],
+  ["2027-04-17","09:00","Breakfast, then hair and makeup","Petit-déjeuner, puis coiffure et maquillage","Getting-ready rooms","Pièces de préparation"],
+  ["2027-04-17","13:00","Photographer arrives for getting-ready photos","Arrivée du photographe pour les préparatifs","",""],
+  ["2027-04-17","15:30","Guests arrive and take their seats","Arrivée et installation des invités","Main villa garden","Jardin de la villa principale"],
+  ["2027-04-17","16:00","Ceremony","Cérémonie","Main villa garden","Jardin de la villa principale"],
+  ["2027-04-17","16:45","Drinks and canapés; family photos","Cocktail ; photos de famille","Garden","Jardin"],
+  ["2027-04-17","18:30","Dinner and speeches","Dîner et discours","Garden","Jardin"],
+  ["2027-04-17","20:00","Golden hour portraits (sunset about 20:15)","Portraits à l'heure dorée (coucher du soleil vers 20 h 15)","",""],
+  ["2027-04-17","21:00","Cake cutting and first dance","Gâteau et première danse","Dance floor","Piste de danse"],
+  ["2027-04-17","23:30","Late-night food","Collation de fin de soirée","",""],
+  ["2027-04-17","01:00","Music ends (check the villa's curfew)","Fin de la musique (vérifier l'heure limite de la villa)","",""],
+  ["2027-04-18","09:30","Farewell brunch","Brunch d'au revoir","",""],
+  ["2027-04-18","11:00","Villa check-out","Départ des villas","Villas","Villas"]
+];
+
+/* ---------- small helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+function slug(t){ return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); }
+function h(tag, attrs){
+  var e = document.createElement(tag), k, v, i;
+  for (k in (attrs || {})) {
+    v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (i = 2; i < arguments.length; i++) {
+    v = arguments[i];
+    if (v == null || v === false) continue;
+    (Array.isArray(v) ? v : [v]).forEach(function(x){ if (x != null && x !== false) e.append(typeof x === "string" ? document.createTextNode(x) : x); });
+  }
+  return e;
+}
+function svg(d){
+  var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", d); s.append(p); return s;
+}
+var TICK = "M5 12.5l4.5 4.5L19 7.5";
+function todayIso(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function nowIso(){ return new Date().toISOString(); }
+function num(v){ var n = typeof v === "number" ? v : parseFloat(String(v || "").replace(",", ".")); return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0; }
+function str(v, n){ return typeof v === "string" ? v.trim().slice(0, n || 200) : ""; }
+
+var me = PEOPLE[lsGet("wed-who")] ? lsGet("wed-who") : null, lang = "en";
+function pickLang(){
+  var s = me ? lsGet("wed-lang-" + me) : null;
+  if (s !== "en" && s !== "fr") s = me ? (me === "marilou" ? "fr" : "en") : (/^fr/i.test(navigator.language || "") ? "fr" : "en");
+  lang = s;
+}
+function T(k, a, b){
+  var s = STR[lang][k]; if (s == null) s = STR.en[k] || k;
+  return s.replace(/\{0\}/g, function(){ return a == null ? "" : a; }).replace(/\{1\}/g, function(){ return b == null ? "" : b; });
+}
+function L(en, fr){ return lang === "fr" && fr ? fr : en; }
+function loc(){ return lang === "fr" ? "fr-FR" : "en-GB"; }
+function fmtDate(iso, withDay){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return "";
+  var o = { day:"numeric", month:"short", timeZone:"UTC" };
+  if (withDay) o.weekday = "short";
+  if (iso < "2026-01-01" || iso > "2027-12-31") o.year = "numeric";   // the planning window needs no year
+  return new Intl.DateTimeFormat(loc(), o).format(new Date(iso + "T12:00:00Z"));
+}
+function monthLabel(ym){
+  var s = new Intl.DateTimeFormat(loc(), { month:"long", year:"numeric", timeZone:"UTC" }).format(new Date(ym + "-15T12:00:00Z"));
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function money(n){
+  try { return new Intl.NumberFormat(loc(), { style:"currency", currency:cur(), maximumFractionDigits: n % 1 ? 2 : 0 }).format(n || 0); }
+  catch (e) { return String(n || 0); }
+}
+function catName(k){ for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === k) return L(CATS[i][1], CATS[i][2]); return L("Other", "Autre"); }
+
+/* ---------- data ---------- */
+var db = null, live = { tasks:{}, costs:{}, guests:{}, timeline:{}, picks:{ dave:{}, marilou:{} }, settings:{} };
+var online = navigator.onLine !== false, dbDead = false, saveFail = false;
+var TABS = ["home","todo","money","guests","days"], connecting = true;
+var tab = TABS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : TABS.indexOf(lsGet("wed-plan-tab")) >= 0 ? lsGet("wed-plan-tab") : "home";
+var filt = { todo:"open", guests:"all" };
+function cur(){ return CURS.indexOf(live.settings.cur) >= 0 ? live.settings.cur : "EUR"; }
+
+var LINES = [];
+CATALOG.forEach(function(g){
+  g[2].forEach(function(it){ LINES.push({ id: it[7] || slug(it[0]), en:it[0], fr:it[1], kind:it[2], group:g[0] }); });
+});
+
+function answer(who, id){ var c = live.picks[who] && live.picks[who].c; return c && typeof c[id] === "string" ? c[id] : ""; }
+function wishNote(who, id){ var n = live.picks[who] && live.picks[who].n; return n && typeof n[id] === "string" ? n[id] : ""; }
+
+/* Every to-do: the agreed wish-list lines, the general planning jobs, and the ones you add. Saved changes sit on top. */
+function allTasks(){
+  var out = [], o;
+  LINES.forEach(function(l){
+    var a = answer("dave", l.id), b = answer("marilou", l.id);
+    if (!a && !b) return;                                   // nobody has answered yet
+    if (a === "no" && b === "no") return;                   // both said no
+    if ((a === "no" && !b) || (b === "no" && !a)) return;   // one no, the other hasn't answered
+    var agreed = a === "yes" && b === "yes";
+    out.push({ id:"w-" + l.id, src:"wish", line:l.id, title:L(l.en, l.fr), kind:l.kind, due:LINE_DUE[l.id] || GROUP_DUE[l.group] || "", talk:!agreed });
+  });
+  GENERAL.forEach(function(g){ out.push({ id:"g-" + g[0], src:"gen", title:L(g[2], g[3]), help:L(g[4], g[5]), kind:"g", due:g[1] }); });
+  out.forEach(function(t){
+    o = live.tasks[t.id] || {};
+    t.done = o.done === true; t.who = PEOPLE[o.who] || o.who === "both" ? o.who : "";
+    if (typeof o.due === "string") t.due = o.due;
+    t.note = typeof o.note === "string" ? o.note : ""; t.gone = o.gone === true;
+  });
+  Object.keys(live.tasks).forEach(function(id){
+    o = live.tasks[id];
+    if (o.custom !== true || typeof o.title !== "string" || !o.title.trim()) return;
+    out.push({ id:id, src:"own", title:o.title, kind:"c", by:o.by, due:typeof o.due === "string" ? o.due : "",
+      done:o.done === true, who:PEOPLE[o.who] || o.who === "both" ? o.who : "", note:typeof o.note === "string" ? o.note : "", gone:false });
+  });
+  return out;
+}
+function byDue(a, b){ return (a.due || "9999") < (b.due || "9999") ? -1 : (a.due || "9999") > (b.due || "9999") ? 1 : a.title.localeCompare(b.title, loc()); }
+function isMine(t){ return me && (t.who === me || t.who === "both"); }
+function isLate(t){ return !t.done && t.due && t.due < todayIso(); }
+
+function costRows(){
+  return Object.keys(live.costs).map(function(id){
+    var c = live.costs[id];
+    return { id:id, title:str(c.title) || "—", cat:c.cat || "other", status:STATUSES.indexOf(c.status) >= 0 ? c.status : "idea",
+      est:num(c.est), cost:num(c.cost), paid:num(c.paid), due:typeof c.due === "string" ? c.due : "", contact:str(c.contact, 300), note:str(c.note, 1000) };
+  });
+}
+function planned(c){ return c.cost || c.est; }
+function moneySums(){
+  var s = { planned:0, paid:0, toPay:0, cats:{} };
+  costRows().forEach(function(c){
+    var p = planned(c);
+    s.planned += p; s.paid += c.paid; s.toPay += Math.max(p - c.paid, 0);
+    var k = s.cats[c.cat] || (s.cats[c.cat] = { planned:0, paid:0 }); k.planned += p; k.paid += c.paid;
+  });
+  s.budget = num(live.settings.budget);
+  return s;
+}
+function guestRows(){
+  return Object.keys(live.guests).map(function(id){
+    var g = live.guests[id];
+    return { id:id, name:str(g.name) || "—", side:["dave","marilou","both"].indexOf(g.side) >= 0 ? g.side : "both",
+      rsvp:["wait","yes","no"].indexOf(g.rsvp) >= 0 ? g.rsvp : "wait", plus:g.plus === true, kid:g.kid === true,
+      stay:["villa","hotel","own"].indexOf(g.stay) >= 0 ? g.stay : "", diet:str(g.diet), note:str(g.note, 1000) };
+  }).sort(function(a, b){ return a.name.localeCompare(b.name, loc()); });
+}
+function guestSums(){
+  var s = { invited:0, yes:0, no:0, wait:0, kids:0, people:0 };
+  guestRows().forEach(function(g){
+    var n = g.plus ? 2 : 1;
+    s.people++; s.invited += n; s[g.rsvp] += n; if (g.kid) s.kids++;
+  });
+  return s;
+}
+function slotRows(){
+  return Object.keys(live.timeline).map(function(id){
+    var x = live.timeline[id];
+    return { id:id, day:WEEKEND.indexOf(x.day) >= 0 ? x.day : DAY, time:/^\d{2}:\d{2}$/.test(x.time || "") ? x.time : "",
+      what:str(x.what) || "—", where:str(x.where), who:str(x.who), note:str(x.note, 1000) };
+  });
+}
+/* A party running past midnight belongs to the evening before, so 01:00 sorts after 23:30. */
+function slotKey(s){ var t = s.time || "99:99"; return s.day + (t < "06:00" ? "~" + t : t); }
+
+/* ---------- writing ---------- */
+function write(p){
+  if (!db) { status(); return Promise.resolve(); }
+  return p.then(function(){ if (saveFail) { saveFail = false; status(); } }, function(e){ console.error(e); saveFail = true; status(); });
+}
+function setDoc(col, id, data, merge){
+  data.at = nowIso();
+  return write(db.collection(col).doc(id).set(data, merge ? { merge:true } : {}));
+}
+function delDoc(col, id){ return write(db.collection(col).doc(id).delete()); }
+function newId(col){ return db ? db.collection(col).doc().id : "x" + Math.random().toString(36).slice(2); }
+
+/* ---------- render: header ---------- */
+function renderHero(){
+  var now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var d = Math.round((Date.UTC(2027, 3, 16) - today) / 864e5);
+  $("days").textContent = d >= 1 ? d : "";
+  $("daysLabel").textContent = d > 1 ? T("days") : d === 1 ? T("day") : d >= -2 ? T("weekend") : T("married");
+  $("whoText").textContent = me ? T("whoAs", PEOPLE[me]) : T("whoNone");
+  var ts = allTasks().filter(function(t){ return !t.gone; }), done = ts.filter(function(t){ return t.done; }).length;
+  bar("statTodo", T("sTodo", done, ts.length), ts.length ? done / ts.length : 0);
+  var m = moneySums();
+  bar("statMoney", m.budget ? T("sMoney", money(m.planned), money(m.budget)) : T("sMoneyNone", money(m.planned)), m.budget ? m.planned / m.budget : 0, m.budget && m.planned > m.budget);
+  var g = guestSums();
+  bar("statGuests", g.invited ? T("sGuests", g.yes, g.invited) : T("sGuestsNone"), g.invited ? g.yes / g.invited : 0);
+  $("cTodo").textContent = ts.length - done;
+  $("cGuests").textContent = g.people || "";
+}
+function bar(id, text, frac, over){
+  var el = $(id);
+  el.firstChild.textContent = text;
+  el.querySelector("i").style.width = Math.max(0, Math.min(1, frac || 0)) * 100 + "%";
+  el.classList.toggle("over", !!over);
+}
+
+/* ---------- render: tabs ---------- */
+function render(){
+  renderHero();
+  document.querySelectorAll("#tabs [data-tab]").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.tab === tab)); b.setAttribute("aria-pressed", String(b.dataset.tab === tab)); });
+  renderFilters();
+  var v = $("view"), y = window.scrollY;
+  v.textContent = "";
+  ({ home:viewHome, todo:viewTodo, money:viewMoney, guests:viewGuests, days:viewDays })[tab](v);
+  $("fab").hidden = tab === "home";
+  window.scrollTo(0, y);
+  status();
+}
+function renderFilters(){
+  var f = $("filters"), opts = null, key = tab, counts;
+  f.textContent = "";
+  if (tab === "todo") {
+    var ts = allTasks();
+    counts = {
+      open: ts.filter(function(t){ return !t.gone && !t.done; }).length,
+      mine: ts.filter(function(t){ return !t.gone && !t.done && isMine(t); }).length,
+      late: ts.filter(function(t){ return !t.gone && isLate(t); }).length,
+      done: ts.filter(function(t){ return !t.gone && t.done; }).length,
+      gone: ts.filter(function(t){ return t.gone; }).length
+    };
+    opts = [["open","fOpen"],["mine","fMine"],["late","fLate"],["done","fDone"]];
+    if (counts.gone) opts.push(["gone","fGone"]);
+  } else if (tab === "guests") {
+    var gs = guestRows();
+    counts = { all:gs.length, dave:0, marilou:0, wait:0, yes:0, no:0 };
+    gs.forEach(function(g){ if (g.side !== "marilou") counts.dave++; if (g.side !== "dave") counts.marilou++; counts[g.rsvp]++; });
+    opts = [["all","gAll"],["dave","gDave"],["marilou","gMarilou"],["wait","gWait"],["yes","gYes"],["no","gNo"]];
+  }
+  f.hidden = !opts;
+  if (!opts) return;
+  opts.forEach(function(o){
+    f.append(h("button", { type:"button", class:"chip", "aria-pressed":String(filt[key] === o[0]),
+      onclick:function(){ filt[key] = o[0]; render(); } }, h("b", { text:T(o[1]) }), " ", h("span", { text:String(counts[o[0]]) })));
+  });
+}
+
+function taskRow(t){
+  var meta = [];
+  if (t.due) meta.push(h("span", { class:isLate(t) ? "late" : null, text:T("due", fmtDate(t.due)) }));
+  meta.push(h("span", { class:isMine(t) ? "mine" : null, text:t.who === "both" ? T("both") : t.who ? PEOPLE[t.who] : T("unassigned") }));
+  meta.push(h("span", { text: t.kind === "c" ? (PEOPLE[t.by] ? T("kc", PEOPLE[t.by]) : T("kc0")) : T("k" + t.kind) }));
+  if (t.talk) meta.push(h("span", { class:"late", text:T("notAgreed") }));
+  var li = h("li", { class:"trow" + (t.done ? " done" : ""), "data-id":t.id },
+    h("button", { type:"button", class:"tick", "aria-pressed":String(t.done), "aria-label":T("fDoneCb") + ": " + t.title,
+      onclick:function(){ setDoc("tasks", t.id, { done:!t.done }, true); live.tasks[t.id] = Object.assign({}, live.tasks[t.id], { done:!t.done }); render(); } }, svg(TICK)),
+    h("button", { type:"button", class:"tmain", onclick:function(){ editTask(t.id); } },
+      h("span", { class:"tt", text:t.title }), h("span", { class:"tm" }, meta), t.note ? h("span", { class:"note", text:t.note }) : null));
+  return li;
+}
+function group(title, count, items){
+  var ul = h("ul", { class:"rows" }); items.forEach(function(x){ ul.append(x); });
+  return h("section", { class:"grp" }, h("div", { class:"grp-h" }, h("span", { class:"grp-t", text:title }), count != null ? h("span", { class:"grp-c", text:String(count) }) : null), ul);
+}
+function empty(text){ return h("p", { class:"empty", text:text }); }
+
+function viewHome(v){
+  var ts = allTasks().filter(function(t){ return !t.gone && !t.done; }).sort(byDue);
+  var mine = ts.filter(isMine), next = ts.slice(0, 6);
+  if (mine.length) next = mine.slice(0, 3).concat(ts.filter(function(t){ return !isMine(t); }).slice(0, 3)).sort(byDue);
+  var c1 = h("section", { class:"card" }, h("h2", {}, T("oNext"), h("button", { type:"button", class:"link", text:T("oAll"), onclick:function(){ go("todo"); } })));
+  if (next.length) { var ul = h("ul", { class:"rows" }); next.forEach(function(t){ ul.append(taskRow(t)); }); c1.append(ul); }
+  else c1.append(h("p", { class:"note", text:T("oNothing") }));
+  v.append(c1);
+
+  var m = moneySums();
+  var c2 = h("section", { class:"card" }, h("h2", {}, T("oMoney"), h("button", { type:"button", class:"link", text:T("oOpen"), onclick:function(){ go("money"); } })), moneyNums(m));
+  var pays = costRows().filter(function(c){ return c.due && c.status !== "paid" && planned(c) > c.paid; }).sort(function(a, b){ return a.due < b.due ? -1 : 1; }).slice(0, 4);
+  c2.append(h("p", { class:"set-l", text:T("oPay") }));
+  if (pays.length) { var pl = h("ul", { class:"mini" }); pays.forEach(function(c){ pl.append(h("li", {}, h("span", { text:c.title }), h("span", { class:"r", text:fmtDate(c.due) + " · " + money(planned(c) - c.paid) }))); }); c2.append(pl); }
+  else c2.append(h("p", { class:"note", text:T("oNoPay") }));
+  v.append(c2);
+
+  v.append(h("section", { class:"card" }, h("h2", {}, T("oGuests"), h("button", { type:"button", class:"link", text:T("oOpen"), onclick:function(){ go("guests"); } })), guestNums()));
+}
+function moneyNums(m){
+  var left = m.budget - m.planned;
+  return h("dl", { class:"nums" },
+    h("div", {}, h("dt", { text:T("mBudget") }), h("dd", { text:m.budget ? money(m.budget) : "—" })),
+    h("div", {}, h("dt", { text:T("mPlanned") }), h("dd", { text:money(m.planned) })),
+    h("div", {}, h("dt", { text:T("mPaid") }), h("dd", { text:money(m.paid) })),
+    h("div", {}, h("dt", { text:T("mToPay") }), h("dd", { text:money(m.toPay) })),
+    m.budget ? h("div", {}, h("dt", { text:left < 0 ? T("mOver") : T("mLeft") }), h("dd", { class:left < 0 ? "bad" : null, text:money(Math.abs(left)) })) : null);
+}
+function guestNums(){
+  var g = guestSums();
+  return h("dl", { class:"nums" },
+    h("div", {}, h("dt", { text:T("gInvited") }), h("dd", { text:String(g.invited) })),
+    h("div", {}, h("dt", { text:T("gYes") }), h("dd", { text:String(g.yes) })),
+    h("div", {}, h("dt", { text:T("gWait") }), h("dd", { text:String(g.wait) })),
+    h("div", {}, h("dt", { text:T("gNo") }), h("dd", { text:String(g.no) })),
+    h("div", {}, h("dt", { text:T("gKids") }), h("dd", { text:String(g.kids) })));
+}
+
+function viewTodo(v){
+  v.append(h("p", { class:"how", text:T("howTodo") }));
+  var f = filt.todo, ts = allTasks().filter(function(t){
+    if (f === "gone") return t.gone;
+    if (t.gone) return false;
+    if (f === "done") return t.done;
+    if (t.done) return false;
+    if (f === "mine") return isMine(t);
+    if (f === "late") return isLate(t);
+    return true;
+  }).sort(byDue);
+  if (!ts.length) { v.append(empty(T({ open:"eOpen", mine:"eMine", late:"eLate", done:"eDone", gone:"eGone" }[f]))); return; }
+  if (f === "done" || f === "gone") { v.append(group(T(f === "done" ? "fDone" : "fGone"), ts.length, ts.map(taskRow))); return; }
+  var buckets = [], map = {};
+  ts.forEach(function(t){
+    var k = !t.due ? "none" : isLate(t) ? "late" : t.due >= WEEKEND[0] && t.due <= WEEKEND[2] ? "weekend" : t.due > WEEKEND[2] ? "after" : t.due.slice(0, 7);
+    if (!map[k]) { map[k] = []; buckets.push(k); }
+    map[k].push(t);
+  });
+  var order = function(k){ return k === "late" ? "0" : k === "weekend" ? "2027-04-16" : k === "after" ? "2027-04-19" : k === "none" ? "9" : k; };
+  buckets.sort(function(a, b){ return order(a) < order(b) ? -1 : 1; });
+  buckets.forEach(function(k){
+    var title = k === "late" ? T("bLate") : k === "weekend" ? T("bWeekend") : k === "after" ? T("bAfter") : k === "none" ? T("bNone") : monthLabel(k);
+    v.append(group(title, map[k].length, map[k].map(taskRow)));
+  });
+}
+
+function viewMoney(v){
+  v.append(h("p", { class:"how", text:T("howMoney") }));
+  var m = moneySums();
+  v.append(h("section", { class:"card" }, h("h2", {}, T("mBudget"), h("button", { type:"button", class:"link", text:T("mSet"), onclick:editSettings })), moneyNums(m)));
+  var rows = costRows();
+  if (!rows.length) { v.append(empty(T("eMoney"))); return; }
+  var cats = h("div", {});
+  CATS.forEach(function(c){
+    var k = m.cats[c[0]]; if (!k) return;
+    cats.append(h("div", { class:"cat" }, h("span", { text:catName(c[0]) }), h("span", { class:"r", text:money(k.planned) + (k.paid ? " · " + T("paid", money(k.paid)) : "") }),
+      h("span", { class:"bar" }, h("i", { style:"width:" + (k.planned ? Math.min(100, k.paid / k.planned * 100) : 0) + "%" }))));
+  });
+  v.append(h("section", { class:"card" }, h("h2", { text:T("byCat") }), cats));
+  CATS.forEach(function(c){
+    var list = rows.filter(function(r){ return (r.cat === c[0]) || (c[0] === "other" && !CATS.some(function(x){ return x[0] === r.cat; })); });
+    if (!list.length) return;
+    list.sort(function(a, b){ return a.title.localeCompare(b.title, loc()); });
+    v.append(group(catName(c[0]), null, list.map(function(r){
+      var meta = [h("span", { class:"st st-" + r.status, text:T("s" + r.status.charAt(0).toUpperCase() + r.status.slice(1)) })];
+      if (r.due && r.status !== "paid") meta.push(h("span", { class:r.due < todayIso() ? "late" : null, text:T("due", fmtDate(r.due)) }));
+      return h("li", { class:"trow", "data-id":r.id },
+        h("button", { type:"button", class:"tmain", onclick:function(){ editCost(r.id); } }, h("span", { class:"tt", text:r.title }), h("span", { class:"tm" }, meta)),
+        h("span", { class:"amt" }, money(planned(r)), r.paid ? h("small", { text:T("paid", money(r.paid)) }) : null));
+    })));
+  });
+}
+
+function viewGuests(v){
+  v.append(h("p", { class:"how", text:T("howGuests") }));
+  v.append(h("section", { class:"card" }, guestNums(), h("p", { class:"note", text:T("privacy") })));
+  var all = guestRows(), f = filt.guests;
+  if (!all.length) { v.append(empty(T("eGuests"))); return; }
+  var gs = all.filter(function(g){
+    return f === "all" || (f === "dave" && g.side !== "marilou") || (f === "marilou" && g.side !== "dave") || g.rsvp === f;
+  });
+  if (!gs.length) { v.append(empty(T("eGuestsF"))); return; }
+  v.append(group(T({ all:"gAll", dave:"gDave", marilou:"gMarilou", wait:"gWait", yes:"gYes", no:"gNo" }[f]), gs.length, gs.map(function(g){
+    var meta = [h("span", { text:g.side === "both" ? T("sideBoth") : PEOPLE[g.side] })];
+    if (g.plus) meta.push(h("span", { class:"mine", text:T("plusTag") }));
+    if (g.kid) meta.push(h("span", { text:T("kidTag") }));
+    if (g.stay) meta.push(h("span", { text:T({ villa:"stayVilla", hotel:"stayHotel", own:"stayOwn" }[g.stay]) }));
+    if (g.diet) meta.push(h("span", { text:g.diet }));
+    return h("li", { class:"trow", "data-id":g.id },
+      h("button", { type:"button", class:"tmain", onclick:function(){ editGuest(g.id); } }, h("span", { class:"tt", text:g.name }), h("span", { class:"tm" }, meta)),
+      h("span", { class:"st st-" + g.rsvp, text:T({ wait:"rWait", yes:"rYes", no:"rNo" }[g.rsvp]) }));
+  })));
+}
+
+function viewDays(v){
+  v.append(h("p", { class:"how", text:T("howDays") }));
+  var rows = slotRows().sort(function(a, b){ return slotKey(a) < slotKey(b) ? -1 : 1; });
+  if (!rows.length) {
+    v.append(empty(T("eDays")));
+    v.append(h("div", { class:"foot-a" }, h("button", { type:"button", class:"btn primary", text:T("suggest"), onclick:suggestTimeline })));
+    v.append(h("p", { class:"note", text:T("suggestNote") }));
+    return;
+  }
+  [["2027-04-16","dFri"],["2027-04-17","dSat"],["2027-04-18","dSun"]].forEach(function(d){
+    var list = rows.filter(function(r){ return r.day === d[0]; });
+    if (!list.length) return;
+    v.append(group(T(d[1]), null, list.map(function(r){
+      var meta = [];
+      if (r.where) meta.push(h("span", { text:r.where }));
+      if (r.who) meta.push(h("span", { text:r.who }));
+      return h("li", { class:"trow", "data-id":r.id }, h("span", { class:"time", text:r.time || "—" }),
+        h("button", { type:"button", class:"tmain", onclick:function(){ editSlot(r.id); } }, h("span", { class:"tt", text:r.what }), meta.length ? h("span", { class:"tm" }, meta) : null, r.note ? h("span", { class:"note", text:r.note }) : null));
+    })));
+  });
+}
+function suggestTimeline(ev){
+  if (!db || slotRows().length) return;
+  if (ev && ev.currentTarget) ev.currentTarget.disabled = true;
+  var batch = db.batch(), at = nowIso();
+  SUGGEST.forEach(function(s){
+    var d = { day:s[0], time:s[1], what:L(s[2], s[3]), where:L(s[4], s[5]), who:"", note:"", at:at };
+    batch.set(db.collection("timeline").doc(), d);
+  });
+  write(batch.commit());
+}
+
+function go(t){ tab = t; lsSet("wed-plan-tab", t); history.replaceState(null, "", "#" + t); render(); window.scrollTo(0, 0); }
+
+/* ---------- editor sheet ---------- */
+var onSave = null;
+function field(f){
+  var id = "f-" + f.k, input;
+  if (f.type === "check") {
+    input = h("input", { type:"checkbox", id:id, name:f.k }); input.checked = !!f.value;
+    return h("label", { class:"check" }, input, h("span", { text:f.label }));
+  }
+  if (f.type === "select") {
+    input = h("select", { id:id, name:f.k });
+    f.opts.forEach(function(o){ var op = h("option", { value:o[0], text:o[1] }); if (o[0] === (f.value || "")) op.selected = true; input.append(op); });
+  } else if (f.type === "textarea") {
+    input = h("textarea", { id:id, name:f.k, class:f.tall ? null : "short", maxlength:String(f.max || 1000) }); input.value = f.value || "";
+  } else {
+    input = h("input", { id:id, name:f.k, type:f.type || "text", maxlength:f.max ? String(f.max) : null, inputmode:f.type === "number" ? "decimal" : null,
+      step:f.type === "number" ? "0.01" : null, min:f.type === "number" ? "0" : null });
+    input.value = f.value == null || f.value === 0 && f.type === "number" ? "" : f.value;
+  }
+  return h("label", { class:"field" }, h("span", { text:f.label }), input);
+}
+function openEditor(title, ctx, fields, save, extra){
+  var form = $("editForm");
+  form.textContent = "";
+  form.append(h("h2", { text:title }));
+  (ctx || []).forEach(function(c){ if (c && c[1]) form.append(h("p", { class:"ctx" }, h("b", { text:c[0] }), c[1])); });
+  var row = null;
+  fields.forEach(function(f){
+    if (f.half) { if (!row) { row = h("div", { class:"two" }); form.append(row); } row.append(field(f)); if (row.children.length === 2) row = null; }
+    else { row = null; form.append(field(f)); }
+  });
+  form.append(h("p", { class:"warn", id:"editWarn", hidden:true }));
+  var acts = h("div", { class:"sheet-a" });
+  if (extra) acts.append(h("button", { type:"button", class:"link danger", text:extra[0], onclick:function(){ extra[1](); closeSheets(); } }));
+  acts.append(h("button", { type:"button", class:"btn", "data-close":true, text:T("cancel") }), h("button", { type:"submit", class:"btn primary", text:T("save") }));
+  form.append(acts);
+  onSave = function(){
+    var vals = {};
+    fields.forEach(function(f){ var e = form.elements[f.k]; vals[f.k] = f.type === "check" ? e.checked : e.value; });
+    var bad = fields.filter(function(f){ return f.req && !String(vals[f.k]).trim(); })[0];
+    if (bad) { var w = $("editWarn"); w.textContent = T("need") + " (" + bad.label + ")"; w.hidden = false; form.elements[bad.k].focus(); return false; }
+    save(vals); return true;
+  };
+  $("editSheet").hidden = false;
+  var first = form.querySelector("input:not([type=checkbox]),textarea,select");
+  if (first && !("ontouchstart" in window)) first.focus();
+}
+$("editForm").addEventListener("submit", function(ev){ ev.preventDefault(); if (onSave && onSave()) closeSheets(); });
+
+function whoOpts(){ return [["", T("unassigned")], ["dave", "Dave"], ["marilou", "Marilou"], ["both", T("both")]]; }
+function editTask(id){
+  var t = id && allTasks().filter(function(x){ return x.id === id; })[0], isNew = !t;
+  var own = isNew || t.src === "own", ctx = [];
+  if (t && t.src === "wish") {
+    var info = typeof INFO !== "undefined" && INFO[t.line];
+    if (info) ctx.push([T("ctxWhat"), L(info[0], info[1])]);
+    var notes = ["dave","marilou"].map(function(w){ var n = wishNote(w, t.line); return n ? PEOPLE[w] + ": " + n : ""; }).filter(Boolean).join("\n");
+    ctx.push([T("ctxNotes"), notes]);
+  }
+  if (t && t.help) ctx.push([T("ctxHelp"), t.help]);
+  var fields = [];
+  if (own) fields.push({ k:"title", label:T("fTitle"), value:t ? t.title : "", req:true, max:200 });
+  fields.push({ k:"due", label:T("fDue"), type:"date", value:t ? t.due : "", half:true });
+  fields.push({ k:"who", label:T("fWho"), type:"select", opts:whoOpts(), value:t ? t.who : (me || ""), half:true });
+  fields.push({ k:"note", label:T("fNote"), type:"textarea", value:t ? t.note : "" });
+  if (!isNew) fields.push({ k:"done", label:T("fDoneCb"), type:"check", value:t.done });
+  var extra = null;
+  if (t && own) extra = [T("del"), function(){ delDoc("tasks", t.id); delete live.tasks[t.id]; render(); }];
+  else if (t && t.gone) extra = [T("restore"), function(){ setDoc("tasks", t.id, { gone:false }, true); }];
+  else if (t) extra = [T("remove"), function(){ setDoc("tasks", t.id, { gone:true }, true); }];
+  openEditor(isNew ? T("newTask") : (own ? T("edTask") : t.title), ctx, fields, function(v){
+    var d = { due:/^\d{4}-\d{2}-\d{2}$/.test(v.due) ? v.due : "", who:v.who, note:str(v.note, 1000) };
+    if (!isNew) d.done = v.done === true;
+    if (own) { d.title = str(v.title); d.custom = true; if (isNew) { d.done = false; if (me) d.by = me; } }
+    var tid = isNew ? newId("tasks") : t.id;
+    setDoc("tasks", tid, d, !isNew);
+    live.tasks[tid] = Object.assign({}, live.tasks[tid], d);
+  }, extra);
+}
+function editCost(id){
+  var c = id && costRows().filter(function(x){ return x.id === id; })[0];
+  openEditor(c ? T("edCost") : T("newCost"), null, [
+    { k:"title", label:T("fCostTitle"), value:c ? c.title : "", req:true, max:200 },
+    { k:"cat", label:T("fCat"), type:"select", opts:CATS.map(function(x){ return [x[0], L(x[1], x[2])]; }), value:c ? c.cat : "venue", half:true },
+    { k:"status", label:T("fStatus"), type:"select", opts:STATUSES.map(function(s){ return [s, T("s" + s.charAt(0).toUpperCase() + s.slice(1))]; }), value:c ? c.status : "idea", half:true },
+    { k:"est", label:T("fEst"), type:"number", value:c ? c.est : "", half:true },
+    { k:"cost", label:T("fCost"), type:"number", value:c ? c.cost : "", half:true },
+    { k:"paid", label:T("fPaid"), type:"number", value:c ? c.paid : "", half:true },
+    { k:"due", label:T("fPayDue"), type:"date", value:c ? c.due : "", half:true },
+    { k:"contact", label:T("fContact"), value:c ? c.contact : "", max:300 },
+    { k:"note", label:T("fNote"), type:"textarea", value:c ? c.note : "" }
+  ], function(v){
+    var d = { title:str(v.title), cat:v.cat, status:v.status, est:num(v.est), cost:num(v.cost), paid:num(v.paid),
+      due:/^\d{4}-\d{2}-\d{2}$/.test(v.due) ? v.due : "", contact:str(v.contact, 300), note:str(v.note, 1000) };
+    var cid = c ? c.id : newId("costs");
+    setDoc("costs", cid, d); live.costs[cid] = d;
+  }, c ? [T("del"), function(){ delDoc("costs", c.id); delete live.costs[c.id]; render(); }] : null);
+}
+function editSettings(){
+  openEditor(T("edSettings"), null, [
+    { k:"budget", label:T("fBudget"), type:"number", value:num(live.settings.budget), half:true },
+    { k:"cur", label:T("fCur"), type:"select", opts:[["EUR","€ Euro"],["GBP","£ Pound"]], value:cur(), half:true }
+  ], function(v){
+    var d = { budget:num(v.budget), cur:CURS.indexOf(v.cur) >= 0 ? v.cur : "EUR" };
+    setDoc("plan", "settings", d, true); live.settings = Object.assign({}, live.settings, d);
+  });
+}
+function editGuest(id){
+  var g = id && guestRows().filter(function(x){ return x.id === id; })[0];
+  var fields = [
+    g ? { k:"name", label:T("fName"), value:g.name, req:true, max:120 } : { k:"name", label:T("fNames"), type:"textarea", tall:true, value:"", req:true, max:6000 },
+    { k:"side", label:T("fSide"), type:"select", opts:[["dave", T("sideDave")], ["marilou", T("sideMarilou")], ["both", T("sideBoth")]], value:g ? g.side : (me || "both"), half:true },
+    { k:"rsvp", label:T("fRsvp"), type:"select", opts:[["wait", T("rWait")], ["yes", T("rYes")], ["no", T("rNo")]], value:g ? g.rsvp : "wait", half:true }
+  ];
+  if (g) fields.push(
+    { k:"plus", label:T("fPlus"), type:"check", value:g.plus },
+    { k:"kid", label:T("fKid"), type:"check", value:g.kid },
+    { k:"stay", label:T("fStay"), type:"select", opts:[["", T("stay0")], ["villa", T("stayVilla")], ["hotel", T("stayHotel")], ["own", T("stayOwn")]], value:g.stay },
+    { k:"diet", label:T("fDiet"), value:g.diet, max:200 },
+    { k:"note", label:T("fNote"), type:"textarea", value:g.note }
+  );
+  openEditor(g ? T("edGuest") : T("newGuest"), null, fields, function(v){
+    if (g) {
+      var d = { name:str(v.name, 120), side:v.side, rsvp:v.rsvp, plus:v.plus === true, kid:v.kid === true, stay:v.stay, diet:str(v.diet), note:str(v.note, 1000) };
+      setDoc("guests", g.id, d); live.guests[g.id] = d; return;
+    }
+    v.name.split(/\r?\n/).map(function(n){ return str(n, 120); }).filter(Boolean).slice(0, 300).forEach(function(n){
+      var d = { name:n, side:v.side, rsvp:v.rsvp, plus:false, kid:false, stay:"", diet:"", note:"" }, gid = newId("guests");
+      setDoc("guests", gid, d); live.guests[gid] = d;
+    });
+  }, g ? [T("del"), function(){ delDoc("guests", g.id); delete live.guests[g.id]; render(); }] : null);
+}
+function editSlot(id){
+  var s = id && slotRows().filter(function(x){ return x.id === id; })[0];
+  openEditor(s ? T("edSlot") : T("newSlot"), null, [
+    { k:"day", label:T("fDay"), type:"select", opts:[["2027-04-16", T("dFri")], ["2027-04-17", T("dSat")], ["2027-04-18", T("dSun")]], value:s ? s.day : DAY, half:true },
+    { k:"time", label:T("fTime"), type:"time", value:s ? s.time : "", half:true },
+    { k:"what", label:T("fWhat"), value:s ? s.what : "", req:true, max:200 },
+    { k:"where", label:T("fWhere"), value:s ? s.where : "", max:200 },
+    { k:"who", label:T("fWhoText"), value:s ? s.who : "", max:200 },
+    { k:"note", label:T("fNote"), type:"textarea", value:s ? s.note : "" }
+  ], function(v){
+    var d = { day:v.day, time:/^\d{2}:\d{2}$/.test(v.time) ? v.time : "", what:str(v.what), where:str(v.where), who:str(v.who), note:str(v.note, 1000) };
+    var sid = s ? s.id : newId("timeline");
+    setDoc("timeline", sid, d); live.timeline[sid] = d;
+  }, s ? [T("del"), function(){ delDoc("timeline", s.id); delete live.timeline[s.id]; render(); }] : null);
+}
+
+/* ---------- sheets, identity, language ---------- */
+function closeSheets(){
+  var wasEdit = !$("editSheet").hidden;
+  document.querySelectorAll(".sheet").forEach(function(s){ s.hidden = true; }); onSave = null;
+  if (wasEdit) render();
+}
+document.addEventListener("click", function(ev){
+  if (ev.target.closest("[data-close]") || ev.target.classList.contains("sheet")) {
+    if (ev.target.closest("#whoSheet") && !me) return;
+    closeSheets();
+  }
+});
+document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && me) closeSheets(); });
+function openWho(){
+  document.querySelectorAll("[data-who]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.who === me)); });
+  document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+  $("whoDone").hidden = !me;
+  $("whoSheet").hidden = false;
+}
+$("whoBtn").onclick = openWho;
+$("whoSheet").addEventListener("click", function(ev){
+  var b = ev.target.closest("[data-who]");
+  if (b) { me = b.dataset.who; lsSet("wed-who", me); pickLang(); renderLang(); openWho(); return; }
+  b = ev.target.closest("[data-lang]");
+  if (b) { lang = b.dataset.lang; if (me) lsSet("wed-lang-" + me, lang); renderLang(); openWho(); }
+});
+$("tabs").addEventListener("click", function(ev){ var b = ev.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
+$("fab").onclick = function(){ ({ todo:function(){ editTask(null); }, money:function(){ editCost(null); }, guests:function(){ editGuest(null); }, days:function(){ editSlot(null); } })[tab](); };
+function renderLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(e){ e.textContent = T(e.dataset.i18n); });
+  render();
+}
+function status(){
+  if (connecting) { $("status").textContent = ""; $("banner").hidden = true; return; }
+  var s = !db ? T("stNoDb") : saveFail ? T("stSaveFail") : online ? T("stLive") : T("stOff");
+  $("status").textContent = s;
+  var b = $("banner"), warn = !db || saveFail || !online || dbDead;
+  b.hidden = !warn; b.textContent = warn ? (dbDead ? T("stNoDb") : s) : "";
+}
+window.addEventListener("online", function(){ online = true; status(); });
+window.addEventListener("offline", function(){ online = false; status(); });
+
+/* ---------- connect ---------- */
+pickLang(); renderLang();
+if (!me) openWho();
+
+(async function(){
+  var fb = window.firebase;
+  if (!fb || !fb.apps || !fb.apps.length) { connecting = false; status(); return; }
+  var fdb = fb.firestore();
+  try { await fdb.enablePersistence({ synchronizeTabs:true }); } catch (e) {}
+  db = fdb; connecting = false;
+  var pending = null;
+  function later(){ if (!pending) pending = setTimeout(function(){ pending = null; if ($("editSheet").hidden) render(); else renderHero(); }, 60); }
+  function dead(e){ console.error(e); dbDead = true; status(); }
+  function intoMap(key){ return function(snap){ var m = {}; snap.docs.forEach(function(d){ m[d.id] = d.data() || {}; }); live[key] = m; dbDead = false; later(); }; }
+  db.collection("tasks").onSnapshot(intoMap("tasks"), dead);
+  db.collection("costs").onSnapshot(intoMap("costs"), dead);
+  db.collection("guests").onSnapshot(intoMap("guests"), dead);
+  db.collection("timeline").onSnapshot(intoMap("timeline"), dead);
+  db.collection("picks").onSnapshot(function(snap){
+    snap.docs.forEach(function(d){ if (PEOPLE[d.id]) live.picks[d.id] = d.data() || {}; });
+    later();
+  }, dead);
+  db.doc("plan/settings").onSnapshot(function(d){ live.settings = d.exists ? d.data() || {} : {}; later(); }, dead);
+  render();
+})();
+
+})();
+</script>
+</body>
+</html>

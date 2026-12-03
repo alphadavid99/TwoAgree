@@ -49,3 +49,32 @@ test("everything else is closed", async () => {
   await assertFails(db.doc("users/abc").get());
   await assertFails(db.doc("picks/dave/sub/x").set({ a: 1 }));
 });
+
+test("planner: to-dos, costs, guests, timeline and settings accept their own shape", async () => {
+  const db = anyone();
+  await assertSucceeds(db.doc("tasks/w-photographer").set({ done: true, at: "t" }, { merge: true }));
+  await assertSucceeds(db.doc("tasks/w-photographer").set({ who: "dave", due: "2027-01-10", note: "n", gone: false }, { merge: true }));
+  await assertSucceeds(db.doc("tasks/abc").set({ title: "Call the florist", custom: true, done: false, due: "", who: "both", note: "", by: "marilou", at: "t" }));
+  await assertSucceeds(db.doc("tasks/abc").delete());
+  await assertSucceeds(db.doc("costs/c1").set({ title: "Photographer", cat: "photo", status: "booked", est: 2000, cost: 2200, paid: 500, due: "2027-02-01", contact: "", note: "", at: "t" }));
+  await assertSucceeds(db.doc("guests/g1").set({ name: "Ana", side: "marilou", rsvp: "yes", plus: true, kid: false, stay: "villa", diet: "vegetarian", note: "", at: "t" }));
+  await assertSucceeds(db.doc("timeline/s1").set({ day: "2027-04-17", time: "16:00", what: "Ceremony", where: "Garden", who: "", note: "", at: "t" }));
+  await assertSucceeds(db.doc("plan/settings").set({ budget: 25000, cur: "EUR", at: "t" }, { merge: true }));
+  await assertSucceeds(db.collection("guests").get());
+  await assertSucceeds(db.doc("guests/g1").delete());
+});
+
+test("planner: rejects stray fields, wrong types and oversize text", async () => {
+  const db = anyone();
+  await assertFails(db.doc("tasks/x").set({ title: "x", email: "a@b.c" }));
+  await assertFails(db.doc("tasks/x").set({ done: "yes" }));
+  await assertFails(db.doc("tasks/x").set({ title: "x".repeat(201) }));
+  await assertFails(db.doc("costs/x").set({ title: "x", est: -5 }));
+  await assertFails(db.doc("costs/x").set({ title: "x", est: "500" }));
+  await assertFails(db.doc("guests/x").set({ name: "x", phone: "0123" }));
+  await assertFails(db.doc("guests/x").set({ name: "x".repeat(121) }));
+  await assertFails(db.doc("timeline/x").set({ what: "x", time: "16:00:00" }));
+  await assertFails(db.doc("plan/other").set({ budget: 1 }));
+  await assertFails(db.doc("plan/settings").set({ budget: 1, colour: "blue" }));
+  await assertFails(db.doc("plan/settings").delete());
+});

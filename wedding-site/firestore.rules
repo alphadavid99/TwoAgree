@@ -23,6 +23,55 @@ service cloud.firestore {
         && request.resource.data.title.size() <= 200;
     }
 
+    // ---------- Planner ----------
+    // Same openness as the list: anyone with the link. Each document may only hold
+    // the planner's own fields, with sane types and sizes.
+    function d() { return request.resource.data; }
+    function str(k, n) { return !(k in d()) || (d()[k] is string && d()[k].size() <= n); }
+    function amount(k) { return !(k in d()) || (d()[k] is number && d()[k] >= 0 && d()[k] < 100000000); }
+    function flag(k) { return !(k in d()) || d()[k] is bool; }
+    function stamps() { return str('at', 40) && str('by', 20); }
+
+    // To-dos: changes to the built-in ones (done, owner, date, note, removed) and the ones you add.
+    match /tasks/{id} {
+      allow read, delete: if true;
+      allow create, update: if id.size() <= 80
+        && d().keys().hasOnly(['title', 'due', 'who', 'note', 'done', 'gone', 'custom', 'at', 'by'])
+        && str('title', 200) && str('due', 10) && str('who', 10) && str('note', 1000)
+        && flag('done') && flag('gone') && flag('custom') && stamps();
+    }
+
+    // Budget lines and suppliers.
+    match /costs/{id} {
+      allow read, delete: if true;
+      allow create, update: if d().keys().hasOnly(['title', 'cat', 'status', 'est', 'cost', 'paid', 'due', 'contact', 'note', 'at', 'by'])
+        && str('title', 200) && str('cat', 20) && str('status', 10) && str('due', 10) && str('contact', 300) && str('note', 1000)
+        && amount('est') && amount('cost') && amount('paid') && stamps();
+    }
+
+    // Guest list: names, replies and practical notes only.
+    match /guests/{id} {
+      allow read, delete: if true;
+      allow create, update: if d().keys().hasOnly(['name', 'side', 'rsvp', 'plus', 'kid', 'stay', 'diet', 'note', 'at', 'by'])
+        && str('name', 120) && str('side', 10) && str('rsvp', 10) && str('stay', 10) && str('diet', 200) && str('note', 1000)
+        && flag('plus') && flag('kid') && stamps();
+    }
+
+    // The weekend running order.
+    match /timeline/{id} {
+      allow read, delete: if true;
+      allow create, update: if d().keys().hasOnly(['day', 'time', 'what', 'where', 'who', 'note', 'at', 'by'])
+        && str('day', 10) && str('time', 5) && str('what', 200) && str('where', 200) && str('who', 200) && str('note', 1000) && stamps();
+    }
+
+    // Budget total and currency.
+    match /plan/{doc} {
+      allow read: if true;
+      allow delete: if false;
+      allow create, update: if doc == 'settings'
+        && d().keys().hasOnly(['budget', 'cur', 'at', 'by']) && amount('budget') && str('cur', 3) && stamps();
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

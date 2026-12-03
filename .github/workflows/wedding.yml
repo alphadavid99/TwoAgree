@@ -94,6 +94,11 @@ jobs:
           site="https://$SITE.web.app"
           fail=0
           curl -sI "$site/" | grep -i '^x-robots-tag: noindex, nofollow' || { echo "::error::noindex header missing"; fail=1; }
+          for path in plan app.css catalog.js; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$site/$path")
+            echo "/$path -> $code"; [ "$code" = 200 ] || { echo "::error::/$path is not served"; fail=1; }
+          done
+          curl -sI "$site/plan" | grep -i '^x-robots-tag: noindex, nofollow' || { echo "::error::noindex header missing on /plan"; fail=1; }
           for f in app firestore; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$site/__/firebase/10.14.1/firebase-$f-compat.js")
             echo "SDK $f -> $code"; [ "$code" = 200 ] || fail=1

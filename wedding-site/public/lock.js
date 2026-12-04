@@ -63,6 +63,7 @@ function publish(fdb, path, fields){
     var n = cur && typeof cur.nx === "string" && typeof cur.n === "number" ? cur.n - 1 : CHAIN;
     if (n < 1) throw new Error("This document has been changed too many times.");
     var data = Object.assign({}, cur || {}, fields, { n: n, nx: await chainAt(k, path, n) });
+    Object.keys(data).forEach(function(f){ if (data[f] === null) delete data[f]; });   // null takes a field out
     tx.set(ref, data);
     return data;
   });

@@ -141,13 +141,12 @@ service cloud.firestore {
         && d().rsvp.get('at', '') is string && d().rsvp.get('at', '').size() <= 40;
     }
 
-    // Photos shown on the invitation, chosen in the Planner. Each is one small image stored
-    // inline (resized on the phone first). The three made before the lock existed are taken
-    // over by the Planner on its first change.
+    // The three photos on the invitation, each one small image stored inline. Fixed now;
+    // only the Planner's proof could change them.
     match /photos/{slot} {
       allow read: if true;
       allow create: if slot.size() <= 40 && photo() && chained();
-      allow update: if photo() && (proven() || !('nx' in resource.data));
+      allow update: if photo() && proven();
       allow delete: if false;
     }
     function photo() {
@@ -155,6 +154,21 @@ service cloud.firestore {
         && d().data is string && d().data.size() <= 900000
         && d().data.matches('data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+')
         && stamps();
+    }
+
+    // The slideshow guests see once they have replied, chosen in the Planner. A removed
+    // slide keeps its document (gone: true) with the photo itself taken out.
+    match /slides/{id} {
+      allow read: if true;
+      allow create: if id.size() <= 40 && slide() && chained();
+      allow update: if slide() && proven();
+      allow delete: if false;
+    }
+    function slide() {
+      return d().keys().hasOnly(['data', 'n', 'nx', 'at', 'by', 'gone']) && flag('gone') && stamps()
+        && ((d().get('gone', false) == true && !('data' in d()))
+          || (d().get('gone', false) != true && d().data is string && d().data.size() <= 900000
+              && d().data.matches('data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+')));
     }
 
     // Everything else is closed.

@@ -113,11 +113,21 @@ test("photos: anyone reads; only the Planner's proof changes them", async () => 
   await assertFails(db.doc("photos/p").set({ data: img }));
 });
 
-test("photos made before the lock are taken over by the first proof-carrying change", async () => {
+test("photos with no proof cannot be changed", async () => {
   await env.withSecurityRulesDisabled(c => c.firestore().doc("photos/dave-young").set({ data: img, at: "t", by: "dave" }));
+  await assertFails(anyone().doc("photos/dave-young").set({ data: img, n: 30, nx: chain("d", 30), at: "t", by: "dave" }));
+});
+
+test("slides: anyone reads; only the Planner adds or removes them", async () => {
   const db = anyone();
-  await assertSucceeds(db.doc("photos/dave-young").set({ data: img, n: 30, nx: chain("d", 30), at: "t", by: "dave" }));
-  await assertFails(db.doc("photos/dave-young").set({ data: img, n: 30, nx: chain("evil", 30) }));
+  await assertSucceeds(db.doc("slides/s1").set({ data: img, n: 9, nx: chain("s", 9), at: "t", by: "dave" }));
+  await assertSucceeds(db.collection("slides").get());
+  await assertFails(db.doc("slides/s1").set({ data: img, n: 8, nx: chain("x", 8), at: "t" }));
+  await assertFails(db.doc("slides/s1").update({ gone: true }));
+  await assertFails(db.doc("slides/s1").delete());
+  await assertFails(db.doc("slides/s1").set({ gone: true, data: img, n: 8, nx: chain("s", 8) }));
+  await assertSucceeds(db.doc("slides/s1").set({ gone: true, n: 8, nx: chain("s", 8), at: "t", by: "dave" }));
+  await assertFails(db.doc("slides/s2").set({ data: "https://x/y.jpg", n: 3, nx: chain("s", 3) }));
 });
 
 test("the old planner data is closed", async () => {

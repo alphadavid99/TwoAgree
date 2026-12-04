@@ -228,6 +228,15 @@ body.settled .hero .in,body.settled .pol,body.settled .pols .amp,body.settled .d
 .frame h3{font-size:2rem;text-wrap:balance}
 .frame p{max-width:28em;color:var(--brown);text-wrap:pretty}
 .frame .btn{margin-top:10px;position:relative}
+.go{display:grid;width:100%;max-width:26em;margin-top:8px;border-top:1px solid var(--line);text-align:left}
+.go-h{margin-top:18px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--brown)}
+.go a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding:12px 2px;border-bottom:1px solid var(--line);color:var(--choc);text-decoration:none}
+.go a b{display:block;font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1.25}
+.go a small{display:block;font-size:13.5px;color:var(--brown);line-height:1.4}
+.go a svg{flex:none;width:18px;height:18px;color:var(--caramel);transition:transform var(--dur-enter) var(--ease-spring)}
+.go a:active{opacity:.7}
+@media (hover:hover){.go a:hover svg{transform:translate(2px,-2px)}}
+.tlink{color:inherit;text-underline-offset:3px;text-decoration-color:var(--caramel);white-space:nowrap}
 .place-map{height:150px;overflow:hidden;margin-bottom:0;background:var(--blush);position:relative}
 .place-map svg{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;left:58%;top:44%;translate:-50% -100%;width:24px;height:24px;color:var(--choc)}
@@ -276,7 +285,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .q-x svg{width:16px;height:16px}
 .q-body{position:relative;flex:1;overflow-y:auto;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
 /* a question sits at the top and stays put while you answer; only a new step moves */
-.q-card{width:100%;max-width:520px;margin:0 auto;padding:24px 24px;display:grid;gap:18px;animation:glide var(--dur-enter) var(--ease-glide)}
+.q-card{width:100%;max-width:520px;margin:0 auto;padding:24px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;animation:glide var(--dur-enter) var(--ease-glide)}
 .q-card.back{animation-name:glideback}
 .q-card.still{animation:none}
 .q-card.mid{margin:auto}
@@ -326,6 +335,19 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .tickc circle{stroke:var(--caramel);stroke-width:1;fill:none;stroke-dasharray:214;stroke-dashoffset:214;animation:draw 1s var(--ease) forwards}
 .tickc path{stroke:var(--cream);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:draw .5s var(--ease) .7s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
+.done{grid-template-columns:minmax(0,1fr)}
+.slides{width:100%;max-width:440px;min-width:0;justify-self:center;display:grid;gap:12px;margin-top:26px;padding-top:22px;border-top:1px solid var(--dark-line)}
+.slides .k{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-dim);margin:0}
+.sl-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.sl-track::-webkit-scrollbar{display:none}
+.sl-track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;aspect-ratio:4/5;display:grid;place-items:center;background:rgba(250,240,230,.05)}
+.sl-track img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sl-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--dark-line);background:none;color:var(--on-dark);display:grid;place-items:center;transition:transform var(--dur-press) var(--ease-spring),opacity .2s}
+.sl-bar button:active{transform:scale(.94);transition-duration:0s}
+.sl-bar button[disabled]{opacity:.3}
+.sl-bar svg{width:18px;height:18px}
+.sl-n{font-size:13px;color:var(--on-dark-dim);font-variant-numeric:tabular-nums}
 .done .s{font-family:var(--display);font-size:3rem;line-height:1.05;letter-spacing:-.02em}
 .saveln{font-size:14px;color:var(--on-dark-dim);min-height:1.6em}
 .saveln.pv{border:1px dashed var(--caramel);padding:6px 12px;color:var(--caramel)}
@@ -454,7 +476,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
       <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
     </div>
     <div class="rows">
-      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span> <span class="tbc" data-i18n="tbcAddr"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span> <a class="tlink" href="https://www.airbnb.co.uk/rooms/965084441706647138" target="_blank" rel="noopener" data-i18n="seeMain"></a></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span> <span class="tbc" data-i18n="tbcCheck"></span></p></div>
     </div>
     <div class="next-page"><a href="#details"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="navDetails"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
@@ -582,7 +604,7 @@ var STR = {
     sWhoOpen:"Type the name of each person replying.", namePh:"Name", addPerson:"Add another person",
     sNoLink:"Reply with your own link", sNoLinkSub:"We've sent each household its own link to reply. Please open yours.",
     sBad:"This link doesn't work", sBadSub:"It may have been replaced. Ask David or Marilou for your link.", sLoading:"Opening your invitation…",
-    sReplied:"You replied on {n}. You can change your answers until the reply date.", change:"Change my reply",
+    sReplied:"You replied on {n}. You can change your answers until the reply date.", change:"Change my reply", seePhotos:"See our photos", slides:"A few of our photos", slPrev:"Previous photo", slNext:"Next photo",
     saving:"Sending your reply…", saved:"✓ Reply sent", waiting:"Waiting for a connection. It will send by itself.", failed:"Your reply didn't send.", retry:"Try again",
     navHome:"Invite", nextUp:"Next", navWeekend:"Weekend", navStay:"Stay", navDetails:"Details",
     kids:"These kids are getting married", lead:"Together with our families, we invite you to celebrate with us in Portugal.",
@@ -597,9 +619,9 @@ var STR = {
     plVenue:"The villas", plVenueT:"The wedding is at the main villa, just outside the town.",
     plFly:"Getting there", plFlyT:"Fly to Porto (OPO). From there it is about 1 hour 15 minutes by car.",
     stEyebrow:"Where you'll sleep", stTitle:"Your stay",
-    stVillaTag:"A room is waiting for you", stVillaH:"Stay with us at the villa", stVillaP:"We would love you to stay at the villa with us for the weekend, as our guests. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVillaP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", stVillaBtn:"See the villa",
+    stVillaTag:"A room is waiting for you", stVillaH:"Stay with us at the villa", stVillaP:"We would love you to stay at the villa with us for the weekend, as our guests. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVillaP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", vMain:"The main villa", vMainS:"Where the wedding is", v2:"The second villa", v2S:"Also for our guests", v3:"The third villa", v3S:"Next door to the second villa", seeMain:"See the main villa", villasH:"The villas", hotelsH:"Our two hotels", orHotel:"Or a hotel", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"We recommend it",
     stHotelTag:"Your room is booked", stHotelH:"You're staying at the hotel", stHotelP:"We have booked you a room at the hotel, 15 minutes from the villa, for Friday and Saturday night. It's on us.", stHotelBtn:"See the hotel",
-    stOwnTag:"Our suggestion", stOwnH:"Where to stay", stOwnP:"We recommend the hotel 15 minutes from the villa, where many of our guests are staying.", stOwnP2:"We have a group rate there. To book a room at that rate, contact David or Marilou.", stOwnBtn:"See the hotel",
+    stOwnTag:"Our suggestion", stOwnH:"Where to stay", stOwnP:"We recommend these two hotels near the villas, where many of our guests are staying.", stOwnP2:"We have a group rate there. To book a room at that rate, contact David or Marilou.", stOwnBtn:"See the hotel",
     dtEyebrow:"Good to know", dtTitle:"The details", dCode:"Dress code", dWeather:"The weather", dWeatherT:"April is mild, around 10 to 19°C, with cool evenings and a chance of showers. Bring a layer.", dKids:"Children", dGifts:"Gifts",
     fqEyebrow:"Questions", fqTitle:"Before you ask",
     q1:"Do we need to reply for all three days?", a1:"Yes please. The reply asks about Friday dinner, Saturday and Sunday breakfast separately, so we can plan the food.",
@@ -611,7 +633,7 @@ var STR = {
     sStartK:"You're invited", sStart:"Will you join us?", sStartSub:"A few quick questions, and a few silly ones. About two minutes.", start:"Start", sWho:"Who's coming?", sWhoSub:"Answer for each person on this invitation.", yes:"Joyfully accepts", no:"Regretfully declines",
     sDays:"Which parts will you join?", sDaysSub:"Pick everything you'll be there for.", dFri:"Friday welcome dinner", dFriS:"16 April, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
     sStay:"Where will you stay?", sStaySub:"A room at the villa is yours if you'd like it.", stayVilla:"At the villa, with you", stayVillaS:"Friday and Saturday night, as your guests", stayOwn:"We'll sort out our own place", stayOwnS:"A hotel or somewhere else",
-    stayOwnNote:"We recommend the hotel 15 minutes from the villa. We have a <b>group rate</b> there: contact David or Marilou and we'll book your room at that rate.",
+    stayOwnNote:"We recommend two hotels near the villas: {hotels}. We have a <b>group rate</b>: contact David or Marilou and we'll book your room at that rate.",
     sFood:"Anything we should know about food?", sFoodSub:"Allergies and dietary needs go to the caterer only. Leave blank if none.", foodFor:"For {n}", foodOne:"Food", foodPh:"Vegetarian, nut allergy…",
     sMsg:"Last thing", sMsgSub:"Both optional.", song:"A song that gets you dancing", songPh:"Song and artist", msg:"A note for us", msgPh:"Write anything you like",
     sSorry:"We'll miss you", sSorrySub:"Leave us a note if you like.",
@@ -625,7 +647,7 @@ var STR = {
     sWhoOpen:"Tapez le nom de chaque personne qui répond.", namePh:"Nom", addPerson:"Ajouter une personne",
     sNoLink:"Répondez avec votre propre lien", sNoLinkSub:"Nous avons envoyé à chaque foyer son propre lien pour répondre. Ouvrez le vôtre, s'il vous plaît.",
     sBad:"Ce lien ne fonctionne pas", sBadSub:"Il a peut-être été remplacé. Demandez votre lien à David ou Marilou.", sLoading:"Ouverture de votre invitation…",
-    sReplied:"Vous avez répondu le {n}. Vous pouvez modifier vos réponses jusqu'à la date limite.", change:"Modifier ma réponse",
+    sReplied:"Vous avez répondu le {n}. Vous pouvez modifier vos réponses jusqu'à la date limite.", change:"Modifier ma réponse", seePhotos:"Voir nos photos", slides:"Quelques-unes de nos photos", slPrev:"Photo précédente", slNext:"Photo suivante",
     saving:"Envoi de votre réponse…", saved:"✓ Réponse envoyée", waiting:"En attente de connexion. L'envoi se fera tout seul.", failed:"Votre réponse n'est pas partie.", retry:"Réessayer",
     navHome:"Invitation", nextUp:"Suivant", navWeekend:"Week-end", navStay:"Séjour", navDetails:"Infos",
     kids:"Ces deux-là se marient", lead:"Avec nos familles, nous avons la joie de vous inviter à fêter ça avec nous au Portugal.",
@@ -640,9 +662,9 @@ var STR = {
     plVenue:"Les villas", plVenueT:"Le mariage a lieu à la villa principale, juste à côté de la ville.",
     plFly:"Comment venir", plFlyT:"Prenez un vol pour Porto (OPO). De là, comptez environ 1 h 15 en voiture.",
     stEyebrow:"Où vous dormirez", stTitle:"Votre séjour",
-    stVillaTag:"Une chambre vous attend", stVillaH:"Séjournez avec nous à la villa", stVillaP:"Nous serions ravis de vous accueillir à la villa pour le week-end, vous êtes nos invités. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVillaP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", stVillaBtn:"Voir la villa",
+    stVillaTag:"Une chambre vous attend", stVillaH:"Séjournez avec nous à la villa", stVillaP:"Nous serions ravis de vous accueillir à la villa pour le week-end, vous êtes nos invités. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVillaP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", vMain:"La villa principale", vMainS:"Là où a lieu le mariage", v2:"La deuxième villa", v2S:"Aussi pour nos invités", v3:"La troisième villa", v3S:"Juste à côté de la deuxième", seeMain:"Voir la villa principale", villasH:"Les villas", hotelsH:"Nos deux hôtels", orHotel:"Ou un hôtel", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"Nous le recommandons",
     stHotelTag:"Votre chambre est réservée", stHotelH:"Vous séjournez à l'hôtel", stHotelP:"Nous vous avons réservé une chambre à l'hôtel, à 15 minutes de la villa, pour les nuits de vendredi et samedi. C'est pour nous.", stHotelBtn:"Voir l'hôtel",
-    stOwnTag:"Notre suggestion", stOwnH:"Où séjourner", stOwnP:"Nous recommandons l'hôtel à 15 minutes de la villa, où logent beaucoup de nos invités.", stOwnP2:"Nous y avons un tarif de groupe. Pour réserver une chambre à ce tarif, contactez David ou Marilou.", stOwnBtn:"Voir l'hôtel",
+    stOwnTag:"Notre suggestion", stOwnH:"Où séjourner", stOwnP:"Nous vous recommandons ces deux hôtels près des villas, où logent beaucoup de nos invités.", stOwnP2:"Nous y avons un tarif de groupe. Pour réserver une chambre à ce tarif, contactez David ou Marilou.", stOwnBtn:"Voir l'hôtel",
     dtEyebrow:"Bon à savoir", dtTitle:"Les détails", dCode:"Tenue", dWeather:"La météo", dWeatherT:"En avril, il fait doux, entre 10 et 19 °C, avec des soirées fraîches et quelques averses possibles. Prévoyez une petite laine.", dKids:"Enfants", dGifts:"Cadeaux",
     fqEyebrow:"Questions", fqTitle:"Avant de demander",
     q1:"Faut-il répondre pour les trois jours ?", a1:"Oui, s'il vous plaît. La réponse porte séparément sur le dîner du vendredi, le samedi et le petit-déjeuner du dimanche, pour que nous puissions prévoir les repas.",
@@ -654,7 +676,7 @@ var STR = {
     sStartK:"Vous êtes invités", sStart:"Serez-vous des nôtres ?", sStartSub:"Quelques questions rapides, et quelques-unes pour rire. Environ deux minutes.", start:"Commencer", sWho:"Qui vient ?", sWhoSub:"Répondez pour chaque personne de cette invitation.", yes:"Accepte avec joie", no:"Décline à regret",
     sDays:"À quels moments serez-vous là ?", sDaysSub:"Cochez tous ceux où vous serez présents.", dFri:"Dîner de bienvenue du vendredi", dFriS:"16 avril, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
     sStay:"Où allez-vous loger ?", sStaySub:"Une chambre à la villa est à vous si vous le souhaitez.", stayVilla:"À la villa, avec vous", stayVillaS:"Les nuits de vendredi et samedi, en tant qu'invités", stayOwn:"Nous nous organisons de notre côté", stayOwnS:"Un hôtel ou un autre logement",
-    stayOwnNote:"Nous recommandons l'hôtel à 15 minutes de la villa. Nous y avons un <b>tarif de groupe</b> : contactez David ou Marilou et nous réserverons votre chambre à ce tarif.",
+    stayOwnNote:"Nous recommandons deux hôtels près des villas : {hotels}. Nous avons un <b>tarif de groupe</b> : contactez David ou Marilou et nous réserverons votre chambre à ce tarif.",
     sFood:"Quelque chose à savoir pour les repas ?", sFoodSub:"Les allergies et régimes sont transmis au traiteur uniquement. Laissez vide si rien à signaler.", foodFor:"Pour {n}", foodOne:"Repas", foodPh:"Végétarien, allergie aux fruits à coque…",
     sMsg:"Pour finir", sMsgSub:"Les deux sont facultatifs.", song:"Une chanson qui vous fait danser", songPh:"Titre et artiste", msg:"Un mot pour nous", msgPh:"Écrivez ce que vous voulez",
     sSorry:"Vous allez nous manquer", sSorrySub:"Laissez-nous un mot si vous le souhaitez.",
@@ -719,6 +741,17 @@ function paintWhere(){
 }
 
 /* ---------- your stay, by group ---------- */
+var VILLAS = [["vMain", "vMainS", "https://www.airbnb.co.uk/rooms/965084441706647138"],
+  ["v2", "v2S", "https://www.airbnb.co.uk/rooms/590413897527022961"],
+  ["v3", "v3S", "https://www.airbnb.co.uk/rooms/590412924447588007"]];
+var HOTELS = [["hLam", "hS", "https://hotelsapp.onelink.me/fSyN/cqoctdv0"],
+  ["hAgua", "hS", "https://www.booking.com/Share-hDheHq5"]];
+function goList(list){
+  var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  return h("div", { class:"go" }, list.map(function(x){
+    return h("a", { href:x[2], target:"_blank", rel:"noopener" }, h("span", null, h("b", { text:T(x[0]) }), h("small", { text:T(x[1]) })), h("span", { html:arrow }));
+  }));
+}
 function paintStay(){
   var k = GUEST.stay === "villa" ? "Villa" : GUEST.stay === "hotel" ? "Hotel" : "Own";
   var c = $("#stayCard"); c.textContent = "";
@@ -726,9 +759,9 @@ function paintStay(){
     h("span", { class:"label", text:T("st" + k + "Tag") }),
     h("h3", { text:T("st" + k + "H") }),
     h("p", { text:T("st" + k + "P") }),
-    STR[lang]["st" + k + "P2"] ? h("p", { text:T("st" + k + "P2") }) : null,
-    h("a", { class:"btn ghost", href:"#stay", text:T("st" + k + "Btn") })
-  );
+    STR[lang]["st" + k + "P2"] ? h("p", { text:T("st" + k + "P2") }) : null);
+  if (k === "Villa") c.append(h("p", { class:"go-h", text:T("villasH") }), goList(VILLAS), h("p", { class:"go-h", text:T("orHotel") }), goList(HOTELS));
+  if (k === "Own") c.append(h("p", { class:"go-h", text:T("hotelsH") }), goList(HOTELS));
 }
 
 /* ---------- the opening ---------- */
@@ -988,7 +1021,8 @@ function renderQ(dir){
     card.append(h("h2", { text:T("sStay") }), h("p", { class:"q-sub", text:T("sStaySub") }),
       opt(T("stayVilla"), R.stay === "villa", function(){ R.stay = "villa"; redraw(); }, T("stayVillaS")),
       opt(T("stayOwn"), R.stay === "own", function(){ R.stay = "own"; redraw(); }, T("stayOwnS")));
-    if (R.stay === "own") card.append(h("div", { class:"note", html:T("stayOwnNote") }));
+    if (R.stay === "own") card.append(h("div", { class:"note", html:T("stayOwnNote").replace("{hotels}", HOTELS.map(function(x){
+      return '<a class="tlink" href="' + x[2] + '" target="_blank" rel="noopener">' + T(x[0]) + '</a>'; }).join(lang === "fr" ? " et " : " and ")) }));
   }
   if (id === "food"){
     card.append(h("h2", { text:T("sFood") }), h("p", { class:"q-sub", text:T("sFoodSub") }));
@@ -1057,7 +1091,8 @@ function renderStart(body, foot){
     h("h2", { text:title }),
     h("p", { class:"q-sub", text:sub })));
   body.scrollTop = 0;
-  foot.append(h("span"), can || GUEST.state === "loading"
+  var back = GUEST.reply && !PREVIEW && can ? h("button", { type:"button", class:"link", style:"color:var(--on-dark-dim);min-height:44px", text:T("seePhotos"), on:{ click:function(){ R.sent = true; SAVE = ""; renderQ(1); } } }) : h("span");
+  foot.append(back, can || GUEST.state === "loading"
     ? h("button", { type:"button", class:"btn light", disabled:!can, text:go, on:{ click:function(){ R.started = true; at = 0; renderQ(1); } } })
     : h("button", { type:"button", class:"btn light", text:T("close"), on:{ click:leaveQuiz } }));
 }
@@ -1070,9 +1105,42 @@ function renderDone(body, foot){
     h("p", { class:"s", text:T("thanks") }),
     h("p", { text:T(yes ? "doneYes" : "doneNo") }),
     h("p", { class:"saveln", id:"saveln", "aria-live":"polite" }),
-    h("button", { type:"button", class:"link", style:"color:var(--on-dark-dim);min-height:44px", text:T("edit"), on:{ click:function(){ R.sent = false; R.started = true; at = 0; renderQ(-1); } } }))));
-  paintSave();
+    h("button", { type:"button", class:"link", style:"color:var(--on-dark-dim);min-height:44px", text:T("edit"), on:{ click:function(){ R.sent = false; R.started = true; at = 0; renderQ(-1); } } }),
+    h("div", { class:"slides", id:"slides", hidden:true }))));
+  paintSave(); loadSlides();
   foot.append(h("span"), h("button", { type:"button", class:"btn light", text:T("close"), on:{ click:leaveQuiz } }));
+}
+/* ---------- the slideshow: photos from the Planner, swiped through (nothing moves by itself) ---------- */
+var SLIDES = null, slidesAsked = false;
+function loadSlides(){
+  if (SLIDES) return paintSlides();
+  if (slidesAsked || !fdb) return; slidesAsked = true;
+  fdb.collection("slides").get().then(function(snap){
+    SLIDES = snap.docs.map(function(d){ return d.data() || {}; })
+      .filter(function(x){ return x.gone !== true && typeof x.data === "string"; })
+      .sort(function(a, b){ return String(a.at || "") < String(b.at || "") ? -1 : 1; })
+      .map(function(x){ return x.data; });
+    paintSlides();
+  }, function(e){ slidesAsked = false; console.warn(e); });
+}
+function paintSlides(){
+  var box = $("#slides"); if (!box || !SLIDES || !SLIDES.length || box.childNodes.length) return;
+  var at = 0, n = h("span", { class:"sl-n" });
+  var track = h("div", { class:"sl-track", tabindex:"0", "aria-label":T("slides") }, SLIDES.map(function(d, i){
+    return h("figure", null, h("img", { src:d, alt:"", loading:i > 1 ? "lazy" : null, decoding:"async" }));
+  }));
+  var chev = function(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + p + '"/></svg>'; };
+  var prev = h("button", { type:"button", "aria-label":T("slPrev"), html:chev("M15 5l-7 7 7 7"), on:{ click:function(){ go(at - 1); } } });
+  var next = h("button", { type:"button", "aria-label":T("slNext"), html:chev("M9 5l7 7-7 7"), on:{ click:function(){ go(at + 1); } } });
+  function go(i){ i = Math.max(0, Math.min(SLIDES.length - 1, i)); track.scrollTo({ left:i * track.clientWidth, behavior:REDUCED ? "auto" : "smooth" }); }
+  function mark(){
+    at = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    n.textContent = (at + 1) + " / " + SLIDES.length; prev.disabled = at === 0; next.disabled = at >= SLIDES.length - 1;
+  }
+  var raf = 0; track.addEventListener("scroll", function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; mark(); }); }, { passive:true });
+  track.addEventListener("keydown", function(e){ if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); } });
+  box.append(h("p", { class:"k", text:T("slides") }), track, SLIDES.length > 1 ? h("div", { class:"sl-bar" }, prev, n, next) : null);
+  box.hidden = false; mark(); swapIn(box);
 }
 /* ---------- sending: the thank-you shows at once; the line under it says how the save went ---------- */
 function reply(){
@@ -1097,6 +1165,7 @@ function send(){
 function paintSave(){
   var l = $("#saveln"); if (!l) return;
   l.textContent = "";
+  if (!SAVE) return;                                     // just looking at the photos again
   l.className = "saveln" + (SAVE === "failed" ? " bad" : SAVE === "preview" ? " pv" : "");
   l.append(T({ preview:"preview", saving:"saving", waiting:"waiting", saved:"saved", failed:"failed" }[SAVE] || "saving"));
   if (SAVE === "failed") l.append(" ", h("button", { type:"button", class:"link", style:"color:inherit;min-height:44px", text:T("retry"), on:{ click:send } }));
@@ -1165,11 +1234,13 @@ function showPhotos(){
       if (!R.started && !R.sent) R = fresh();             // never disturb a reply in progress
       paint();
     }, function(e){ console.warn(e); });
-    fdb.collection("photos").onSnapshot(function(snap){
-      snap.docs.forEach(function(d){ var x = d.data() || {}; if (x.data) PHOTOS[d.id] = x.data; });
-      showPhotos();
-      store("wed-inv-photos", JSON.stringify(PHOTOS));   // next visit paints them straight away
-    }, function(e){ console.warn(e); });
+    ["dave-young", "marilou-young", "proposal"].forEach(function(id){
+      fdb.doc("photos/" + id).onSnapshot(function(d){
+        var x = d.exists ? d.data() || {} : {}; if (!x.data) return;
+        PHOTOS[id] = x.data; showPhotos();
+        store("wed-inv-photos", JSON.stringify(PHOTOS));   // next visit paints them straight away
+      }, function(e){ console.warn(e); });
+    });
   });
 })();
 

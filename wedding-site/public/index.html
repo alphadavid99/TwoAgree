@@ -4,909 +4,1177 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Dave &amp; Marilou's Wedding</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/app.css">
+<meta name="theme-color" content="#3B1A08">
+<title>Dave &amp; Marilou · 17 April 2027</title>
+<link rel="preload" href="/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fonts are served from this site, so a guest's phone talks to nobody else. */
+@font-face{font-family:"Bodoni Moda";src:url(/fonts/bodoni-moda-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(/fonts/bodoni-moda-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(/fonts/bodoni-moda-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(/fonts/pinyon-script-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Jost";src:url(/fonts/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Jost";src:url(/fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(/fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+/* Chocolate and Cream, laid out like the brand book: cream pages, hairline rules, a numbered
+   opener on every page, one serif for display, one sans for reading, script used once.
+   Caramel and blush are decoration only on cream: too pale for small text. */
+:root{
+  color-scheme:light;
+  --choc:#3B1A08; --brown:#7B4A2A; --caramel:#C8955A; --blush:#F5CAC3; --cream:#FAF0E6;
+  --paper:#FFFAF5; --env:#F1DFCB; --env-shade:#E6CFB6; --seal:#E9A9A0;
+  --line:rgba(59,26,8,.16); --on-dark:#FAF0E6; --on-dark-dim:rgba(250,240,230,.72); --dark-line:rgba(250,240,230,.16);
+  --shadow:0 18px 40px rgba(59,26,8,.18);
+  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --script:"Pinyon Script","Snell Roundhand",cursive;
+  --ui:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* Motion, taken from the TwoAgree app (docs/design-system.md, tokens.css): fast, quiet, for a reason.
+     1. Nothing loops except the envelope's breath.  2. Nothing but the opening runs 600-900ms.
+     3. One overshoot at a time, and only on what the finger touched.  4. Transform and opacity only. */
+  --dur-press:120ms; --dur-enter:280ms; --dur-arrive:220ms; --dur-select:400ms; --dur-breathe:3200ms;
+  --ease-spring:cubic-bezier(.34,1.56,.64,1); --ease-glide:cubic-bezier(.22,1,.36,1); --ease-arrive:cubic-bezier(.2,.8,.2,1);
+  --ease:var(--ease-glide);
+  --navh:calc(64px + env(safe-area-inset-bottom,0px));
+  --diamonds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M7 1l6 6-6 6-6-6z' fill='%23C8955A'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--cream)}
+body{margin:0;background:var(--cream);color:var(--choc);font-family:var(--ui);font-weight:400;font-size:16.5px;line-height:1.65;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body.locked{overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--brown);outline-offset:3px}
+.dark :focus-visible,.open :focus-visible,.quiz :focus-visible{outline-color:var(--cream)}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:600px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px))}
+
+/* ---------- the four type styles ---------- */
+.label,.eyebrow{font-family:var(--ui);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--brown);line-height:1.4}
+.dark .eyebrow,.dark .label{color:var(--caramel)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,10vw,3.1rem);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h3{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.2;letter-spacing:-.01em}
+.muted{color:var(--brown)}
+.dark .muted,.dark p{color:var(--on-dark-dim)}
+.tbc{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brown);border-bottom:1px dashed var(--caramel);padding:0 1px;white-space:nowrap;line-height:1.5}
+.dark .tbc{color:var(--caramel)}
+
+/* ---------- page opener: numeral, label, title, rule ---------- */
+.ph{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:0 18px;padding-bottom:24px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.dark .ph{border-color:var(--dark-line)}
+.ph .num{grid-row:1 / span 2;font-family:var(--display);font-weight:400;font-size:4.6rem;line-height:.82;letter-spacing:-.04em}
+.dark .ph .num{color:var(--caramel)}
+.ph .eyebrow{grid-column:2;margin-bottom:6px}
+.ph h2{grid-column:2}
+.ph p{grid-column:1 / -1;margin-top:18px;max-width:30em;color:var(--brown);text-wrap:pretty}
+.dark .ph p{color:var(--on-dark-dim)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:44px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sec h3{font-size:1.7rem}
+.band{height:14px;background:var(--diamonds) center/14px 14px repeat-x;opacity:.55}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:2px;border:1px solid var(--choc);background:var(--choc);color:var(--cream);font-weight:500;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:transform var(--dur-enter) var(--ease-spring),background .2s,color .2s,opacity .2s}
+@media (hover:hover){.btn:hover{transform:translateY(-2px)}.btn.ghost:hover{background:var(--choc);color:var(--cream)}}
+.btn:active{transform:scale(.98);transition-duration:0s}
+.btn.ghost{background:transparent;color:var(--choc)}
+.btn.light{background:var(--cream);color:var(--choc);border-color:var(--cream)}
+.btn[disabled]{opacity:.3;pointer-events:none}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--brown)}
+
+/* ---------- reveal on scroll ---------- */
+.rv{opacity:0;transform:translateY(4px) scale(.97)}
+.rv.on{opacity:1;transform:none;transition:opacity var(--dur-arrive) var(--ease-arrive),transform var(--dur-arrive) var(--ease-arrive);transition-delay:calc(var(--i,0) * 30ms)}
+.rv.now{transition:none}
+@keyframes arrive{from{opacity:0;transform:translateY(4px) scale(.97)}}
+@keyframes swap{from{opacity:.2;filter:blur(3px)}}
+.swap{animation:swap 180ms var(--ease-arrive)}
+
+/* ---------- the opening: an envelope on chocolate ---------- */
+.open{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#5A2C12 0%,var(--choc) 60%,#2A1205 100%);color:var(--on-dark);transition:opacity .5s ease,visibility 0s .5s;padding:24px}
+.open.gone{opacity:0;visibility:hidden;pointer-events:none}
+.open-in{display:grid;justify-items:center;gap:34px}
+.open-to{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--on-dark-dim);text-align:center;transition:opacity .5s}
+.envelope{--w:min(78vw,340px);width:var(--w);height:calc(var(--w) * .68);position:relative;border:0;padding:0;background:none;animation:bob var(--dur-breathe) ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.env-back,.env-front,.env-flap,.env-card{position:absolute;left:0;width:100%}
+.env-back{inset:0;background:var(--env-shade);border-radius:3px;box-shadow:0 30px 50px rgba(0,0,0,.4)}
+.env-card{top:6%;left:5%;width:90%;height:88%;background:var(--paper);border-radius:2px;display:grid;place-items:center;align-content:center;gap:6px;color:var(--choc);box-shadow:0 2px 8px rgba(59,26,8,.2);z-index:2;transition:transform 1.2s var(--ease) .75s}
+.env-card .s{font-family:var(--display);font-size:calc(var(--w) * .085);letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.env-card .s i{font-family:var(--script);font-style:normal;text-transform:none;color:var(--caramel);font-size:1.15em;letter-spacing:0;margin:0 .1em}
+.env-card .d{font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--brown)}
+.env-front{bottom:0;height:100%;z-index:3}
+.env-front svg{display:block;width:100%;height:100%;border-radius:0 0 3px 3px}
+.env-flap{top:0;height:58%;background:linear-gradient(180deg,#F6E7D5,var(--env));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:perspective(1200px) rotateX(0deg);transition:transform .8s var(--ease) .15s,z-index 0s .5s;filter:drop-shadow(0 3px 3px rgba(59,26,8,.18));z-index:4}
+.seal{position:absolute;left:50%;top:52%;width:calc(var(--w) * .2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F8D9D3,var(--seal) 60%,#D48F86);box-shadow:0 3px 8px rgba(59,26,8,.35),inset 0 0 0 3px rgba(255,255,255,.22);display:grid;place-items:center;font-family:var(--display);font-weight:400;font-size:calc(var(--w) * .058);letter-spacing:.04em;color:var(--choc);z-index:5;transition:transform .45s var(--ease),opacity .35s}
+.seal::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(245,202,195,.45)}
+.open-hint{font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--on-dark-dim);transition:opacity .4s}
+.open-skip{position:absolute;bottom:max(20px,env(safe-area-inset-bottom,0px));left:50%;translate:-50%;color:var(--on-dark-dim);font-size:14px}
+.open.go .envelope{animation:none}
+.open.go .seal{transform:scale(.4);opacity:0}
+.open.go .env-flap{transform:perspective(1200px) rotateX(180deg);z-index:1}
+.open.go .env-card{transform:translateY(-58%)}
+.open.go .open-hint,.open.go .open-to,.open.go .open-skip{opacity:0}
+
+/* ---------- running header ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,240,230,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:54px}
+.mono{font-family:var(--display);font-size:1.05rem;letter-spacing:.08em;text-decoration:none;justify-self:start}
+.top .where-am{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
+body[data-page="weekend"] .top{background:rgba(59,26,8,.94);color:var(--cream);border-color:var(--dark-line)}
+body[data-page="weekend"] .top .where-am{color:var(--caramel)}
+.lang{justify-self:end;display:inline-flex;gap:2px}
+.lang button{border:0;background:none;min-width:44px;min-height:44px;font-size:12px;font-weight:500;letter-spacing:.16em;color:inherit;opacity:.5;position:relative;transition:opacity .2s,transform var(--dur-enter) var(--ease-spring)}
+.lang button:active{transform:scale(.95);transition-duration:0s}
+.lang button::after{content:"";position:absolute;left:13px;right:13px;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transition:transform var(--dur-enter) var(--ease-glide)}
+.lang button[aria-pressed="true"]{opacity:1}
+.lang button[aria-pressed="true"]::after{transform:none}
+
+/* ---------- pages ---------- */
+.page{display:none;min-height:calc(100svh - 55px);padding-bottom:calc(var(--navh) + 44px)}
+.page.on{display:block;animation:glide var(--dur-enter) var(--ease-glide)}
+.page.on.back{animation-name:glideback}
+.page.on.still{animation:none}
+@keyframes glide{from{opacity:0;transform:translateX(16px)}}
+@keyframes glideback{from{opacity:0;transform:translateX(-16px)}}
+.page > .wrap{padding-top:36px}
+.page.dark{background:var(--choc);color:var(--on-dark)}
+.next-page{display:flex;justify-content:flex-end;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.dark .next-page{border-color:var(--dark-line)}
+.next-page a{display:inline-flex;align-items:center;gap:16px;text-decoration:none}
+.next-page .t{display:grid;text-align:right}
+.next-page .t small{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--brown)}
+.dark .next-page .t small{color:var(--caramel)}
+.next-page .t span{font-family:var(--display);font-size:1.45rem;line-height:1.15}
+.next-page .circ{width:48px;height:48px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:background .2s,color .2s,transform var(--dur-enter) var(--ease-spring)}
+@media (hover:hover){.next-page a:hover .circ{background:var(--choc);color:var(--cream);transform:translateX(4px)}.dark .next-page a:hover .circ{background:var(--cream);color:var(--choc)}}
+.next-page a:active .circ{transform:scale(.92);transition-duration:0s}
+.next-page svg{width:18px;height:18px}
+
+/* ---------- 01 the invitation ---------- */
+.hero{text-align:center;overflow:hidden}
+.hero > .wrap{padding-top:28px}
+/* The opening is the one slow moment, like the app's reveal: the polaroids drop in one after
+   the other and develop, then the rest arrives in place. A tap anywhere skips to the end.
+   Returning guests skip the drop: everything arrives in place, 30ms apart. */
+.hero .in{opacity:0;transform:translateY(4px) scale(.97)}
+body.opened .hero .in{opacity:1;transform:none;transition:opacity var(--dur-arrive) var(--ease-arrive),transform var(--dur-arrive) var(--ease-arrive);transition-delay:calc(var(--d,0) * 1ms)}
+.dear{font-family:var(--display);font-style:italic;font-size:1.2rem;color:var(--brown);margin-bottom:6px}
+.kids{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,8.4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 auto 26px;max-width:12em}
+/* two polaroids, dropped onto the page, that develop as they land */
+.pols{display:flex;justify-content:center;align-items:flex-start;margin:0 auto 6px}
+.pol{--r:-4deg;width:min(39vw,180px);margin:0;background:var(--paper);padding:8px 8px 0;position:relative;box-shadow:0 12px 26px rgba(59,26,8,.2),0 1px 2px rgba(59,26,8,.18);opacity:0;transform:translateY(-48px) rotate(calc(var(--r) * -3))}
+.pol.r{--r:3.5deg;margin-top:26px}
+body.opened .pol{opacity:1;transform:rotate(var(--r));transition:transform 640ms var(--ease-spring),opacity 160ms linear;transition-delay:calc(var(--d) * 1ms)}
+@media (hover:hover){body.opened .pol:hover{transform:rotate(0deg) translateY(-4px);transition-delay:0s}}
+.pol img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--env-shade);color:transparent;opacity:0;transition:opacity var(--dur-arrive) var(--ease-arrive)}
+.pol.ready img{opacity:1}
+/* the photo develops: a pale wash over it fades away once the photo has landed and loaded */
+.dev{position:absolute;left:8px;right:8px;top:8px;aspect-ratio:1;background:#EFE4D6;pointer-events:none}
+body.opened .pol.ready .dev{opacity:0;transition:opacity 1400ms ease-out;transition-delay:calc(var(--d) * 1ms + 450ms)}
+.pol figcaption{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:1rem;text-align:center;padding:10px 0 11px}
+.clip{position:absolute;top:-16px;width:15px;height:44px;color:#A08E80;filter:drop-shadow(0 1px 1px rgba(59,26,8,.25))}
+.pol.l .clip{left:22px}.pol.r .clip{right:22px}
+.pols .amp{font-family:var(--script);color:var(--caramel);font-size:2.8rem;line-height:1;align-self:center;margin:12px -4px 0;position:relative;z-index:1;opacity:0}
+body.opened .pols .amp{opacity:1;transition:opacity var(--dur-enter) ease;transition-delay:calc(var(--d) * 1ms)}
+body.quick .pol{transform:rotate(var(--r)) translateY(4px) scale(.97)}
+body.quick.opened .pol{transform:rotate(var(--r));transition:opacity var(--dur-arrive) var(--ease-arrive),transform var(--dur-arrive) var(--ease-arrive);transition-delay:calc(var(--d) * 1ms)}
+body.quick .dev{display:none}
+body.settled .hero .in,body.settled .pol,body.settled .pols .amp,body.settled .dev{transition-delay:0s!important;transition-duration:160ms!important}
+.when{display:flex;justify-content:center;align-items:center;gap:14px;margin:26px auto 4px;font-family:var(--display);font-size:1.3rem}
+.when::before,.when::after{content:"";width:34px;height:1px;background:var(--caramel)}
+.where{margin-bottom:18px}
+.hero .lead2{max-width:21em;margin:0 auto 24px;text-wrap:balance;font-size:15px;color:var(--brown)}
+.by{margin-top:12px;font-size:14.5px;color:var(--brown)}
+.clock{display:grid;grid-template-columns:repeat(3,1fr);margin:36px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:420px}
+.clock div{display:grid;gap:2px;padding:16px 0}
+.clock div + div{border-left:1px solid var(--line)}
+.clock b{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums lining-nums;display:block}
+.clock span{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
+.hero .band{max-width:420px;margin:26px auto 0}
+.hero .next-page{text-align:left}
+
+/* ---------- 02 the weekend ---------- */
+.tl{position:relative;display:grid;gap:40px;padding-left:34px}
+.tl-line,.tl-fill{position:absolute;left:6px;top:8px;bottom:10px;width:1px}
+.tl-line{background:var(--dark-line)}
+.tl-fill{background:var(--caramel);transform-origin:top;transform:scaleY(var(--p,0))}
+.day{position:relative}
+.day::before{content:"";position:absolute;left:-33px;top:5px;width:11px;height:11px;transform:rotate(45deg);border:1px solid var(--caramel);background:var(--choc);transition:background var(--dur-select),box-shadow var(--dur-select)}
+.day.lit::before{background:var(--caramel);box-shadow:0 0 0 5px rgba(200,149,90,.16)}
+.day .dt{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel)}
+.day h3{font-size:2rem;margin:4px 0 8px}
+.day ul{list-style:none;margin:16px 0 0;padding:0}
+.day li{display:grid;grid-template-columns:6em 1fr;gap:12px;align-items:baseline;border-top:1px solid var(--dark-line);padding:9px 0}
+.day li b{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel)}
+.cal{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--caramel);text-underline-offset:5px}
+
+/* ---------- rows (the book's text pages) ---------- */
+.rows{border-top:1px solid var(--line)}
+.ph + .rows{border-top:0;margin-top:-28px}
+.row{display:grid;grid-template-columns:34px 1fr;gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row svg{grid-row:span 2;width:26px;height:26px;color:var(--caramel);margin-top:-2px}
+.row h3{font-family:var(--ui);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--brown);line-height:1.6;padding-top:2px}
+.row p{font-size:16px;grid-column:2}
+
+/* ---------- 03 your stay ---------- */
+.frame{position:relative;text-align:center;display:grid;justify-items:center;gap:12px;padding:38px 24px;border:1px solid var(--line);margin-bottom:8px}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.frame h3{font-size:2rem;text-wrap:balance}
+.frame p{max-width:28em;color:var(--brown);text-wrap:pretty}
+.frame .btn{margin-top:10px;position:relative}
+.place-map{height:150px;overflow:hidden;margin-bottom:0;background:var(--blush);position:relative}
+.place-map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:58%;top:44%;translate:-50% -100%;width:24px;height:24px;color:var(--choc)}
+.place-map.on .pin{animation:pindrop var(--dur-select) var(--ease-spring) 120ms both}
+@keyframes pindrop{from{opacity:0;translate:-50% -170%}}
+
+/* ---------- 04 questions ---------- */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;font-family:var(--display);font-size:1.2rem;line-height:1.3;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-family:var(--ui);font-weight:300;font-size:1.5rem;line-height:1;color:var(--brown);transition:transform var(--dur-arrive) var(--ease-arrive)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;max-width:34em;color:var(--brown)}
+.faq details[open] p{animation:arrive var(--dur-arrive) var(--ease-arrive)}
+.fine{margin-top:28px;font-size:13.5px;color:var(--brown)}
+
+/* ---------- bottom navigation ---------- */
+.nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:0 max(8px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px);background:rgba(250,240,230,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transition:transform var(--dur-enter) var(--ease-glide)}
+body:not(.opened) .nav{transform:translateY(110%)}
+.nav-in{position:relative;display:contents}
+.nav-pill{position:absolute;top:-1px;left:max(8px,env(safe-area-inset-left,0px));width:calc((100% - 2 * max(8px,env(safe-area-inset-left,0px))) / 5);height:2px;transform:translateX(calc(var(--at,0) * 100%));transition:transform var(--dur-enter) var(--ease-spring)}
+.nav-pill::before{content:"";position:absolute;left:30%;right:30%;top:0;bottom:0;background:var(--choc)}
+.nav a{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:62px;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--brown);transition:color .2s;-webkit-tap-highlight-color:transparent}
+.nav a svg{width:21px;height:21px;transition:transform var(--dur-enter) var(--ease-spring)}
+.nav a:active svg{transform:scale(.92);transition-duration:0s}
+.nav a[aria-current="page"]{color:var(--choc)}
+.nav a[aria-current="page"] svg{transform:translateY(-1px)}
+.nav a.rs{color:var(--cream);isolation:isolate}
+.nav a.rs::before{content:"";position:absolute;inset:8px 6px;border-radius:2px;background:var(--choc);z-index:-1;transition:transform var(--dur-enter) var(--ease-spring)}
+@media (hover:hover){.nav a.rs:hover::before{transform:scale(1.04)}}
+.nav a.rs:active::before{transform:scale(.95);transition-duration:0s}
+
+/* ---------- RSVP: the full-screen game ---------- */
+/* rises from the bottom edge like the app's sheets, and falls back on close */
+.quiz{position:fixed;inset:0;z-index:60;background:var(--choc);color:var(--cream);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity var(--dur-enter) var(--ease-glide),transform var(--dur-enter) var(--ease-glide),visibility 0s var(--dur-enter);overflow:hidden}
+.quiz.on{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-enter) var(--ease-glide),transform var(--dur-enter) var(--ease-glide)}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none}
+.glow.a{width:70vmax;height:70vmax;left:-30vmax;top:-30vmax;background:#7B4A2A}
+.glow.b{width:60vmax;height:60vmax;right:-30vmax;bottom:-25vmax;background:#C8955A;opacity:.2}
+.q-top{position:relative;display:flex;align-items:center;gap:16px;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 0}
+.q-bar{flex:1;height:1px;background:var(--dark-line)}
+.q-bar i{display:block;height:1px;background:var(--caramel);transform-origin:left;transform:scaleX(var(--w,0));transition:transform var(--dur-enter) var(--ease-glide);box-shadow:0 0 0 .5px var(--caramel)}
+.q-count{font-family:var(--display);font-size:1rem;color:var(--on-dark-dim);min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums lining-nums}
+.q-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--dark-line);background:none;color:var(--cream);display:grid;place-items:center;transition:transform var(--dur-enter) var(--ease-spring)}
+.q-x:active{transform:scale(.92);transition-duration:0s}
+.q-x svg{width:16px;height:16px}
+.q-body{position:relative;flex:1;overflow-y:auto;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+/* a question sits at the top and stays put while you answer; only a new step moves */
+.q-card{width:100%;max-width:520px;margin:0 auto;padding:24px 24px;display:grid;gap:18px;animation:glide var(--dur-enter) var(--ease-glide)}
+.q-card.back{animation-name:glideback}
+.q-card.still{animation:none}
+.q-card.mid{margin:auto}
+.q-photo{position:relative;width:min(70vw,300px);aspect-ratio:4/5;max-height:44svh;margin:0 auto 6px;border-radius:999px 999px 0 0;outline:1px solid var(--dark-line);outline-offset:8px}
+.q-photo div{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#2A1205}
+.q-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 60%;animation:settle 1400ms var(--ease-glide) both}
+@keyframes settle{from{transform:scale(1.07)}}
+.q-start{gap:14px}
+.q-start h2{margin-top:6px}
+.q-kick{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--caramel);text-align:center}
+.q-card h2{font-size:clamp(2rem,8.5vw,2.6rem);text-align:center}
+.q-sub{text-align:center;color:var(--on-dark-dim);margin-top:-6px;text-wrap:pretty}
+.q-who{display:grid;gap:10px;padding-top:6px}
+.q-who .nm{font-family:var(--display);font-size:1.3rem;text-align:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;gap:12px;min-height:56px;padding:12px 16px;border:1px solid var(--dark-line);border-radius:2px;background:rgba(250,240,230,.05);transition:background .2s,border-color .2s,color .2s,transform var(--dur-enter) var(--ease-glide);-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.opt:hover{border-color:rgba(250,240,230,.45)}}
+.opt:active{transform:scale(.98);transition-duration:0s}
+.opt.just{animation:chosen var(--dur-select) var(--ease-spring)}
+@keyframes chosen{from{transform:scale(.97)}}
+.opt[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:var(--choc)}
+.opt.wide{justify-content:flex-start;text-align:left}
+.opt.wide small{display:block;font-size:13.5px;opacity:.72}
+.opt .ck{flex:none;width:12px;height:12px;transform:rotate(45deg);border:1px solid currentColor;opacity:.6;transition:background .2s}
+.opt[aria-pressed="true"] .ck{opacity:1;background:var(--choc);border-color:var(--choc)}
+.opts{display:grid;gap:10px;position:relative}
+.opts.play{justify-items:center}
+.opts.play .opt{min-width:56%}
+.opt.dodge{z-index:2}
+.react{text-align:center;font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--blush);min-height:1.6em;animation:arrive var(--dur-arrive) var(--ease-arrive)}
+.note{border-top:1px solid var(--dark-line);border-bottom:1px solid var(--dark-line);padding:16px 2px;font-size:15.5px;color:var(--on-dark-dim);animation:arrive var(--dur-arrive) var(--ease-arrive)}
+.note b{font-weight:500;color:var(--blush)}
+.field{display:grid;gap:6px}
+.field label{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel)}
+.field input,.field textarea{width:100%;border:0;border-bottom:1px solid var(--dark-line);border-radius:0;background:transparent;padding:10px 0;font-size:17px;color:var(--cream)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(250,240,230,.38)}
+.field textarea{min-height:86px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--caramel)}
+.q-foot{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:520px;width:100%;margin:0 auto;padding:12px 24px calc(18px + env(safe-area-inset-bottom,0px))}
+.q-foot .link{color:var(--on-dark-dim);min-height:44px;padding:0 4px}
+.sum{display:grid;margin:0;border-bottom:1px solid var(--dark-line)}
+.sum div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--dark-line)}
+.sum dt{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel);padding-top:4px}
+.sum dd{margin:0;overflow-wrap:anywhere}
+.done{text-align:center;display:grid;justify-items:center;gap:14px}
+.tickc{width:78px;height:78px}
+.tickc circle{stroke:var(--caramel);stroke-width:1;fill:none;stroke-dasharray:214;stroke-dashoffset:214;animation:draw 1s var(--ease) forwards}
+.tickc path{stroke:var(--cream);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:draw .5s var(--ease) .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done .s{font-family:var(--display);font-size:3rem;line-height:1.05;letter-spacing:-.02em}
+.saveln{font-size:14px;color:var(--on-dark-dim);min-height:1.6em}
+.saveln.pv{border:1px dashed var(--caramel);padding:6px 12px;color:var(--caramel)}
+.saveln.bad{color:var(--blush)}
+#petals{position:fixed;inset:0;z-index:70;pointer-events:none}
+
+/* ---------- preview control (Dave and Marilou only) ---------- */
+.pv{position:fixed;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:25;font-size:13.5px}
+.pv summary{list-style:none;cursor:pointer;background:var(--choc);color:var(--cream);border:1px solid rgba(250,240,230,.3);border-radius:2px;padding:5px 10px;letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+.pv summary::-webkit-details-marker{display:none}
+.pv-box{position:absolute;top:34px;right:0;width:250px;background:var(--paper);color:var(--choc);border:1px solid var(--line);padding:14px;box-shadow:var(--shadow);display:grid;gap:8px}
+.pv-box b{font-weight:500}
+.pv-box button{border:1px solid var(--line);background:var(--cream);padding:8px 10px;text-align:left}
+.pv-box button[aria-pressed="true"]{background:var(--choc);color:var(--cream);border-color:var(--choc)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rv,.hero .in{opacity:1;transform:none}
+  .pol,.pols .amp,.pol img{opacity:1}
+  .pol{transform:rotate(var(--r))}
+  .dev{display:none}
+  .quiz{transform:none}
+}
+</style>
 </head>
-<body>
-<header class="hero">
-  <div class="wrap hero-in">
-    <nav class="pages"><a href="/" aria-current="page" data-i18n="navList"></a><a href="/plan" data-i18n="navPlan"></a></nav>
-    <p class="eyebrow" data-i18n="eyebrow"></p>
-    <div class="hero-top">
-      <h1>Dave <span class="amp">&amp;</span> Marilou</h1>
-      <div class="count"><span class="count-n" id="days"></span><span class="count-l" id="daysLabel"></span></div>
+<body class="locked" data-page="home">
+
+<!-- The opening -->
+<div class="open" id="open">
+  <div class="open-in">
+    <p class="open-to" id="openTo"></p>
+    <button class="envelope" id="envelope" type="button">
+      <span class="env-back"></span>
+      <span class="env-card"><span class="s">Dave<i>&amp;</i>Marilou</span><span class="d">17 · 04 · 2027</span></span>
+      <span class="env-front"><svg viewBox="0 0 100 68" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#F1DFCB"/><stop offset="1" stop-color="#E8D2BB"/></linearGradient></defs><path d="M0 0L50 38L100 0V68H0Z" fill="url(#ef)"/></svg></span>
+      <span class="env-flap"></span>
+      <span class="seal" aria-hidden="true">D&thinsp;&amp;&thinsp;M</span>
+    </button>
+    <p class="open-hint" data-i18n="tap"></p>
+  </div>
+  <button class="link open-skip" id="skip" type="button" data-i18n="skip"></button>
+</div>
+
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="mono" href="#home">D &amp; M</a>
+    <span class="where-am" id="whereAm"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
     </div>
-    <button type="button" class="who" id="whoBtn"><span id="whoText"></span><span class="who-c" data-i18n="settings"></span></button>
-    <div class="ppl">
-      <div class="pp" data-w="dave"><span>Dave</span><span class="bar"><i></i></span><span class="pp-c"></span></div>
-      <div class="pp" data-w="marilou"><span>Marilou</span><span class="bar"><i></i></span><span class="pp-c"></span></div>
-    </div>
-    <ul class="legend">
-      <li><i class="dot d-yes"></i><b id="nBothyes">0</b> <span data-i18n="lBothyes"></span></li>
-      <li><i class="dot d-diff"></i><b id="nDiffer">0</b> <span data-i18n="lDiffer"></span></li>
-      <li><i class="dot d-maybe"></i><b id="nBothmaybe">0</b> <span data-i18n="lBothmaybe"></span></li>
-      <li><i class="dot d-no"></i><b id="nBothno">0</b> <span data-i18n="lBothno"></span></li>
-    </ul>
   </div>
 </header>
 
-<div class="tools">
-  <div class="wrap tools-in">
-    <div class="chips" id="chips" role="group">
-      <button type="button" class="chip" data-f="all" aria-pressed="true"><b data-i18n="fAll"></b> <span id="cAll"></span></button>
-      <button type="button" class="chip" data-f="todo" aria-pressed="false"><b data-i18n="fTodo"></b> <span id="cTodo"></span></button>
-      <button type="button" class="chip" data-f="differ" aria-pressed="false"><b data-i18n="fDiffer"></b> <span id="cDiffer"></span></button>
-      <button type="button" class="chip" data-f="bothyes" aria-pressed="false"><b data-i18n="fBothyes"></b> <span id="cBothyes"></span></button>
-      <button type="button" class="chip" data-f="bothmaybe" aria-pressed="false"><b data-i18n="fBothmaybe"></b> <span id="cBothmaybe"></span></button>
-      <button type="button" class="chip" data-f="bothno" aria-pressed="false"><b data-i18n="fBothno"></b> <span id="cBothno"></span></button>
+<main>
+<!-- ============ Invite ============ -->
+<section class="page hero" data-page="home">
+  <div class="wrap">
+        <p class="dear in" style="--d:0" id="dear"></p>
+    <h1 class="kids in" style="--d:60" data-i18n="kids"></h1>
+    <div class="pols">
+      <figure class="pol l" style="--d:150"><svg class="clip" viewBox="0 0 16 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 30V8a3 3 0 0 1 6 0v26a5 5 0 0 1-10 0V12"/></svg><img data-photo="dave-young" alt="Dave as a child" width="640" height="640"><span class="dev" aria-hidden="true"></span><figcaption>Dave</figcaption></figure>
+      <span class="amp" style="--d:900" aria-hidden="true">&amp;</span>
+      <figure class="pol r" style="--d:520"><svg class="clip" viewBox="0 0 16 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 30V8a3 3 0 0 1 6 0v26a5 5 0 0 1-10 0V12"/></svg><img data-photo="marilou-young" alt="Marilou as a child" width="640" height="640"><span class="dev" aria-hidden="true"></span><figcaption>Marilou</figcaption></figure>
     </div>
-    <label class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input id="q" type="search" data-ph="search" data-al="search" autocomplete="off">
-    </label>
-  </div>
-</div>
-
-<main class="wrap">
-  <p class="banner" id="banner" hidden></p>
-  <p class="how" data-i18n="how"></p>
-  <div id="list"></div>
-  <p class="empty" id="empty" hidden></p>
-</main>
-
-<footer class="wrap">
-  <div class="foot-a">
-    <button type="button" class="btn" id="copyBtn" data-i18n="copyList"></button>
-    <button type="button" class="btn only-device" id="exportBtn" data-i18n="copyMine"></button>
-  </div>
-  <p id="status"></p>
-  <p data-i18n="footNote"></p>
-  <button type="button" class="link only-shared" id="importBtn" data-i18n="importLink"></button>
-</footer>
-
-<button type="button" class="fab" id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="add"></span></button>
-
-<div class="devbar" id="devBarBox">
-  <div class="wrap devbar-in"><span id="devCount"></span><button type="button" class="btn primary" id="devCopy" data-i18n="copyMine"></button></div>
-</div>
-
-<div class="sheet" id="devSheet" hidden>
-  <div class="sheet-p">
-    <h2 data-i18n="devTitle"></h2>
-    <p class="sheet-t" data-i18n="devText"></p>
-    <div class="sheet-a"><button type="button" class="btn primary" data-close data-i18n="devOk"></button></div>
-  </div>
-</div>
-
-<div class="sheet" id="whoSheet" hidden>
-  <div class="sheet-p">
-    <h2 id="setTitle"></h2>
-    <p class="set-l" id="whoQ" data-i18n="whoQ"></p>
-    <p class="sheet-t" id="whoHelp"></p>
-    <div class="who-row">
-      <button type="button" class="btn big" data-who="dave" aria-pressed="false">I'm Dave</button>
-      <button type="button" class="btn big" data-who="marilou" aria-pressed="false">Je suis Marilou</button>
+    <p class="when in" style="--d:1100" data-i18n="when"></p>
+    <p class="where label in" style="--d:1130">Mondim de Basto · Portugal</p>
+    <p class="lead2 in" style="--d:1160" data-i18n="lead"></p>
+    <div class="in" style="--d:1190">
+      <a class="btn" href="#rsvp" data-i18n="reply"></a>
+      <p class="by"><span data-i18n="replyBy"></span> <span class="tbc" data-i18n="tbcDate"></span></p>
     </div>
-    <p class="warn" id="whoWarn" hidden></p>
-    <div class="set-box" id="langBox" hidden>
-      <p class="set-l" data-i18n="langQ"></p>
-      <div class="who-row">
-        <button type="button" class="btn" data-lang="en" aria-pressed="false">English</button>
-        <button type="button" class="btn" data-lang="fr" aria-pressed="false">Français</button>
+    <div class="clock in" style="--d:1220" id="clock" aria-label="Countdown">
+      <div><b data-u="d">0</b><span data-i18n="days"></span></div>
+      <div><b data-u="h">0</b><span data-i18n="hours"></span></div>
+      <div><b data-u="m">0</b><span data-i18n="mins"></span></div>
+    </div>
+    <div class="band in" style="--d:1250" aria-hidden="true"></div>
+    <div class="next-page in" style="--d:1280"><a href="#weekend"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="wkTitle"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</section>
+
+<!-- ============ The weekend ============ -->
+<section class="page dark" data-page="weekend">
+  <div class="wrap">
+    <div class="ph rv"><span class="num">02</span><p class="eyebrow" data-i18n="wkEyebrow"></p><h2 data-i18n="wkTitle"></h2><p data-i18n="wkIntro"></p></div>
+    <div class="tl" id="tl">
+      <span class="tl-line"></span><span class="tl-fill"></span>
+      <article class="day rv">
+        <p class="dt" data-i18n="friDate"></p><h3 data-i18n="friTitle"></h3><p data-i18n="friText"></p>
+        <ul><li><b data-i18n="tbc"></b><span data-i18n="friA"></span></li></ul>
+        <button class="cal" type="button" data-cal="fri" data-i18n="addCal"></button>
+      </article>
+      <article class="day rv">
+        <p class="dt" data-i18n="satDate"></p><h3 data-i18n="satTitle"></h3><p data-i18n="satText"></p>
+        <ul>
+          <li><b data-i18n="tbc"></b><span data-i18n="satA"></span></li>
+          <li><b data-i18n="tbc"></b><span data-i18n="satB"></span></li>
+          <li><b data-i18n="tbc"></b><span data-i18n="satC"></span></li>
+        </ul>
+        <button class="cal" type="button" data-cal="sat" data-i18n="addCal"></button>
+      </article>
+      <article class="day rv">
+        <p class="dt" data-i18n="sunDate"></p><h3 data-i18n="sunTitle"></h3><p data-i18n="sunText"></p>
+        <ul><li><b data-i18n="tbc"></b><span data-i18n="sunA"></span></li></ul>
+        <button class="cal" type="button" data-cal="sun" data-i18n="addCal"></button>
+      </article>
+    </div>
+    <div class="next-page"><a href="#stay"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="navStay"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</section>
+
+<!-- ============ Travel and stay ============ -->
+<section class="page" data-page="stay">
+  <div class="wrap">
+    <div class="ph rv"><span class="num">03</span><p class="eyebrow" data-i18n="stEyebrow"></p><h2 data-i18n="stTitle"></h2></div>
+    <div class="frame rv" id="stayCard"></div>
+    <div class="sec rv"><h3>Mondim de Basto</h3><span class="label" data-i18n="plEyebrow"></span></div>
+    <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
+    <div class="place-map rv" aria-hidden="true">
+      <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="190" fill="#F5CAC3"/>
+        <path d="M0 150C90 110 150 140 230 112 300 88 330 40 352 22 374 44 404 96 470 110 530 122 560 108 600 120V190H0Z" fill="#E3B49A"/>
+        <path d="M0 172C80 148 170 166 250 148 340 128 420 160 600 140V190H0Z" fill="#C8955A"/>
+        <path d="M-10 96C80 70 120 120 210 104 300 88 320 150 420 134 500 122 540 150 610 138" fill="none" stroke="#FFFAF5" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+      </svg>
+      <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    </div>
+    <div class="rows">
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span> <span class="tbc" data-i18n="tbcAddr"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span> <span class="tbc" data-i18n="tbcCheck"></span></p></div>
+    </div>
+    <div class="next-page"><a href="#details"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="navDetails"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</section>
+
+<!-- ============ Details and questions ============ -->
+<section class="page" data-page="details">
+  <div class="wrap">
+    <div class="ph rv"><span class="num">04</span><p class="eyebrow" data-i18n="dtEyebrow"></p><h2 data-i18n="dtTitle"></h2></div>
+    <div class="rows">
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.5v1.3M3.8 9H2.5M4.4 4.4l.9.9M13.6 4.4l-.9.9"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 .3-7 4.5 4.5 0 0 0-8.6.9 3 3 0 0 0-.7 6.1z"/></svg><h3 data-i18n="dWeather"></h3><p data-i18n="dWeatherT"></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="2.6"/><path d="M12 9.5v6M7.5 11.5L12 10l4.5 1.5M9.5 21l2.5-5.5 2.5 5.5"/></svg><h3 data-i18n="dKids"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
+    </div>
+    <div class="faq">
+      <div class="sec rv"><h3 data-i18n="fqTitle"></h3><span class="label" data-i18n="fqEyebrow"></span></div>
+      <div class="rv">
+        <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+        <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+        <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+        <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
       </div>
     </div>
-    <div class="sheet-a" id="whoCancel" hidden><button type="button" class="btn primary" data-close data-i18n="done"></button></div>
+    <p class="fine" data-i18n="footSmall"></p>
+    <div class="next-page"><a href="#rsvp"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="reply"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
-</div>
+</section>
+</main>
 
-<div class="sheet" id="addSheet" hidden>
-  <form class="sheet-p" id="addForm" autocomplete="off">
-    <h2 data-i18n="addTitle"></h2>
-    <label class="field"><span data-i18n="addWhat"></span>
-      <input id="newTitle" type="text" maxlength="120" data-ph="addPh" required>
-    </label>
-    <label class="field"><span data-i18n="addWhere"></span>
-      <select id="newGroup"></select>
-    </label>
-    <div class="sheet-a">
-      <button type="button" class="btn" data-close data-i18n="cancel"></button>
-      <button type="submit" class="btn primary" data-i18n="addGo"></button>
-    </div>
-  </form>
-</div>
+<!-- ============ Bottom navigation ============ -->
+<nav class="nav" id="nav" aria-label="Pages">
+  <span class="nav-pill" aria-hidden="true"></span>
+  <a href="#home" data-to="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="navHome"></span></a>
+  <a href="#weekend" data-to="weekend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="navWeekend"></span></a>
+  <a href="#stay" data-to="stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><span data-i18n="navStay"></span></a>
+  <a href="#details" data-to="details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-i18n="navDetails"></span></a>
+  <a href="#rsvp" class="rs"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>RSVP</span></a>
+</nav>
 
-<div class="sheet" id="copySheet" hidden>
-  <div class="sheet-p">
-    <h2 id="copyTitle"></h2>
-    <label class="field"><span data-i18n="copySel"></span>
-      <textarea id="copyText" readonly></textarea>
-    </label>
-    <div class="sheet-a"><button type="button" class="btn primary" data-close data-i18n="done"></button></div>
+<!-- ============ RSVP: the full-screen game ============ -->
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="RSVP">
+  <span class="glow a"></span><span class="glow b"></span>
+  <div class="q-top">
+    <div class="q-bar"><i id="qbar"></i></div>
+    <span class="q-count" id="qcount"></span>
+    <button class="q-x" id="qx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+  <div class="q-body" id="qbody" aria-live="polite"></div>
+  <div class="q-foot" id="qfoot"></div>
 </div>
 
-<div class="sheet" id="importSheet" hidden>
-  <form class="sheet-p" id="importForm" autocomplete="off">
-    <h2 data-i18n="impTitle"></h2>
-    <p class="sheet-t" data-i18n="impHelp"></p>
-    <label class="field"><span data-i18n="impLabel"></span>
-      <textarea id="importText" placeholder="WEDDING-ANSWERS:..." required></textarea>
-    </label>
-    <p class="sheet-t" id="importMsg" hidden></p>
-    <div class="sheet-a">
-      <button type="button" class="btn" data-close data-i18n="close"></button>
-      <button type="submit" class="btn primary" data-i18n="impSave"></button>
-    </div>
-  </form>
-</div>
+<canvas id="petals" hidden></canvas>
 
-<div class="gate" id="gate">
-  <p class="gate-load" id="gateLoad">Loading · Chargement</p>
-  <form class="gate-p" id="gateForm" autocomplete="off" hidden>
-    <p class="gate-n">Dave &amp; Marilou</p>
-    <h2>Enter the PIN · Entrez le code</h2>
-    <p class="sheet-t">This page is private. Use the PIN you were sent.
-Cette page est privée. Utilisez le code que vous avez reçu.</p>
-    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required aria-label="PIN">
-    <p class="warn" id="gateMsg" hidden></p>
-    <button type="submit" class="btn primary big" id="gateGo">Open · Ouvrir</button>
-  </form>
-</div>
+<details class="pv" id="pv">
+  <summary>Preview</summary>
+  <div class="pv-box">
+    <b>Show the invite as sent to:</b>
+    <button type="button" data-stay="villa">A villa guest (choice of villa or own)</button>
+    <button type="button" data-stay="hotel">A hotel guest (room provided)</button>
+    <button type="button" data-stay="own">A guest booking their own</button>
+    <button type="button" id="replay">Replay the opening</button>
+    <span>Replies in preview are not saved.</span>
+  </div>
+</details>
 
-<!-- Firebase SDK and project config, served by Firebase Hosting itself (no keys in this file) -->
 <script src="/__/firebase/10.14.1/firebase-app-compat.js"></script>
 <script src="/__/firebase/10.14.1/firebase-firestore-compat.js"></script>
 <script src="/__/firebase/init.js"></script>
-<script src="/catalog.js"></script>
 <script>
-(function(){
 "use strict";
+/* ============================================================
+   WHO IT'S FOR. Each household's link is /i/<code>: the invitation inv/<code> holds their
+   names and where they stay, made in the Planner, and their reply is saved back into it.
+   The plain address (/) shows the invitation with no reply. On Dave's and Marilou's phones
+   (unlocked in the Planner) the Preview control shows it as any guest would see it, and
+   ?preview=1 on any link lets them try the reply without saving.
+   ============================================================ */
+var qs = new URLSearchParams(location.search);
+var CODE = (/^\/i\/([a-z0-9]{10,24})\/?$/.exec(location.pathname) || [])[1] || "";
+var OWNER = !!store("wed-key");
+var PREVIEW = qs.has("preview") || (!CODE && OWNER);
+var GUEST = { names:[], stay:"own", open:false, reply:null, state:CODE ? "loading" : "none" };
+if (!CODE && OWNER){
+  GUEST.names = (qs.get("to") || "Tom,Anna").split(",").map(function(s){ return s.trim(); }).filter(Boolean).slice(0, 8);
+  GUEST.stay = ["villa", "hotel", "own"].indexOf(qs.get("stay")) >= 0 ? qs.get("stay") : "villa";
+}
+var fdb = null, SAVE = "";
+var START = new Date("2027-04-16T17:00:00+01:00");       // the weekend begins (Portugal time)
+var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-var WEDDING_UTC = Date.UTC(2027, 3, 16);
-var EXTRA_GROUP = "Our additions";
-var PEOPLE = { dave:"Dave", marilou:"Marilou" };
+/* ============================================================
+   FUN QUESTIONS — add, remove or reword freely. They run after the practical questions,
+   only for guests who are coming. Each answer can have a reaction shown straight after.
+   "dodge": the option at that position runs away from the finger a few times before it
+   can be picked.
+   ============================================================ */
+var FUN = [
+  { id:"dancer",
+    q:{ en:"Who is the better dancer?", fr:"Qui danse le mieux ?" },
+    opts:[
+      { en:"Dave", fr:"Dave", react:{ en:"Bold. We'll see on Saturday.", fr:"Audacieux. On verra samedi." } },
+      { en:"Marilou", fr:"Marilou", react:{ en:"Correct answer.", fr:"Bonne réponse." } }
+    ] },
+  { id:"tears",
+    q:{ en:"How many times will Dave cry during the ceremony?", fr:"Combien de fois Dave va-t-il pleurer pendant la cérémonie ?" },
+    opts:[
+      { en:"Not once", fr:"Pas une fois", react:{ en:"You clearly don't know Dave.", fr:"Vous ne connaissez pas Dave." } },
+      { en:"Once or twice", fr:"Une ou deux fois", react:{ en:"Optimistic.", fr:"Optimiste." } },
+      { en:"He won't stop", fr:"Il ne va pas s'arrêter", react:{ en:"Bring tissues.", fr:"Prévoyez des mouchoirs." } }
+    ] },
+  { id:"floor",
+    q:{ en:"Will you be on the dance floor until the very end?", fr:"Serez-vous sur la piste jusqu'au bout ?" },
+    opts:[
+      { en:"Obviously", fr:"Évidemment", react:{ en:"That's the spirit.", fr:"C'est l'esprit." } },
+      { en:"No", fr:"Non", react:{ en:"We'll allow it. This time.", fr:"On vous l'accorde. Pour cette fois." } }
+    ],
+    dodge:1 }
+];
 
 var STR = {
-en: {
-  navList:"Wish list", navPlan:"Planner",
-  eyebrow:"16 to 18 April 2027 · Mondim de Basto, Portugal",
-  days:"days to go", day:"day to go", weekend:"It is the weekend", married:"Married",
-  whoNone:"Choose who is answering", whoAs:"Answering as {0}", settings:"Settings", of:"{0} of {1}",
-  lBothyes:"both yes", lDiffer:"differed", lBothmaybe:"both maybe", lBothno:"both no",
-  fAll:"All", fTodo:"To answer", fDiffer:"Differed", fBothyes:"Both yes", fBothmaybe:"Both maybe", fBothno:"Both no",
-  search:"Search the list",
-  how:"This is your wish list. Go through it and say what you want your wedding to include. Yes means you want it. No means leave it out. Maybe means you are open to it. Tap any line for guidance and to note what you picture. You each see the other's answers. Everything you both say yes to becomes a to-do in the Planner.",
-  copyList:"Copy our shortlist", copyMine:"Copy my answers", copied:"Copied",
-  footNote:"The sections are loose groupings for now. The Planner turns what you agree on into tasks, owners, dates and costs.",
-  importLink:"Add answers sent as a code", add:"Add item",
-  setTitle:"Settings", whoQ:"Who is answering?",
-  whoHelp:"Go through the list in your own time and answer for yourself. You both see each other's answers, and the Differed filter gathers the lines where they don't match.",
-  langQ:"Language", close:"Close", done:"Done", cancel:"Cancel",
-  whoWarn:"{0}'s answers were started from a different account. Tap again if you really are {0}.",
-  addTitle:"Add something we missed", addWhat:"What is it?", addPh:"e.g. Babysitter for the evening", addWhere:"Where does it sit?", addGo:"Add to the list",
-  copySel:"Select all and copy", copyT1:"Your shortlist", copyT2:"Your answers as a code",
-  impTitle:"Add answers sent as a code",
-  impHelp:"If one of you could not reach the shared list, they can tap Copy my answers and send you the code. Paste it here to add their answers.",
-  impLabel:"Answers code", impSave:"Save answers",
-  impNoShare:"This device is not connected to the shared list, so the code cannot be saved from here.",
-  impBad:"That does not look like an answers code. Paste the whole message.",
-  impBroken:"That code is incomplete. Ask for it to be copied and sent again.",
-  impOk:"Added {0} answers for {1}.",
-  yes:"Yes", maybe:"Maybe", no:"No", vyes:"yes", vmaybe:"maybe", vno:"no", colon:": ",
-  ansFor:"Your answer for {0}", notePh:"Your note on this one", noteFor:"Your note for {0}",
-  remove:"Remove this item", removeAgain:"Tap again to remove", addedBy:"Added by {0}", added:"Added",
-  waiting:"Waiting for {0}",
-  pBothyes:"Both yes", pBothmaybe:"Both maybe", pBothno:"Both no", pDiffer:"Differed",
-  eSearch:"Nothing matches that search.", eTodo:"You have answered every line. Nice work.", eTodoNone:"Choose who is answering to start.",
-  eDiffer:"No differences so far. Lines where your answers don't match land here.",
-  eBothyes:"Nothing here yet. Lines you both say yes to land here.",
-  eBothmaybe:"Nothing here yet. Lines you both mark as maybe land here.",
-  eBothno:"Nothing here yet. Lines you both say no to land here.", eNone:"Nothing to show.",
-  sSaving:"Saving…", sShared:"Your answers save to the shared list as you go.", sDevice:"Your answers are on this device only. They have not been sent.", sConnecting:"Connecting…",
-  bDeviceDb:"This device cannot reach the shared list right now, so your answers are NOT being sent. Check your connection and reload the page.",
-  bDeviceOff:"This device cannot reach the shared list right now, so your answers are NOT being sent. Check your connection and reload the page. If it keeps happening, tap Copy my answers and send the code.",
-  bRetry:"Some answers have not saved yet. They will try again in a moment.",
-  bSlow:"Still trying to reach the shared list. What you see may be out of date.", bRefused:"The shared list refused this device. Reload the page; if it keeps happening, tell Dave.",
-  bAddFail:"That item could not be added. Check your connection and try again.",
-  what:"What it is",
-  kd:"What do we want here?", kt:"To organise", kw:"Do we want this?",
-  gd:"Yes means this matters to you. Write what you would want in your note, so you can compare.",
-  gt:"Yes means this needs doing and should go on your plan. You are not marking it as done. No means it does not apply to you.",
-  gw:"Yes means you would like this at your wedding. No means skip it. Maybe means you are open to it, depending on the cost or what the other thinks.",
-  gc:"One of you added this. Yes means you want it on the plan.",
-  shortTitle:"Dave & Marilou wedding shortlist", sBothyes:"BOTH YES", sDiffer:"DIFFERED", sBothmaybe:"BOTH MAYBE", nothing:"(nothing yet)",
-  devTitle:"This device cannot reach the shared list", devText:"Anything you answer now stays on this device and is not sent.\\n\\nCheck your connection and reload the page. Your answers are sent automatically once the list is reachable again.\\n\\nIf it keeps happening, tap Copy my answers and send the code.", devOk:"I understand", devBar:"{0} answers not sent", devBarLost:"{0} answers held only in this open page", extra:"Our additions", filterLabel:"Filter the list"
-},
-fr: {
-  navList:"Liste d'envies", navPlan:"Organisation",
-  eyebrow:"Du 16 au 18 avril 2027 · Mondim de Basto, Portugal",
-  days:"jours restants", day:"jour restant", weekend:"C'est le grand week-end", married:"Mariés",
-  whoNone:"Choisir qui répond", whoAs:"Réponses de {0}", settings:"Réglages", of:"{0} sur {1}",
-  lBothyes:"oui tous les deux", lDiffer:"avis différents", lBothmaybe:"peut-être tous les deux", lBothno:"non tous les deux",
-  fAll:"Tout", fTodo:"À répondre", fDiffer:"Avis différents", fBothyes:"Oui tous les deux", fBothmaybe:"Peut-être tous les deux", fBothno:"Non tous les deux",
-  search:"Rechercher dans la liste",
-  how:"Voici votre liste d'envies. Parcours-la et dis ce que tu veux pour votre mariage. Oui : tu le veux. Non : on laisse de côté. Peut-être : pourquoi pas. Touche une ligne pour voir un repère et noter ce que tu imagines. Chacun voit les réponses de l'autre. Tout ce que vous voulez tous les deux devient une tâche dans l'onglet Organisation.",
-  copyList:"Copier notre sélection", copyMine:"Copier mes réponses", copied:"Copié",
-  footNote:"Les rubriques sont provisoires. L'onglet Organisation transforme ce sur quoi vous êtes d'accord en tâches, responsables, dates et coûts.",
-  importLink:"Ajouter des réponses reçues par code", add:"Ajouter",
-  setTitle:"Réglages", whoQ:"Qui répond ?",
-  whoHelp:"Parcours la liste à ton rythme et réponds pour toi. Chacun voit les réponses de l'autre, et le filtre Avis différents rassemble les lignes où elles ne concordent pas.",
-  langQ:"Langue", close:"Fermer", done:"OK", cancel:"Annuler",
-  whoWarn:"Les réponses de {0} ont été commencées depuis un autre compte. Touche encore si tu es bien {0}.",
-  addTitle:"Ajouter ce qu'on a oublié", addWhat:"De quoi s'agit-il ?", addPh:"ex. Baby-sitter pour la soirée", addWhere:"Dans quelle rubrique ?", addGo:"Ajouter à la liste",
-  copySel:"Tout sélectionner et copier", copyT1:"Votre sélection", copyT2:"Tes réponses sous forme de code",
-  impTitle:"Ajouter des réponses reçues par code",
-  impHelp:"Si l'un de vous n'a pas pu joindre la liste partagée, il peut toucher Copier mes réponses et t'envoyer le code. Colle-le ici pour ajouter ses réponses.",
-  impLabel:"Code de réponses", impSave:"Enregistrer",
-  impNoShare:"Cet appareil n'est pas connecté à la liste partagée : le code ne peut pas être enregistré d'ici.",
-  impBad:"Ça ne ressemble pas à un code de réponses. Colle le message en entier.",
-  impBroken:"Ce code est incomplet. Demande qu'il soit copié et envoyé à nouveau.",
-  impOk:"{0} réponses ajoutées pour {1}.",
-  yes:"Oui", maybe:"Peut-être", no:"Non", vyes:"oui", vmaybe:"peut-être", vno:"non", colon:" : ",
-  ansFor:"Ta réponse pour {0}", notePh:"Ta note sur ce point", noteFor:"Ta note pour {0}",
-  remove:"Supprimer cet élément", removeAgain:"Touche encore pour supprimer", addedBy:"Ajouté par {0}", added:"Ajouté",
-  waiting:"En attente de {0}",
-  pBothyes:"Oui tous les deux", pBothmaybe:"Peut-être tous les deux", pBothno:"Non tous les deux", pDiffer:"Avis différents",
-  eSearch:"Aucun résultat pour cette recherche.", eTodo:"Tu as répondu à toutes les lignes. Bravo.", eTodoNone:"Choisis qui répond pour commencer.",
-  eDiffer:"Aucun désaccord pour l'instant. Les lignes où vos réponses diffèrent apparaîtront ici.",
-  eBothyes:"Rien ici pour l'instant. Les lignes où vous dites oui tous les deux apparaîtront ici.",
-  eBothmaybe:"Rien ici pour l'instant. Les lignes où vous dites peut-être tous les deux apparaîtront ici.",
-  eBothno:"Rien ici pour l'instant. Les lignes où vous dites non tous les deux apparaîtront ici.", eNone:"Rien à afficher.",
-  sSaving:"Enregistrement…", sShared:"Tes réponses s'enregistrent dans la liste partagée au fur et à mesure.", sDevice:"Tes réponses sont sur cet appareil seulement. Elles n'ont pas été envoyées.", sConnecting:"Connexion…",
-  bDeviceDb:"Cet appareil ne peut pas joindre la liste partagée pour l'instant : tes réponses ne sont PAS envoyées. Vérifie ta connexion et recharge la page.",
-  bDeviceOff:"Cet appareil ne peut pas joindre la liste partagée pour l'instant : tes réponses ne sont PAS envoyées. Vérifie ta connexion et recharge la page. Si cela continue, touche Copier mes réponses et envoie le code.",
-  bRetry:"Certaines réponses ne sont pas encore enregistrées. Nouvel essai dans un instant.",
-  bSlow:"Connexion à la liste partagée en cours. Ce que tu vois n'est peut-être pas à jour.", bRefused:"La liste partagée a refusé cet appareil. Recharge la page ; si cela continue, préviens Dave.",
-  bAddFail:"Impossible d'ajouter cet élément. Vérifie ta connexion et réessaie.",
-  what:"C'est quoi ?",
-  kd:"Qu'est-ce qu'on veut ici ?", kt:"À organiser", kw:"On le veut ?",
-  gd:"Oui : c'est important pour toi. Écris ce que tu voudrais dans ta note, pour comparer vos envies.",
-  gt:"Oui : il faut s'en occuper et l'ajouter au plan. Tu n'indiques pas que c'est fait. Non : cela ne vous concerne pas.",
-  gw:"Oui : tu aimerais l'avoir à votre mariage. Non : on s'en passe. Peut-être : pourquoi pas, selon le coût ou l'avis de l'autre.",
-  gc:"L'un de vous a ajouté cette ligne. Oui : tu veux la garder au plan.",
-  shortTitle:"Sélection du mariage de Dave & Marilou", sBothyes:"OUI TOUS LES DEUX", sDiffer:"AVIS DIFFÉRENTS", sBothmaybe:"PEUT-ÊTRE TOUS LES DEUX", nothing:"(rien pour l'instant)",
-  devTitle:"Cet appareil ne peut pas joindre la liste partagée", devText:"Ce que tu réponds maintenant reste sur cet appareil et n'est pas envoyé.\\n\\nVérifie ta connexion et recharge la page. Tes réponses seront envoyées automatiquement dès que la liste sera de nouveau joignable.\\n\\nSi cela continue, touche Copier mes réponses et envoie le code.", devOk:"J'ai compris", devBar:"{0} réponses non envoyées", devBarLost:"{0} réponses gardées seulement dans cette page ouverte", extra:"Nos ajouts", filterLabel:"Filtrer la liste"
-}
+  en: {
+    tap:"Tap to open", skip:"Skip", dear:"Dear {n},", openTo:"For {n}", dearAll:"Dear friends,", openAll:"For you",
+    sWhoOpen:"Type the name of each person replying.", namePh:"Name", addPerson:"Add another person",
+    sNoLink:"Reply with your own link", sNoLinkSub:"We've sent each household its own link to reply. Please open yours.",
+    sBad:"This link doesn't work", sBadSub:"It may have been replaced. Ask Dave or Marilou for your link.", sLoading:"Opening your invitation…",
+    sReplied:"You replied on {n}. You can change your answers until the reply date.", change:"Change my reply",
+    saving:"Sending your reply…", saved:"✓ Reply sent", waiting:"Waiting for a connection. It will send by itself.", failed:"Your reply didn't send.", retry:"Try again",
+    navHome:"Invite", nextUp:"Next", navWeekend:"Weekend", navStay:"Stay", navDetails:"Details",
+    kids:"These kids are getting married", lead:"Together with our families, we invite you to celebrate with us in Portugal.",
+    when:"Saturday 17 April 2027", reply:"RSVP", replyBy:"Kindly reply by", tbcDate:"date to come", tbc:"To come", tbcAddr:"address to come", tbcCheck:"to check",
+    days:"days", hours:"hours", mins:"min", secs:"sec",
+    wkEyebrow:"16 to 18 April", wkTitle:"The weekend", wkIntro:"Three days in the hills of northern Portugal. Come for all of it.",
+    friDate:"Friday 16 April", friTitle:"Welcome dinner", friText:"A relaxed dinner at the main villa to welcome everyone. Come as you are.", friA:"Dinner at the main villa",
+    satDate:"Saturday 17 April", satTitle:"The wedding", satText:"The main day: the ceremony, dinner, and dancing into the night.", satA:"Ceremony", satB:"Drinks and dinner", satC:"Music and dancing",
+    sunDate:"Sunday 18 April", sunTitle:"Farewell breakfast", sunText:"One last coffee together before everyone heads home.", sunA:"Breakfast at the main villa",
+    addCal:"Add to calendar",
+    plEyebrow:"The place", plIntro:"A small town among vineyards and green hills, under Monte Farinha, about an hour and a quarter from Porto.",
+    plVenue:"The villas", plVenueT:"The wedding is at the main villa, just outside the town.",
+    plFly:"Getting there", plFlyT:"Fly to Porto (OPO). From there it is about 1 hour 15 minutes by car.",
+    stEyebrow:"Where you'll sleep", stTitle:"Your stay",
+    stVillaTag:"A room is waiting for you", stVillaH:"Stay with us at the villa", stVillaP:"We would love you to stay at the villa with us for the weekend, as our guests. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVillaP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", stVillaBtn:"See the villa",
+    stHotelTag:"Your room is booked", stHotelH:"You're staying at the hotel", stHotelP:"We have booked you a room at the hotel, 15 minutes from the villa, for Friday and Saturday night. It's on us.", stHotelBtn:"See the hotel",
+    stOwnTag:"Our suggestion", stOwnH:"Where to stay", stOwnP:"We recommend the hotel 15 minutes from the villa, where many of our guests are staying.", stOwnP2:"We have a group rate there. To book a room at that rate, contact Dave or Marilou.", stOwnBtn:"See the hotel",
+    dtEyebrow:"Good to know", dtTitle:"The details", dCode:"Dress code", dWeather:"The weather", dWeatherT:"April is mild, around 10 to 19°C, with cool evenings and a chance of showers. Bring a layer.", dKids:"Children", dGifts:"Gifts",
+    fqEyebrow:"Questions", fqTitle:"Before you ask",
+    q1:"Do we need to reply for all three days?", a1:"Yes please. The reply asks about Friday dinner, Saturday and Sunday breakfast separately, so we can plan the food.",
+    q2:"Can we change our reply later?", a2:"Yes. Open your invitation link again and change your answers, up to the reply date.",
+    q3:"We have an allergy or a dietary need.", a3:"Tell us in the reply, for each person. We pass it to the caterer and nobody else.",
+    q4:"Who do we contact?", a4:"Message Dave or Marilou directly. We're happy to help with travel or anything else.",
+    footSmall:"Your answers go to Dave and Marilou only, and are used to plan the weekend.",
+    kStart:"Let's begin", kPractical:"The practical bit", kFun:"Just for fun", kEnd:"Nearly there",
+    sStartK:"You're invited", sStart:"Will you join us?", sStartSub:"A few quick questions, and a few silly ones. About two minutes.", start:"Start", sWho:"Who's coming?", sWhoSub:"Answer for each person on this invitation.", yes:"Joyfully accepts", no:"Regretfully declines",
+    sDays:"Which parts will you join?", sDaysSub:"Pick everything you'll be there for.", dFri:"Friday welcome dinner", dFriS:"16 April, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
+    sStay:"Where will you stay?", sStaySub:"A room at the villa is yours if you'd like it.", stayVilla:"At the villa, with you", stayVillaS:"Friday and Saturday night, as your guests", stayOwn:"We'll sort out our own place", stayOwnS:"A hotel or somewhere else",
+    stayOwnNote:"We recommend the hotel 15 minutes from the villa. We have a <b>group rate</b> there: contact Dave or Marilou and we'll book your room at that rate.",
+    sFood:"Anything we should know about food?", sFoodSub:"Allergies and dietary needs go to the caterer only. Leave blank if none.", foodFor:"For {n}", foodOne:"Food", foodPh:"Vegetarian, nut allergy…",
+    sMsg:"Last thing", sMsgSub:"Both optional.", song:"A song that gets you dancing", songPh:"Song and artist", msg:"A note for us", msgPh:"Write anything you like",
+    sSorry:"We'll miss you", sSorrySub:"Leave us a note if you like.",
+    sCheck:"Check your reply", kWho:"Coming", kNot:"Can't come", kDays:"Joining", kStay:"Staying", kFood:"Food", kSong:"Song", kMsg:"Note", none:"Nobody",
+    back:"Back", next:"Next", send:"Send reply", edit:"Change my reply", close:"Back to the invite",
+    thanks:"Thank you", doneYes:"We can't wait to celebrate with you in Portugal.", doneNo:"Thank you for letting us know. You'll be missed.", preview:"Preview: this reply was not saved.",
+    fri:"Fri", sat:"Sat", sun:"Sun", vShort:"The villa", oShort:"Own place", hShort:"The hotel (booked)"
+  },
+  fr: {
+    tap:"Touchez pour ouvrir", skip:"Passer", dear:"{n},", openTo:"Pour {n}", dearAll:"Chers amis,", openAll:"Pour vous",
+    sWhoOpen:"Tapez le nom de chaque personne qui répond.", namePh:"Nom", addPerson:"Ajouter une personne",
+    sNoLink:"Répondez avec votre propre lien", sNoLinkSub:"Nous avons envoyé à chaque foyer son propre lien pour répondre. Ouvrez le vôtre, s'il vous plaît.",
+    sBad:"Ce lien ne fonctionne pas", sBadSub:"Il a peut-être été remplacé. Demandez votre lien à Dave ou Marilou.", sLoading:"Ouverture de votre invitation…",
+    sReplied:"Vous avez répondu le {n}. Vous pouvez modifier vos réponses jusqu'à la date limite.", change:"Modifier ma réponse",
+    saving:"Envoi de votre réponse…", saved:"✓ Réponse envoyée", waiting:"En attente de connexion. L'envoi se fera tout seul.", failed:"Votre réponse n'est pas partie.", retry:"Réessayer",
+    navHome:"Invitation", nextUp:"Suivant", navWeekend:"Week-end", navStay:"Séjour", navDetails:"Infos",
+    kids:"Ces deux-là se marient", lead:"Avec nos familles, nous avons la joie de vous inviter à fêter ça avec nous au Portugal.",
+    when:"Samedi 17 avril 2027", reply:"RSVP", replyBy:"Réponse souhaitée avant le", tbcDate:"date à venir", tbc:"À venir", tbcAddr:"adresse à venir", tbcCheck:"à vérifier",
+    days:"jours", hours:"heures", mins:"min", secs:"sec",
+    wkEyebrow:"Du 16 au 18 avril", wkTitle:"Le week-end", wkIntro:"Trois jours dans les collines du nord du Portugal. Venez pour tout le week-end.",
+    friDate:"Vendredi 16 avril", friTitle:"Dîner de bienvenue", friText:"Un dîner décontracté à la villa principale pour accueillir tout le monde. Venez comme vous êtes.", friA:"Dîner à la villa principale",
+    satDate:"Samedi 17 avril", satTitle:"Le mariage", satText:"Le grand jour : la cérémonie, le dîner, et la fête jusqu'au bout de la nuit.", satA:"Cérémonie", satB:"Cocktail et dîner", satC:"Musique et danse",
+    sunDate:"Dimanche 18 avril", sunTitle:"Petit-déjeuner d'au revoir", sunText:"Un dernier café ensemble avant le départ de chacun.", sunA:"Petit-déjeuner à la villa principale",
+    addCal:"Ajouter au calendrier",
+    plEyebrow:"Le lieu", plIntro:"Une petite ville entre vignes et collines verdoyantes, au pied du Monte Farinha, à environ une heure et quart de Porto.",
+    plVenue:"Les villas", plVenueT:"Le mariage a lieu à la villa principale, juste à côté de la ville.",
+    plFly:"Comment venir", plFlyT:"Prenez un vol pour Porto (OPO). De là, comptez environ 1 h 15 en voiture.",
+    stEyebrow:"Où vous dormirez", stTitle:"Votre séjour",
+    stVillaTag:"Une chambre vous attend", stVillaH:"Séjournez avec nous à la villa", stVillaP:"Nous serions ravis de vous accueillir à la villa pour le week-end, vous êtes nos invités. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVillaP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", stVillaBtn:"Voir la villa",
+    stHotelTag:"Votre chambre est réservée", stHotelH:"Vous séjournez à l'hôtel", stHotelP:"Nous vous avons réservé une chambre à l'hôtel, à 15 minutes de la villa, pour les nuits de vendredi et samedi. C'est pour nous.", stHotelBtn:"Voir l'hôtel",
+    stOwnTag:"Notre suggestion", stOwnH:"Où séjourner", stOwnP:"Nous recommandons l'hôtel à 15 minutes de la villa, où logent beaucoup de nos invités.", stOwnP2:"Nous y avons un tarif de groupe. Pour réserver une chambre à ce tarif, contactez Dave ou Marilou.", stOwnBtn:"Voir l'hôtel",
+    dtEyebrow:"Bon à savoir", dtTitle:"Les détails", dCode:"Tenue", dWeather:"La météo", dWeatherT:"En avril, il fait doux, entre 10 et 19 °C, avec des soirées fraîches et quelques averses possibles. Prévoyez une petite laine.", dKids:"Enfants", dGifts:"Cadeaux",
+    fqEyebrow:"Questions", fqTitle:"Avant de demander",
+    q1:"Faut-il répondre pour les trois jours ?", a1:"Oui, s'il vous plaît. La réponse porte séparément sur le dîner du vendredi, le samedi et le petit-déjeuner du dimanche, pour que nous puissions prévoir les repas.",
+    q2:"Peut-on modifier notre réponse ?", a2:"Oui. Rouvrez le lien de votre invitation et modifiez vos réponses, jusqu'à la date limite.",
+    q3:"Nous avons une allergie ou un régime particulier.", a3:"Indiquez-le dans la réponse, pour chaque personne. Nous le transmettons au traiteur et à personne d'autre.",
+    q4:"Qui contacter ?", a4:"Écrivez directement à Dave ou à Marilou. Nous vous aiderons volontiers pour le voyage ou toute autre question.",
+    footSmall:"Vos réponses ne sont vues que par Dave et Marilou, et servent à organiser le week-end.",
+    kStart:"C'est parti", kPractical:"Le côté pratique", kFun:"Juste pour rire", kEnd:"Presque fini",
+    sStartK:"Vous êtes invités", sStart:"Serez-vous des nôtres ?", sStartSub:"Quelques questions rapides, et quelques-unes pour rire. Environ deux minutes.", start:"Commencer", sWho:"Qui vient ?", sWhoSub:"Répondez pour chaque personne de cette invitation.", yes:"Accepte avec joie", no:"Décline à regret",
+    sDays:"À quels moments serez-vous là ?", sDaysSub:"Cochez tous ceux où vous serez présents.", dFri:"Dîner de bienvenue du vendredi", dFriS:"16 avril, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
+    sStay:"Où allez-vous loger ?", sStaySub:"Une chambre à la villa est à vous si vous le souhaitez.", stayVilla:"À la villa, avec vous", stayVillaS:"Les nuits de vendredi et samedi, en tant qu'invités", stayOwn:"Nous nous organisons de notre côté", stayOwnS:"Un hôtel ou un autre logement",
+    stayOwnNote:"Nous recommandons l'hôtel à 15 minutes de la villa. Nous y avons un <b>tarif de groupe</b> : contactez Dave ou Marilou et nous réserverons votre chambre à ce tarif.",
+    sFood:"Quelque chose à savoir pour les repas ?", sFoodSub:"Les allergies et régimes sont transmis au traiteur uniquement. Laissez vide si rien à signaler.", foodFor:"Pour {n}", foodOne:"Repas", foodPh:"Végétarien, allergie aux fruits à coque…",
+    sMsg:"Pour finir", sMsgSub:"Les deux sont facultatifs.", song:"Une chanson qui vous fait danser", songPh:"Titre et artiste", msg:"Un mot pour nous", msgPh:"Écrivez ce que vous voulez",
+    sSorry:"Vous allez nous manquer", sSorrySub:"Laissez-nous un mot si vous le souhaitez.",
+    sCheck:"Vérifiez votre réponse", kWho:"Présents", kNot:"Absents", kDays:"Moments", kStay:"Logement", kFood:"Repas", kSong:"Chanson", kMsg:"Mot", none:"Personne",
+    back:"Retour", next:"Suivant", send:"Envoyer", edit:"Modifier ma réponse", close:"Retour à l'invitation",
+    thanks:"Merci", doneYes:"Nous avons hâte de fêter ça avec vous au Portugal.", doneNo:"Merci de nous avoir prévenus. Vous nous manquerez.", preview:"Aperçu : cette réponse n'a pas été enregistrée.",
+    fri:"Ven", sat:"Sam", sun:"Dim", vShort:"La villa", oShort:"De notre côté", hShort:"L'hôtel (réservé)"
+  }
 };
 
-/* ---------- helpers ---------- */
-var NS = "http://www.w3.org/2000/svg";
-var ICON = { yes:"M5 12.5l4.5 4.5L19 7.5", no:"M6.5 6.5l11 11M17.5 6.5l-11 11", chev:"M6 9l6 6 6-6" };
-var VALS = ["yes", "maybe", "no"];
-function $(id){ return document.getElementById(id); }
-function h(tag, attrs){
-  var e = document.createElement(tag), k, v, i;
-  for (k in (attrs || {})) {
-    v = attrs[k];
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+var lang = store("wed-inv-lang") || ((navigator.language || "en").slice(0, 2) === "fr" ? "fr" : "en");
+function T(k, n){ var s = STR[lang][k]; if (s == null) s = STR.en[k]; return n == null ? s : s.replace("{n}", n); }
+function L(o){ return o[lang] || o.en; }
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function h(tag, a){
+  var e = document.createElement(tag);
+  for (var k in (a || {})){
+    var v = a[k];
     if (v == null || v === false) continue;
-    if (k === "class") e.className = v;
-    else if (k === "text") e.textContent = v;
+    if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v;
+    else if (k === "on") for (var ev in v) e.addEventListener(ev, v[ev]);
     else e.setAttribute(k, v === true ? "" : v);
   }
-  for (i = 2; i < arguments.length; i++) if (arguments[i] != null) e.append(arguments[i]);
+  for (var i = 2; i < arguments.length; i++){
+    (Array.isArray(arguments[i]) ? arguments[i] : [arguments[i]]).forEach(function(x){
+      if (x != null && x !== false) e.append(typeof x === "string" ? document.createTextNode(x) : x);
+    });
+  }
   return e;
 }
-function svg(d){
-  var s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
-  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
-  p.setAttribute("d", d); s.append(p); return s;
-}
-function slug(t){
-  return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
-}
-function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
-function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
-function has(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
-function keys(o){ return Object.keys(o); }
-function iso(){ return new Date().toISOString(); }
-function b64e(s){ var b = new TextEncoder().encode(s), o = "", i; for (i = 0; i < b.length; i++) o += String.fromCharCode(b[i]); return btoa(o); }
-function b64d(s){ var r = atob(s), b = new Uint8Array(r.length), i; for (i = 0; i < r.length; i++) b[i] = r.charCodeAt(i); return new TextDecoder().decode(b); }
-
-/* ---------- state ---------- */
-function blank(){ return { c:{}, n:{}, uid:"", exists:false }; }
-function noPend(){ return { c:{}, n:{}, uid:"" }; }
-var meta = new Map();        // built-in line id -> its catalogue entry
-var rows = new Map();        // id -> <li>
-var groups = new Map();      // group name (English) -> {sec, ul, btn, count}
-var customs = new Map(), localCustom = new Map(), gone = new Set();
-var remote = { dave:blank(), marilou:blank() };       // last saved answers per person
-var pend = { dave:noPend(), marilou:noPend() };       // changes not yet saved
-var inflight = { dave:false, marilou:false }, again = { dave:false, marilou:false }, retry = {};
-var dev = { c:{}, n:{} };    // this person's answers kept on this device (device mode)
-var db = null, myUid = null, mode = "pending", ready = false, bannerKey = "";
-var me = PEOPLE[lsGet("wed-who")] ? lsGet("wed-who") : null;
-var lang = "en";
-var filter = "all", query = "";
-var collapsed = new Set();
-try { collapsed = new Set(JSON.parse(lsGet("wed-collapsed") || "[]")); } catch (e) {}
-
-CATALOG.forEach(function(g){
-  g[2].forEach(function(it){
-    meta.set(it[7] || slug(it[0]), { en:it[0], fr:it[1], kind:it[2], hEn:it[3] || "", hFr:it[4] || "", gEn:it[5] || "", gFr:it[6] || "", group:g[0] });
-  });
-});
-
-function pickLang(){
-  var s = me ? lsGet("wed-lang-" + me) : null;
-  if (s !== "en" && s !== "fr") s = me ? (me === "marilou" ? "fr" : "en") : (/^fr/i.test(navigator.language || "") ? "fr" : "en");
-  lang = s;
-}
-function T(k, a, b){
-  var s = STR[lang][k]; if (s == null) s = STR.en[k] || k;
-  return s.replace(/\{0\}/g, function(){ return a == null ? "" : a; }).replace(/\{1\}/g, function(){ return b == null ? "" : b; });
-}
-function L(en, fr){ return lang === "fr" && fr ? fr : en; }
-function other(){ return me === "dave" ? "marilou" : me === "marilou" ? "dave" : null; }
-function val(kind, who, id){
-  if (!who) return "";
-  if (has(pend[who][kind], id)) return pend[who][kind][id];
-  if (who === me && mode === "device" && has(dev[kind], id)) return dev[kind][id];
-  return remote[who][kind][id] || "";
-}
-function cleanPicks(x){
-  var o = blank(), k; x = x || {};
-  if (x.c && typeof x.c === "object") for (k in x.c) if (VALS.indexOf(x.c[k]) >= 0) o.c[k] = x.c[k];
-  if (x.n && typeof x.n === "object") for (k in x.n) if (typeof x.n[k] === "string" && x.n[k]) o.n[k] = x.n[k].slice(0, 600);
-  if (typeof x.uid === "string") o.uid = x.uid;
-  return o;
-}
-function outcome(a, b){
-  if (!a) return "todo";
-  if (!b) return "waiting";
-  return a === b ? "both" + a : "differ";
-}
-function loadDev(){
-  dev = { c:{}, n:{} };
-  if (!me) return;
-  try { var o = JSON.parse(lsGet("wed-answers-" + me) || "{}"), k;
-    for (k in (o.c || {})) if (o.c[k] === "" || VALS.indexOf(o.c[k]) >= 0) dev.c[k] = o.c[k];
-    for (k in (o.n || {})) if (typeof o.n[k] === "string") dev.n[k] = o.n[k].slice(0, 600);
-  } catch (e) {}
-}
-var keepOk = true, devWarned = false;
-function saveDev(){
-  if (!me) return;
-  var s = JSON.stringify(dev);
-  lsSet("wed-answers-" + me, s);
-  keepOk = lsGet("wed-answers-" + me) === s;
-}
-function warnDevice(){
-  if (mode !== "device" || !me || devWarned) return;
-  devWarned = true; $("devSheet").hidden = false;
+function joinNames(a){
+  if (!a.length) return "";
+  if (a.length === 1) return a[0];
+  return a.slice(0, -1).join(", ") + (lang === "fr" ? " et " : " & ") + a[a.length - 1];
 }
 
-/* ---------- build the list ---------- */
-function buildGroup(name, label){
-  var btn = h("button", { type:"button", class:"grp-h", "aria-expanded":"true" },
-    h("span", { class:"grp-t", text:label }), h("span", { class:"grp-c" }), svg(ICON.chev));
-  var ul = h("ul", { class:"rows" });
-  var sec = h("section", { class:"grp" }, h("h2", { class:"grp-hh" }, btn), ul);
-  sec.dataset.g = name;
-  groups.set(name, { sec:sec, ul:ul, btn:btn, count:btn.querySelector(".grp-c") });
-  $("list").append(sec);
-  $("newGroup").append(h("option", { value:name, text:label }));
-}
-function buildRow(id, m, cu){
-  var title = cu ? cu.title : L(m.en, m.fr), hint = cu ? "" : L(m.hEn, m.hFr);
-  var t = h("span", { class:"row-t", text:title });
-  if (cu) t.append(h("span", { class:"tag", text: PEOPLE[cu.by] ? T("addedBy", PEOPLE[cu.by]) : T("added") }));
-  var main = h("button", { type:"button", class:"row-main", "aria-expanded":"false", "aria-controls":"x-" + id }, t,
-    hint ? h("span", { class:"row-h", text:hint }) : null,
-    h("span", { class:"row-st", hidden:true }), h("span", { class:"row-notes", hidden:true }));
-  var pick = h("div", { class:"pick", role:"group", "aria-label":T("ansFor", title) });
-  VALS.forEach(function(v){
-    var b = h("button", { type:"button", class:"pk pk-" + v, "aria-pressed":"false", "aria-label":T(v), title:T(v) },
-      v === "maybe" ? h("span", { class:"q", text:"?" }) : svg(ICON[v]));
-    b.dataset.v = v; pick.append(b);
-  });
-  var guide = cu ? h("p", { class:"guide", text:T("gc") })
-                 : h("p", { class:"guide" }, h("b", { text:T("k" + m.kind) }), L(m.gEn, m.gFr) || T("g" + m.kind));
-  var info = cu ? null : INFO[id];
-  var what = info ? h("p", { class:"what" }, h("b", { text:T("what") }), L(info[0], info[1])) : null;
-  var x = h("div", { class:"row-x", id:"x-" + id, hidden:true }, what, guide,
-    h("textarea", { id:"n-" + id, rows:"2", maxlength:"600", placeholder:T("notePh"), "aria-label":T("noteFor", title) }),
-    cu ? h("button", { type:"button", class:"link danger", text:T("remove") }) : null);
-  var li = h("li", { class:"row" }, main, pick, x);
-  li.dataset.id = id; li.dataset.s = ""; li.dataset.o = "todo"; li.dataset.title = title;
-  li.dataset.text = (cu ? cu.title : m.en + " " + m.fr + " " + m.hEn + " " + m.hFr).toLowerCase();
-  if (cu) li.dataset.custom = "1";
-  return li;
-}
-function buildList(){
-  $("list").textContent = ""; $("newGroup").textContent = "";
-  rows.clear(); groups.clear();
-  CATALOG.forEach(function(g){
-    buildGroup(g[0], L(g[0], g[1]));
-    g[2].forEach(function(it){
-      var id = it[7] || slug(it[0]), li = buildRow(id, meta.get(id));
-      rows.set(id, li); groups.get(g[0]).ul.append(li);
-    });
-  });
-  buildGroup(EXTRA_GROUP, T("extra"));
-  $("newGroup").value = EXTRA_GROUP;
-}
-
-/* ---------- render ---------- */
-function noteLine(name, text, mine){
-  return h("span", { class:"row-n" + (mine ? " mine" : "") }, h("b", { text:name + T("colon") }), text);
-}
-function applyRow(id){
-  var li = rows.get(id); if (!li) return;
-  var o = other(), a = val("c", me, id), b = val("c", o, id), oc = outcome(a, b);
-  var sig = JSON.stringify([me, a, b, val("n", me, id), val("n", o, id)]);
-  if (li._sig === sig) return;
-  li._sig = sig;
-  li.dataset.s = a; li.dataset.o = oc;
-  li.querySelectorAll(".pk").forEach(function(k){ k.setAttribute("aria-pressed", String(k.dataset.v === a)); });
-  var st = li.querySelector(".row-st"); st.textContent = "";
-  if (oc === "differ" || oc.indexOf("both") === 0) st.append(h("span", { class:"pill p-" + oc, text:T("p" + oc.charAt(0).toUpperCase() + oc.slice(1)) }));
-  if (o && b && oc.indexOf("both") !== 0) st.append(h("span", { class:"their t-" + b, text:PEOPLE[o] + T("colon") + T("v" + b) }));
-  if (oc === "waiting") st.append(h("span", { text:T("waiting", PEOPLE[o]) }));
-  st.hidden = !st.firstChild;
-  var nb = li.querySelector(".row-notes"), mn = val("n", me, id), on = val("n", o, id);
-  nb.textContent = "";
-  if (mn) nb.append(noteLine(PEOPLE[me], mn, true));
-  if (on) nb.append(noteLine(PEOPLE[o], on, false));
-  nb.hidden = !nb.firstChild;
-  li.dataset.notes = (mn + " " + on).toLowerCase();
-  var ta = li.querySelector("textarea");
-  if (document.activeElement !== ta && ta.value !== mn) ta.value = mn;
-}
-function syncCustom(){
-  var want = new Map(), changed = false;
-  customs.forEach(function(v, id){ if (!gone.has(id)) want.set(id, v); });
-  localCustom.forEach(function(v, id){ if (!gone.has(id)) want.set(id, v); });
-  want.forEach(function(v, id){
-    if (rows.has(id) || meta.has(id)) return;
-    var g = groups.get(v.group) || groups.get(EXTRA_GROUP);
-    var li = buildRow(id, null, v);
-    rows.set(id, li); g.ul.append(li); changed = true;
-  });
-  rows.forEach(function(li, id){
-    if (li.dataset.custom && !want.has(id)) { li.remove(); rows.delete(id); changed = true; }
-  });
-  return changed;
-}
-function updateCounts(){
-  var n = rows.size, cnt = { dave:0, marilou:0 };
-  var oc = { todo:0, waiting:0, bothyes:0, bothmaybe:0, bothno:0, differ:0 };
-  rows.forEach(function(li, id){
-    if (val("c", "dave", id)) cnt.dave++;
-    if (val("c", "marilou", id)) cnt.marilou++;
-    oc[li.dataset.o]++;
-  });
-  document.querySelectorAll(".pp").forEach(function(p){
-    var w = p.dataset.w;
-    p.classList.toggle("me", w === me);
-    p.querySelector(".pp-c").textContent = T("of", cnt[w], n);
-    p.querySelector("i").style.width = (n ? cnt[w] / n * 100 : 0) + "%";
-  });
-  $("nBothyes").textContent = oc.bothyes; $("nDiffer").textContent = oc.differ;
-  $("nBothmaybe").textContent = oc.bothmaybe; $("nBothno").textContent = oc.bothno;
-  $("cAll").textContent = n; $("cTodo").textContent = oc.todo; $("cDiffer").textContent = oc.differ;
-  $("cBothyes").textContent = oc.bothyes; $("cBothmaybe").textContent = oc.bothmaybe; $("cBothno").textContent = oc.bothno;
-  groups.forEach(function(g){
-    var all = g.ul.children.length, d = 0, i;
-    for (i = 0; i < all; i++) if (g.ul.children[i].dataset.s) d++;
-    g.count.textContent = T("of", d, all);
-  });
-  $("whoText").textContent = me ? T("whoAs", PEOPLE[me]) : T("whoNone");
-  var nd = 0, k;
-  if (mode === "device" && me) for (k in dev.c) if (dev.c[k] && rows.has(k)) nd++;
-  $("devCount").textContent = T(keepOk ? "devBar" : "devBarLost", nd);
-  $("devBarBox").classList.toggle("on", mode === "device" && !!me && nd > 0);
-}
-function emptyText(){
-  if (query) return T("eSearch");
-  if (filter === "todo") return me ? T("eTodo") : T("eTodoNone");
-  if (filter === "differ") return T("eDiffer");
-  if (filter === "bothyes") return T("eBothyes");
-  if (filter === "bothmaybe") return T("eBothmaybe");
-  if (filter === "bothno") return T("eBothno");
-  return T("eNone");
-}
-function applyFilter(){
-  var any = false;
-  groups.forEach(function(g, name){
-    var vis = 0, i, li, ok, first = true;
-    for (i = 0; i < g.ul.children.length; i++) {
-      li = g.ul.children[i];
-      ok = filter === "all" || li.dataset.o === filter;
-      if (ok && query) ok = (li.dataset.text + " " + (li.dataset.notes || "")).indexOf(query) >= 0;
-      li.hidden = !ok;
-      li.classList.toggle("first", ok && first);
-      if (ok) { vis++; first = false; }
-    }
-    g.sec.hidden = vis === 0;
-    var open = query ? true : !collapsed.has(name);
-    g.ul.hidden = !open; g.btn.setAttribute("aria-expanded", String(open));
-    if (vis) any = true;
-  });
-  var e = $("empty"); e.hidden = any;
-  if (!any) e.textContent = emptyText();
-}
-function refreshAll(){
-  syncCustom();
-  rows.forEach(function(li, id){ applyRow(id); });
-  updateCounts();
-}
-function renderCountdown(){
-  var now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  var d = Math.round((WEDDING_UTC - today) / 864e5);
-  $("days").textContent = d >= 1 ? d : "";
-  $("daysLabel").textContent = d > 1 ? T("days") : d === 1 ? T("day") : d >= -2 ? T("weekend") : T("married");
-}
-function renderSettings(){
-  $("setTitle").textContent = me ? T("setTitle") : "Who is answering? · Qui répond ?";
-  $("whoQ").hidden = !me;
-  $("whoHelp").textContent = me ? T("whoHelp") : STR.en.whoHelp + "\n\n" + STR.fr.whoHelp;
-  $("langBox").hidden = !me;
-  $("whoCancel").hidden = !me;
-  document.querySelectorAll("[data-who]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.who === me)); });
-  document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
-}
-function renderLang(){
+/* ---------- words ---------- */
+function paint(){
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i18n]").forEach(function(e){ e.textContent = T(e.dataset.i18n); });
-  document.querySelectorAll("[data-ph]").forEach(function(e){ e.placeholder = T(e.dataset.ph); });
-  document.querySelectorAll("[data-al]").forEach(function(e){ e.setAttribute("aria-label", T(e.dataset.al)); });
-  $("chips").setAttribute("aria-label", T("filterLabel"));
-  buildList(); refreshAll(); applyFilter(); renderCountdown(); renderSettings(); setStatusLine();
+  $$("[data-i18n]").forEach(function(e){ e.textContent = T(e.getAttribute("data-i18n")); });
+  $$("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+  $("#dear").textContent = GUEST.names.length ? T("dear", joinNames(GUEST.names)) : T("dearAll");
+  $("#openTo").textContent = GUEST.names.length ? T("openTo", joinNames(GUEST.names)) : T("openAll");
+  $("#pv").hidden = !OWNER;
+  $("#envelope").setAttribute("aria-label", T("tap"));
+  paintStay(); paintWhere();
+  if ($("#quiz").classList.contains("on")) renderQ(0);
+  if (painted) [$(".page.on"), $("#nav"), $("#whereAm")].forEach(swapIn);
+  painted = true;
+  $$("[data-stay]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-stay") === GUEST.stay)); });
+}
+$$("[data-lang]").forEach(function(b){ b.addEventListener("click", function(){ lang = b.getAttribute("data-lang"); store("wed-inv-lang", lang); paint(); }); });
+
+var painted = false;
+/* a word becoming another word in the same place blurs across (180ms) */
+function swapIn(e){ if (!e || REDUCED) return; e.classList.remove("swap"); void e.offsetWidth; e.classList.add("swap"); }
+function paintWhere(){
+  var i = Math.max(0, PAGES.indexOf(current || "home"));
+  $("#whereAm").textContent = "0" + (i + 1) + "  ·  " + T(["navHome", "navWeekend", "navStay", "navDetails"][i]);
 }
 
-/* ---------- saving ---------- */
-function busyNow(){
-  var w;
-  for (w in PEOPLE) if (inflight[w] || pend[w].uid || keys(pend[w].c).length || keys(pend[w].n).length) return true;
-  return false;
-}
-function setStatusLine(){
-  var s = $("status"), b = $("banner"), msg = "";
-  document.body.classList.toggle("shared", mode === "shared");
-  document.body.classList.toggle("device", mode === "device");
-  if (mode === "shared") { s.textContent = busyNow() ? T("sSaving") : T("sShared"); msg = bannerKey ? T(bannerKey) : ""; }
-  else if (mode === "device") { s.textContent = T("sDevice"); msg = db ? T("bDeviceDb") : T("bDeviceOff"); }
-  else s.textContent = T("sConnecting");
-  b.hidden = !msg; b.textContent = msg;
-}
-function toDevice(){
-  var w;
-  mode = "device";
-  loadDev();
-  if (me) { for (w in pend[me].c) dev.c[w] = pend[me].c[w]; for (w in pend[me].n) dev.n[w] = pend[me].n[w]; saveDev(); }
-  for (w in PEOPLE) { pend[w] = noPend(); clearTimeout(retry[w]); }
-  setTimeout(warnDevice, 0);
-}
-/* answers kept on this device move to the shared list as soon as this account can write */
-var adopting = null;
-function adoptDev(){
-  if (mode !== "shared" || !ready || !me) return;
-  loadDev();
-  var k, any = false;
-  for (k in dev.c) { if (!has(pend[me].c, k)) pend[me].c[k] = dev.c[k]; any = true; }
-  for (k in dev.n) { if (!has(pend[me].n, k)) pend[me].n[k] = dev.n[k]; any = true; }
-  if (any) { adopting = me; flush(me); }
-}
-function setMine(kind, id, v, delay){
-  if (!me) return;
-  if (mode === "device") { dev[kind][id] = v; saveDev(); setTimeout(updateCounts, 0); return; }
-  var who = me;
-  pend[who][kind][id] = v;
-  clearTimeout(retry[who]);
-  retry[who] = setTimeout(function(){ flush(who); }, delay || 250);
-  setStatusLine();
-}
-function transient(c){ return c === "unavailable" || c === "resource-exhausted" || c === "deadline-exceeded" || c === "aborted" || c === "internal" || c === "cancelled"; }
-function denied(c){ return c === "permission-denied" || c === "unauthenticated"; }
-function flush(who){
-  if (mode !== "shared" || !ready) return;
-  var p = pend[who], c = Object.assign({}, p.c), n = Object.assign({}, p.n), body = { at: iso() }, k;
-  if (!keys(c).length && !keys(n).length) { setStatusLine(); return; }
-  if (keys(c).length) body.c = c;
-  if (keys(n).length) body.n = n;
-  for (k in c) { if (c[k]) remote[who].c[k] = c[k]; else delete remote[who].c[k]; }
-  for (k in n) { if (n[k]) remote[who].n[k] = n[k]; else delete remote[who].n[k]; }
-  pend[who] = noPend();
-  inflight[who] = (inflight[who] || 0) + 1; setStatusLine();
-  db.doc("picks/" + who).set(body, { merge:true }).then(function(){
-    inflight[who]--; bannerKey = "";
-    if (adopting === who) { adopting = null; lsSet("wed-answers-" + who, "{}"); dev = { c:{}, n:{} }; }
-    setStatusLine();
-  }, function(e){
-    inflight[who]--;
-    if (denied(e && e.code)) lockOut();
-    else {
-      for (k in c) if (!has(pend[who].c, k)) pend[who].c[k] = c[k];
-      for (k in n) if (!has(pend[who].n, k)) pend[who].n[k] = n[k];
-      bannerKey = "bRetry";
-      clearTimeout(retry[who]); retry[who] = setTimeout(function(){ flush(who); }, 8000);
-    }
-    setStatusLine();
-  });
+/* ---------- your stay, by group ---------- */
+function paintStay(){
+  var k = GUEST.stay === "villa" ? "Villa" : GUEST.stay === "hotel" ? "Hotel" : "Own";
+  var c = $("#stayCard"); c.textContent = "";
+  c.append(
+    h("span", { class:"label", text:T("st" + k + "Tag") }),
+    h("h3", { text:T("st" + k + "H") }),
+    h("p", { text:T("st" + k + "P") }),
+    STR[lang]["st" + k + "P2"] ? h("p", { text:T("st" + k + "P2") }) : null,
+    h("a", { class:"btn ghost", href:"#stay", text:T("st" + k + "Btn") })
+  );
 }
 
-/* ---------- settings: who is answering, language ---------- */
-function openWho(){
-  $("whoWarn").hidden = true;
-  document.querySelectorAll("[data-who]").forEach(function(b){ delete b.dataset.armed; });
-  renderSettings();
-  $("whoSheet").hidden = false;
-}
-function claim(){
-  if (mode !== "shared" || !ready || !me || !myUid) return;
-  if (remote[me].uid || pend[me].uid || remote[other()].uid === myUid) return;
-  pend[me].uid = myUid; flush(me);
-}
-function chooseWho(who){
-  me = who; lsSet("wed-who", who);
-  if (mode === "device") loadDev();
-  $("whoSheet").hidden = true;
-  pickLang(); claim(); adoptDev(); renderLang(); warnDevice();
-}
-function identify(){
-  var w, found = false;
-  if (!me && myUid) for (w in PEOPLE) if (remote[w].uid === myUid) { me = w; lsSet("wed-who", w); found = true; }
-  if (found) { pickLang(); renderLang(); }
-  if (me) { claim(); adoptDev(); } else openWho();
-}
-$("whoBtn").addEventListener("click", openWho);
-$("whoSheet").addEventListener("click", function(ev){
-  var b = ev.target.closest("[data-lang]");
-  if (b) { if (!me) return; lang = b.dataset.lang; lsSet("wed-lang-" + me, lang); renderLang(); return; }
-  b = ev.target.closest("[data-who]"); if (!b) return;
-  var w = b.dataset.who, r = remote[w];
-  if (r.uid && myUid && r.uid !== myUid && !b.dataset.armed) {
-    b.dataset.armed = "1";
-    $("whoWarn").textContent = T("whoWarn", PEOPLE[w]);
-    $("whoWarn").hidden = false; return;
-  }
-  chooseWho(w);
-});
-
-/* ---------- keeping the list steady ---------- */
-function keepPlace(fn){
-  var el = document.elementFromPoint(Math.min(window.innerWidth - 30, 60), Math.round(window.innerHeight / 2));
-  var row = el && el.closest ? el.closest(".row, .grp-h") : null, top = row ? row.getBoundingClientRect().top : 0;
-  fn();
-  if (row && row.isConnected && !row.hidden) {
-    var d = row.getBoundingClientRect().top - top;
-    if (Math.abs(d) > 1) window.scrollBy(0, d);
-  }
-}
-/* a tap only counts if it lands on the line the finger went down on, and that line has not moved */
-var down = null;
-$("list").addEventListener("pointerdown", function(ev){
-  var li = ev.target.closest ? ev.target.closest(".row") : null;
-  down = li ? { id: li.dataset.id, top: li.getBoundingClientRect().top } : null;
-}, { passive:true });
-
-/* ---------- interactions ---------- */
-$("list").addEventListener("click", function(ev){
-  var t = ev.target, b, li, id;
-  if ((b = t.closest(".grp-h"))) {
-    var name = b.closest(".grp").dataset.g;
-    if (collapsed.has(name)) collapsed.delete(name); else collapsed.add(name);
-    lsSet("wed-collapsed", JSON.stringify(Array.from(collapsed)));
-    applyFilter(); return;
-  }
-  li = t.closest(".row"); if (!li) return; id = li.dataset.id;
-  if (!me && t.closest(".pk, .row-main")) { openWho(); return; }
-  if ((b = t.closest(".pk"))) {
-    var d0 = down; down = null;
-    if (ev.detail !== 0 && d0 && (d0.id !== id || Math.abs(li.getBoundingClientRect().top - d0.top) > 10)) return;
-    setMine("c", id, val("c", me, id) === b.dataset.v ? "" : b.dataset.v);
-    applyRow(id); updateCounts(); return;
-  }
-  if ((b = t.closest(".danger"))) {
-    if (mode !== "shared") return;
-    if (b.dataset.armed) {
-      gone.add(id); localCustom.delete(id);
-      db.doc("items/" + id).delete().catch(function(){ gone.delete(id); refreshAll(); applyFilter(); });
-      refreshAll(); applyFilter();
-    } else {
-      b.dataset.armed = "1"; b.textContent = T("removeAgain");
-      setTimeout(function(){ delete b.dataset.armed; b.textContent = T("remove"); }, 3500);
-    }
+/* ---------- the opening ---------- */
+var opened = false, finished = false, openT = null, PAGES = ["home", "weekend", "stay", "details"], current = null, lastPage = "home";
+var CEREMONY = $$(".hero [style*='--d']");
+CEREMONY.forEach(function(e){ e.setAttribute("data-d", e.style.getPropertyValue("--d")); });
+function openUp(fast){
+  var o = $("#open");
+  if (opened){                                    // a second tap on the envelope skips to the invite
+    if (!finished && o.classList.contains("go")){ clearTimeout(openT); o.classList.add("gone"); finish(); }
     return;
   }
-  if ((b = t.closest(".row-main"))) {
-    var x = li.querySelector(".row-x"), open = x.hidden;
-    x.hidden = !open; li.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open));
+  opened = true;
+  if (fast || REDUCED){
+    // returning guests: no drop, everything arrives in place 30ms apart (capped at 120ms)
+    document.body.classList.add("quick");
+    CEREMONY.forEach(function(e, i){ e.style.setProperty("--d", Math.min(i * 30, 120)); });
+    o.classList.add("gone"); finish(); return;
   }
-});
-$("list").addEventListener("input", function(ev){
-  var ta = ev.target; if (ta.tagName !== "TEXTAREA") return;
-  setMine("n", ta.closest(".row").dataset.id, ta.value.slice(0, 600), 800);
-});
-$("list").addEventListener("focusout", function(ev){
-  var ta = ev.target; if (ta.tagName !== "TEXTAREA") return;
-  var who = me;
-  if (who && mode === "shared") { clearTimeout(retry[who]); flush(who); }
-  applyRow(ta.closest(".row").dataset.id);
-});
-function setFilter(f){
-  filter = f;
-  document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", String(c.dataset.f === f)); });
-  applyFilter();
+  o.classList.add("go");
+  openT = setTimeout(function(){ o.classList.add("gone"); finish(); }, 2000);
 }
-$("chips").addEventListener("click", function(ev){
-  var b = ev.target.closest(".chip"); if (b) setFilter(b.dataset.f);
-});
-$("q").addEventListener("input", function(){ query = this.value.trim().toLowerCase(); applyFilter(); });
-
-function closeSheets(){
-  $("addSheet").hidden = true; $("copySheet").hidden = true; $("importSheet").hidden = true; $("devSheet").hidden = true;
-  if (me) $("whoSheet").hidden = true;
+function settle(){ document.body.classList.add("settled"); }
+function finish(){
+  if (finished) return; finished = true;
+  document.body.classList.remove("locked");
+  store("wed-inv-seen", "1");
+  route();
+  // show the page first, then start its entrance on the next frames so the transitions run
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    document.body.classList.add("opened");
+    if (!document.body.classList.contains("quick")){
+      addEventListener("pointerdown", settle, { once:true });
+      setTimeout(function(){ removeEventListener("pointerdown", settle); }, 2400);
+    }
+  }); });
 }
-document.addEventListener("click", function(ev){
-  if (ev.target.closest("[data-close]") || ev.target.classList.contains("sheet")) closeSheets();
+$("#envelope").addEventListener("click", function(){ openUp(false); });
+$("#skip").addEventListener("click", function(){ openUp(true); });
+$("#replay").addEventListener("click", function(){
+  $("#pv").open = false; opened = finished = false; location.hash = "#home";
+  document.body.classList.remove("opened", "quick", "settled"); document.body.classList.add("locked");
+  CEREMONY.forEach(function(e){ e.style.setProperty("--d", e.getAttribute("data-d")); });
+  $("#open").classList.remove("go", "gone");
 });
-document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeSheets(); });
+$$("[data-stay]").forEach(function(b){ b.addEventListener("click", function(){
+  GUEST.stay = b.getAttribute("data-stay"); R = fresh(); paint(); $("#pv").open = false; location.hash = "#stay";
+}); });
 
-$("fab").addEventListener("click", function(){
-  if (!me) { openWho(); return; }
-  $("addSheet").hidden = false; $("newTitle").focus();
-});
-$("addForm").addEventListener("submit", function(ev){
-  ev.preventDefault();
-  var title = $("newTitle").value.trim().slice(0, 120); if (!title || !me || mode !== "shared") return;
-  var id = "x-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), group = $("newGroup").value;
-  localCustom.set(id, { title:title, group:group, by:me });
-  db.doc("items/" + id).set({ title:title, group:group, by:me, custom:true, at:iso() }).catch(function(e){
-    localCustom.delete(id);
-    if (denied(e && e.code)) lockOut(); else bannerKey = "bAddFail";
-    refreshAll(); applyFilter(); setStatusLine();
-  });
-  setMine("c", id, "yes");
-  $("newTitle").value = ""; closeSheets();
-  collapsed.delete(group);
-  if (filter !== "all") setFilter("all");
-  refreshAll(); applyFilter();
-  var li = rows.get(id); if (li) li.scrollIntoView({ block:"center", behavior:"smooth" });
-});
+/* ---------- pages ---------- */
 
-function copyOut(text, btn, title){
-  var label = btn.textContent;
-  function fallback(){ $("copyTitle").textContent = title; $("copyText").value = text; $("copySheet").hidden = false; $("copyText").focus(); $("copyText").select(); }
-  try {
-    navigator.clipboard.writeText(text).then(function(){
-      btn.textContent = T("copied"); setTimeout(function(){ btn.textContent = label; }, 1800);
-    }, fallback);
-  } catch (e) { fallback(); }
-}
-function shortlistText(){
-  var out = [T("shortTitle"), ""];
-  [["bothyes","sBothyes"],["differ","sDiffer"],["bothmaybe","sBothmaybe"]].forEach(function(p){
-    var lines = [];
-    groups.forEach(function(g){
-      var part = [], i, li, id;
-      for (i = 0; i < g.ul.children.length; i++) {
-        li = g.ul.children[i]; if (li.dataset.o !== p[0]) continue; id = li.dataset.id;
-        part.push("- " + li.dataset.title + (p[0] === "differ"
-          ? " (Dave" + T("colon") + T("v" + val("c", "dave", id)) + ", Marilou" + T("colon") + T("v" + val("c", "marilou", id)) + ")" : ""));
-      }
-      if (part.length) lines.push(g.btn.querySelector(".grp-t").textContent, part.join("\n"), "");
+function route(){
+  if (!opened) return;
+  var id = (location.hash || "#home").slice(1);
+  if (id === "rsvp"){ openQuiz(); return; }
+  closeQuiz();
+  if (PAGES.indexOf(id) < 0) id = "home";
+  lastPage = id;
+  var first = current == null, dir = first ? 1 : PAGES.indexOf(id) - PAGES.indexOf(current);
+  if (id !== current){
+    var page = null;
+    $$(".page").forEach(function(p){
+      var on = p.getAttribute("data-page") === id;
+      p.classList.toggle("on", on);
+      p.classList.toggle("back", on && dir < 0);
+      p.classList.toggle("still", on && first);       // the first page has its own entrance
+      if (on) page = p;
     });
-    out.push(T(p[1]), lines.length ? lines.join("\n") : T("nothing") + "\n");
-  });
-  return out.join("\n");
-}
-$("copyBtn").addEventListener("click", function(){ copyOut(shortlistText(), this, T("copyT1")); });
-function doExport(btn){
-  if (!me) { openWho(); return; }
-  var o = { c:{}, n:{} };
-  rows.forEach(function(li, id){ var c = val("c", me, id), n = val("n", me, id); if (c) o.c[id] = c; if (n) o.n[id] = n; });
-  copyOut("WEDDING-ANSWERS:" + me + ":" + b64e(JSON.stringify(o)), btn, T("copyT2"));
-}
-$("exportBtn").addEventListener("click", function(){ doExport(this); });
-$("devCopy").addEventListener("click", function(){ doExport(this); });
-$("importBtn").addEventListener("click", function(){ $("importMsg").hidden = true; $("importSheet").hidden = false; $("importText").focus(); });
-$("importForm").addEventListener("submit", function(ev){
-  ev.preventDefault();
-  var msg = $("importMsg"), m = /WEDDING-ANSWERS:(dave|marilou):([A-Za-z0-9+\/=]+)/.exec($("importText").value), data, who, n = 0, k;
-  msg.hidden = false;
-  if (mode !== "shared") { msg.textContent = T("impNoShare"); return; }
-  if (!m) { msg.textContent = T("impBad"); return; }
-  try { data = cleanPicks(JSON.parse(b64d(m[2]))); }
-  catch (e) { msg.textContent = T("impBroken"); return; }
-  who = m[1];
-  for (k in data.c) { pend[who].c[k] = data.c[k]; n++; }
-  for (k in data.n) pend[who].n[k] = data.n[k];
-  flush(who); refreshAll(); applyFilter(); setStatusLine();
-  msg.textContent = T("impOk", n, PEOPLE[who]);
-  $("importText").value = "";
-});
-
-pickLang(); renderLang();
-
-/* ---------- connect: Firebase sign-in, PIN gate, live data ---------- */
-var REGION = "europe-west2";   // keep in step with REGION in functions/index.js
-var fbUser = null, fbFns = null, locking = false;
-function offline(){
-  db = null; toDevice();
-  $("gate").hidden = true;
-  if (!me) openWho();
-  refreshAll(); applyFilter(); setStatusLine();
-}
-function gateMsg(t){ var m = $("gateMsg"); m.textContent = t; m.hidden = !t; }
-function askPin(user, fns){
-  return new Promise(function(resolve){
-    $("gateLoad").hidden = true; $("gateForm").hidden = false; $("gate").hidden = false;
-    $("pin").focus();
-    $("gateForm").onsubmit = async function(ev){
-      ev.preventDefault();
-      var pin = $("pin").value.trim(); if (!pin) return;
-      $("gateGo").disabled = true; gateMsg("");
-      try {
-        await fns.httpsCallable("enterPin")({ pin: pin });
-        await user.getIdToken(true);
-        resolve();
-      } catch (e) {
-        var c = String((e && e.code) || "");
-        gateMsg(c.indexOf("permission-denied") >= 0 ? "Wrong PIN. · Code incorrect."
-          : c.indexOf("resource-exhausted") >= 0 ? "Too many tries. Wait 15 minutes. · Trop d'essais. Patientez 15 minutes."
-          : "Could not check the PIN. Try again. · Vérification impossible. Réessayez.");
-        $("pin").value = ""; $("pin").focus();
-      }
-      $("gateGo").disabled = false;
-    };
-  });
-}
-/* the server refused us: ask for the PIN again if access has gone, otherwise say so and stop */
-async function lockOut(){
-  if (locking) return; locking = true;
-  bannerKey = "bRefused"; setStatusLine();
-}
-(async function(){
-  var fb = window.firebase, auth, fdb, fns, user, tok;
-  if (!fb || !fb.apps || !fb.apps.length) return offline();
-  try {
-    fdb = fb.firestore(); fns = null; user = null;   // no PIN and no sign-in: the page opens for anyone with the link
-    try { await fdb.enablePersistence({ synchronizeTabs:true }); } catch (e) {}
-  } catch (e) { return offline(); }
-  $("gate").hidden = true;
-  fbUser = user; fbFns = fns; db = fdb; mode = "shared";
-  refreshAll(); setStatusLine();
-  setTimeout(function(){ if (!me && $("whoSheet").hidden) openWho(); }, 4000);
-  var slow = setTimeout(function(){ bannerKey = "bSlow"; setStatusLine(); }, 10000);
-  function dead(e){
-    clearTimeout(slow);
-    if (e && denied(e.code)) { lockOut(); return; }
-    bannerKey = "bSlow"; setStatusLine();
+    current = id;
+    document.body.setAttribute("data-page", id);
+    scrollTo(0, 0);
+    // what is on screen moves with the page in one glide; the rest arrives as you scroll
+    $$(".rv:not(.on)", page).forEach(function(e){
+      if (e.getBoundingClientRect().top < innerHeight){ e.classList.add("on", "now"); if (io) io.unobserve(e); }
+    });
   }
-  db.collection("picks").onSnapshot(function(snap){
-    if (!snap.metadata || !snap.metadata.fromCache) { clearTimeout(slow); if (bannerKey === "bSlow") bannerKey = ""; }
-    var seen = {}, w, first = !ready;
-    snap.docs.forEach(function(d){
-      var x = d.data();
-      if (!PEOPLE[d.id] || !x) return;
-      remote[d.id] = cleanPicks(x); remote[d.id].exists = true; seen[d.id] = 1;
+  var i = PAGES.indexOf(id);
+  $$("#nav a[data-to]").forEach(function(a){ if (a.getAttribute("data-to") === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $(".nav-pill").style.setProperty("--at", i);
+  paintWhere();
+  onScroll();
+}
+addEventListener("hashchange", route);
+
+/* ---------- scroll: reveals, top bar, the timeline ---------- */
+var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+  var n = 0;                                          // parts that come in together stagger 30ms, capped at 120ms
+  es.forEach(function(e){ if (e.isIntersecting){ e.target.style.setProperty("--i", Math.min(n++, 4)); e.target.classList.add("on"); io.unobserve(e.target); } });
+}, { rootMargin:"0px 0px -6% 0px", threshold:.06 }) : null;
+$$(".rv").forEach(function(e){ if (io) io.observe(e); else e.classList.add("on"); });
+
+var tl = $("#tl"), days = $$(".day", tl), ticking = false;
+function onScroll(){
+  ticking = false;
+  $("#topbar").classList.toggle("scrolled", scrollY > 4);
+  if (current !== "weekend") return;
+  var vh = innerHeight, r = tl.getBoundingClientRect();
+  tl.style.setProperty("--p", Math.max(0, Math.min(1, (vh * .62 - r.top) / r.height)).toFixed(3));
+  days.forEach(function(d){ d.classList.toggle("lit", d.getBoundingClientRect().top < vh * .62); });
+}
+addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
+addEventListener("resize", onScroll);
+
+/* ---------- countdown ---------- */
+function tick(){
+  var s = Math.max(0, Math.floor((START - Date.now()) / 1000));
+  var v = { d:Math.floor(s / 86400), h:Math.floor(s % 86400 / 3600), m:Math.floor(s % 3600 / 60) };
+  $$("#clock b").forEach(function(b){
+    var n = String(v[b.getAttribute("data-u")]), was = b.textContent;
+    if (was !== n){ b.textContent = n; if (was !== "0") swapIn(b); }
+  });
+}
+tick(); setInterval(tick, 5000);
+
+/* ---------- add to calendar: a small .ics file, made on the phone ---------- */
+var CAL = { fri:["20270416", "20270417", "friTitle"], sat:["20270417", "20270418", "satTitle"], sun:["20270418", "20270419", "sunTitle"] };
+$$("[data-cal]").forEach(function(b){ b.addEventListener("click", function(){
+  var c = CAL[b.getAttribute("data-cal")];
+  var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Dave and Marilou//Wedding//EN", "BEGIN:VEVENT",
+    "UID:" + c[0] + "@dave-marilou", "DTSTAMP:20261203T000000Z", "DTSTART;VALUE=DATE:" + c[0], "DTEND;VALUE=DATE:" + c[1],
+    "SUMMARY:Dave & Marilou · " + T(c[2]), "LOCATION:Mondim de Basto\\, Portugal", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  var a = h("a", { href:URL.createObjectURL(new Blob([ics], { type:"text/calendar" })), download:"dave-marilou-" + b.getAttribute("data-cal") + ".ics" });
+  document.body.append(a); a.click(); a.remove();
+}); });
+
+/* ============================================================
+   RSVP: the full-screen game
+   ============================================================ */
+function fresh(){
+  var r = { att:{}, days:{ fri:true, sat:true, sun:true }, stay:GUEST.stay === "villa" ? "" : GUEST.stay, food:{}, fun:{}, song:"", msg:"", sent:false, started:false, people:[""], pa:[""] };
+  GUEST.names.forEach(function(n){ r.att[n] = ""; });
+  var g = GUEST.reply;                                   // a reply already sent: start from it
+  if (g){
+    var att = g.att || {};
+    GUEST.names.forEach(function(n){ if (att[n] === "yes" || att[n] === "no") r.att[n] = att[n]; });
+    if (GUEST.open){ r.people = Object.keys(att).slice(0, 8); r.pa = r.people.map(function(n){ return att[n]; }); if (!r.people.length){ r.people = [""]; r.pa = [""]; } }
+    if (g.days) r.days = { fri:!!g.days.fri, sat:!!g.days.sat, sun:!!g.days.sun };
+    if (g.stay && GUEST.stay === "villa") r.stay = g.stay;
+    r.food = Object.assign({}, g.food || {}); r.song = g.song || ""; r.msg = g.msg || "";
+    FUN.forEach(function(f){ var t = (g.fun || {})[f.id]; f.opts.forEach(function(o, i){ if (o.en === t) r.fun[f.id] = i; }); });
+  }
+  return r;
+}
+var R = fresh(), at = 0, autoNext = null;
+/* who is replying: the invitation's names, or on a spare link the names typed in */
+function people(){
+  if (!GUEST.open) return GUEST.names;
+  var seen = {};
+  return R.people.map(function(n){ return n.trim().slice(0, 80); }).filter(function(n){ if (!n || seen[n]) return false; seen[n] = 1; return true; }).slice(0, 8);
+}
+function answers(){
+  if (!GUEST.open) return R.att;
+  var a = {}; R.people.forEach(function(n, i){ n = n.trim().slice(0, 80); if (n && R.pa[i] && !a[n]) a[n] = R.pa[i]; }); return a;
+}
+function coming(){ var a = answers(); return people().filter(function(n){ return a[n] === "yes"; }); }
+function steps(){
+  var a = answers(), undecided = !people().length || people().some(function(n){ return !a[n]; });
+  if (!undecided && !coming().length) return ["who", "sorry", "check"];
+  var s = ["who", "days"];
+  if (GUEST.stay === "villa") s.push("stay");
+  s.push("food");
+  FUN.forEach(function(f){ s.push("fun:" + f.id); });
+  return s.concat(["msg", "check"]);
+}
+function canNext(id){
+  if (id === "who"){
+    var a = answers();
+    if (GUEST.open && R.people.some(function(n, i){ return !n.trim() !== !R.pa[i] && (n.trim() || R.people.length > 1); })) return false;
+    return people().length > 0 && people().every(function(n){ return a[n]; });
+  }
+  if (id === "days") return R.days.fri || R.days.sat || R.days.sun;
+  if (id === "stay") return !!R.stay;
+  if (id.indexOf("fun:") === 0) return R.fun[id.slice(4)] != null;
+  return true;
+}
+function kicker(id){
+  if (id === "who") return T("kStart");
+  if (id.indexOf("fun:") === 0) return T("kFun");
+  if (id === "msg" || id === "check" || id === "sorry") return T("kEnd");
+  return T("kPractical");
+}
+var JUST = -1;                                        // which option was just tapped, so the redraw can settle it
+function opt(label, pressed, fn, small, wide){
+  var w = small != null || wide;
+  return h("button", { type:"button", class:"opt" + (w ? " wide" : ""), "aria-pressed":String(!!pressed), on:{ click:function(e){
+    JUST = $$("#qbody .opt").indexOf(e.currentTarget); fn();
+  } } },
+    w ? h("span", { class:"ck", "aria-hidden":"true" }) : null,
+    small != null ? h("span", null, label, h("small", { text:small })) : h("span", { text:label }));
+}
+function field(label, value, ph, fn, area){
+  var id = "f" + Math.random().toString(36).slice(2, 8);
+  var el = h(area ? "textarea" : "input", { id:id, placeholder:ph, maxlength:area ? 600 : 160, on:{ input:function(){ fn(el.value); } } });
+  el.value = value || "";
+  return h("div", { class:"field" }, h("label", { for:id, text:label }), el);
+}
+function go(d){ clearTimeout(autoNext); var list = steps(); at = Math.max(0, Math.min(list.length - 1, at + d)); renderQ(d); }
+
+/* A runaway option: it glides away from the finger a few times, then gives up and comes home.
+   It only ever moves with transform, so nothing else on the screen shifts. */
+function makeDodgy(btn, box){
+  var left = 3;
+  function hop(e){
+    if (left <= 0) return;
+    if (e && e.cancelable) e.preventDefault();
+    left--;
+    var room = Math.max(0, box.clientWidth - btn.offsetWidth), x0 = btn.offsetLeft, hh = btn.offsetHeight;
+    var dx = Math.round(Math.random() * room) - x0, dy = Math.round((left % 2 ? -1 : 1) * hh * (1.1 + Math.random() * .5));
+    btn.classList.add("dodge");
+    btn.style.transform = "translate(" + dx + "px," + dy + "px)";
+    if (!left){ setTimeout(function(){ btn.style.transform = ""; setTimeout(function(){ btn.classList.remove("dodge"); }, 300); }, 900); }
+  }
+  btn.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") hop(e); });
+  btn.addEventListener("touchstart", hop, { passive:false });
+  btn.addEventListener("click", function(e){ if (left > 0){ e.stopImmediatePropagation(); hop(e); } }, true);
+}
+
+function renderQ(dir){
+  var body = $("#qbody"), foot = $("#qfoot"), keep = body.scrollTop;
+  body.textContent = ""; foot.textContent = "";
+  if (R.sent) return renderDone(body, foot);
+  if (!R.started) return renderStart(body, foot);
+  var list = steps(); at = Math.min(at, list.length - 1);
+  var id = list[at], card = h("div", { class:"q-card" + (dir < 0 ? " back" : dir ? "" : " still") });
+  var redraw = function(){ renderQ(0); };
+  $("#qbar").style.setProperty("--w", (at / list.length).toFixed(3));
+  $("#qcount").textContent = (at + 1) + " / " + list.length;
+  card.append(h("p", { class:"q-kick", text:kicker(id) }));
+
+  if (id === "who"){
+    card.append(h("h2", { text:T("sWho") }), GUEST.open ? h("p", { class:"q-sub", text:T("sWhoOpen") }) : GUEST.names.length > 1 ? h("p", { class:"q-sub", text:T("sWhoSub") }) : null);
+    if (GUEST.open) R.people.forEach(function(n, i){
+      var inp = h("input", { type:"text", maxlength:80, autocomplete:"name", placeholder:T("namePh"), "aria-label":T("namePh"), on:{ input:function(){
+        R.people[i] = inp.value; var nb = $("#qfoot .btn"); if (nb) nb.disabled = !canNext("who");
+      } } });
+      inp.value = n;
+      card.append(h("div", { class:"q-who" }, h("div", { class:"field" }, inp), h("div", { class:"pair" },
+        opt(T("yes"), R.pa[i] === "yes", function(){ R.pa[i] = "yes"; redraw(); }),
+        opt(T("no"), R.pa[i] === "no", function(){ R.pa[i] = "no"; redraw(); }))));
     });
-    for (w in PEOPLE) if (!seen[w] && !inflight[w]) remote[w] = blank();
-    ready = true;
-    if (first) { identify(); for (w in PEOPLE) flush(w); }
-    keepPlace(function(){ refreshAll(); if (first) applyFilter(); });
-    setStatusLine();
-  }, dead);
-  db.collection("items").onSnapshot(function(snap){
-    var ids = new Set();
-    customs.clear();
-    snap.docs.forEach(function(d){
-      var x = d.data();
-      if (!x || meta.has(d.id) || typeof x.title !== "string" || !x.title.trim()) return;
-      if (!(x.custom === true || PEOPLE[x.by])) return;
-      ids.add(d.id);
-      customs.set(d.id, { title:x.title.slice(0, 140), group: typeof x.group === "string" ? x.group : "", by: PEOPLE[x.by] ? x.by : "" });
+    if (GUEST.open && R.people.length < 8) card.append(h("button", { type:"button", class:"link", style:"justify-self:center;min-height:44px;color:var(--on-dark-dim)", text:"+ " + T("addPerson"), on:{ click:function(){
+      R.people.push(""); R.pa.push(""); redraw(); var all = $$("#qbody input"); if (all.length) all[all.length - 1].focus();
+    } } }));
+    if (!GUEST.open) GUEST.names.forEach(function(n){
+      card.append(h("div", { class:"q-who" }, h("span", { class:"nm", text:n }), h("div", { class:"pair" },
+        opt(T("yes"), R.att[n] === "yes", function(){ R.att[n] = "yes"; redraw(); }),
+        opt(T("no"), R.att[n] === "no", function(){ R.att[n] = "no"; redraw(); }))));
     });
-    localCustom.forEach(function(v, id){ if (ids.has(id)) localCustom.delete(id); });
-    gone.forEach(function(id){ if (!ids.has(id)) gone.delete(id); });
-    keepPlace(function(){ var changed = syncCustom(); refreshAll(); if (changed) applyFilter(); });
-  }, dead);
+  }
+  if (id === "days"){
+    card.append(h("h2", { text:T("sDays") }), h("p", { class:"q-sub", text:T("sDaysSub") }));
+    [["fri", "dFri", "dFriS"], ["sat", "dSat", "dSatS"], ["sun", "dSun", "dSunS"]].forEach(function(d){
+      card.append(opt(T(d[1]), R.days[d[0]], function(){ R.days[d[0]] = !R.days[d[0]]; redraw(); }, T(d[2])));
+    });
+  }
+  if (id === "stay"){
+    card.append(h("h2", { text:T("sStay") }), h("p", { class:"q-sub", text:T("sStaySub") }),
+      opt(T("stayVilla"), R.stay === "villa", function(){ R.stay = "villa"; redraw(); }, T("stayVillaS")),
+      opt(T("stayOwn"), R.stay === "own", function(){ R.stay = "own"; redraw(); }, T("stayOwnS")));
+    if (R.stay === "own") card.append(h("div", { class:"note", html:T("stayOwnNote") }));
+  }
+  if (id === "food"){
+    card.append(h("h2", { text:T("sFood") }), h("p", { class:"q-sub", text:T("sFoodSub") }));
+    coming().forEach(function(n){ card.append(field(coming().length > 1 ? T("foodFor", n) : T("foodOne"), R.food[n], T("foodPh"), function(v){ R.food[n] = v; })); });
+  }
+  if (id.indexOf("fun:") === 0){
+    var f = FUN.filter(function(x){ return "fun:" + x.id === id; })[0], picked = R.fun[f.id];
+    var box = h("div", { class:"opts" + (f.dodge != null ? " play" : "") });
+    f.opts.forEach(function(o, i){
+      var b = opt(L(o), picked === i, function(){
+        R.fun[f.id] = i; renderQ(0);
+        clearTimeout(autoNext);
+        autoNext = setTimeout(function(){ if (steps()[at] === id) go(1); }, 1900);
+      }, null, true);
+      if (f.dodge === i && picked == null) makeDodgy(b, box);
+      box.append(b);
+    });
+    card.append(h("h2", { text:L(f.q) }), box);
+    if (picked != null && f.opts[picked].react) card.append(h("p", { class:"react", text:L(f.opts[picked].react) }));
+  }
+  if (id === "msg" || id === "sorry"){
+    card.append(h("h2", { text:T(id === "msg" ? "sMsg" : "sSorry") }), h("p", { class:"q-sub", text:T(id === "msg" ? "sMsgSub" : "sSorrySub") }));
+    if (id === "msg") card.append(field(T("song"), R.song, T("songPh"), function(v){ R.song = v; }));
+    card.append(field(T("msg"), R.msg, T("msgPh"), function(v){ R.msg = v; }, true));
+  }
+  if (id === "check"){
+    var yes = coming(), no = people().filter(function(n){ return answers()[n] === "no"; });
+    var row = function(k, v){ return v ? h("div", null, h("dt", { text:T(k) }), h("dd", { text:v })) : null; };
+    var food = yes.filter(function(n){ return (R.food[n] || "").trim(); }).map(function(n){ return n + ": " + R.food[n].trim(); }).join(" · ");
+    card.append(h("h2", { text:T("sCheck") }), h("dl", { class:"sum" },
+      row("kWho", yes.length ? joinNames(yes) : T("none")),
+      row("kNot", no.length ? joinNames(no) : ""),
+      yes.length ? row("kDays", ["fri", "sat", "sun"].filter(function(d){ return R.days[d]; }).map(function(d){ return T(d); }).join(" · ")) : null,
+      yes.length ? row("kStay", T(R.stay === "villa" ? "vShort" : R.stay === "hotel" ? "hShort" : "oShort")) : null,
+      row("kFood", food), row("kSong", R.song.trim()), row("kMsg", R.msg.trim())));
+  }
+  body.append(card);
+  body.scrollTop = dir ? 0 : keep;                      // answering never moves the screen
+  if (JUST >= 0){
+    var b = $$(".opt", card)[JUST]; JUST = -1;
+    if (b){ b.classList.add("just"); if (document.activeElement === document.body) b.focus({ preventScroll:true }); }
+  }
+
+  var last = at === list.length - 1;
+  foot.append(
+    at > 0 ? h("button", { type:"button", class:"link", text:T("back"), on:{ click:function(){ go(-1); } } }) : h("span"),
+    h("button", { type:"button", class:"btn light", disabled:!canNext(id), text:T(last ? "send" : "next"), on:{ click:function(){
+      if (last) send();
+      else go(1);
+    } } }));
+}
+function renderStart(body, foot){
+  $("#qbar").style.setProperty("--w", "0");
+  $("#qcount").textContent = "";
+  var can = PREVIEW || GUEST.state === "ok", title = T("sStart"), sub = T("sStartSub"), go = T("start");
+  if (!can){
+    title = T(GUEST.state === "loading" ? "sStart" : GUEST.state === "invalid" ? "sBad" : "sNoLink");
+    sub = T(GUEST.state === "loading" ? "sLoading" : GUEST.state === "invalid" ? "sBadSub" : "sNoLinkSub");
+  } else if (GUEST.reply && !PREVIEW){
+    sub = T("sReplied", new Date(GUEST.reply.at).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day:"numeric", month:"long" }));
+    go = T("change");
+  }
+  body.append(h("div", { class:"q-card q-start mid" },
+    h("figure", { class:"q-photo", style:"margin:0 auto" }, h("div", null, h("img", { src:PHOTOS.proposal || null, "data-photo":"proposal", alt:"Dave and Marilou the day they got engaged", width:"760", height:"950" }))),
+    h("p", { class:"q-kick", text:T("sStartK") }),
+    h("h2", { text:title }),
+    h("p", { class:"q-sub", text:sub })));
+  body.scrollTop = 0;
+  foot.append(h("span"), can || GUEST.state === "loading"
+    ? h("button", { type:"button", class:"btn light", disabled:!can, text:go, on:{ click:function(){ R.started = true; at = 0; renderQ(1); } } })
+    : h("button", { type:"button", class:"btn light", text:T("close"), on:{ click:leaveQuiz } }));
+}
+function renderDone(body, foot){
+  var yes = coming().length > 0;
+  $("#qbar").style.setProperty("--w", "1");
+  $("#qcount").textContent = "";
+  body.append(h("div", { class:"q-card mid" }, h("div", { class:"done" },
+    h("div", { html:'<svg class="tickc" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="34"/><path d="M24 38l9 9 18-20"/></svg>' }),
+    h("p", { class:"s", text:T("thanks") }),
+    h("p", { text:T(yes ? "doneYes" : "doneNo") }),
+    h("p", { class:"saveln", id:"saveln", "aria-live":"polite" }),
+    h("button", { type:"button", class:"link", style:"color:var(--on-dark-dim);min-height:44px", text:T("edit"), on:{ click:function(){ R.sent = false; R.started = true; at = 0; renderQ(-1); } } }))));
+  paintSave();
+  foot.append(h("span"), h("button", { type:"button", class:"btn light", text:T("close"), on:{ click:leaveQuiz } }));
+}
+/* ---------- sending: the thank-you shows at once; the line under it says how the save went ---------- */
+function reply(){
+  var a = answers(), att = {}, food = {}, fun = {}, yes = coming();
+  people().forEach(function(n){ if (a[n]) att[n] = a[n]; });
+  yes.forEach(function(n){ var f = String(R.food[n] || "").trim(); if (f) food[n] = f.slice(0, 200); });
+  FUN.forEach(function(f){ if (R.fun[f.id] != null && f.opts[R.fun[f.id]]) fun[f.id] = f.opts[R.fun[f.id]].en; });
+  return { att:att, days:yes.length ? { fri:!!R.days.fri, sat:!!R.days.sat, sun:!!R.days.sun } : {},
+    stay:yes.length ? (GUEST.stay === "villa" ? R.stay : GUEST.stay) : "", food:food, fun:fun,
+    song:R.song.trim().slice(0, 200), msg:R.msg.trim().slice(0, 1500), lang:lang, at:new Date().toISOString() };
+}
+function send(){
+  R.sent = true; renderQ(1); if (coming().length) petals();
+  if (PREVIEW || !CODE || !fdb){ SAVE = "preview"; paintSave(); return; }
+  var body = reply(), slow;
+  SAVE = "saving"; paintSave();
+  slow = setTimeout(function(){ if (SAVE === "saving"){ SAVE = "waiting"; paintSave(); } }, 6000);
+  fdb.doc("inv/" + CODE).update({ rsvp:body }).then(function(){
+    clearTimeout(slow); SAVE = "saved"; GUEST.reply = body; paintSave();
+  }, function(e){ clearTimeout(slow); console.warn(e); SAVE = "failed"; paintSave(); });
+}
+function paintSave(){
+  var l = $("#saveln"); if (!l) return;
+  l.textContent = "";
+  l.className = "saveln" + (SAVE === "failed" ? " bad" : SAVE === "preview" ? " pv" : "");
+  l.append(T({ preview:"preview", saving:"saving", waiting:"waiting", saved:"saved", failed:"failed" }[SAVE] || "saving"));
+  if (SAVE === "failed") l.append(" ", h("button", { type:"button", class:"link", style:"color:inherit;min-height:44px", text:T("retry"), on:{ click:send } }));
+  swapIn(l);
+}
+function openQuiz(){
+  var q = $("#quiz");
+  if (q.classList.contains("on")) return;
+  document.body.classList.add("locked");
+  q.classList.add("on"); renderQ(1);
+  setTimeout(function(){ $("#qx").focus({ preventScroll:true }); }, 60);
+}
+function closeQuiz(){
+  var q = $("#quiz");
+  if (!q.classList.contains("on")) return;
+  clearTimeout(autoNext);
+  q.classList.remove("on");
+  document.body.classList.remove("locked");
+}
+function leaveQuiz(){ location.hash = "#" + (lastPage || "home"); }
+$("#qx").addEventListener("click", leaveQuiz);
+addEventListener("keydown", function(e){ if (e.key === "Escape" && $("#quiz").classList.contains("on")) leaveQuiz(); });
+
+/* ---------- petals, when a guest says yes ---------- */
+function petals(){
+  if (REDUCED) return;
+  var c = $("#petals"), x = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  c.hidden = false; c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var cols = ["#F5CAC3", "#F5CAC3", "#E9A9A0", "#C8955A", "#FAF0E6"], P = [];
+  for (var i = 0; i < 70; i++) P.push({ x:Math.random() * W, y:-20 - Math.random() * H * .8, r:5 + Math.random() * 7, vy:1.2 + Math.random() * 2, sw:Math.random() * 6.28, sp:.01 + Math.random() * .03, rot:Math.random() * 6.28, vr:(Math.random() - .5) * .08, c:cols[i % cols.length] });
+  var t0 = performance.now();
+  (function frame(t){
+    var age = t - t0; x.clearRect(0, 0, W, H);
+    x.globalAlpha = age > 5200 ? Math.max(0, 1 - (age - 5200) / 1200) : 1;
+    P.forEach(function(p){
+      p.y += p.vy; p.sw += p.sp; p.x += Math.sin(p.sw) * 1.1; p.rot += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.scale(1, .55 + .45 * Math.cos(p.sw * 2));
+      x.fillStyle = p.c; x.beginPath(); x.moveTo(0, -p.r); x.bezierCurveTo(p.r, -p.r, p.r, p.r * .6, 0, p.r); x.bezierCurveTo(-p.r, p.r * .6, -p.r, -p.r, 0, -p.r); x.fill(); x.restore();
+    });
+    if (age < 6400) requestAnimationFrame(frame); else { x.clearRect(0, 0, W, H); c.hidden = true; }
+  })(t0);
+}
+
+/* ---------- photos, chosen in the Planner and kept in Firestore ---------- */
+var PHOTOS = {};
+try { PHOTOS = JSON.parse(store("wed-inv-photos") || "{}") || {}; } catch (e) { PHOTOS = {}; }
+$$(".pol img").forEach(function(i){ i.addEventListener("load", function(){ i.closest(".pol").classList.add("ready"); }); });
+function showPhotos(){
+  $$("img[data-photo]").forEach(function(i){ var d = PHOTOS[i.getAttribute("data-photo")]; if (d && i.getAttribute("src") !== d) i.src = d; });
+}
+(function(){
+  var fb = window.firebase;
+  if (!fb || !fb.apps || !fb.apps.length) return;
+  fdb = fb.firestore();
+  fdb.enablePersistence({ synchronizeTabs:true }).catch(function(){}).then(function(){
+    if (CODE) fdb.doc("inv/" + CODE).onSnapshot(function(d){
+      var x = d.exists ? d.data() || {} : null;
+      if (!x || x.gone === true){ GUEST.state = "invalid"; GUEST.names = []; GUEST.reply = null; }
+      else {
+        GUEST.state = "ok"; GUEST.open = x.open === true;
+        GUEST.names = Array.isArray(x.names) ? x.names.filter(function(n){ return typeof n === "string" && n.trim(); }).slice(0, 8) : [];
+        GUEST.stay = ["villa", "hotel", "own"].indexOf(x.stay) >= 0 ? x.stay : "own";
+        GUEST.reply = x.rsvp && typeof x.rsvp.at === "string" ? x.rsvp : null;
+      }
+      if (!R.started && !R.sent) R = fresh();             // never disturb a reply in progress
+      paint();
+    }, function(e){ console.warn(e); });
+    fdb.collection("photos").onSnapshot(function(snap){
+      snap.docs.forEach(function(d){ var x = d.data() || {}; if (x.data) PHOTOS[d.id] = x.data; });
+      showPhotos();
+      store("wed-inv-photos", JSON.stringify(PHOTOS));   // next visit paints them straight away
+    }, function(e){ console.warn(e); });
+  });
 })();
 
-})();
+showPhotos();
+paint();
+if (store("wed-inv-seen") && !qs.has("open")) openUp(true);       // the envelope is for a first visit
 </script>
 </body>
 </html>

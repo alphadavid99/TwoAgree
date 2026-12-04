@@ -2,6 +2,7 @@
 const { test, before, after, beforeEach } = require("node:test");
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 const { initializeTestEnvironment, assertSucceeds, assertFails } = require("@firebase/rules-unit-testing");
 
 let env;
@@ -15,78 +16,117 @@ after(() => env.cleanup());
 beforeEach(() => env.clearFirestore());
 
 const anyone = () => env.unauthenticatedContext().firestore();
+const sha = s => crypto.createHash("sha256").update(s).digest("hex");
+// h^n(seed), the way the Planner works it out
+const chain = (seed, n) => { let v = seed; for (let i = 0; i < n; i++) v = sha(v); return v; };
 
-test("anyone with the link reads and writes both people's picks and items", async () => {
+const KEY = "k7m2x-9qp4r-tz8wd-3hc6v", WRONG = "aaaaa-bbbbb-ccccc-ddddd";
+async function lock(db) { await db.doc("lock/main").set({ h: sha(KEY), at: "t" }); }
+const v = (k, p) => "vault/" + k + "/" + p;
+
+test("the lock: made once, never changed, readable", async () => {
   const db = anyone();
-  await assertSucceeds(db.doc("picks/dave").set({ c: { a: "yes" }, at: "t" }, { merge: true }));
-  await assertSucceeds(db.doc("picks/marilou").set({ n: { a: "note" }, at: "t" }, { merge: true }));
-  await assertSucceeds(db.doc("picks/dave").set({ c: { b: "no" } }, { merge: true }));
-  await assertSucceeds(db.collection("picks").get());
-  await assertSucceeds(db.doc("items/x").set({ title: "x", group: "g", by: "dave", custom: true, at: "t" }));
-  await assertSucceeds(db.collection("items").get());
-  await assertSucceeds(db.doc("items/x").delete());
+  await assertFails(db.doc("lock/main").set({ h: "not-a-hash" }));
+  await assertSucceeds(db.doc("lock/main").set({ h: sha(KEY), at: "t" }));
+  await assertSucceeds(db.doc("lock/main").get());
+  await assertFails(db.doc("lock/main").set({ h: sha(WRONG), at: "t" }));
+  await assertFails(db.doc("lock/main").delete());
+  await assertFails(db.doc("lock/other").set({ h: sha(WRONG) }));
 });
 
-test("picks: no other person, no deleting, no stray fields", async () => {
+test("the vault opens with the key only", async () => {
   const db = anyone();
-  await db.doc("picks/dave").set({ c: { a: "yes" } });
-  await assertFails(db.doc("picks/someone").set({ c: { a: "yes" } }));
-  await assertFails(db.doc("picks/dave").delete());
-  await assertFails(db.doc("picks/dave").set({ junk: "x" }, { merge: true }));
+  await assertFails(db.doc(v(KEY, "tasks/a")).set({ title: "x", at: "t" }));       // no lock yet
+  await lock(db);
+  await assertSucceeds(db.doc(v(KEY, "tasks/a")).set({ title: "x", at: "t", by: "dave" }));
+  await assertSucceeds(db.collection(v(KEY, "tasks")).get());
+  await assertFails(db.collection(v(WRONG, "tasks")).get());
+  await assertFails(db.doc(v(WRONG, "tasks/a")).set({ title: "x" }));
+  await assertSucceeds(db.doc(v(KEY, "picks/dave")).set({ c: { a: "yes" }, at: "t" }, { merge: true }));
+  await assertFails(db.doc(v(KEY, "picks/someone")).set({ c: {} }));
+  await assertFails(db.doc(v(KEY, "picks/dave")).delete());
+  await assertSucceeds(db.doc(v(KEY, "items/x")).set({ title: "x", group: "g", by: "dave", custom: true, at: "t" }));
+  await assertSucceeds(db.doc(v(KEY, "plan/settings")).set({ budget: 1000, cur: "EUR", at: "t", by: "dave" }));
+  await assertFails(db.doc(v(KEY, "plan/other")).set({ budget: 1 }));
+  await assertSucceeds(db.doc(v(KEY, "guests/g")).set({ name: "Tom", side: "dave", rsvp: "yes", hh: "abcdefghij", days: "fri,sat", at: "t", by: "" }));
+  await assertSucceeds(db.doc(v(KEY, "households/abcdefghij")).set({ names: ["Tom", "Anna"], gids: { Tom: "g" }, stay: "villa", side: "dave", open: false, at: "t", by: "dave" }));
+  await assertFails(db.doc(v(KEY, "households/abcdefghij")).set({ names: ["a"], junk: 1 }));
+  await assertFails(db.doc(v(KEY, "secrets/x")).set({ a: 1 }));
 });
 
-test("items: only the list's own shape", async () => {
-  const db = anyone();
-  await assertFails(db.doc("items/x").set({ title: "x", blob: "y" }));
-  await assertFails(db.doc("items/x").set({ title: "x".repeat(201) }));
-  await assertFails(db.doc("items/x").set({ title: 5 }));
+test("planner shapes: stray fields, wrong types and oversize text are refused", async () => {
+  const db = anyone(); await lock(db);
+  await assertFails(db.doc(v(KEY, "tasks/a")).set({ title: "x", junk: 1 }));
+  await assertFails(db.doc(v(KEY, "tasks/a")).set({ title: "x".repeat(201) }));
+  await assertFails(db.doc(v(KEY, "costs/a")).set({ title: "x", est: -1 }));
+  await assertFails(db.doc(v(KEY, "guests/a")).set({ name: "x", plus: "yes" }));
+  await assertFails(db.doc(v(KEY, "timeline/a")).set({ what: "x", time: "123456" }));
 });
 
-test("photos: small inline images only", async () => {
+const INV = "inv/k7m2x9qpab";
+function invite(n = 50, extra = {}) { return Object.assign({ names: ["Tom", "Anna"], stay: "villa", open: false, n, nx: chain("seed", n), at: "t" }, extra); }
+
+test("invitations: read by link, never listed; changed by the Planner with its proof", async () => {
   const db = anyone();
-  const img = "data:image/jpeg;base64," + "QUJD".repeat(1000);
-  await assertSucceeds(db.doc("photos/proposal").set({ data: img, by: "dave", at: "t" }));
+  await assertFails(db.doc("inv/short").set(invite()));
+  await assertFails(db.doc(INV).set(invite(50, { rsvp: {} })));
+  await assertFails(db.doc(INV).set(invite(50, { stay: "castle" })));
+  await assertSucceeds(db.doc(INV).set(invite()));
+  await assertSucceeds(db.doc(INV).get());
+  await assertFails(db.collection("inv").get());
+  // the Planner reveals the value before nx
+  await assertSucceeds(db.doc(INV).set(invite(49, { names: ["Tom"], stay: "hotel" })));
+  // replaying an old value, or skipping, fails
+  await assertFails(db.doc(INV).set(invite(49, { names: ["Eve"] })));
+  await assertFails(db.doc(INV).set(invite(47, { names: ["Eve"] })));
+  await assertFails(db.doc(INV).update({ names: ["Eve"] }));
+  await assertFails(db.doc(INV).update({ stay: "hotel", n: 48, nx: "0".repeat(64) }));
+  await assertFails(db.doc(INV).delete());
+});
+
+test("invitations: a guest may send and change their reply, and nothing else", async () => {
+  const db = anyone();
+  await db.doc(INV).set(invite());
+  const reply = { att: { Tom: "yes", Anna: "no" }, days: { fri: true, sat: true, sun: false }, stay: "villa",
+    food: { Tom: "Vegetarian" }, fun: { dancer: 1 }, song: "September", msg: "See you there", lang: "en", at: "2026-12-04T12:00:00Z" };
+  await assertSucceeds(db.doc(INV).update({ rsvp: reply }));
+  await assertSucceeds(db.doc(INV).update({ rsvp: Object.assign({}, reply, { msg: "Changed" }) }));
+  await assertFails(db.doc(INV).update({ rsvp: reply, stay: "hotel" }));
+  await assertFails(db.doc(INV).update({ rsvp: Object.assign({}, reply, { junk: 1 }) }));
+  await assertFails(db.doc(INV).update({ rsvp: Object.assign({}, reply, { msg: "x".repeat(1501) }) }));
+  await assertFails(db.doc(INV).update({ rsvp: "yes" }));
+  // a withdrawn invitation takes no more replies
+  await assertSucceeds(db.doc(INV).set(invite(49, { gone: true, rsvp: reply })));
+  await assertFails(db.doc(INV).update({ rsvp: reply }));
+});
+
+const img = "data:image/jpeg;base64," + "QUJD".repeat(1000);
+test("photos: anyone reads; only the Planner's proof changes them", async () => {
+  const db = anyone();
+  await assertSucceeds(db.doc("photos/proposal").set({ data: img, n: 20, nx: chain("p", 20), at: "t", by: "dave" }));
   await assertSucceeds(db.doc("photos/proposal").get());
-  await assertSucceeds(db.doc("photos/proposal").delete());
-  await assertFails(db.doc("photos/p").set({ data: "https://example.com/x.jpg" }));
-  await assertFails(db.doc("photos/p").set({ data: "data:text/html;base64,QUJD" }));
-  await assertFails(db.doc("photos/p").set({ data: img, extra: 1 }));
-  await assertFails(db.doc("photos/p").set({ data: "data:image/jpeg;base64," + "A".repeat(900001) }));
+  await assertFails(db.doc("photos/proposal").set({ data: img, n: 19, nx: chain("x", 19) }));
+  await assertSucceeds(db.doc("photos/proposal").set({ data: img, n: 19, nx: chain("p", 19), at: "t", by: "dave" }));
+  await assertFails(db.doc("photos/proposal").delete());
+  await assertFails(db.doc("photos/p").set({ data: "https://example.com/x.jpg", n: 1, nx: chain("p", 1) }));
+  await assertFails(db.doc("photos/p").set({ data: "data:image/jpeg;base64," + "A".repeat(900001), n: 1, nx: chain("p", 1) }));
+  await assertFails(db.doc("photos/p").set({ data: img }));
 });
 
-test("everything else is closed", async () => {
+test("photos made before the lock are taken over by the first proof-carrying change", async () => {
+  await env.withSecurityRulesDisabled(c => c.firestore().doc("photos/dave-young").set({ data: img, at: "t", by: "dave" }));
   const db = anyone();
-  await assertFails(db.doc("other/thing").set({ a: 1 }));
-  await assertFails(db.doc("other/thing").get());
-  await assertFails(db.doc("users/abc").get());
-  await assertFails(db.doc("picks/dave/sub/x").set({ a: 1 }));
+  await assertSucceeds(db.doc("photos/dave-young").set({ data: img, n: 30, nx: chain("d", 30), at: "t", by: "dave" }));
+  await assertFails(db.doc("photos/dave-young").set({ data: img, n: 30, nx: chain("evil", 30) }));
 });
 
-test("planner: to-dos, costs, guests, timeline and settings accept their own shape", async () => {
+test("moving day: the old planner data can be read and deleted, never written", async () => {
+  await env.withSecurityRulesDisabled(c => c.firestore().doc("tasks/a").set({ title: "x" }));
   const db = anyone();
-  await assertSucceeds(db.doc("tasks/w-photographer").set({ done: true, at: "t" }, { merge: true }));
-  await assertSucceeds(db.doc("tasks/w-photographer").set({ who: "dave", due: "2027-01-10", note: "n", gone: false }, { merge: true }));
-  await assertSucceeds(db.doc("tasks/abc").set({ title: "Call the florist", custom: true, done: false, due: "", who: "both", note: "", by: "marilou", at: "t" }));
-  await assertSucceeds(db.doc("tasks/abc").delete());
-  await assertSucceeds(db.doc("costs/c1").set({ title: "Photographer", cat: "photo", status: "booked", est: 2000, cost: 2200, paid: 500, due: "2027-02-01", contact: "", note: "", at: "t" }));
-  await assertSucceeds(db.doc("guests/g1").set({ name: "Ana", side: "marilou", rsvp: "yes", plus: true, kid: false, stay: "villa", diet: "vegetarian", note: "", at: "t" }));
-  await assertSucceeds(db.doc("timeline/s1").set({ day: "2027-04-17", time: "16:00", what: "Ceremony", where: "Garden", who: "", note: "", at: "t" }));
-  await assertSucceeds(db.doc("plan/settings").set({ budget: 25000, cur: "EUR", at: "t" }, { merge: true }));
-  await assertSucceeds(db.collection("guests").get());
-  await assertSucceeds(db.doc("guests/g1").delete());
-});
-
-test("planner: rejects stray fields, wrong types and oversize text", async () => {
-  const db = anyone();
-  await assertFails(db.doc("tasks/x").set({ title: "x", email: "a@b.c" }));
-  await assertFails(db.doc("tasks/x").set({ done: "yes" }));
-  await assertFails(db.doc("tasks/x").set({ title: "x".repeat(201) }));
-  await assertFails(db.doc("costs/x").set({ title: "x", est: -5 }));
-  await assertFails(db.doc("costs/x").set({ title: "x", est: "500" }));
-  await assertFails(db.doc("guests/x").set({ name: "x", phone: "0123" }));
-  await assertFails(db.doc("guests/x").set({ name: "x".repeat(121) }));
-  await assertFails(db.doc("timeline/x").set({ what: "x", time: "16:00:00" }));
-  await assertFails(db.doc("plan/other").set({ budget: 1 }));
-  await assertFails(db.doc("plan/settings").set({ budget: 1, colour: "blue" }));
-  await assertFails(db.doc("plan/settings").delete());
+  await assertSucceeds(db.collection("tasks").get());
+  await assertFails(db.doc("tasks/b").set({ title: "x" }));
+  await assertSucceeds(db.doc("tasks/a").delete());
+  await assertFails(db.collection("vault").get());
+  await assertFails(db.doc("anything/else").set({ a: 1 }));
+  await assertFails(db.collection("anything").get());
 });

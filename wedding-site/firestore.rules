@@ -1,86 +1,167 @@
 rules_version = '2';
 
-// Wedding wish list. No PIN and no sign-in (Dave's choice, Nov 2026): anyone
-// with the link can read and write the list, and nothing else.
-// These are the Firestore rules of the twoagreeapp project. The TwoAgree app
-// keeps its data in the Realtime Database and never uses Firestore.
+// Dave & Marilou's wedding site. These are the Firestore rules of the twoagreeapp project.
+// The TwoAgree app keeps its data in the Realtime Database and never uses Firestore.
+//
+// How access works, with no sign-in (Dec 2026):
+//  - The Planner and the wish list live under vault/{key}/... The key is a long random code
+//    made on Dave's or Marilou's phone and kept there. Only its SHA-256 is stored (lock/main),
+//    and these rules check every read and write against it, so reading the site's code or
+//    this file gets nobody in.
+//  - Each household's invitation is inv/{code}: anyone holding the link can read it and
+//    send or change their reply, nothing else. Nobody can list the invitations.
+//  - Invitations and the invite's photos can be changed by the Planner only. It proves this
+//    with a hash chain: each document stores nx = h^n(seed), and a change must carry the
+//    value before it, h^(n-1)(seed), whose hash is nx. Only the Planner, which knows the
+//    seed (it comes from the key), can work that out.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // One document per person holding all of their answers and notes.
-    match /picks/{who} {
-      allow read: if true;
-      allow create, update: if who in ['dave', 'marilou']
-        && request.resource.data.keys().hasOnly(['c', 'n', 'at']);
-      allow delete: if false;
-    }
-
-    // Lines the two of them add to the list themselves.
-    match /items/{itemId} {
-      allow read, delete: if true;
-      allow create, update: if request.resource.data.keys().hasOnly(['title', 'group', 'by', 'custom', 'at'])
-        && request.resource.data.title is string
-        && request.resource.data.title.size() <= 200;
-    }
-
-    // ---------- Planner ----------
-    // Same openness as the list: anyone with the link. Each document may only hold
-    // the planner's own fields, with sane types and sizes.
     function d() { return request.resource.data; }
     function str(k, n) { return !(k in d()) || (d()[k] is string && d()[k].size() <= n); }
     function amount(k) { return !(k in d()) || (d()[k] is number && d()[k] >= 0 && d()[k] < 100000000); }
     function flag(k) { return !(k in d()) || d()[k] is bool; }
     function stamps() { return str('at', 40) && str('by', 20); }
+    function hex64(v) { return v is string && v.matches('[0-9a-f]{64}'); }
+    function sha(s) { return hashing.sha256(s).toHexString().lower(); }
 
-    // To-dos: changes to the built-in ones (done, owner, date, note, removed) and the ones you add.
-    match /tasks/{id} {
-      allow read, delete: if true;
-      allow create, update: if id.size() <= 80
-        && d().keys().hasOnly(['title', 'due', 'who', 'note', 'done', 'gone', 'custom', 'at', 'by'])
-        && str('title', 200) && str('due', 10) && str('who', 10) && str('note', 1000)
-        && flag('done') && flag('gone') && flag('custom') && stamps();
+    // ---------- the lock ----------
+    // Made once, by the first phone that sets up the Planner. Never changed from a phone.
+    match /lock/{id} {
+      allow read: if id == 'main';
+      allow create: if id == 'main' && d().keys().hasOnly(['h', 'at']) && hex64(d().h) && str('at', 40);
+      allow update, delete: if false;
+    }
+    function unlocked(k) {
+      return exists(/databases/$(database)/documents/lock/main)
+        && sha(k) == get(/databases/$(database)/documents/lock/main).data.h;
     }
 
-    // Budget lines and suppliers.
-    match /costs/{id} {
-      allow read, delete: if true;
-      allow create, update: if d().keys().hasOnly(['title', 'cat', 'status', 'est', 'cost', 'paid', 'due', 'contact', 'note', 'at', 'by'])
-        && str('title', 200) && str('cat', 20) && str('status', 10) && str('due', 10) && str('contact', 300) && str('note', 1000)
-        && amount('est') && amount('cost') && amount('paid') && stamps();
+    // ---------- the private side: Planner and wish list ----------
+    match /vault/{k} {
+
+      // One document per person holding all of their wish-list answers and notes.
+      match /picks/{who} {
+        allow read: if unlocked(k);
+        allow create, update: if unlocked(k) && who in ['dave', 'marilou'] && d().keys().hasOnly(['c', 'n', 'at']);
+        allow delete: if false;
+      }
+
+      // Lines the two of them add to the wish list themselves.
+      match /items/{itemId} {
+        allow read, delete: if unlocked(k);
+        allow create, update: if unlocked(k) && d().keys().hasOnly(['title', 'group', 'by', 'custom', 'at'])
+          && d().title is string && d().title.size() <= 200;
+      }
+
+      // To-dos: changes to the built-in ones (done, owner, date, note, removed) and the ones added.
+      match /tasks/{id} {
+        allow read, delete: if unlocked(k);
+        allow create, update: if unlocked(k) && id.size() <= 80
+          && d().keys().hasOnly(['title', 'due', 'who', 'note', 'done', 'gone', 'custom', 'at', 'by'])
+          && str('title', 200) && str('due', 10) && str('who', 10) && str('note', 1000)
+          && flag('done') && flag('gone') && flag('custom') && stamps();
+      }
+
+      // Budget lines and suppliers.
+      match /costs/{id} {
+        allow read, delete: if unlocked(k);
+        allow create, update: if unlocked(k) && d().keys().hasOnly(['title', 'cat', 'status', 'est', 'cost', 'paid', 'due', 'contact', 'note', 'at', 'by'])
+          && str('title', 200) && str('cat', 20) && str('status', 10) && str('due', 10) && str('contact', 300) && str('note', 1000)
+          && amount('est') && amount('cost') && amount('paid') && stamps();
+      }
+
+      // Guest list: names, replies and practical notes. hh is the household's invitation code.
+      match /guests/{id} {
+        allow read, delete: if unlocked(k);
+        allow create, update: if unlocked(k) && d().keys().hasOnly(['name', 'side', 'rsvp', 'plus', 'kid', 'stay', 'diet', 'note', 'days', 'hh', 'at', 'by'])
+          && str('name', 120) && str('side', 10) && str('rsvp', 10) && str('stay', 10) && str('diet', 200) && str('note', 1000)
+          && str('days', 20) && str('hh', 24) && flag('plus') && flag('kid') && stamps();
+      }
+
+      // Households: who an invitation is for, and the reply last copied into the guest list.
+      match /households/{code} {
+        allow read, delete: if unlocked(k);
+        allow create, update: if unlocked(k) && code.size() <= 24
+          && d().keys().hasOnly(['names', 'gids', 'side', 'stay', 'open', 'applied', 'song', 'msg', 'fun', 'at', 'by'])
+          && (!('names' in d()) || (d().names is list && d().names.size() <= 8))
+          && (!('gids' in d()) || (d().gids is map && d().gids.size() <= 16))
+          && (!('fun' in d()) || (d().fun is map && d().fun.size() <= 30))
+          && str('side', 10) && str('stay', 10) && flag('open') && str('applied', 40) && str('song', 200) && str('msg', 1500) && stamps();
+      }
+
+      // The weekend running order.
+      match /timeline/{id} {
+        allow read, delete: if unlocked(k);
+        allow create, update: if unlocked(k) && d().keys().hasOnly(['day', 'time', 'what', 'where', 'who', 'note', 'at', 'by'])
+          && str('day', 10) && str('time', 5) && str('what', 200) && str('where', 200) && str('who', 200) && str('note', 1000) && stamps();
+      }
+
+      // Budget total and currency.
+      match /plan/{doc} {
+        allow read: if unlocked(k);
+        allow delete: if false;
+        allow create, update: if unlocked(k) && doc == 'settings'
+          && d().keys().hasOnly(['budget', 'cur', 'at', 'by']) && amount('budget') && str('cur', 3) && stamps();
+      }
     }
 
-    // Guest list: names, replies and practical notes only.
-    match /guests/{id} {
-      allow read, delete: if true;
-      allow create, update: if d().keys().hasOnly(['name', 'side', 'rsvp', 'plus', 'kid', 'stay', 'diet', 'note', 'at', 'by'])
-        && str('name', 120) && str('side', 10) && str('rsvp', 10) && str('stay', 10) && str('diet', 200) && str('note', 1000)
-        && flag('plus') && flag('kid') && stamps();
-    }
+    // ---------- the public side: what guests see ----------
+    function chained() { return d().n is int && d().n >= 0 && d().n <= 100000 && hex64(d().nx); }
+    // the Planner's proof: the new nx is the value whose hash was the old nx
+    function proven() { return hex64(d().nx) && sha(d().nx) == resource.data.nx && d().n == resource.data.n - 1; }
 
-    // The weekend running order.
-    match /timeline/{id} {
-      allow read, delete: if true;
-      allow create, update: if d().keys().hasOnly(['day', 'time', 'what', 'where', 'who', 'note', 'at', 'by'])
-        && str('day', 10) && str('time', 5) && str('what', 200) && str('where', 200) && str('who', 200) && str('note', 1000) && stamps();
-    }
-
-    // Budget total and currency.
-    match /plan/{doc} {
-      allow read: if true;
+    // One invitation per household. Read by its own link only; never listed.
+    match /inv/{code} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if code.size() >= 10 && code.size() <= 24 && chained() && !('rsvp' in d()) && household();
+      allow update: if (proven() && household()) || guestReply();
       allow delete: if false;
-      allow create, update: if doc == 'settings'
-        && d().keys().hasOnly(['budget', 'cur', 'at', 'by']) && amount('budget') && str('cur', 3) && stamps();
+    }
+    function household() {
+      return d().keys().hasOnly(['names', 'stay', 'open', 'gone', 'lang', 'n', 'nx', 'rsvp', 'at'])
+        && d().names is list && d().names.size() <= 8
+        && d().stay in ['villa', 'hotel', 'own'] && flag('open') && flag('gone') && str('lang', 2) && str('at', 40);
+    }
+    // A guest may change their reply and nothing else.
+    function guestReply() {
+      return d().diff(resource.data).affectedKeys().hasOnly(['rsvp'])
+        && resource.data.get('gone', false) != true
+        && d().rsvp is map
+        && d().rsvp.keys().hasOnly(['att', 'days', 'stay', 'food', 'fun', 'song', 'msg', 'lang', 'at'])
+        && d().rsvp.get('att', {}) is map && d().rsvp.get('att', {}).size() <= 8
+        && d().rsvp.get('food', {}) is map && d().rsvp.get('food', {}).size() <= 8
+        && d().rsvp.get('days', {}) is map && d().rsvp.get('days', {}).size() <= 3
+        && d().rsvp.get('fun', {}) is map && d().rsvp.get('fun', {}).size() <= 30
+        && d().rsvp.get('stay', '') is string && d().rsvp.get('stay', '').size() <= 10
+        && d().rsvp.get('song', '') is string && d().rsvp.get('song', '').size() <= 200
+        && d().rsvp.get('msg', '') is string && d().rsvp.get('msg', '').size() <= 1500
+        && d().rsvp.get('lang', '') is string && d().rsvp.get('lang', '').size() <= 2
+        && d().rsvp.get('at', '') is string && d().rsvp.get('at', '').size() <= 40;
     }
 
-    // Photos shown on the invitation, chosen in the Planner. Each is one small image
-    // stored inline (resized on the phone before saving), so no other storage is needed.
+    // Photos shown on the invitation, chosen in the Planner. Each is one small image stored
+    // inline (resized on the phone first). The three made before the lock existed are taken
+    // over by the Planner on its first change.
     match /photos/{slot} {
-      allow read, delete: if true;
-      allow create, update: if slot.size() <= 40
-        && d().keys().hasOnly(['data', 'at', 'by'])
+      allow read: if true;
+      allow create: if slot.size() <= 40 && photo() && chained();
+      allow update: if photo() && (proven() || !('nx' in resource.data));
+      allow delete: if false;
+    }
+    function photo() {
+      return d().keys().hasOnly(['data', 'n', 'nx', 'at', 'by'])
         && d().data is string && d().data.size() <= 900000
         && d().data.matches('data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+')
         && stamps();
+    }
+
+    // ---------- moving day ----------
+    // The Planner's data before the lock, readable only so the first phone to set up the
+    // lock can copy it into the vault and delete it. Closed once it is empty.
+    match /{col}/{id} {
+      allow read, delete: if col in ['picks', 'items', 'tasks', 'costs', 'guests', 'timeline', 'plan'];
     }
 
     // Everything else is closed.

@@ -5,3 +5,4 @@ node_modules/
 .env*
 # Dave's answers are private and this repo is public: never commit them.
 seed/
+public/photos/

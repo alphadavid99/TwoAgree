@@ -72,6 +72,17 @@ service cloud.firestore {
         && d().keys().hasOnly(['budget', 'cur', 'at', 'by']) && amount('budget') && str('cur', 3) && stamps();
     }
 
+    // Photos shown on the invitation, chosen in the Planner. Each is one small image
+    // stored inline (resized on the phone before saving), so no other storage is needed.
+    match /photos/{slot} {
+      allow read, delete: if true;
+      allow create, update: if slot.size() <= 40
+        && d().keys().hasOnly(['data', 'at', 'by'])
+        && d().data is string && d().data.size() <= 900000
+        && d().data.matches('data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+')
+        && stamps();
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

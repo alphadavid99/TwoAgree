@@ -42,6 +42,18 @@ test("items: only the list's own shape", async () => {
   await assertFails(db.doc("items/x").set({ title: 5 }));
 });
 
+test("photos: small inline images only", async () => {
+  const db = anyone();
+  const img = "data:image/jpeg;base64," + "QUJD".repeat(1000);
+  await assertSucceeds(db.doc("photos/proposal").set({ data: img, by: "dave", at: "t" }));
+  await assertSucceeds(db.doc("photos/proposal").get());
+  await assertSucceeds(db.doc("photos/proposal").delete());
+  await assertFails(db.doc("photos/p").set({ data: "https://example.com/x.jpg" }));
+  await assertFails(db.doc("photos/p").set({ data: "data:text/html;base64,QUJD" }));
+  await assertFails(db.doc("photos/p").set({ data: img, extra: 1 }));
+  await assertFails(db.doc("photos/p").set({ data: "data:image/jpeg;base64," + "A".repeat(900001) }));
+});
+
 test("everything else is closed", async () => {
   const db = anyone();
   await assertFails(db.doc("other/thing").set({ a: 1 }));

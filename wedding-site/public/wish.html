@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Dave &amp; Marilou's Wedding</title>
+<title>David &amp; Marilou's Wedding</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/app.css">
 </head>
@@ -14,12 +14,12 @@
     <nav class="pages"><a href="/wish" aria-current="page" data-i18n="navList"></a><a href="/plan" data-i18n="navPlan"></a></nav>
     <p class="eyebrow" data-i18n="eyebrow"></p>
     <div class="hero-top">
-      <h1>Dave <span class="amp">&amp;</span> Marilou</h1>
+      <h1>David <span class="amp">&amp;</span> Marilou</h1>
       <div class="count"><span class="count-n" id="days"></span><span class="count-l" id="daysLabel"></span></div>
     </div>
     <button type="button" class="who" id="whoBtn"><span id="whoText"></span><span class="who-c" data-i18n="settings"></span></button>
     <div class="ppl">
-      <div class="pp" data-w="dave"><span>Dave</span><span class="bar"><i></i></span><span class="pp-c"></span></div>
+      <div class="pp" data-w="dave"><span>David</span><span class="bar"><i></i></span><span class="pp-c"></span></div>
       <div class="pp" data-w="marilou"><span>Marilou</span><span class="bar"><i></i></span><span class="pp-c"></span></div>
     </div>
     <ul class="legend">
@@ -85,7 +85,7 @@
     <p class="set-l" id="whoQ" data-i18n="whoQ"></p>
     <p class="sheet-t" id="whoHelp"></p>
     <div class="who-row">
-      <button type="button" class="btn big" data-who="dave" aria-pressed="false">I'm Dave</button>
+      <button type="button" class="btn big" data-who="dave" aria-pressed="false">I'm David</button>
       <button type="button" class="btn big" data-who="marilou" aria-pressed="false">Je suis Marilou</button>
     </div>
     <p class="warn" id="whoWarn" hidden></p>
@@ -157,7 +157,7 @@
 
 var WEDDING_UTC = Date.UTC(2027, 3, 16);
 var EXTRA_GROUP = "Our additions";
-var PEOPLE = { dave:"Dave", marilou:"Marilou" };
+var PEOPLE = { dave:"David", marilou:"Marilou" };
 
 var STR = {
 en: {
@@ -199,7 +199,7 @@ en: {
   bDeviceDb:"This device cannot reach the shared list right now, so your answers are NOT being sent. Check your connection and reload the page.",
   bDeviceOff:"This device cannot reach the shared list right now, so your answers are NOT being sent. Check your connection and reload the page. If it keeps happening, tap Copy my answers and send the code.",
   bRetry:"Some answers have not saved yet. They will try again in a moment.",
-  bSlow:"Still trying to reach the shared list. What you see may be out of date.", bRefused:"The shared list refused this device. Reload the page; if it keeps happening, tell Dave.",
+  bSlow:"Still trying to reach the shared list. What you see may be out of date.", bRefused:"The shared list refused this device. Reload the page; if it keeps happening, tell David.",
   bAddFail:"That item could not be added. Check your connection and try again.",
   what:"What it is",
   kd:"What do we want here?", kt:"To organise", kw:"Do we want this?",
@@ -207,7 +207,7 @@ en: {
   gt:"Yes means this needs doing and should go on your plan. You are not marking it as done. No means it does not apply to you.",
   gw:"Yes means you would like this at your wedding. No means skip it. Maybe means you are open to it, depending on the cost or what the other thinks.",
   gc:"One of you added this. Yes means you want it on the plan.",
-  shortTitle:"Dave & Marilou wedding shortlist", sBothyes:"BOTH YES", sDiffer:"DIFFERED", sBothmaybe:"BOTH MAYBE", nothing:"(nothing yet)",
+  shortTitle:"David & Marilou wedding shortlist", sBothyes:"BOTH YES", sDiffer:"DIFFERED", sBothmaybe:"BOTH MAYBE", nothing:"(nothing yet)",
   devTitle:"This device cannot reach the shared list", devText:"Anything you answer now stays on this device and is not sent.\\n\\nCheck your connection and reload the page. Your answers are sent automatically once the list is reachable again.\\n\\nIf it keeps happening, tap Copy my answers and send the code.", devOk:"I understand", devBar:"{0} answers not sent", devBarLost:"{0} answers held only in this open page", extra:"Our additions", filterLabel:"Filter the list"
 },
 fr: {
@@ -249,7 +249,7 @@ fr: {
   bDeviceDb:"Cet appareil ne peut pas joindre la liste partagée pour l'instant : tes réponses ne sont PAS envoyées. Vérifie ta connexion et recharge la page.",
   bDeviceOff:"Cet appareil ne peut pas joindre la liste partagée pour l'instant : tes réponses ne sont PAS envoyées. Vérifie ta connexion et recharge la page. Si cela continue, touche Copier mes réponses et envoie le code.",
   bRetry:"Certaines réponses ne sont pas encore enregistrées. Nouvel essai dans un instant.",
-  bSlow:"Connexion à la liste partagée en cours. Ce que tu vois n'est peut-être pas à jour.", bRefused:"La liste partagée a refusé cet appareil. Recharge la page ; si cela continue, préviens Dave.",
+  bSlow:"Connexion à la liste partagée en cours. Ce que tu vois n'est peut-être pas à jour.", bRefused:"La liste partagée a refusé cet appareil. Recharge la page ; si cela continue, préviens David.",
   bAddFail:"Impossible d'ajouter cet élément. Vérifie ta connexion et réessaie.",
   what:"C'est quoi ?",
   kd:"Qu'est-ce qu'on veut ici ?", kt:"À organiser", kw:"On le veut ?",
@@ -257,7 +257,7 @@ fr: {
   gt:"Oui : il faut s'en occuper et l'ajouter au plan. Tu n'indiques pas que c'est fait. Non : cela ne vous concerne pas.",
   gw:"Oui : tu aimerais l'avoir à votre mariage. Non : on s'en passe. Peut-être : pourquoi pas, selon le coût ou l'avis de l'autre.",
   gc:"L'un de vous a ajouté cette ligne. Oui : tu veux la garder au plan.",
-  shortTitle:"Sélection du mariage de Dave & Marilou", sBothyes:"OUI TOUS LES DEUX", sDiffer:"AVIS DIFFÉRENTS", sBothmaybe:"PEUT-ÊTRE TOUS LES DEUX", nothing:"(rien pour l'instant)",
+  shortTitle:"Sélection du mariage de David & Marilou", sBothyes:"OUI TOUS LES DEUX", sDiffer:"AVIS DIFFÉRENTS", sBothmaybe:"PEUT-ÊTRE TOUS LES DEUX", nothing:"(rien pour l'instant)",
   devTitle:"Cet appareil ne peut pas joindre la liste partagée", devText:"Ce que tu réponds maintenant reste sur cet appareil et n'est pas envoyé.\\n\\nVérifie ta connexion et recharge la page. Tes réponses seront envoyées automatiquement dès que la liste sera de nouveau joignable.\\n\\nSi cela continue, touche Copier mes réponses et envoie le code.", devOk:"J'ai compris", devBar:"{0} réponses non envoyées", devBarLost:"{0} réponses gardées seulement dans cette page ouverte", extra:"Nos ajouts", filterLabel:"Filtrer la liste"
 }
 };
@@ -777,7 +777,7 @@ function shortlistText(){
       for (i = 0; i < g.ul.children.length; i++) {
         li = g.ul.children[i]; if (li.dataset.o !== p[0]) continue; id = li.dataset.id;
         part.push("- " + li.dataset.title + (p[0] === "differ"
-          ? " (Dave" + T("colon") + T("v" + val("c", "dave", id)) + ", Marilou" + T("colon") + T("v" + val("c", "marilou", id)) + ")" : ""));
+          ? " (David" + T("colon") + T("v" + val("c", "dave", id)) + ", Marilou" + T("colon") + T("v" + val("c", "marilou", id)) + ")" : ""));
       }
       if (part.length) lines.push(g.btn.querySelector(".grp-t").textContent, part.join("\n"), "");
     });

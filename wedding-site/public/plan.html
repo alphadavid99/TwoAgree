@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Dave &amp; Marilou's Wedding · Planner</title>
+<title>David &amp; Marilou's Wedding · Planner</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/app.css">
 <style>
@@ -82,7 +82,7 @@
     <nav class="pages"><a href="/wish" data-i18n="navList"></a><a href="/plan" aria-current="page" data-i18n="navPlan"></a></nav>
     <p class="eyebrow" data-i18n="eyebrow"></p>
     <div class="hero-top">
-      <h1>Dave <span class="amp">&amp;</span> Marilou</h1>
+      <h1>David <span class="amp">&amp;</span> Marilou</h1>
       <div class="count"><span class="count-n" id="days"></span><span class="count-l" id="daysLabel"></span></div>
     </div>
     <button type="button" class="who" id="whoBtn"><span id="whoText"></span><span class="who-c" data-i18n="settings"></span></button>
@@ -122,7 +122,7 @@
   <div class="sheet-p">
     <h2 data-i18n="whoQ"></h2>
     <div class="who-row">
-      <button type="button" class="btn big" data-who="dave" aria-pressed="false">I'm Dave</button>
+      <button type="button" class="btn big" data-who="dave" aria-pressed="false">I'm David</button>
       <button type="button" class="btn big" data-who="marilou" aria-pressed="false">Je suis Marilou</button>
     </div>
     <div class="set-box">
@@ -156,12 +156,12 @@
 "use strict";
 
 var WEEKEND = ["2027-04-16", "2027-04-17", "2027-04-18"], DAY = "2027-04-17";
-var PEOPLE = { dave:"Dave", marilou:"Marilou" };
+var PEOPLE = { dave:"David", marilou:"Marilou" };
 
 /* ---------- words ---------- */
 var STR = {
 en: {
-  lockQ:"Another phone", lockHow:"Send the unlock link to the other phone so it can open the Planner and the wish list. Only send it to each other.", lockShare:"Send unlock link", lockCopied:"Link copied. Paste it in a message to the other phone.", iTitle:"Invitations", iHow:"One link per household. Send it however you like; their reply comes straight into the guest list below.", iNew:"New invitation", iEd:"Invitation", iNames:"Who it's for, one name per line", iStay:"Where they stay", iOpen:"Spare link: whoever opens it types their own names", iOpenTag:"Spare link", iSend:"Send", iCopied:"Copied", iPreview:"Preview", iDel:"Withdraw this invitation", iWait:"No reply yet", iReplied:"Replied {0}", iComing:"{0} coming", iNone:"Not coming", iEmpty:"No invitations yet.", iNeed:"Add at least one name, or make it a spare link.", iStayVilla:"Villa (can choose own place)", iStayHotel:"Hotel, room provided", iStayOwn:"Booking their own", iNote:"Their note", iSong:"Their song", iFun:"Just for fun", iFailed:"That didn't save. Check the connection and try again.", shareText:"Dave & Marilou's wedding invitation · Invitation au mariage de Dave & Marilou", phTitle:"Invite photos", phView:"See the invite", phHow:"These show on the invitation. Pick a photo from your phone and it is shrunk to load fast.", phDave:"Dave as a child", phMarilou:"Marilou as a child", phProposal:"Proposal (RSVP start)", phAdd:"Add photo", phChange:"Change", phSaving:"Saving…", phNone:"No photo yet", phBig:"That photo could not be used. Try another one.", navList:"Wish list", navPlan:"Planner", eyebrow:"16 to 18 April 2027 · Mondim de Basto, Portugal",
+  lockQ:"Another phone", lockHow:"Send the unlock link to the other phone so it can open the Planner and the wish list. Only send it to each other.", lockShare:"Send unlock link", lockCopied:"Link copied. Paste it in a message to the other phone.", iTitle:"Invitations", iHow:"One link per household. Send it however you like; their reply comes straight into the guest list below.", iNew:"New invitation", iEd:"Invitation", iNames:"Who it's for, one name per line", iStay:"Where they stay", iOpen:"Spare link: whoever opens it types their own names", iOpenTag:"Spare link", iSend:"Send", iCopied:"Copied", iPreview:"Preview", iDel:"Delete this invitation", iDelQ:"Delete this invitation? Its link stops working, and the people it added to the guest list are removed.", iEdit:"Edit", iWait:"No reply yet", iReplied:"Replied {0}", iComing:"{0} coming", iNone:"Not coming", iEmpty:"No invitations yet.", iNeed:"Add at least one name, or make it a spare link.", iStayVilla:"Villa (can choose own place)", iStayHotel:"Hotel, room provided", iStayOwn:"Booking their own", iNote:"Their note", iSong:"Their song", iFun:"Just for fun", iFailed:"That didn't save. Check the connection and try again.", shareText:"David & Marilou's wedding invitation · Invitation au mariage de David & Marilou", phTitle:"Invite photos", phView:"See the invite", phHow:"These show on the invitation. Pick a photo from your phone and it is shrunk to load fast.", phDave:"David as a child", phMarilou:"Marilou as a child", phProposal:"Proposal (RSVP start)", phAdd:"Add photo", phChange:"Change", phSaving:"Saving…", phNone:"No photo yet", phBig:"That photo could not be used. Try another one.", navList:"Wish list", navPlan:"Planner", eyebrow:"16 to 18 April 2027 · Mondim de Basto, Portugal",
   days:"days to go", day:"day to go", weekend:"It's the weekend", married:"Married",
   settings:"Settings", whoAs:"I'm {0}", whoNone:"Who's using this phone?", whoQ:"Who's using this phone?", langQ:"Language", done:"Done",
   tHome:"Overview", tTodo:"To-do", tMoney:"Budget", tGuests:"Guests", tDays:"Weekend",
@@ -189,9 +189,9 @@ en: {
   /* guests */
   howGuests:"Add guests one at a time, or paste a list with one name per line.",
   privacy:"Only phones you have unlocked can open this list. Still, keep it to names, replies and practical notes: no addresses or phone numbers.",
-  gInvited:"Invited", gYes:"Coming", gNo:"Not coming", gWait:"Waiting", gKids:"Children", gAll:"All", gDave:"Dave's side", gMarilou:"Marilou's side",
+  gInvited:"Invited", gYes:"Coming", gNo:"Not coming", gWait:"Waiting", gKids:"Children", gAll:"All", gDave:"David's side", gMarilou:"Marilou's side",
   edGuest:"Guest", newGuest:"New guests", fName:"Name", fNames:"Names, one per line", fSide:"Side", fRsvp:"Reply", fPlus:"Bringing a plus-one", fKid:"Child", fStay:"Staying at", fDiet:"Dietary needs",
-  sideDave:"Dave", sideMarilou:"Marilou", sideBoth:"Both",
+  sideDave:"David", sideMarilou:"Marilou", sideBoth:"Both",
   rWait:"Waiting", rYes:"Coming", rNo:"Not coming",
   stay0:"Not decided", stayVilla:"The villas", stayHotel:"The hotel", stayOwn:"Their own place",
   plusTag:"+1", kidTag:"Child", eGuests:"No guests yet.", eGuestsF:"Nobody here.",
@@ -205,7 +205,7 @@ en: {
   need:"Please fill this in."
 },
 fr: {
-  lockQ:"Un autre téléphone", lockHow:"Envoie le lien à l'autre téléphone pour qu'il ouvre l'organisation et la liste d'envies. Seulement entre vous.", lockShare:"Envoyer le lien", lockCopied:"Lien copié. Colle-le dans un message vers l'autre téléphone.", iTitle:"Invitations", iHow:"Un lien par foyer. Envoie-le comme tu veux ; leur réponse arrive directement dans la liste des invités ci-dessous.", iNew:"Nouvelle invitation", iEd:"Invitation", iNames:"Pour qui, un nom par ligne", iStay:"Où ils dorment", iOpen:"Lien de réserve : la personne qui l'ouvre tape son nom", iOpenTag:"Lien de réserve", iSend:"Envoyer", iCopied:"Copié", iPreview:"Aperçu", iDel:"Retirer cette invitation", iWait:"Pas encore de réponse", iReplied:"Réponse le {0}", iComing:"{0} présent(s)", iNone:"Absents", iEmpty:"Aucune invitation pour l'instant.", iNeed:"Ajoute au moins un nom, ou fais-en un lien de réserve.", iStayVilla:"Villa (peut choisir son logement)", iStayHotel:"Hôtel, chambre offerte", iStayOwn:"Réserve lui-même", iNote:"Leur mot", iSong:"Leur chanson", iFun:"Pour rire", iFailed:"Ce n'est pas enregistré. Vérifie la connexion et réessaie.", shareText:"Invitation au mariage de Dave & Marilou · Dave & Marilou's wedding invitation", phTitle:"Photos de l'invitation", phView:"Voir l'invitation", phHow:"Elles s'affichent sur l'invitation. Choisissez une photo sur votre téléphone, elle est réduite pour se charger vite.", phDave:"Dave enfant", phMarilou:"Marilou enfant", phProposal:"Demande en mariage (début du RSVP)", phAdd:"Ajouter", phChange:"Changer", phSaving:"Enregistrement…", phNone:"Pas encore de photo", phBig:"Impossible d'utiliser cette photo. Essayez-en une autre.", navList:"Liste d'envies", navPlan:"Organisation", eyebrow:"Du 16 au 18 avril 2027 · Mondim de Basto, Portugal",
+  lockQ:"Un autre téléphone", lockHow:"Envoie le lien à l'autre téléphone pour qu'il ouvre l'organisation et la liste d'envies. Seulement entre vous.", lockShare:"Envoyer le lien", lockCopied:"Lien copié. Colle-le dans un message vers l'autre téléphone.", iTitle:"Invitations", iHow:"Un lien par foyer. Envoie-le comme tu veux ; leur réponse arrive directement dans la liste des invités ci-dessous.", iNew:"Nouvelle invitation", iEd:"Invitation", iNames:"Pour qui, un nom par ligne", iStay:"Où ils dorment", iOpen:"Lien de réserve : la personne qui l'ouvre tape son nom", iOpenTag:"Lien de réserve", iSend:"Envoyer", iCopied:"Copié", iPreview:"Aperçu", iDel:"Supprimer cette invitation", iDelQ:"Supprimer cette invitation ? Son lien ne fonctionnera plus, et les personnes ajoutées à la liste des invités seront retirées.", iEdit:"Modifier", iWait:"Pas encore de réponse", iReplied:"Réponse le {0}", iComing:"{0} présent(s)", iNone:"Absents", iEmpty:"Aucune invitation pour l'instant.", iNeed:"Ajoute au moins un nom, ou fais-en un lien de réserve.", iStayVilla:"Villa (peut choisir son logement)", iStayHotel:"Hôtel, chambre offerte", iStayOwn:"Réserve lui-même", iNote:"Leur mot", iSong:"Leur chanson", iFun:"Pour rire", iFailed:"Ce n'est pas enregistré. Vérifie la connexion et réessaie.", shareText:"Invitation au mariage de David & Marilou · David & Marilou's wedding invitation", phTitle:"Photos de l'invitation", phView:"Voir l'invitation", phHow:"Elles s'affichent sur l'invitation. Choisissez une photo sur votre téléphone, elle est réduite pour se charger vite.", phDave:"David enfant", phMarilou:"Marilou enfant", phProposal:"Demande en mariage (début du RSVP)", phAdd:"Ajouter", phChange:"Changer", phSaving:"Enregistrement…", phNone:"Pas encore de photo", phBig:"Impossible d'utiliser cette photo. Essayez-en une autre.", navList:"Liste d'envies", navPlan:"Organisation", eyebrow:"Du 16 au 18 avril 2027 · Mondim de Basto, Portugal",
   days:"jours restants", day:"jour restant", weekend:"C'est le week-end", married:"Mariés",
   settings:"Réglages", whoAs:"Je suis {0}", whoNone:"Qui utilise ce téléphone ?", whoQ:"Qui utilise ce téléphone ?", langQ:"Langue", done:"OK",
   tHome:"Aperçu", tTodo:"Tâches", tMoney:"Budget", tGuests:"Invités", tDays:"Week-end",
@@ -229,9 +229,9 @@ fr: {
   edSettings:"Budget et devise", fBudget:"Budget total", fCur:"Devise",
   howGuests:"Ajoute les invités un par un, ou colle une liste avec un nom par ligne.",
   privacy:"Seuls les téléphones déverrouillés peuvent ouvrir cette liste. Limite-toi quand même aux noms, aux réponses et aux notes pratiques : ni adresses ni numéros de téléphone.",
-  gInvited:"Invités", gYes:"Présents", gNo:"Absents", gWait:"En attente", gKids:"Enfants", gAll:"Tous", gDave:"Côté Dave", gMarilou:"Côté Marilou",
+  gInvited:"Invités", gYes:"Présents", gNo:"Absents", gWait:"En attente", gKids:"Enfants", gAll:"Tous", gDave:"Côté David", gMarilou:"Côté Marilou",
   edGuest:"Invité", newGuest:"Nouveaux invités", fName:"Nom", fNames:"Noms, un par ligne", fSide:"Côté", fRsvp:"Réponse", fPlus:"Vient accompagné(e)", fKid:"Enfant", fStay:"Logement", fDiet:"Régime alimentaire",
-  sideDave:"Dave", sideMarilou:"Marilou", sideBoth:"Les deux",
+  sideDave:"David", sideMarilou:"Marilou", sideBoth:"Les deux",
   rWait:"En attente", rYes:"Présent", rNo:"Absent",
   stay0:"Pas décidé", stayVilla:"Les villas", stayHotel:"L'hôtel", stayOwn:"Par ses propres moyens",
   plusTag:"+1", kidTag:"Enfant", eGuests:"Aucun invité pour l'instant.", eGuestsF:"Personne ici.",
@@ -754,10 +754,14 @@ function hhRows(){
   }).sort(function(a, b){ return (a.names[0] || "~").localeCompare(b.names[0] || "~", loc()); });
 }
 function shortDate(iso){ var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(loc(), { day:"numeric", month:"short" }); }
+/* the invitation's language follows the side: David's side English, Marilou's French, both sides both */
+function sideLang(side){ return side === "dave" ? "en" : side === "marilou" ? "fr" : ""; }
+var SHARE = { en:"David & Marilou's wedding invitation", fr:"Invitation au mariage de David & Marilou" };
 async function sendInvite(code, btn){
-  var url = inviteUrl(code);
-  try { if (navigator.share) { await navigator.share({ title:"Dave & Marilou", text:T("shareText"), url:url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-  try { await navigator.clipboard.writeText(url); } catch (e) { prompt(T("shareText"), url); return; }
+  var url = inviteUrl(code), l = sideLang((live.households[code] || {}).side);
+  var text = l ? SHARE[l] : SHARE.en + " · " + SHARE.fr;
+  try { if (navigator.share) { await navigator.share({ title:"David & Marilou", text:text, url:url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); } catch (e) { prompt(text, url); return; }
   if (btn) { var was = btn.textContent; btn.textContent = T("iCopied"); setTimeout(function(){ btn.textContent = was; }, 1800); }
 }
 function inviteCard(){
@@ -775,7 +779,7 @@ function inviteCard(){
     ul.append(h("li", { class:"trow", "data-code":r.code },
       h("button", { type:"button", class:"tmain", onclick:function(){ editInvite(r.code); } },
         h("span", { class:"tt", text:r.names.length ? r.names.join(", ") : T("iOpenTag") }), h("span", { class:"tm" }, meta)),
-      h("span", { class:"inv-a" }, send)));
+      h("span", { class:"inv-a" }, h("button", { type:"button", class:"btn", text:T("iEdit"), onclick:function(){ editInvite(r.code); } }), send)));
   });
   card.append(ul);
   return card;
@@ -829,17 +833,24 @@ function saveInvite(code, names, side, stay, open, old){
   if (old) Object.keys(old.gids).forEach(function(n){
     var gid = old.gids[n]; if (keep[gid]) return;
     if (open) { gids[n] = gid; return; }              // a spare link keeps the people who replied through it
-    if (live.guests[gid]) setDoc("guests", gid, { hh:"" }, true);
+    dropGuest(gid, code);
   });
   var hh = Object.assign({}, live.households[code] || {}, { names:names, gids:gids, side:side, stay:stay, open:open });
   if (me) hh.by = me;
   setDoc("households", code, hh);                     // whole document, so removed names leave gids
   live.households[code] = hh;
   watchInvites();
-  WedLock.publish(fdb, "inv/" + code, { names:names, stay:stay, open:open, gone:false, at:nowIso() }).catch(failed);
+  WedLock.publish(fdb, "inv/" + code, { names:names, stay:stay, open:open, gone:false, lang:sideLang(side), at:nowIso() }).catch(failed);
+}
+function dropGuest(gid, code){
+  if (!live.guests[gid]) return;
+  if (gid.indexOf(code + "-") === 0) { delDoc("guests", gid); delete live.guests[gid]; }
+  else { setDoc("guests", gid, { hh:"" }, true); live.guests[gid] = Object.assign({}, live.guests[gid], { hh:"" }); }
 }
 function withdrawInvite(r){
-  Object.keys(r.gids).forEach(function(n){ var gid = r.gids[n]; if (live.guests[gid]) setDoc("guests", gid, { hh:"" }, true); });
+  if (!confirm(T("iDelQ"))) return false;
+  Object.keys(r.gids).forEach(function(n){ dropGuest(r.gids[n], r.code); });
+  Object.keys(live.guests).forEach(function(gid){ if ((live.guests[gid] || {}).hh === r.code) dropGuest(gid, r.code); });
   WedLock.publish(fdb, "inv/" + r.code, { names:[], gone:true, at:nowIso() }).then(function(){
     delDoc("households", r.code); delete live.households[r.code]; render();
   }, failed);
@@ -869,13 +880,17 @@ function watchInvites(){
   Object.keys(live.households).forEach(function(code){
     if (invSubs[code]) return;
     invSubs[code] = fdb.doc("inv/" + code).onSnapshot(function(d){
-      live.inv[code] = d.exists ? d.data() || {} : null;
+      var iv = live.inv[code] = d.exists ? d.data() || {} : null, hh = live.households[code];
+      if (iv && hh && iv.gone !== true && typeof iv.nx === "string" && (iv.lang || "") !== sideLang(hh.side) && !langFix[code]) {
+        langFix[code] = 1;
+        WedLock.publish(fdb, "inv/" + code, { lang:sideLang(hh.side) }).catch(function(e){ console.warn(e); }).then(function(){ delete langFix[code]; });
+      }
       applyReply(code); later();
     }, function(e){ console.warn(e); });
   });
   Object.keys(invSubs).forEach(function(code){ if (!live.households[code]) { invSubs[code](); delete invSubs[code]; delete live.inv[code]; } });
 }
-var later = function(){};
+var later = function(){}, langFix = {};
 
 function viewDays(v){
   v.append(h("p", { class:"how", text:T("howDays") }));
@@ -943,7 +958,7 @@ function openEditor(title, ctx, fields, save, extra){
   });
   form.append(h("p", { class:"warn", id:"editWarn", hidden:true }));
   var acts = h("div", { class:"sheet-a" });
-  if (extra) acts.append(h("button", { type:"button", class:"link danger", text:extra[0], onclick:function(){ extra[1](); closeSheets(); } }));
+  if (extra) acts.append(h("button", { type:"button", class:"link danger", text:extra[0], onclick:function(){ if (extra[1]() !== false) closeSheets(); } }));
   acts.append(h("button", { type:"button", class:"btn", "data-close":true, text:T("cancel") }), h("button", { type:"submit", class:"btn primary", text:T("save") }));
   form.append(acts);
   onSave = function(){
@@ -959,7 +974,7 @@ function openEditor(title, ctx, fields, save, extra){
 }
 $("editForm").addEventListener("submit", function(ev){ ev.preventDefault(); if (onSave && onSave()) closeSheets(); });
 
-function whoOpts(){ return [["", T("unassigned")], ["dave", "Dave"], ["marilou", "Marilou"], ["both", T("both")]]; }
+function whoOpts(){ return [["", T("unassigned")], ["dave", "David"], ["marilou", "Marilou"], ["both", T("both")]]; }
 function editTask(id){
   var t = id && allTasks().filter(function(x){ return x.id === id; })[0], isNew = !t;
   var own = isNew || t.src === "own", ctx = [];

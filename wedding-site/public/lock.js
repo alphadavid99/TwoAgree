@@ -120,7 +120,7 @@ function screen(){
   if (!document.getElementById("lk-css")) document.head.append(el("style", { id: "lk-css", text: CSS }));
   if (!box){ box = el("div", { class: "lk", role: "dialog", "aria-modal": "true" }); document.body.append(box); }
   box.textContent = ""; box.hidden = false;
-  var p = el("div", { class: "lk-p" }, el("p", { class: "lk-n", text: "Dave & Marilou" }));
+  var p = el("div", { class: "lk-p" }, el("p", { class: "lk-n", text: "David & Marilou" }));
   box.append(p);
   return p;
 }
@@ -129,7 +129,7 @@ function close(){ if (box) box.hidden = true; }
 /* share the unlock link for the other phone */
 async function share(k){
   var url = link(k), text = "Unlock the wedding Planner on your phone · Déverrouiller l'organisation du mariage";
-  try { if (navigator.share){ await navigator.share({ title: "Dave & Marilou", text: text, url: url }); return "shared"; } } catch (e) { if (e && e.name === "AbortError") return ""; }
+  try { if (navigator.share){ await navigator.share({ title: "David & Marilou", text: text, url: url }); return "shared"; } } catch (e) { if (e && e.name === "AbortError") return ""; }
   try { await navigator.clipboard.writeText(url); return "copied"; } catch (e) {}
   prompt("Copy this link · Copiez ce lien", url);
   return "";
@@ -142,7 +142,7 @@ function askKey(h, msg){
     var f = el("form", { autocomplete: "off" }, input, warn, go);
     f.style.cssText = "display:flex;flex-direction:column;gap:12px";
     p.append(el("h2", { text: "This phone isn't unlocked yet · Ce téléphone n'est pas encore déverrouillé" }),
-      el("p", { class: "lk-s", text: "Open the unlock link from Dave or Marilou on this phone, or type the key. · Ouvrez sur ce téléphone le lien envoyé par Dave ou Marilou, ou tapez la clé." }), f);
+      el("p", { class: "lk-s", text: "Open the unlock link from David or Marilou on this phone, or type the key. · Ouvrez sur ce téléphone le lien envoyé par David ou Marilou, ou tapez la clé." }), f);
     if (msg){ warn.textContent = msg; warn.hidden = false; }
     f.onsubmit = async function(ev){
       ev.preventDefault();

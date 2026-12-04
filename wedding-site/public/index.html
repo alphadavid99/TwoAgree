@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#3B1A08">
-<title>Dave &amp; Marilou · 17 April 2027</title>
+<title>David &amp; Marilou · 17 April 2027</title>
 <link rel="preload" href="/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -332,7 +332,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .saveln.bad{color:var(--blush)}
 #petals{position:fixed;inset:0;z-index:70;pointer-events:none}
 
-/* ---------- preview control (Dave and Marilou only) ---------- */
+/* ---------- preview control (David and Marilou only) ---------- */
 .pv{position:fixed;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:25;font-size:13.5px}
 .pv summary{list-style:none;cursor:pointer;background:var(--choc);color:var(--cream);border:1px solid rgba(250,240,230,.3);border-radius:2px;padding:5px 10px;letter-spacing:.1em;font-size:11px;text-transform:uppercase}
 .pv summary::-webkit-details-marker{display:none}
@@ -359,7 +359,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
     <p class="open-to" id="openTo"></p>
     <button class="envelope" id="envelope" type="button">
       <span class="env-back"></span>
-      <span class="env-card"><span class="s">Dave<i>&amp;</i>Marilou</span><span class="d">17 · 04 · 2027</span></span>
+      <span class="env-card"><span class="s">David<i>&amp;</i>Marilou</span><span class="d">17 · 04 · 2027</span></span>
       <span class="env-front"><svg viewBox="0 0 100 68" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#F1DFCB"/><stop offset="1" stop-color="#E8D2BB"/></linearGradient></defs><path d="M0 0L50 38L100 0V68H0Z" fill="url(#ef)"/></svg></span>
       <span class="env-flap"></span>
       <span class="seal" aria-hidden="true">D&thinsp;&amp;&thinsp;M</span>
@@ -386,7 +386,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
         <p class="dear in" style="--d:0" id="dear"></p>
     <h1 class="kids in" style="--d:60" data-i18n="kids"></h1>
     <div class="pols">
-      <figure class="pol l" style="--d:150"><svg class="clip" viewBox="0 0 16 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 30V8a3 3 0 0 1 6 0v26a5 5 0 0 1-10 0V12"/></svg><img data-photo="dave-young" alt="Dave as a child" width="640" height="640"><span class="dev" aria-hidden="true"></span><figcaption>Dave</figcaption></figure>
+      <figure class="pol l" style="--d:150"><svg class="clip" viewBox="0 0 16 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 30V8a3 3 0 0 1 6 0v26a5 5 0 0 1-10 0V12"/></svg><img data-photo="dave-young" alt="David as a child" width="640" height="640"><span class="dev" aria-hidden="true"></span><figcaption>David</figcaption></figure>
       <span class="amp" style="--d:900" aria-hidden="true">&amp;</span>
       <figure class="pol r" style="--d:520"><svg class="clip" viewBox="0 0 16 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 30V8a3 3 0 0 1 6 0v26a5 5 0 0 1-10 0V12"/></svg><img data-photo="marilou-young" alt="Marilou as a child" width="640" height="640"><span class="dev" aria-hidden="true"></span><figcaption>Marilou</figcaption></figure>
     </div>
@@ -530,7 +530,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
 /* ============================================================
    WHO IT'S FOR. Each household's link is /i/<code>: the invitation inv/<code> holds their
    names and where they stay, made in the Planner, and their reply is saved back into it.
-   The plain address (/) shows the invitation with no reply. On Dave's and Marilou's phones
+   The plain address (/) shows the invitation with no reply. On David's and Marilou's phones
    (unlocked in the Planner) the Preview control shows it as any guest would see it, and
    ?preview=1 on any link lets them try the reply without saving.
    ============================================================ */
@@ -557,13 +557,13 @@ var FUN = [
   { id:"dancer",
     q:{ en:"Who is the better dancer?", fr:"Qui danse le mieux ?" },
     opts:[
-      { en:"Dave", fr:"Dave", react:{ en:"Bold. We'll see on Saturday.", fr:"Audacieux. On verra samedi." } },
+      { en:"David", fr:"David", react:{ en:"Bold. We'll see on Saturday.", fr:"Audacieux. On verra samedi." } },
       { en:"Marilou", fr:"Marilou", react:{ en:"Correct answer.", fr:"Bonne réponse." } }
     ] },
   { id:"tears",
-    q:{ en:"How many times will Dave cry during the ceremony?", fr:"Combien de fois Dave va-t-il pleurer pendant la cérémonie ?" },
+    q:{ en:"How many times will David cry during the ceremony?", fr:"Combien de fois David va-t-il pleurer pendant la cérémonie ?" },
     opts:[
-      { en:"Not once", fr:"Pas une fois", react:{ en:"You clearly don't know Dave.", fr:"Vous ne connaissez pas Dave." } },
+      { en:"Not once", fr:"Pas une fois", react:{ en:"You clearly don't know David.", fr:"Vous ne connaissez pas David." } },
       { en:"Once or twice", fr:"Une ou deux fois", react:{ en:"Optimistic.", fr:"Optimiste." } },
       { en:"He won't stop", fr:"Il ne va pas s'arrêter", react:{ en:"Bring tissues.", fr:"Prévoyez des mouchoirs." } }
     ] },
@@ -581,7 +581,7 @@ var STR = {
     tap:"Tap to open", skip:"Skip", dear:"Dear {n},", openTo:"For {n}", dearAll:"Dear friends,", openAll:"For you",
     sWhoOpen:"Type the name of each person replying.", namePh:"Name", addPerson:"Add another person",
     sNoLink:"Reply with your own link", sNoLinkSub:"We've sent each household its own link to reply. Please open yours.",
-    sBad:"This link doesn't work", sBadSub:"It may have been replaced. Ask Dave or Marilou for your link.", sLoading:"Opening your invitation…",
+    sBad:"This link doesn't work", sBadSub:"It may have been replaced. Ask David or Marilou for your link.", sLoading:"Opening your invitation…",
     sReplied:"You replied on {n}. You can change your answers until the reply date.", change:"Change my reply",
     saving:"Sending your reply…", saved:"✓ Reply sent", waiting:"Waiting for a connection. It will send by itself.", failed:"Your reply didn't send.", retry:"Try again",
     navHome:"Invite", nextUp:"Next", navWeekend:"Weekend", navStay:"Stay", navDetails:"Details",
@@ -599,19 +599,19 @@ var STR = {
     stEyebrow:"Where you'll sleep", stTitle:"Your stay",
     stVillaTag:"A room is waiting for you", stVillaH:"Stay with us at the villa", stVillaP:"We would love you to stay at the villa with us for the weekend, as our guests. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVillaP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", stVillaBtn:"See the villa",
     stHotelTag:"Your room is booked", stHotelH:"You're staying at the hotel", stHotelP:"We have booked you a room at the hotel, 15 minutes from the villa, for Friday and Saturday night. It's on us.", stHotelBtn:"See the hotel",
-    stOwnTag:"Our suggestion", stOwnH:"Where to stay", stOwnP:"We recommend the hotel 15 minutes from the villa, where many of our guests are staying.", stOwnP2:"We have a group rate there. To book a room at that rate, contact Dave or Marilou.", stOwnBtn:"See the hotel",
+    stOwnTag:"Our suggestion", stOwnH:"Where to stay", stOwnP:"We recommend the hotel 15 minutes from the villa, where many of our guests are staying.", stOwnP2:"We have a group rate there. To book a room at that rate, contact David or Marilou.", stOwnBtn:"See the hotel",
     dtEyebrow:"Good to know", dtTitle:"The details", dCode:"Dress code", dWeather:"The weather", dWeatherT:"April is mild, around 10 to 19°C, with cool evenings and a chance of showers. Bring a layer.", dKids:"Children", dGifts:"Gifts",
     fqEyebrow:"Questions", fqTitle:"Before you ask",
     q1:"Do we need to reply for all three days?", a1:"Yes please. The reply asks about Friday dinner, Saturday and Sunday breakfast separately, so we can plan the food.",
     q2:"Can we change our reply later?", a2:"Yes. Open your invitation link again and change your answers, up to the reply date.",
     q3:"We have an allergy or a dietary need.", a3:"Tell us in the reply, for each person. We pass it to the caterer and nobody else.",
-    q4:"Who do we contact?", a4:"Message Dave or Marilou directly. We're happy to help with travel or anything else.",
-    footSmall:"Your answers go to Dave and Marilou only, and are used to plan the weekend.",
+    q4:"Who do we contact?", a4:"Message David or Marilou directly. We're happy to help with travel or anything else.",
+    footSmall:"Your answers go to David and Marilou only, and are used to plan the weekend.",
     kStart:"Let's begin", kPractical:"The practical bit", kFun:"Just for fun", kEnd:"Nearly there",
     sStartK:"You're invited", sStart:"Will you join us?", sStartSub:"A few quick questions, and a few silly ones. About two minutes.", start:"Start", sWho:"Who's coming?", sWhoSub:"Answer for each person on this invitation.", yes:"Joyfully accepts", no:"Regretfully declines",
     sDays:"Which parts will you join?", sDaysSub:"Pick everything you'll be there for.", dFri:"Friday welcome dinner", dFriS:"16 April, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
     sStay:"Where will you stay?", sStaySub:"A room at the villa is yours if you'd like it.", stayVilla:"At the villa, with you", stayVillaS:"Friday and Saturday night, as your guests", stayOwn:"We'll sort out our own place", stayOwnS:"A hotel or somewhere else",
-    stayOwnNote:"We recommend the hotel 15 minutes from the villa. We have a <b>group rate</b> there: contact Dave or Marilou and we'll book your room at that rate.",
+    stayOwnNote:"We recommend the hotel 15 minutes from the villa. We have a <b>group rate</b> there: contact David or Marilou and we'll book your room at that rate.",
     sFood:"Anything we should know about food?", sFoodSub:"Allergies and dietary needs go to the caterer only. Leave blank if none.", foodFor:"For {n}", foodOne:"Food", foodPh:"Vegetarian, nut allergy…",
     sMsg:"Last thing", sMsgSub:"Both optional.", song:"A song that gets you dancing", songPh:"Song and artist", msg:"A note for us", msgPh:"Write anything you like",
     sSorry:"We'll miss you", sSorrySub:"Leave us a note if you like.",
@@ -624,7 +624,7 @@ var STR = {
     tap:"Touchez pour ouvrir", skip:"Passer", dear:"{n},", openTo:"Pour {n}", dearAll:"Chers amis,", openAll:"Pour vous",
     sWhoOpen:"Tapez le nom de chaque personne qui répond.", namePh:"Nom", addPerson:"Ajouter une personne",
     sNoLink:"Répondez avec votre propre lien", sNoLinkSub:"Nous avons envoyé à chaque foyer son propre lien pour répondre. Ouvrez le vôtre, s'il vous plaît.",
-    sBad:"Ce lien ne fonctionne pas", sBadSub:"Il a peut-être été remplacé. Demandez votre lien à Dave ou Marilou.", sLoading:"Ouverture de votre invitation…",
+    sBad:"Ce lien ne fonctionne pas", sBadSub:"Il a peut-être été remplacé. Demandez votre lien à David ou Marilou.", sLoading:"Ouverture de votre invitation…",
     sReplied:"Vous avez répondu le {n}. Vous pouvez modifier vos réponses jusqu'à la date limite.", change:"Modifier ma réponse",
     saving:"Envoi de votre réponse…", saved:"✓ Réponse envoyée", waiting:"En attente de connexion. L'envoi se fera tout seul.", failed:"Votre réponse n'est pas partie.", retry:"Réessayer",
     navHome:"Invitation", nextUp:"Suivant", navWeekend:"Week-end", navStay:"Séjour", navDetails:"Infos",
@@ -642,19 +642,19 @@ var STR = {
     stEyebrow:"Où vous dormirez", stTitle:"Votre séjour",
     stVillaTag:"Une chambre vous attend", stVillaH:"Séjournez avec nous à la villa", stVillaP:"Nous serions ravis de vous accueillir à la villa pour le week-end, vous êtes nos invités. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVillaP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", stVillaBtn:"Voir la villa",
     stHotelTag:"Votre chambre est réservée", stHotelH:"Vous séjournez à l'hôtel", stHotelP:"Nous vous avons réservé une chambre à l'hôtel, à 15 minutes de la villa, pour les nuits de vendredi et samedi. C'est pour nous.", stHotelBtn:"Voir l'hôtel",
-    stOwnTag:"Notre suggestion", stOwnH:"Où séjourner", stOwnP:"Nous recommandons l'hôtel à 15 minutes de la villa, où logent beaucoup de nos invités.", stOwnP2:"Nous y avons un tarif de groupe. Pour réserver une chambre à ce tarif, contactez Dave ou Marilou.", stOwnBtn:"Voir l'hôtel",
+    stOwnTag:"Notre suggestion", stOwnH:"Où séjourner", stOwnP:"Nous recommandons l'hôtel à 15 minutes de la villa, où logent beaucoup de nos invités.", stOwnP2:"Nous y avons un tarif de groupe. Pour réserver une chambre à ce tarif, contactez David ou Marilou.", stOwnBtn:"Voir l'hôtel",
     dtEyebrow:"Bon à savoir", dtTitle:"Les détails", dCode:"Tenue", dWeather:"La météo", dWeatherT:"En avril, il fait doux, entre 10 et 19 °C, avec des soirées fraîches et quelques averses possibles. Prévoyez une petite laine.", dKids:"Enfants", dGifts:"Cadeaux",
     fqEyebrow:"Questions", fqTitle:"Avant de demander",
     q1:"Faut-il répondre pour les trois jours ?", a1:"Oui, s'il vous plaît. La réponse porte séparément sur le dîner du vendredi, le samedi et le petit-déjeuner du dimanche, pour que nous puissions prévoir les repas.",
     q2:"Peut-on modifier notre réponse ?", a2:"Oui. Rouvrez le lien de votre invitation et modifiez vos réponses, jusqu'à la date limite.",
     q3:"Nous avons une allergie ou un régime particulier.", a3:"Indiquez-le dans la réponse, pour chaque personne. Nous le transmettons au traiteur et à personne d'autre.",
-    q4:"Qui contacter ?", a4:"Écrivez directement à Dave ou à Marilou. Nous vous aiderons volontiers pour le voyage ou toute autre question.",
-    footSmall:"Vos réponses ne sont vues que par Dave et Marilou, et servent à organiser le week-end.",
+    q4:"Qui contacter ?", a4:"Écrivez directement à David ou à Marilou. Nous vous aiderons volontiers pour le voyage ou toute autre question.",
+    footSmall:"Vos réponses ne sont vues que par David et Marilou, et servent à organiser le week-end.",
     kStart:"C'est parti", kPractical:"Le côté pratique", kFun:"Juste pour rire", kEnd:"Presque fini",
     sStartK:"Vous êtes invités", sStart:"Serez-vous des nôtres ?", sStartSub:"Quelques questions rapides, et quelques-unes pour rire. Environ deux minutes.", start:"Commencer", sWho:"Qui vient ?", sWhoSub:"Répondez pour chaque personne de cette invitation.", yes:"Accepte avec joie", no:"Décline à regret",
     sDays:"À quels moments serez-vous là ?", sDaysSub:"Cochez tous ceux où vous serez présents.", dFri:"Dîner de bienvenue du vendredi", dFriS:"16 avril, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
     sStay:"Où allez-vous loger ?", sStaySub:"Une chambre à la villa est à vous si vous le souhaitez.", stayVilla:"À la villa, avec vous", stayVillaS:"Les nuits de vendredi et samedi, en tant qu'invités", stayOwn:"Nous nous organisons de notre côté", stayOwnS:"Un hôtel ou un autre logement",
-    stayOwnNote:"Nous recommandons l'hôtel à 15 minutes de la villa. Nous y avons un <b>tarif de groupe</b> : contactez Dave ou Marilou et nous réserverons votre chambre à ce tarif.",
+    stayOwnNote:"Nous recommandons l'hôtel à 15 minutes de la villa. Nous y avons un <b>tarif de groupe</b> : contactez David ou Marilou et nous réserverons votre chambre à ce tarif.",
     sFood:"Quelque chose à savoir pour les repas ?", sFoodSub:"Les allergies et régimes sont transmis au traiteur uniquement. Laissez vide si rien à signaler.", foodFor:"Pour {n}", foodOne:"Repas", foodPh:"Végétarien, allergie aux fruits à coque…",
     sMsg:"Pour finir", sMsgSub:"Les deux sont facultatifs.", song:"Une chanson qui vous fait danser", songPh:"Titre et artiste", msg:"Un mot pour nous", msgPh:"Écrivez ce que vous voulez",
     sSorry:"Vous allez nous manquer", sSorrySub:"Laissez-nous un mot si vous le souhaitez.",
@@ -847,9 +847,9 @@ tick(); setInterval(tick, 5000);
 var CAL = { fri:["20270416", "20270417", "friTitle"], sat:["20270417", "20270418", "satTitle"], sun:["20270418", "20270419", "sunTitle"] };
 $$("[data-cal]").forEach(function(b){ b.addEventListener("click", function(){
   var c = CAL[b.getAttribute("data-cal")];
-  var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Dave and Marilou//Wedding//EN", "BEGIN:VEVENT",
+  var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//David and Marilou//Wedding//EN", "BEGIN:VEVENT",
     "UID:" + c[0] + "@dave-marilou", "DTSTAMP:20261203T000000Z", "DTSTART;VALUE=DATE:" + c[0], "DTEND;VALUE=DATE:" + c[1],
-    "SUMMARY:Dave & Marilou · " + T(c[2]), "LOCATION:Mondim de Basto\\, Portugal", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    "SUMMARY:David & Marilou · " + T(c[2]), "LOCATION:Mondim de Basto\\, Portugal", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   var a = h("a", { href:URL.createObjectURL(new Blob([ics], { type:"text/calendar" })), download:"dave-marilou-" + b.getAttribute("data-cal") + ".ics" });
   document.body.append(a); a.click(); a.remove();
 }); });
@@ -1052,7 +1052,7 @@ function renderStart(body, foot){
     go = T("change");
   }
   body.append(h("div", { class:"q-card q-start mid" },
-    h("figure", { class:"q-photo", style:"margin:0 auto" }, h("div", null, h("img", { src:PHOTOS.proposal || null, "data-photo":"proposal", alt:"Dave and Marilou the day they got engaged", width:"760", height:"950" }))),
+    h("figure", { class:"q-photo", style:"margin:0 auto" }, h("div", null, h("img", { src:PHOTOS.proposal || null, "data-photo":"proposal", alt:"David and Marilou the day they got engaged", width:"760", height:"950" }))),
     h("p", { class:"q-kick", text:T("sStartK") }),
     h("h2", { text:title }),
     h("p", { class:"q-sub", text:sub })));
@@ -1160,6 +1160,7 @@ function showPhotos(){
         GUEST.names = Array.isArray(x.names) ? x.names.filter(function(n){ return typeof n === "string" && n.trim(); }).slice(0, 8) : [];
         GUEST.stay = ["villa", "hotel", "own"].indexOf(x.stay) >= 0 ? x.stay : "own";
         GUEST.reply = x.rsvp && typeof x.rsvp.at === "string" ? x.rsvp : null;
+        if ((x.lang === "en" || x.lang === "fr") && !store("wed-inv-lang")) lang = x.lang;   // David's side English, Marilou's French
       }
       if (!R.started && !R.sent) R = fresh();             // never disturb a reply in progress
       paint();

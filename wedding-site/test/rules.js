@@ -120,13 +120,11 @@ test("photos made before the lock are taken over by the first proof-carrying cha
   await assertFails(db.doc("photos/dave-young").set({ data: img, n: 30, nx: chain("evil", 30) }));
 });
 
-test("moving day: the old planner data can be read and deleted, never written", async () => {
+test("the old planner data is closed", async () => {
   await env.withSecurityRulesDisabled(c => c.firestore().doc("tasks/a").set({ title: "x" }));
   const db = anyone();
-  await assertSucceeds(db.collection("tasks").get());
-  await assertFails(db.doc("tasks/b").set({ title: "x" }));
-  await assertSucceeds(db.doc("tasks/a").delete());
+  await assertFails(db.collection("tasks").get());
+  await assertFails(db.doc("tasks/a").delete());
   await assertFails(db.collection("vault").get());
   await assertFails(db.doc("anything/else").set({ a: 1 }));
-  await assertFails(db.collection("anything").get());
 });

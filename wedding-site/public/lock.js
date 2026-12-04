@@ -212,7 +212,6 @@ async function open(fdb){
       if (k) lsSet(STORE, null);
       k = await askKey(h, k ? "The key on this phone no longer matches. · La clé de ce téléphone ne correspond plus." : "");
     }
-    move(fdb, k).catch(function(e){ console.warn(e); });   // finishes a move that was cut short
   }
   close();
   return scoped(fdb, k);

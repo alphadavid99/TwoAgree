@@ -157,13 +157,6 @@ service cloud.firestore {
         && stamps();
     }
 
-    // ---------- moving day ----------
-    // The Planner's data before the lock, readable only so the first phone to set up the
-    // lock can copy it into the vault and delete it. Closed once it is empty.
-    match /{col}/{id} {
-      allow read, delete: if col in ['picks', 'items', 'tasks', 'costs', 'guests', 'timeline', 'plan'];
-    }
-
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

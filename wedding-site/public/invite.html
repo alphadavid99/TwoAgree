@@ -153,15 +153,31 @@ body.opened .hero .in{opacity:1;transform:none;transition:opacity 1.1s var(--eas
 .arch svg{position:absolute;inset:-6% -6% -2%;width:112%;height:108%}
 .arch .ly{animation:drift 14s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -3s)}
 @keyframes drift{from{transform:translateX(calc(var(--k) * -6px))}to{transform:translateX(calc(var(--k) * 6px))}}
-.dear{font-family:var(--display);font-style:italic;font-size:1.2rem;color:var(--brown);margin-bottom:4px}
+.dear{font-family:var(--display);font-style:italic;font-size:1.2rem;color:var(--brown);margin-bottom:6px}
+.kids{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,8.4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 auto 26px;max-width:12em}
+/* two polaroids, dropped onto the page, that develop as they land */
+.pols{display:flex;justify-content:center;align-items:flex-start;margin:0 auto 6px}
+.pol{--r:-4deg;width:min(39vw,180px);margin:0;background:var(--paper);padding:8px 8px 0;position:relative;box-shadow:0 12px 26px rgba(59,26,8,.2),0 1px 2px rgba(59,26,8,.18);opacity:0;transform:translateY(-70px) rotate(calc(var(--r) * -4)) scale(.92)}
+.pol.r{--r:3.5deg;margin-top:26px}
+body.opened .pol{opacity:1;transform:rotate(var(--r));transition:transform 1.2s cubic-bezier(.2,1.35,.4,1),opacity .5s ease,box-shadow .4s;transition-delay:calc(var(--d) * 1ms)}
+body.opened .pol:hover{transform:rotate(0deg) translateY(-4px) scale(1.03);box-shadow:0 18px 34px rgba(59,26,8,.24);transition-delay:0s}
+.pol img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--env-shade);filter:brightness(2.2) saturate(0) contrast(.5)}
+body.opened .pol img{filter:none;transition:filter 3s ease;transition-delay:calc(var(--d) * 1ms + 800ms)}
+.pol figcaption{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:1rem;text-align:center;padding:10px 0 11px}
+.clip{position:absolute;top:-16px;width:15px;height:44px;color:#A08E80;filter:drop-shadow(0 1px 1px rgba(59,26,8,.25))}
+.pol.l .clip{left:22px}.pol.r .clip{right:22px}
+.pols .amp{font-family:var(--script);color:var(--caramel);font-size:2.8rem;line-height:1;align-self:center;margin:12px -4px 0;position:relative;z-index:1}
+.pols .amp{opacity:0}
+body.opened .pols .amp{opacity:1;transition:opacity 1s ease;transition-delay:calc(var(--d) * 1ms)}
 .hero .lead{max-width:21em;margin:0 auto 14px;text-wrap:balance;font-size:15px;color:var(--brown)}
 .names{font-family:var(--display);font-weight:400;font-size:clamp(2.7rem,13vw,4.4rem);line-height:.98;letter-spacing:.02em;text-transform:uppercase;margin:0;display:grid;justify-items:center}
 .names span{display:block;clip-path:inset(-20% 100% -30% -10%)}
 .names .amp{font-family:var(--script);text-transform:none;letter-spacing:0;font-size:.95em;line-height:.7;color:var(--caramel);margin:.02em 0 .1em}
 body.opened .names span{clip-path:inset(-20% -10% -30% -10%);transition:clip-path 1.5s cubic-bezier(.5,.1,.3,1);transition-delay:calc(var(--d,0) * 1ms)}
-.when{display:flex;justify-content:center;align-items:center;gap:14px;margin:22px auto 4px;font-family:var(--display);font-size:1.3rem}
+.when{display:flex;justify-content:center;align-items:center;gap:14px;margin:26px auto 4px;font-family:var(--display);font-size:1.3rem}
 .when::before,.when::after{content:"";width:34px;height:1px;background:var(--caramel)}
-.where{margin-bottom:28px}
+.where{margin-bottom:18px}
+.hero .lead2{max-width:21em;margin:0 auto 24px;text-wrap:balance;font-size:15px;color:var(--brown)}
 .by{margin-top:12px;font-size:14.5px;color:var(--brown)}
 .clock{display:grid;grid-template-columns:repeat(4,1fr);margin:36px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:420px}
 .clock div{display:grid;gap:2px;padding:16px 0}
@@ -191,10 +207,12 @@ body.opened .names span{clip-path:inset(-20% -10% -30% -10%);transition:clip-pat
 /* ---------- rows (the book's text pages) ---------- */
 .rows{border-top:1px solid var(--line)}
 .ph + .rows{border-top:0;margin-top:-28px}
-.row{display:grid;grid-template-columns:7.2em 1fr;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:34px 1fr;gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row svg{grid-row:span 2;width:26px;height:26px;color:var(--caramel);margin-top:-2px}
 .row h3{font-family:var(--ui);font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--brown);line-height:1.6;padding-top:2px}
-.row p{font-size:16px}
-@media (max-width:380px){.row{grid-template-columns:1fr}}
+.row p{font-size:16px;grid-column:2}
+.row.on svg{animation:iconin .8s var(--ease) both;animation-delay:.15s}
+@keyframes iconin{from{opacity:0;transform:scale(.6) rotate(-20deg)}}
 
 /* ---------- 03 your stay ---------- */
 .frame{position:relative;text-align:center;display:grid;justify-items:center;gap:12px;padding:38px 24px;border:1px solid var(--line);margin-bottom:8px}
@@ -252,6 +270,12 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .q-card.back{animation-name:qback}
 @keyframes qin{from{opacity:0;transform:translateY(30px)}}
 @keyframes qback{from{opacity:0;transform:translateY(-30px)}}
+.q-photo{position:relative;width:min(70vw,300px);aspect-ratio:4/5;max-height:44svh;margin:0 auto 6px;border-radius:999px 999px 0 0;outline:1px solid var(--dark-line);outline-offset:8px}
+.q-photo div{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#2A1205}
+.q-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 60%;animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(2%,-2%)}}
+.q-start{gap:14px}
+.q-start h2{margin-top:6px}
 .q-kick{font-size:11.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--caramel);text-align:center}
 .q-card h2{font-size:clamp(2rem,8.5vw,2.6rem);text-align:center}
 .q-sub{text-align:center;color:var(--on-dark-dim);margin-top:-6px;text-wrap:pretty}
@@ -342,28 +366,17 @@ body:not(.opened) .nav{transform:translateY(110%)}
 <!-- ============ Invite ============ -->
 <section class="page hero" data-page="home">
   <div class="wrap">
-    <div class="arch in" style="--d:100" aria-hidden="true"><div class="arch-in">
-      <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
-        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF0E6"/><stop offset=".55" stop-color="#F5CAC3"/><stop offset="1" stop-color="#E9B79E"/></linearGradient></defs>
-        <rect width="300" height="400" fill="url(#sky)"/>
-        <g class="ly" style="--k:.4"><circle cx="206" cy="150" r="34" fill="#FFF6EC" opacity=".9"/><circle cx="206" cy="150" r="52" fill="#FFF6EC" opacity=".25"/></g>
-        <g class="ly" style="--k:1"><path d="M-20 262 C40 232 70 250 112 226 C128 216 142 176 156 150 C168 178 186 214 206 228 C246 250 280 240 320 258 V420 H-20Z" fill="#DDA98C"/></g>
-        <g class="ly" style="--k:-1.4"><path d="M-20 300 C30 268 76 286 120 270 C166 254 196 286 238 272 C270 262 296 270 320 282 V420 H-20Z" fill="#C8955A"/></g>
-        <g class="ly" style="--k:2"><path d="M-20 334 C36 306 84 330 134 312 C184 294 232 326 320 302 V420 H-20Z" fill="#7B4A2A"/></g>
-        <g class="ly" style="--k:-2.6"><path d="M-20 372 C50 344 110 368 170 352 C226 338 270 358 320 346 V420 H-20Z" fill="#3B1A08"/>
-          <g fill="#3B1A08"><path d="M52 356c-5-16-5-30 0-44 5 14 5 28 0 44z"/><path d="M68 360c-4-12-4-22 0-33 4 11 4 21 0 33z"/><path d="M246 352c-5-17-5-32 0-47 5 15 5 30 0 47z"/></g>
-        </g>
-      </svg>
-      </div>
+        <p class="dear in" style="--d:200" id="dear"></p>
+    <h1 class="kids in" style="--d:350" data-i18n="kids"></h1>
+    <div class="pols">
+      <figure class="pol l" style="--d:700"><svg class="clip" viewBox="0 0 16 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 30V8a3 3 0 0 1 6 0v26a5 5 0 0 1-10 0V12"/></svg><img src="/photos/dave-young.webp" alt="Dave as a child" width="640" height="640"><figcaption>Dave</figcaption></figure>
+      <span class="amp" style="--d:1900" aria-hidden="true">&amp;</span>
+      <figure class="pol r" style="--d:1150"><svg class="clip" viewBox="0 0 16 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 30V8a3 3 0 0 1 6 0v26a5 5 0 0 1-10 0V12"/></svg><img src="/photos/marilou-young.webp" alt="Marilou as a child" width="640" height="640"><figcaption>Marilou</figcaption></figure>
     </div>
-    <p class="dear in" style="--d:500" id="dear"></p>
-    <p class="lead in" style="--d:650" data-i18n="lead"></p>
-    <h1 class="names" aria-label="Dave and Marilou">
-      <span style="--d:900">Dave</span><span class="amp" style="--d:1700">&amp;</span><span style="--d:2000">Marilou</span>
-    </h1>
-    <p class="when in" style="--d:3000" data-i18n="when"></p>
-    <p class="where label in" style="--d:3150">Mondim de Basto · Portugal</p>
-    <div class="in" style="--d:3400">
+    <p class="when in" style="--d:2300" data-i18n="when"></p>
+    <p class="where label in" style="--d:2450">Mondim de Basto · Portugal</p>
+    <p class="lead2 in" style="--d:2600" data-i18n="lead"></p>
+    <div class="in" style="--d:2800">
       <a class="btn" href="#rsvp" data-i18n="reply"></a>
       <p class="by"><span data-i18n="replyBy"></span> <span class="tbc" data-i18n="tbcDate"></span></p>
     </div>
@@ -425,8 +438,8 @@ body:not(.opened) .nav{transform:translateY(110%)}
       <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
     </div>
     <div class="rows">
-      <div class="row rv"><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span> <span class="tbc" data-i18n="tbcAddr"></span></p></div>
-      <div class="row rv"><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span> <span class="tbc" data-i18n="tbcCheck"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span> <span class="tbc" data-i18n="tbcAddr"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span> <span class="tbc" data-i18n="tbcCheck"></span></p></div>
     </div>
     <div class="next-page"><a href="#details"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="navDetails"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
@@ -437,10 +450,10 @@ body:not(.opened) .nav{transform:translateY(110%)}
   <div class="wrap">
     <div class="ph rv"><span class="num">04</span><p class="eyebrow" data-i18n="dtEyebrow"></p><h2 data-i18n="dtTitle"></h2></div>
     <div class="rows">
-      <div class="row rv"><h3 data-i18n="dCode"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
-      <div class="row rv"><h3 data-i18n="dWeather"></h3><p data-i18n="dWeatherT"></p></div>
-      <div class="row rv"><h3 data-i18n="dKids"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
-      <div class="row rv"><h3 data-i18n="dGifts"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.5v1.3M3.8 9H2.5M4.4 4.4l.9.9M13.6 4.4l-.9.9"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 .3-7 4.5 4.5 0 0 0-8.6.9 3 3 0 0 0-.7 6.1z"/></svg><h3 data-i18n="dWeather"></h3><p data-i18n="dWeatherT"></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="2.6"/><path d="M12 9.5v6M7.5 11.5L12 10l4.5 1.5M9.5 21l2.5-5.5 2.5 5.5"/></svg><h3 data-i18n="dKids"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
     </div>
     <div class="faq">
       <div class="sec rv"><h3 data-i18n="fqTitle"></h3><span class="label" data-i18n="fqEyebrow"></span></div>
@@ -540,7 +553,7 @@ var STR = {
   en: {
     tap:"Tap to open", skip:"Skip", dear:"Dear {n},", openTo:"For {n}",
     navHome:"Invite", nextUp:"Next", navWeekend:"Weekend", navStay:"Stay", navDetails:"Details",
-    lead:"Together with their families, we invite you to celebrate the wedding of",
+    kids:"These kids are getting married", lead:"Together with our families, we invite you to celebrate with us in Portugal.",
     when:"Saturday 17 April 2027", reply:"RSVP", replyBy:"Kindly reply by", tbcDate:"date to come", tbc:"To come", tbcAddr:"address to come", tbcCheck:"to check",
     days:"days", hours:"hours", mins:"min", secs:"sec",
     wkEyebrow:"16 to 18 April", wkTitle:"The weekend", wkIntro:"Three days in the hills of northern Portugal. Come for all of it.",
@@ -563,7 +576,7 @@ var STR = {
     q4:"Who do we contact?", a4:"Message Dave or Marilou directly. We're happy to help with travel or anything else.",
     footSmall:"Your answers go to Dave and Marilou only, and are used to plan the weekend.",
     kStart:"Let's begin", kPractical:"The practical bit", kFun:"Just for fun", kEnd:"Nearly there",
-    sWho:"Will you join us?", sWhoSub:"Answer for each person on this invitation.", yes:"Joyfully accepts", no:"Regretfully declines",
+    sStartK:"You're invited", sStart:"Will you join us?", sStartSub:"A few quick questions, and a few silly ones. About two minutes.", start:"Start", sWho:"Who's coming?", sWhoSub:"Answer for each person on this invitation.", yes:"Joyfully accepts", no:"Regretfully declines",
     sDays:"Which parts will you join?", sDaysSub:"Pick everything you'll be there for.", dFri:"Friday welcome dinner", dFriS:"16 April, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
     sStay:"Where will you stay?", sStaySub:"A room at the villa is yours if you'd like it.", stayVilla:"At the villa, with you", stayVillaS:"Friday and Saturday night, as your guests", stayOwn:"We'll sort out our own place", stayOwnS:"A hotel or somewhere else",
     stayOwnNote:"We recommend the hotel 15 minutes from the villa. We have a <b>group rate</b> there: contact Dave or Marilou and we'll book your room at that rate.",
@@ -578,7 +591,7 @@ var STR = {
   fr: {
     tap:"Touchez pour ouvrir", skip:"Passer", dear:"{n},", openTo:"Pour {n}",
     navHome:"Invitation", nextUp:"Suivant", navWeekend:"Week-end", navStay:"Séjour", navDetails:"Infos",
-    lead:"Avec leurs familles, nous avons la joie de vous inviter au mariage de",
+    kids:"Ces deux-là se marient", lead:"Avec nos familles, nous avons la joie de vous inviter à fêter ça avec nous au Portugal.",
     when:"Samedi 17 avril 2027", reply:"RSVP", replyBy:"Réponse souhaitée avant le", tbcDate:"date à venir", tbc:"À venir", tbcAddr:"adresse à venir", tbcCheck:"à vérifier",
     days:"jours", hours:"heures", mins:"min", secs:"sec",
     wkEyebrow:"Du 16 au 18 avril", wkTitle:"Le week-end", wkIntro:"Trois jours dans les collines du nord du Portugal. Venez pour tout le week-end.",
@@ -601,7 +614,7 @@ var STR = {
     q4:"Qui contacter ?", a4:"Écrivez directement à Dave ou à Marilou. Nous vous aiderons volontiers pour le voyage ou toute autre question.",
     footSmall:"Vos réponses ne sont vues que par Dave et Marilou, et servent à organiser le week-end.",
     kStart:"C'est parti", kPractical:"Le côté pratique", kFun:"Juste pour rire", kEnd:"Presque fini",
-    sWho:"Serez-vous des nôtres ?", sWhoSub:"Répondez pour chaque personne de cette invitation.", yes:"Accepte avec joie", no:"Décline à regret",
+    sStartK:"Vous êtes invités", sStart:"Serez-vous des nôtres ?", sStartSub:"Quelques questions rapides, et quelques-unes pour rire. Environ deux minutes.", start:"Commencer", sWho:"Qui vient ?", sWhoSub:"Répondez pour chaque personne de cette invitation.", yes:"Accepte avec joie", no:"Décline à regret",
     sDays:"À quels moments serez-vous là ?", sDaysSub:"Cochez tous ceux où vous serez présents.", dFri:"Dîner de bienvenue du vendredi", dFriS:"16 avril, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
     sStay:"Où allez-vous loger ?", sStaySub:"Une chambre à la villa est à vous si vous le souhaitez.", stayVilla:"À la villa, avec vous", stayVillaS:"Les nuits de vendredi et samedi, en tant qu'invités", stayOwn:"Nous nous organisons de notre côté", stayOwnS:"Un hôtel ou un autre logement",
     stayOwnNote:"Nous recommandons l'hôtel à 15 minutes de la villa. Nous y avons un <b>tarif de groupe</b> : contactez Dave ou Marilou et nous réserverons votre chambre à ce tarif.",
@@ -685,9 +698,10 @@ function openUp(fast){
   setTimeout(function(){ o.classList.add("gone"); finish(); }, 2100);
   function finish(){
     document.body.classList.remove("locked");
-    document.body.classList.add("opened");
     store("wed-inv-seen", "1");
     route();
+    // show the page first, then start its entrance on the next frames so the transitions run
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add("opened"); }); });
   }
 }
 $("#envelope").addEventListener("click", function(){ openUp(false); });
@@ -773,7 +787,7 @@ $$("[data-cal]").forEach(function(b){ b.addEventListener("click", function(){
    RSVP: the full-screen game
    ============================================================ */
 function fresh(){
-  var r = { att:{}, days:{ fri:true, sat:true, sun:true }, stay:GUEST.stay === "villa" ? "" : GUEST.stay, food:{}, fun:{}, song:"", msg:"", sent:false };
+  var r = { att:{}, days:{ fri:true, sat:true, sun:true }, stay:GUEST.stay === "villa" ? "" : GUEST.stay, food:{}, fun:{}, song:"", msg:"", sent:false, started:false };
   GUEST.names.forEach(function(n){ r.att[n] = ""; });
   return r;
 }
@@ -837,6 +851,7 @@ function renderQ(dir){
   var body = $("#qbody"), foot = $("#qfoot");
   body.textContent = ""; foot.textContent = "";
   if (R.sent) return renderDone(body, foot);
+  if (!R.started) return renderStart(body, foot);
   var list = steps(); at = Math.min(at, list.length - 1);
   var id = list[at], card = h("div", { class:"q-card" + (dir < 0 ? " back" : "") });
   var redraw = function(){ renderQ(0); };
@@ -910,6 +925,17 @@ function renderQ(dir){
       else go(1);
     } } }));
 }
+function renderStart(body, foot){
+  $("#qbar").style.setProperty("--w", "0%");
+  $("#qcount").textContent = "";
+  body.append(h("div", { class:"q-card q-start" },
+    h("figure", { class:"q-photo", style:"margin:0 auto" }, h("div", null, h("img", { src:"/photos/proposal.webp", alt:"Dave and Marilou the day they got engaged", width:"760", height:"950" }))),
+    h("p", { class:"q-kick", text:T("sStartK") }),
+    h("h2", { text:T("sStart") }),
+    h("p", { class:"q-sub", text:T("sStartSub") })));
+  body.scrollTop = 0;
+  foot.append(h("span"), h("button", { type:"button", class:"btn light", text:T("start"), on:{ click:function(){ R.started = true; at = 0; renderQ(1); } } }));
+}
 function renderDone(body, foot){
   var yes = coming().length > 0;
   $("#qbar").style.setProperty("--w", "100%");
@@ -919,7 +945,7 @@ function renderDone(body, foot){
     h("p", { class:"s", text:T("thanks") }),
     h("p", { text:T(yes ? "doneYes" : "doneNo") }),
     h("p", { class:"pv-note", text:T("preview") }),
-    h("button", { type:"button", class:"link", style:"color:var(--on-dark-dim)", text:T("edit"), on:{ click:function(){ R.sent = false; at = 0; renderQ(-1); } } }))));
+    h("button", { type:"button", class:"link", style:"color:var(--on-dark-dim)", text:T("edit"), on:{ click:function(){ R.sent = false; R.started = true; at = 0; renderQ(-1); } } }))));
   foot.append(h("span"), h("button", { type:"button", class:"btn light", text:T("close"), on:{ click:leaveQuiz } }));
 }
 function openQuiz(){

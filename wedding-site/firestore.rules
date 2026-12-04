@@ -83,11 +83,11 @@ service cloud.firestore {
       match /households/{code} {
         allow read, delete: if unlocked(k);
         allow create, update: if unlocked(k) && code.size() <= 24
-          && d().keys().hasOnly(['names', 'gids', 'side', 'stay', 'open', 'applied', 'song', 'msg', 'fun', 'at', 'by'])
+          && d().keys().hasOnly(['names', 'gids', 'side', 'stay', 'place', 'open', 'applied', 'song', 'msg', 'fun', 'at', 'by'])
           && (!('names' in d()) || (d().names is list && d().names.size() <= 8))
           && (!('gids' in d()) || (d().gids is map && d().gids.size() <= 16))
           && (!('fun' in d()) || (d().fun is map && d().fun.size() <= 30))
-          && str('side', 10) && str('stay', 10) && flag('open') && str('applied', 40) && str('song', 200) && str('msg', 1500) && stamps();
+          && str('side', 10) && str('stay', 10) && str('place', 10) && flag('open') && str('applied', 40) && str('song', 200) && str('msg', 1500) && stamps();
       }
 
       // The weekend running order.
@@ -120,9 +120,9 @@ service cloud.firestore {
       allow delete: if false;
     }
     function household() {
-      return d().keys().hasOnly(['names', 'stay', 'open', 'gone', 'lang', 'n', 'nx', 'rsvp', 'at'])
+      return d().keys().hasOnly(['names', 'stay', 'place', 'open', 'gone', 'lang', 'n', 'nx', 'rsvp', 'at'])
         && d().names is list && d().names.size() <= 8
-        && d().stay in ['villa', 'hotel', 'own'] && flag('open') && flag('gone') && str('lang', 2) && str('at', 40);
+        && d().stay in ['villa', 'hotel', 'own'] && (!('place' in d()) || d().place in ['main', 'v2', 'v3', 'lam', 'agua', 'own']) && flag('open') && flag('gone') && str('lang', 2) && str('at', 40);
     }
     // A guest may change their reply and nothing else.
     function guestReply() {

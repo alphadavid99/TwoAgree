@@ -71,7 +71,8 @@ test("invitations: read by link, never listed; changed by the Planner with its p
   await assertFails(db.doc("inv/short").set(invite()));
   await assertFails(db.doc(INV).set(invite(50, { rsvp: {} })));
   await assertFails(db.doc(INV).set(invite(50, { stay: "castle" })));
-  await assertSucceeds(db.doc(INV).set(invite()));
+  await assertFails(db.doc(INV).set(invite(50, { place: "castle" })));
+  await assertSucceeds(db.doc(INV).set(invite(50, { place: "v2" })));
   await assertSucceeds(db.doc(INV).get());
   await assertFails(db.collection("inv").get());
   // the Planner reveals the value before nx

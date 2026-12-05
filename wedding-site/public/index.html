@@ -236,6 +236,8 @@ body.settled .hero .in,body.settled .pol,body.settled .pols .amp,body.settled .d
 .go a svg{flex:none;width:18px;height:18px;color:var(--caramel);transition:transform var(--dur-enter) var(--ease-spring)}
 .go a:active{opacity:.7}
 @media (hover:hover){.go a:hover svg{transform:translate(2px,-2px)}}
+.sw{display:flex;gap:8px;margin-top:10px}
+.sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(59,26,8,.14)}
 .tlink{color:inherit;text-underline-offset:3px;text-decoration-color:var(--caramel);white-space:nowrap}
 .place-map{height:150px;overflow:hidden;margin-bottom:0;background:var(--blush);position:relative}
 .place-map svg{position:absolute;inset:0;width:100%;height:100%}
@@ -417,7 +419,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
     <p class="lead2 in" style="--d:1160" data-i18n="lead"></p>
     <div class="in" style="--d:1190">
       <a class="btn" href="#rsvp" data-i18n="reply"></a>
-      <p class="by"><span data-i18n="replyBy"></span> <span class="tbc" data-i18n="tbcDate"></span></p>
+      <p class="by"><span data-i18n="replyBy"></span> <span data-i18n="replyDate"></span></p>
     </div>
     <div class="clock in" style="--d:1220" id="clock" aria-label="Countdown">
       <div><b data-u="d">0</b><span data-i18n="days"></span></div>
@@ -437,21 +439,23 @@ body:not(.opened) .nav{transform:translateY(110%)}
       <span class="tl-line"></span><span class="tl-fill"></span>
       <article class="day rv">
         <p class="dt" data-i18n="friDate"></p><h3 data-i18n="friTitle"></h3><p data-i18n="friText"></p>
-        <ul><li><b data-i18n="tbc"></b><span data-i18n="friA"></span></li></ul>
+        <ul><li><b data-i18n="tFri"></b><span data-i18n="friA"></span></li></ul>
         <button class="cal" type="button" data-cal="fri" data-i18n="addCal"></button>
       </article>
       <article class="day rv">
         <p class="dt" data-i18n="satDate"></p><h3 data-i18n="satTitle"></h3><p data-i18n="satText"></p>
         <ul>
-          <li><b data-i18n="tbc"></b><span data-i18n="satA"></span></li>
-          <li><b data-i18n="tbc"></b><span data-i18n="satB"></span></li>
-          <li><b data-i18n="tbc"></b><span data-i18n="satC"></span></li>
+          <li><b data-i18n="tSatA"></b><span data-i18n="satA"></span></li>
+          <li><b data-i18n="tSatB"></b><span data-i18n="satB"></span></li>
+          <li><b data-i18n="tSatP"></b><span data-i18n="satP"></span></li>
+          <li><b data-i18n="tSatD"></b><span data-i18n="satD"></span></li>
+          <li><b data-i18n="tSatC"></b><span data-i18n="satC"></span></li>
         </ul>
         <button class="cal" type="button" data-cal="sat" data-i18n="addCal"></button>
       </article>
       <article class="day rv">
         <p class="dt" data-i18n="sunDate"></p><h3 data-i18n="sunTitle"></h3><p data-i18n="sunText"></p>
-        <ul><li><b data-i18n="tbc"></b><span data-i18n="sunA"></span></li></ul>
+        <ul><li><b data-i18n="tSun"></b><span data-i18n="sunA"></span></li></ul>
         <button class="cal" type="button" data-cal="sun" data-i18n="addCal"></button>
       </article>
     </div>
@@ -477,7 +481,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
     </div>
     <div class="rows">
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span> <a class="tlink" href="https://www.airbnb.co.uk/rooms/965084441706647138" target="_blank" rel="noopener" data-i18n="seeMain"></a></p></div>
-      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span> <span class="tbc" data-i18n="tbcCheck"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
     </div>
     <div class="next-page"><a href="#details"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="navDetails"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
@@ -488,10 +492,9 @@ body:not(.opened) .nav{transform:translateY(110%)}
   <div class="wrap">
     <div class="ph rv"><span class="num">04</span><p class="eyebrow" data-i18n="dtEyebrow"></p><h2 data-i18n="dtTitle"></h2></div>
     <div class="rows">
-      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span data-i18n="dCodeT"></span><span class="sw" aria-hidden="true"><i style="background:var(--choc)"></i><i style="background:var(--brown)"></i><i style="background:var(--caramel)"></i><i style="background:var(--blush)"></i></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.5v1.3M3.8 9H2.5M4.4 4.4l.9.9M13.6 4.4l-.9.9"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 .3-7 4.5 4.5 0 0 0-8.6.9 3 3 0 0 0-.7 6.1z"/></svg><h3 data-i18n="dWeather"></h3><p data-i18n="dWeatherT"></p></div>
-      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="2.6"/><path d="M12 9.5v6M7.5 11.5L12 10l4.5 1.5M9.5 21l2.5-5.5 2.5 5.5"/></svg><h3 data-i18n="dKids"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
-      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span class="tbc" data-i18n="tbc"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span data-i18n="dGiftsT"></span> <span id="giftOnline"></span></p></div>
     </div>
     <div class="faq">
       <div class="sec rv"><h3 data-i18n="fqTitle"></h3><span class="label" data-i18n="fqEyebrow"></span></div>
@@ -608,12 +611,12 @@ var STR = {
     saving:"Sending your reply…", saved:"✓ Reply sent", waiting:"Waiting for a connection. It will send by itself.", failed:"Your reply didn't send.", retry:"Try again",
     navHome:"Invite", nextUp:"Next", navWeekend:"Weekend", navStay:"Stay", navDetails:"Details",
     kids:"These kids are getting married", lead:"Together with our families, we invite you to celebrate with us in Portugal.",
-    when:"Saturday 17 April 2027", reply:"RSVP", replyBy:"Kindly reply by", tbcDate:"date to come", tbc:"To come", tbcAddr:"address to come", tbcCheck:"to check",
+    when:"Saturday 17 April 2027", reply:"RSVP", replyBy:"Kindly reply by", replyDate:"31 December 2026", tbcDate:"date to come", tbc:"To come", tbcAddr:"address to come", tbcCheck:"to check",
     days:"days", hours:"hours", mins:"min", secs:"sec",
     wkEyebrow:"16 to 18 April", wkTitle:"The weekend", wkIntro:"Three days in the hills of northern Portugal. Come for all of it.",
-    friDate:"Friday 16 April", friTitle:"Welcome dinner", friText:"A relaxed dinner at the main villa to welcome everyone. Come as you are.", friA:"Dinner at the main villa",
-    satDate:"Saturday 17 April", satTitle:"The wedding", satText:"The main day: the ceremony, dinner, and dancing into the night.", satA:"Ceremony", satB:"Drinks and dinner", satC:"Music and dancing",
-    sunDate:"Sunday 18 April", sunTitle:"Farewell breakfast", sunText:"One last coffee together before everyone heads home.", sunA:"Breakfast at the main villa",
+    friDate:"Friday 16 April", friTitle:"Welcome get-together", friText:"A relaxed evening at the main villa to welcome everyone. Come as you are.", friA:"Get-together at the main villa", tFri:"8pm",
+    satDate:"Saturday 17 April", satTitle:"The wedding", satText:"The main day: the ceremony, dinner, and dancing into the night.", satA:"Ceremony", tSatA:"2pm", tSatB:"3pm", tSatP:"3–5pm", tSatD:"6pm", tSatC:"9pm", satB:"Canapés and drinks", satP:"Photos", satD:"Dinner", satC:"Music and dancing",
+    sunDate:"Sunday 18 April", sunTitle:"Farewell breakfast", sunText:"One last coffee together before everyone heads home.", tSun:"9:30am", sunA:"Breakfast and farewell at the main villa",
     addCal:"Add to calendar",
     plEyebrow:"The place", plIntro:"A small town among vineyards and green hills, under Monte Farinha, about an hour and a quarter from Porto.",
     plVenue:"The villas", plVenueT:"The wedding is at the main villa, just outside the town.",
@@ -622,16 +625,16 @@ var STR = {
     stVillaTag:"A room is waiting for you", stVillaH:"Stay with us at the villa", stVillaP:"We would love you to stay at the villa with us for the weekend, as our guests. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVillaP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", vMain:"The main villa", vMainS:"Where the wedding is", v2:"The second villa", v2S:"Also for our guests", v3:"The third villa", v3S:"Next door to the second villa", seeMain:"See the main villa", villasH:"The villas", hotelsH:"Our two hotels", orHotel:"Or a hotel", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"We recommend it", hBooked:"Your room is booked here",
     stHotelTag:"Your room is booked", stHotelH:"You're staying at the hotel", stHotelP:"We have booked you a room at {n} for Friday and Saturday night. It's on us.", stHotelBtn:"See the hotel",
     stOwnTag:"Our suggestion", stOwnH:"Where to stay", stOwnP:"We recommend these two hotels near the villas, where many of our guests are staying.", stOwnP2:"", stOwnBtn:"See the hotel",
-    dtEyebrow:"Good to know", dtTitle:"The details", dCode:"Dress code", dWeather:"The weather", dWeatherT:"April is mild, around 10 to 19°C, with cool evenings and a chance of showers. Bring a layer.", dKids:"Children", dGifts:"Gifts",
+    dtEyebrow:"Good to know", dtTitle:"The details", dCode:"Dress code", dWeather:"The weather", dWeatherT:"April is mild, around 10 to 19°C, with cool evenings and a chance of showers. Bring a layer.", dCodeT:"Wear the colours of our day: chocolate, brown, caramel or blush pink. Please no white, ivory or light cream.", dGiftsT:"Having you with us is the gift. If you would like to give something, we would love cash rather than presents, as we fly home after the wedding. There will be a box for cards at the wedding.", dGiftsOnline:"You can also give online:", dGiftsBtn:"Give with Revolut", dGifts:"Gifts",
     fqEyebrow:"Questions", fqTitle:"Before you ask",
-    q1:"Do we need to reply for all three days?", a1:"Yes please. The reply asks about Friday dinner, Saturday and Sunday breakfast separately, so we can plan the food.",
+    q1:"Do we need to reply for all three days?", a1:"Yes please. The reply asks about Friday evening, Saturday and Sunday breakfast separately, so we can plan the food.",
     q2:"Can we change our reply later?", a2:"Yes. Open your invitation link again and change your answers, up to the reply date.",
     q3:"We have an allergy or a dietary need.", a3:"Tell us in the reply, for each person. We pass it to the caterer and nobody else.",
     q4:"Who do we contact?", a4:"Message David or Marilou directly. We're happy to help with travel or anything else.",
     footSmall:"Your answers go to David and Marilou only, and are used to plan the weekend.",
     kStart:"Let's begin", kPractical:"The practical bit", kFun:"Just for fun", kEnd:"Nearly there",
     sStartK:"You're invited", sStart:"Will you join us?", sStartSub:"A few quick questions, and a few silly ones. About two minutes.", start:"Start", sWho:"Who's coming?", sWhoSub:"Answer for each person on this invitation.", yes:"Joyfully accepts", no:"Regretfully declines",
-    sDays:"Which parts will you join?", sDaysSub:"Pick everything you'll be there for.", dFri:"Friday welcome dinner", dFriS:"16 April, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
+    sDays:"Which parts will you join?", sDaysSub:"Pick everything you'll be there for.", dFri:"Friday welcome get-together", dFriS:"16 April, 8pm, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
     sStay:"Where will you stay?", sStaySub:"A room at the villa is yours if you'd like it.", stayVilla:"At the villa, with you", stayVillaS:"Friday and Saturday night, as your guests", stayOwn:"We'll sort out our own place", stayOwnS:"A hotel or somewhere else",
     stayOwnNote:"We recommend two hotels near the villas: {hotels}.",
     sFood:"Anything we should know about food?", sFoodSub:"Allergies and dietary needs go to the caterer only. Leave blank if none.", foodFor:"For {n}", foodOne:"Food", foodPh:"Vegetarian, nut allergy…",
@@ -651,12 +654,12 @@ var STR = {
     saving:"Envoi de votre réponse…", saved:"✓ Réponse envoyée", waiting:"En attente de connexion. L'envoi se fera tout seul.", failed:"Votre réponse n'est pas partie.", retry:"Réessayer",
     navHome:"Invitation", nextUp:"Suivant", navWeekend:"Week-end", navStay:"Séjour", navDetails:"Infos",
     kids:"Ces deux-là se marient", lead:"Avec nos familles, nous avons la joie de vous inviter à fêter ça avec nous au Portugal.",
-    when:"Samedi 17 avril 2027", reply:"RSVP", replyBy:"Réponse souhaitée avant le", tbcDate:"date à venir", tbc:"À venir", tbcAddr:"adresse à venir", tbcCheck:"à vérifier",
+    when:"Samedi 17 avril 2027", reply:"RSVP", replyBy:"Merci de répondre au plus tard le", replyDate:"31 décembre 2026", tbcDate:"date à venir", tbc:"À venir", tbcAddr:"adresse à venir", tbcCheck:"à vérifier",
     days:"jours", hours:"heures", mins:"min", secs:"sec",
     wkEyebrow:"Du 16 au 18 avril", wkTitle:"Le week-end", wkIntro:"Trois jours dans les collines du nord du Portugal. Venez pour tout le week-end.",
-    friDate:"Vendredi 16 avril", friTitle:"Dîner de bienvenue", friText:"Un dîner décontracté à la villa principale pour accueillir tout le monde. Venez comme vous êtes.", friA:"Dîner à la villa principale",
-    satDate:"Samedi 17 avril", satTitle:"Le mariage", satText:"Le grand jour : la cérémonie, le dîner, et la fête jusqu'au bout de la nuit.", satA:"Cérémonie", satB:"Cocktail et dîner", satC:"Musique et danse",
-    sunDate:"Dimanche 18 avril", sunTitle:"Petit-déjeuner d'au revoir", sunText:"Un dernier café ensemble avant le départ de chacun.", sunA:"Petit-déjeuner à la villa principale",
+    friDate:"Vendredi 16 avril", friTitle:"Soirée de bienvenue", friText:"Une soirée décontractée à la villa principale pour accueillir tout le monde. Venez comme vous êtes.", friA:"Soirée à la villa principale", tFri:"20 h",
+    satDate:"Samedi 17 avril", satTitle:"Le mariage", satText:"Le grand jour : la cérémonie, le dîner, et la fête jusqu'au bout de la nuit.", satA:"Cérémonie", tSatA:"14 h", tSatB:"15 h", tSatP:"15 h–17 h", tSatD:"18 h", tSatC:"21 h", satB:"Cocktail et canapés", satP:"Photos", satD:"Dîner", satC:"Musique et danse",
+    sunDate:"Dimanche 18 avril", sunTitle:"Petit-déjeuner d'au revoir", sunText:"Un dernier café ensemble avant le départ de chacun.", tSun:"9 h 30", sunA:"Petit-déjeuner et au revoir à la villa principale",
     addCal:"Ajouter au calendrier",
     plEyebrow:"Le lieu", plIntro:"Une petite ville entre vignes et collines verdoyantes, au pied du Monte Farinha, à environ une heure et quart de Porto.",
     plVenue:"Les villas", plVenueT:"Le mariage a lieu à la villa principale, juste à côté de la ville.",
@@ -665,16 +668,16 @@ var STR = {
     stVillaTag:"Une chambre vous attend", stVillaH:"Séjournez avec nous à la villa", stVillaP:"Nous serions ravis de vous accueillir à la villa pour le week-end, vous êtes nos invités. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVillaP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", vMain:"La villa principale", vMainS:"Là où a lieu le mariage", v2:"La deuxième villa", v2S:"Aussi pour nos invités", v3:"La troisième villa", v3S:"Juste à côté de la deuxième", seeMain:"Voir la villa principale", villasH:"Les villas", hotelsH:"Nos deux hôtels", orHotel:"Ou un hôtel", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"Nous le recommandons", hBooked:"Votre chambre y est réservée",
     stHotelTag:"Votre chambre est réservée", stHotelH:"Vous séjournez à l'hôtel", stHotelP:"Nous vous avons réservé une chambre à {n} pour les nuits de vendredi et samedi. C'est pour nous.", stHotelBtn:"Voir l'hôtel",
     stOwnTag:"Notre suggestion", stOwnH:"Où séjourner", stOwnP:"Nous vous recommandons ces deux hôtels près des villas, où logent beaucoup de nos invités.", stOwnP2:"", stOwnBtn:"Voir l'hôtel",
-    dtEyebrow:"Bon à savoir", dtTitle:"Les détails", dCode:"Tenue", dWeather:"La météo", dWeatherT:"En avril, il fait doux, entre 10 et 19 °C, avec des soirées fraîches et quelques averses possibles. Prévoyez une petite laine.", dKids:"Enfants", dGifts:"Cadeaux",
+    dtEyebrow:"Bon à savoir", dtTitle:"Les détails", dCode:"Tenue", dWeather:"La météo", dWeatherT:"En avril, il fait doux, entre 10 et 19 °C, avec des soirées fraîches et quelques averses possibles. Prévoyez une petite laine.", dCodeT:"Portez les couleurs de notre journée : chocolat, marron, caramel ou rose poudré. Merci d'éviter le blanc, l'ivoire et le crème clair.", dGiftsT:"Votre présence est notre plus beau cadeau. Si vous souhaitez nous offrir quelque chose, nous préférons une participation à des cadeaux, car nous rentrons en avion après le mariage. Une urne pour les cartes sera à disposition le jour du mariage.", dGiftsOnline:"Vous pouvez aussi participer en ligne :", dGiftsBtn:"Participer avec Revolut", dGifts:"Cadeaux",
     fqEyebrow:"Questions", fqTitle:"Avant de demander",
-    q1:"Faut-il répondre pour les trois jours ?", a1:"Oui, s'il vous plaît. La réponse porte séparément sur le dîner du vendredi, le samedi et le petit-déjeuner du dimanche, pour que nous puissions prévoir les repas.",
+    q1:"Faut-il répondre pour les trois jours ?", a1:"Oui, s'il vous plaît. La réponse porte séparément sur la soirée du vendredi, le samedi et le petit-déjeuner du dimanche, pour que nous puissions prévoir les repas.",
     q2:"Peut-on modifier notre réponse ?", a2:"Oui. Rouvrez le lien de votre invitation et modifiez vos réponses, jusqu'à la date limite.",
     q3:"Nous avons une allergie ou un régime particulier.", a3:"Indiquez-le dans la réponse, pour chaque personne. Nous le transmettons au traiteur et à personne d'autre.",
     q4:"Qui contacter ?", a4:"Écrivez directement à David ou à Marilou. Nous vous aiderons volontiers pour le voyage ou toute autre question.",
     footSmall:"Vos réponses ne sont vues que par David et Marilou, et servent à organiser le week-end.",
     kStart:"C'est parti", kPractical:"Le côté pratique", kFun:"Juste pour rire", kEnd:"Presque fini",
     sStartK:"Vous êtes invités", sStart:"Serez-vous des nôtres ?", sStartSub:"Quelques questions rapides, et quelques-unes pour rire. Environ deux minutes.", start:"Commencer", sWho:"Qui vient ?", sWhoSub:"Répondez pour chaque personne de cette invitation.", yes:"Accepte avec joie", no:"Décline à regret",
-    sDays:"À quels moments serez-vous là ?", sDaysSub:"Cochez tous ceux où vous serez présents.", dFri:"Dîner de bienvenue du vendredi", dFriS:"16 avril, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
+    sDays:"À quels moments serez-vous là ?", sDaysSub:"Cochez tous ceux où vous serez présents.", dFri:"Soirée de bienvenue du vendredi", dFriS:"16 avril, 20 h, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
     sStay:"Où allez-vous loger ?", sStaySub:"Une chambre à la villa est à vous si vous le souhaitez.", stayVilla:"À la villa, avec vous", stayVillaS:"Les nuits de vendredi et samedi, en tant qu'invités", stayOwn:"Nous nous organisons de notre côté", stayOwnS:"Un hôtel ou un autre logement",
     stayOwnNote:"Nous recommandons deux hôtels près des villas : {hotels}.",
     sFood:"Quelque chose à savoir pour les repas ?", sFoodSub:"Les allergies et régimes sont transmis au traiteur uniquement. Laissez vide si rien à signaler.", foodFor:"Pour {n}", foodOne:"Repas", foodPh:"Végétarien, allergie aux fruits à coque…",
@@ -732,7 +735,7 @@ function paint(){
   $("#openTo").textContent = realNames().length ? T("openTo", joinNames(realNames())) : T("openAll");
   $("#pv").hidden = !OWNER;
   $("#envelope").setAttribute("aria-label", T("tap"));
-  paintStay(); paintWhere();
+  paintStay(); paintGifts(); paintWhere();
   if ($("#quiz").classList.contains("on")) renderQ(0);
   if (painted) [$(".page.on"), $("#nav"), $("#whereAm")].forEach(swapIn);
   painted = true;
@@ -760,6 +763,11 @@ function goList(list){
   return h("div", { class:"go" }, list.map(function(x){
     return h("a", { href:x[2], target:"_blank", rel:"noopener" }, h("span", null, h("b", { text:T(x[0]) }), h("small", { text:T(x[1]) })), h("span", { html:arrow }));
   }));
+}
+var REVOLUT = "";   // the Revolut payment link, when David and Marilou send it
+function paintGifts(){
+  var g = $("#giftOnline"); if (!g) return; g.textContent = "";
+  if (REVOLUT) g.append(T("dGiftsOnline"), " ", h("a", { class:"tlink", href:REVOLUT, target:"_blank", rel:"noopener", text:T("dGiftsBtn") }));
 }
 function paintStay(){
   var k = GUEST.stay === "villa" ? "Villa" : GUEST.stay === "hotel" ? "Hotel" : "Own";
@@ -889,13 +897,13 @@ function tick(){
 tick(); setInterval(tick, 5000);
 
 /* ---------- add to calendar: a small .ics file, made on the phone ---------- */
-var CAL = { fri:["20270416", "20270417", "friTitle"], sat:["20270417", "20270418", "satTitle"], sun:["20270418", "20270419", "sunTitle"] };
+var CAL = { fri:["20270416T190000Z", "20270416T230000Z", "friTitle"], sat:["20270417T130000Z", "20270417T230000Z", "satTitle"], sun:["20270418T083000Z", "20270418T103000Z", "sunTitle"] };
 $$("[data-cal]").forEach(function(b){ b.addEventListener("click", function(){
   var c = CAL[b.getAttribute("data-cal")];
   var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//David and Marilou//Wedding//EN", "BEGIN:VEVENT",
-    "UID:" + c[0] + "@dave-marilou", "DTSTAMP:20261203T000000Z", "DTSTART;VALUE=DATE:" + c[0], "DTEND;VALUE=DATE:" + c[1],
+    "UID:" + c[0] + "@dave-marilou", "DTSTAMP:20261203T000000Z", "DTSTART:" + c[0], "DTEND:" + c[1],
     "SUMMARY:David & Marilou · " + T(c[2]), "LOCATION:Mondim de Basto\\, Portugal", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-  var a = h("a", { href:URL.createObjectURL(new Blob([ics], { type:"text/calendar" })), download:"dave-marilou-" + b.getAttribute("data-cal") + ".ics" });
+  var a = h("a", { href:URL.createObjectURL(new Blob([ics], { type:"text/calendar" })), download:"david-marilou-" + b.getAttribute("data-cal") + ".ics" });
   document.body.append(a); a.click(); a.remove();
 }); });
 

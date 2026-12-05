@@ -340,16 +340,29 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .done{grid-template-columns:minmax(0,1fr)}
 .slides{width:100%;max-width:440px;min-width:0;justify-self:center;display:grid;gap:12px;margin-top:26px;padding-top:22px;border-top:1px solid var(--dark-line)}
 .slides .k{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--on-dark-dim);margin:0}
-.sl-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.sl-track::-webkit-scrollbar{display:none}
-.sl-track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;aspect-ratio:4/5;display:grid;place-items:center;background:rgba(250,240,230,.05)}
-.sl-track img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sl-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--dark-line);background:none;color:var(--on-dark);display:grid;place-items:center;transition:transform var(--dur-press) var(--ease-spring),opacity .2s}
-.sl-bar button:active{transform:scale(.94);transition-duration:0s}
-.sl-bar button[disabled]{opacity:.3}
-.sl-bar svg{width:18px;height:18px}
-.sl-n{font-size:13px;color:var(--on-dark-dim);font-variant-numeric:tabular-nums}
+.sl-cover{position:relative;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;border:0;padding:0;border-radius:2px;background:#140A04;color:var(--cream);cursor:pointer;transition:transform var(--dur-press) var(--ease-spring)}
+.sl-cover:active{transform:scale(.985);transition-duration:0s}
+.sl-cover img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 16s ease-in-out infinite alternate}
+.sl-cover span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:56px 18px 18px;background:linear-gradient(rgba(20,10,4,0),rgba(20,10,4,.78));font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.sl-cover svg{width:22px;height:22px}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+/* the full-screen show: crossfades, each photo drifting slowly closer */
+.show{position:fixed;inset:0;z-index:95;background:#0E0703;color:var(--cream);opacity:0;transition:opacity var(--dur-enter) var(--ease-glide);touch-action:none;user-select:none;-webkit-user-select:none}
+.show.on{opacity:1}
+.sh-scene{position:absolute;inset:0;display:flex;flex-direction:column;gap:3px;opacity:0;transition:opacity 1.4s ease}
+.sh-scene.on{opacity:1}
+.sh-scene.row{flex-direction:row}
+.sh-ph{position:relative;flex:1 1 0;min-height:0;min-width:0;overflow:hidden}
+.sh-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,50%) var(--oy,50%);animation:zoom 9s linear forwards}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.16)}}
+.sh-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 30px 20px;background:linear-gradient(rgba(14,7,3,.55),rgba(14,7,3,0))}
+.sh-n{font-size:12px;font-weight:500;letter-spacing:.22em;font-variant-numeric:tabular-nums;opacity:.8}
+.sh-x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,240,230,.3);background:rgba(14,7,3,.25);color:var(--cream);display:grid;place-items:center;transition:transform var(--dur-press) var(--ease-spring)}
+.sh-x:active{transform:scale(.94);transition-duration:0s}
+.sh-x svg{width:18px;height:18px}
+.sh-hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:2;margin:0;text-align:center;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5);transition:opacity .8s ease}
+.sh-hint.off{opacity:0}
+@media (prefers-reduced-motion:reduce){.sl-cover img,.sh-ph img{animation:none}.sh-scene{transition-duration:.3s}}
 .done .s{font-family:var(--display);font-size:3rem;line-height:1.05;letter-spacing:-.02em}
 .saveln{font-size:14px;color:var(--on-dark-dim);min-height:1.6em}
 .saveln.pv{border:1px dashed var(--caramel);padding:6px 12px;color:var(--caramel)}
@@ -607,7 +620,7 @@ var STR = {
     sWhoOpen:"Type the name of each person replying.", namePh:"Name", addPerson:"Add another person",
     sNoLink:"Reply with your own link", sNoLinkSub:"We've sent each household its own link to reply. Please open yours.",
     sBad:"This link doesn't work", sBadSub:"It may have been replaced. Ask David or Marilou for your link.", sLoading:"Opening your invitation…",
-    plusOne:"Your plus one", aHotel:"a hotel near the villas", child:"Child {n}", yourVilla:"Your villa", sReplied:"You replied on {n}. You can change your answers until the reply date.", change:"Change my reply", seePhotos:"See our photos", slides:"A few of our photos", slPrev:"Previous photo", slNext:"Next photo",
+    plusOne:"Your plus one", aHotel:"a hotel near the villas", child:"Child {n}", yourVilla:"Your villa", sReplied:"You replied on {n}. You can change your answers until the reply date.", change:"Change my reply", seePhotos:"See our photos", slides:"A few of our photos", slWatch:"Watch", shHint:"Tap to skip",
     saving:"Sending your reply…", saved:"✓ Reply sent", waiting:"Waiting for a connection. It will send by itself.", failed:"Your reply didn't send.", retry:"Try again",
     navHome:"Invite", nextUp:"Next", navWeekend:"Weekend", navStay:"Stay", navDetails:"Details",
     kids:"These kids are getting married", lead:"Together with our families, we invite you to celebrate with us in Portugal.",
@@ -650,7 +663,7 @@ var STR = {
     sWhoOpen:"Tapez le nom de chaque personne qui répond.", namePh:"Nom", addPerson:"Ajouter une personne",
     sNoLink:"Répondez avec votre propre lien", sNoLinkSub:"Nous avons envoyé à chaque foyer son propre lien pour répondre. Ouvrez le vôtre, s'il vous plaît.",
     sBad:"Ce lien ne fonctionne pas", sBadSub:"Il a peut-être été remplacé. Demandez votre lien à David ou Marilou.", sLoading:"Ouverture de votre invitation…",
-    plusOne:"Votre accompagnant(e)", aHotel:"un hôtel près des villas", child:"Enfant {n}", yourVilla:"Votre villa", sReplied:"Vous avez répondu le {n}. Vous pouvez modifier vos réponses jusqu'à la date limite.", change:"Modifier ma réponse", seePhotos:"Voir nos photos", slides:"Quelques-unes de nos photos", slPrev:"Photo précédente", slNext:"Photo suivante",
+    plusOne:"Votre accompagnant(e)", aHotel:"un hôtel près des villas", child:"Enfant {n}", yourVilla:"Votre villa", sReplied:"Vous avez répondu le {n}. Vous pouvez modifier vos réponses jusqu'à la date limite.", change:"Modifier ma réponse", seePhotos:"Voir nos photos", slides:"Quelques-unes de nos photos", slWatch:"Regarder", shHint:"Touchez pour passer",
     saving:"Envoi de votre réponse…", saved:"✓ Réponse envoyée", waiting:"En attente de connexion. L'envoi se fera tout seul.", failed:"Votre réponse n'est pas partie.", retry:"Réessayer",
     navHome:"Invitation", nextUp:"Suivant", navWeekend:"Week-end", navStay:"Séjour", navDetails:"Infos",
     kids:"Ces deux-là se marient", lead:"Avec nos familles, nous avons la joie de vous inviter à fêter ça avec nous au Portugal.",
@@ -1111,7 +1124,7 @@ function renderStart(body, foot){
     h("h2", { text:title }),
     h("p", { class:"q-sub", text:sub })));
   body.scrollTop = 0;
-  var back = GUEST.reply && !PREVIEW && can ? h("button", { type:"button", class:"link", style:"color:var(--on-dark-dim);min-height:44px", text:T("seePhotos"), on:{ click:function(){ R.sent = true; SAVE = ""; renderQ(1); } } }) : h("span");
+  var back = GUEST.reply && !PREVIEW && can ? h("button", { type:"button", class:"link", style:"color:var(--on-dark-dim);min-height:44px", text:T("seePhotos"), on:{ click:function(){ loadSlides(openShow); } } }) : h("span");
   foot.append(back, can || GUEST.state === "loading"
     ? h("button", { type:"button", class:"btn light", disabled:!can, text:go, on:{ click:function(){ R.started = true; at = 0; renderQ(1); } } })
     : h("button", { type:"button", class:"btn light", text:T("close"), on:{ click:leaveQuiz } }));
@@ -1130,45 +1143,125 @@ function renderDone(body, foot){
   paintSave(); loadSlides();
   foot.append(h("span"), h("button", { type:"button", class:"btn light", text:T("close"), on:{ click:leaveQuiz } }));
 }
-/* ---------- the slideshow: photos from the Planner; it moves on every 4s, and any touch or arrow skips ---------- */
-var SLIDES = null, slidesAsked = false;
-function loadSlides(){
-  if (SLIDES) return paintSlides();
+/* ---------- the photos: a tile on the thank-you screen, then a full-screen show that
+   crossfades every few seconds while each photo drifts slowly closer. On a phone held
+   upright, two wide photos share the screen, one above the other (side by side when it
+   is turned). A tap or swipe skips; the cross or Back closes it. ---------- */
+var SLIDES = null, slidesAsked = false, slideWait = [];
+function loadSlides(then){
+  if (then) slideWait.push(then);
+  if (SLIDES) { paintSlides(); slideWait.splice(0).forEach(function(f){ f(); }); return; }
   if (slidesAsked || !fdb) return; slidesAsked = true;
   fdb.collection("slides").get().then(function(snap){
     SLIDES = snap.docs.map(function(d){ return d.data() || {}; })
       .filter(function(x){ return x.gone !== true && typeof x.data === "string"; })
       .sort(function(a, b){ return String(a.at || "") < String(b.at || "") ? -1 : 1; })
       .map(function(x){ return x.data; });
-    paintSlides();
+    paintSlides(); slideWait.splice(0).forEach(function(f){ f(); });
   }, function(e){ slidesAsked = false; console.warn(e); });
 }
 function paintSlides(){
   var box = $("#slides"); if (!box || !SLIDES || !SLIDES.length || box.childNodes.length) return;
-  var at = 0, n = h("span", { class:"sl-n" });
-  var track = h("div", { class:"sl-track", tabindex:"0", "aria-label":T("slides") }, SLIDES.map(function(d, i){
-    return h("figure", null, h("img", { src:d, alt:"", loading:i > 1 ? "lazy" : null, decoding:"async" }));
-  }));
-  var chev = function(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + p + '"/></svg>'; };
-  var prev = h("button", { type:"button", "aria-label":T("slPrev"), html:chev("M15 5l-7 7 7 7"), on:{ click:function(){ go(at - 1); } } });
-  var next = h("button", { type:"button", "aria-label":T("slNext"), html:chev("M9 5l7 7-7 7"), on:{ click:function(){ go(at + 1); } } });
-  function go(i){ i = Math.max(0, Math.min(SLIDES.length - 1, i)); track.scrollTo({ left:i * track.clientWidth, behavior:REDUCED ? "auto" : "smooth" }); }
-  function mark(){
-    at = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    n.textContent = (at + 1) + " / " + SLIDES.length; prev.disabled = at === 0; next.disabled = at >= SLIDES.length - 1;
+  box.append(h("p", { class:"k", text:T("slides") }),
+    h("button", { type:"button", class:"sl-cover", "aria-label":T("slWatch"), on:{ click:openShow } },
+      h("img", { src:SLIDES[0], alt:"" }),
+      h("span", null, T("slWatch"), h("span", { style:"all:unset;display:flex", html:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>' }))));
+  box.hidden = false; swapIn(box);
+}
+function measure(src){
+  return new Promise(function(ok){
+    var im = new Image();
+    im.onload = function(){ ok({ src:src, w:im.naturalWidth || 1, h:im.naturalHeight || 1 }); };
+    im.onerror = function(){ ok(null); };
+    im.src = src;
+  });
+}
+/* photos that don't suit the screen's shape go two to a screen */
+function scenesFor(list){
+  var upright = innerHeight >= innerWidth, out = [], i = 0;
+  function odd(x){ return upright ? x.w > x.h * 1.05 : x.h > x.w * 1.05; }
+  while (i < list.length) {
+    if (list[i + 1] && odd(list[i]) && odd(list[i + 1])) { out.push([list[i], list[i + 1]]); i += 2; }
+    else { out.push([list[i]]); i++; }
   }
-  var raf = 0; track.addEventListener("scroll", function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; mark(); }); }, { passive:true });
-  var hold = 0, auto = REDUCED || SLIDES.length < 2 ? 0 : setInterval(function(){
-    if (!document.body.contains(track)) { clearInterval(auto); return; }
-    if (document.hidden || Date.now() < hold) return;
-    go(at >= SLIDES.length - 1 ? 0 : at + 1);
-  }, 4000);
-  function pause(){ hold = Date.now() + 8000; }      // someone is looking: let them, then carry on
-  ["pointerdown", "touchstart", "wheel", "keydown"].forEach(function(ev){ track.addEventListener(ev, pause, { passive:true }); });
-  prev.addEventListener("click", pause); next.addEventListener("click", pause);
-  track.addEventListener("keydown", function(e){ if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); } });
-  box.append(h("p", { class:"k", text:T("slides") }), track, SLIDES.length > 1 ? h("div", { class:"sl-bar" }, prev, n, next) : "");
-  box.hidden = false; mark(); swapIn(box);
+  return out;
+}
+function openShow(){
+  if (!SLIDES || !SLIDES.length || $(".show")) return;
+  var STEP = 6500, pics = [], scenes = [], at = -1, timer = 0, cur = null, closed = false;
+  var n = h("span", { class:"sh-n" });
+  var hint = h("p", { class:"sh-hint", text:T("shHint") });
+  var x = h("button", { type:"button", class:"sh-x", "aria-label":T("close"),
+    html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' });
+  var el = h("div", { class:"show", role:"dialog", "aria-modal":"true", "aria-label":T("slides"), tabindex:"-1" }, h("div", { class:"sh-top" }, n, x), hint);
+  document.body.append(el);
+  requestAnimationFrame(function(){ el.classList.add("on"); });
+  el.focus({ preventScroll:true });
+  setTimeout(function(){ hint.classList.add("off"); }, 3500);
+  try { history.pushState({ show:1 }, ""); } catch (e) {}
+
+  function scene(i){
+    var list = scenes[i], wide = innerWidth > innerHeight;
+    var sc = h("div", { class:"sh-scene" + (list.length > 1 && wide ? " row" : "") });
+    list.forEach(function(p){
+      var img = h("img", { src:p.src, alt:"" });
+      img.style.setProperty("--ox", (25 + Math.random() * 50).toFixed(0) + "%");
+      img.style.setProperty("--oy", (25 + Math.random() * 50).toFixed(0) + "%");
+      sc.append(h("div", { class:"sh-ph" }, img));
+    });
+    return sc;
+  }
+  function go(i){
+    if (closed || !scenes.length) return;
+    clearTimeout(timer);
+    i = (i + scenes.length) % scenes.length;
+    var sc = scene(i), old = cur;
+    el.insertBefore(sc, el.querySelector(".sh-top"));
+    cur = sc; at = i;
+    var first = scenes.slice(0, i).reduce(function(t, s){ return t + s.length; }, 0) + 1;
+    n.textContent = first + (scenes[i].length > 1 ? "–" + (first + 1) : "") + " / " + pics.length;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ sc.classList.add("on"); }); });
+    if (old) { old.classList.remove("on"); setTimeout(function(){ old.remove(); }, 1500); }
+    if (scenes.length > 1) timer = setTimeout(tick, STEP);
+  }
+  function tick(){ if (document.hidden) { timer = setTimeout(tick, 1000); return; } go(at + 1); }
+  function close(){
+    if (closed) return; closed = true; clearTimeout(timer);
+    removeEventListener("popstate", onPop); removeEventListener("resize", onSize); document.removeEventListener("keydown", onKey, true);
+    el.classList.remove("on"); setTimeout(function(){ el.remove(); }, 300);
+  }
+  function onPop(){ close(); }
+  function onKey(e){
+    if (["Escape", "ArrowRight", "ArrowLeft", " "].indexOf(e.key) >= 0) e.stopImmediatePropagation();   // the show only, not the reply behind it
+    if (e.key === "Escape") { e.preventDefault(); x.click(); }
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(at + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
+  }
+  var sizeT = 0;
+  function onSize(){
+    clearTimeout(sizeT);
+    sizeT = setTimeout(function(){                       // turned the phone: regroup, keep the same photo
+      var first = scenes.slice(0, at).reduce(function(t, s){ return t + s.length; }, 0);
+      scenes = scenesFor(pics); var k = 0, i = 0;
+      while (i < scenes.length && k + scenes[i].length <= first) { k += scenes[i].length; i++; }
+      go(Math.min(i, scenes.length - 1));
+    }, 250);
+  }
+  x.addEventListener("click", function(e){ e.stopPropagation(); close(); try { if (history.state && history.state.show) history.back(); } catch (er) {} });
+  var sx = 0, sy = 0, down = false;
+  el.addEventListener("pointerdown", function(e){ down = true; sx = e.clientX; sy = e.clientY; });
+  el.addEventListener("pointerup", function(e){
+    if (!down || e.target.closest(".sh-x")) return; down = false;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    hint.classList.add("off");
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
+    else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) go(at + (e.clientX < innerWidth / 3 ? -1 : 1));
+  });
+  addEventListener("popstate", onPop); addEventListener("resize", onSize); document.addEventListener("keydown", onKey, true);
+  Promise.all(SLIDES.map(measure)).then(function(r){
+    if (closed) return;
+    pics = r.filter(Boolean); scenes = scenesFor(pics); go(0);
+  });
 }
 /* ---------- sending: the thank-you shows at once; the line under it says how the save went ---------- */
 function reply(){

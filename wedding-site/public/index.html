@@ -325,6 +325,11 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .q-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 60%;animation:settle 1400ms var(--ease-glide) both}
 @keyframes settle{from{transform:scale(1.07)}}
 .q-start{gap:14px}
+.fx{display:grid;gap:10px;justify-items:center;animation:arrive var(--dur-arrive) var(--ease-arrive)}
+.fx-m{width:100%;display:grid;place-items:center}
+.fx-m img,.fx-m video{display:block;max-width:100%;max-height:40svh;border-radius:2px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.fx-m.wait{height:160px;border:1px dashed var(--dark-line);border-radius:2px}
+.fx .react{margin:0}
 .q-count-days{text-align:center;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel)}
 .q-top{z-index:3}
 .quiz.st .q-body{position:absolute;inset:0;overflow:hidden}
@@ -652,33 +657,58 @@ var START = new Date("2027-04-16T17:00:00+01:00");       // the weekend begins (
 var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ============================================================
-   FUN QUESTIONS — add, remove or reword freely. They run after the practical questions,
-   only for guests who are coming. Each answer can have a reaction shown straight after.
-   "dodge": the option at that position runs away from the finger a few times before it
-   can be picked.
+   THE IN-BETWEEN QUESTIONS — a silly one after each practical one. They run only for guests
+   who are coming (the reason runs only when nobody on the invitation is).
+   media: the slot in the Planner's "RSVP pictures and videos" shown once that answer is
+   tapped; react: the words under it. dodge: the option at that position runs away from the
+   finger (hops times) before it can be picked. serious: a practical question.
    ============================================================ */
 var FUN = [
   { id:"dancer",
-    q:{ en:"Who is the better dancer?", fr:"Qui danse le mieux ?" },
+    q:{ en:"Who's the better dancer?", fr:"Qui danse le mieux ?" },
     opts:[
-      { en:"David", fr:"David", react:{ en:"Bold. We'll see on Saturday.", fr:"Audacieux. On verra samedi." } },
-      { en:"Marilou", fr:"Marilou", react:{ en:"Correct answer.", fr:"Bonne réponse." } }
+      { en:"David doesn't dance", fr:"David ne danse pas", media:"dance-david" },
+      { en:"Marilou, of course", fr:"Marilou, bien sûr", media:"dance-marilou" },
+      { en:"I think David might surprise us", fr:"Je pense que David va nous surprendre", media:"dance-surprise", react:{ en:"We'll see on Saturday.", fr:"On verra samedi." } }
     ] },
-  { id:"tears",
-    q:{ en:"How many times will David cry during the ceremony?", fr:"Combien de fois David va-t-il pleurer pendant la cérémonie ?" },
+  { id:"gift",
+    q:{ en:"Will you be bringing a gift?", fr:"Allez-vous apporter un cadeau ?" },
+    opts:[ { en:"Yes", fr:"Oui" }, { en:"No", fr:"Non" } ],
+    dodge:1, hops:4 },
+  { id:"cash",
+    q:{ en:"Is it cash?", fr:"En espèces ?" },
     opts:[
-      { en:"Not once", fr:"Pas une fois", react:{ en:"You clearly don't know David.", fr:"Vous ne connaissez pas David." } },
-      { en:"Once or twice", fr:"Une ou deux fois", react:{ en:"Optimistic.", fr:"Optimiste." } },
-      { en:"He won't stop", fr:"Il ne va pas s'arrêter", react:{ en:"Bring tissues.", fr:"Prévoyez des mouchoirs." } }
+      { en:"Yes", fr:"Oui", media:"cash-yes", react:{ en:"Well done.", fr:"Bravo." } },
+      { en:"No", fr:"Non", media:"cash-no", react:{ en:"Make sure you keep the receipt.", fr:"Gardez bien le ticket de caisse." } }
+    ],
+    dodge:1, hops:4 },
+  { id:"cry",
+    q:{ en:"Who's more likely to cry?", fr:"Qui a le plus de chances de pleurer ?" },
+    opts:[
+      { en:"David", fr:"David", media:"cry-david" },
+      { en:"Marilou", fr:"Marilou", media:"cry-marilou" },
+      { en:"Me", fr:"Moi", media:"cry-me", react:{ en:"Bring tissues.", fr:"Prévoyez des mouchoirs." } }
     ] },
+  { id:"car", serious:true,
+    q:{ en:"Will you be hiring a car?", fr:"Allez-vous louer une voiture ?" },
+    sub:{ en:"So we can help with lifts.", fr:"Pour que nous puissions organiser les trajets." },
+    opts:[ { en:"Yes", fr:"Oui" }, { en:"Maybe, I don't know yet", fr:"Peut-être, je ne sais pas encore" }, { en:"No", fr:"Non" } ] },
   { id:"floor",
-    q:{ en:"Will you be on the dance floor until the very end?", fr:"Serez-vous sur la piste jusqu'au bout ?" },
+    q:{ en:"Will you be on the dance floor?", fr:"Serez-vous sur la piste de danse ?" },
     opts:[
-      { en:"Obviously", fr:"Évidemment", react:{ en:"That's the spirit.", fr:"C'est l'esprit." } },
+      { en:"Yes", fr:"Oui", media:"floor-yes" },
       { en:"No", fr:"Non", react:{ en:"We'll allow it. This time.", fr:"On vous l'accorde. Pour cette fois." } }
     ],
-    dodge:1 }
+    dodge:1, hops:3 },
+  { id:"reason", why:true,
+    q:{ en:"Can we ask why?", fr:"Pouvons-nous savoir pourquoi ?" },
+    opts:[
+      { en:"I hate love", fr:"Je déteste l'amour", media:"rsvp-no" },
+      { en:"Unforeseen circumstances", fr:"Un imprévu", media:"rsvp-no" },
+      { en:"Other", fr:"Autre", media:"rsvp-no" }
+    ] }
 ];
+function funOf(id){ return FUN.filter(function(f){ return f.id === id; })[0]; }
 
 var STR = {
   en: {
@@ -713,13 +743,13 @@ var STR = {
     q3:"We have an allergy or a dietary need.", a3:"Tell us in the reply, for each person. We pass it to the caterer and nobody else.",
     q4:"Who do we contact?", a4:"Message David or Marilou directly. We're happy to help with travel or anything else.",
 
-    kStart:"Let's begin", kPractical:"The practical bit", kFun:"Just for fun", kEnd:"Nearly there",
+    kStart:"Let's begin", kPractical:"The practical bit", kFun:"Just for fun", kEnd:"Nearly there", kWhy:"Just so we know", kMusic:"For the playlist", sSong:"Request a song", sSongSub:"One song that will get you on the dance floor.", kCar:"Car", kReason:"Why",
     sStartK:"You're invited", sStart:"Will you join us?", sStartSub:"A few quick questions, and a few silly ones. About two minutes.", start:"Start", sWho:"Who's coming?", sWhoSub:"Answer for each person on this invitation.", yes:"Joyfully accepts", no:"Regretfully declines",
     sDays:"Which parts will you join?", sDaysSub:"Tap each one you'll be there for.", daysN:"{n} of 3 selected", dFri:"Friday welcome get-together", dFriS:"16 April, 8pm, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
     sStay:"Where will you stay?", sStaySub:"A room at the villa is yours if you'd like it.", stayVilla:"At the villa, with you", stayVillaS:"Friday and Saturday night, as your guests", stayOwn:"We'll sort out our own place", stayOwnS:"A hotel or somewhere else",
     stayOwnNote:"We recommend two hotels near the villas: {hotels}.",
     sFood:"Anything we should know about food?", sFoodSub:"Allergies and dietary needs go to the caterer only. Leave blank if none.", foodFor:"For {n}", foodOne:"Food", foodPh:"Vegetarian, nut allergy…",
-    sMsg:"Last thing", sMsgSub:"Both optional.", song:"A song that gets you dancing", songPh:"Song and artist", msg:"A note for us", msgPh:"Write anything you like",
+    sMsg:"Last thing", sMsgSub:"Optional.", song:"A song that gets you dancing", songPh:"Song and artist", msg:"A note for us", msgPh:"Write anything you like",
     sSorry:"We'll miss you", sSorrySub:"Leave us a note if you like.",
     sCheck:"Check your reply", kWho:"Coming", kNot:"Can't come", kDays:"Joining", kStay:"Staying", kFood:"Food", kSong:"Song", kMsg:"Note", none:"Nobody",
     back:"Back", next:"Next", send:"Send reply", edit:"Change my reply", close:"Back to the invite",
@@ -758,13 +788,13 @@ var STR = {
     q3:"Nous avons une allergie ou un régime particulier.", a3:"Indiquez-le dans la réponse, pour chaque personne. Nous le transmettons au traiteur et à personne d'autre.",
     q4:"Qui contacter ?", a4:"Écrivez directement à David ou à Marilou. Nous vous aiderons volontiers pour le voyage ou toute autre question.",
 
-    kStart:"C'est parti", kPractical:"Le côté pratique", kFun:"Juste pour rire", kEnd:"Presque fini",
+    kStart:"C'est parti", kPractical:"Le côté pratique", kFun:"Juste pour rire", kEnd:"Presque fini", kWhy:"Juste pour savoir", kMusic:"Pour la playlist", sSong:"Demandez une chanson", sSongSub:"Une chanson qui vous fera danser.", kCar:"Voiture", kReason:"Pourquoi",
     sStartK:"Vous êtes invités", sStart:"Serez-vous des nôtres ?", sStartSub:"Quelques questions rapides, et quelques-unes pour rire. Environ deux minutes.", start:"Commencer", sWho:"Qui vient ?", sWhoSub:"Répondez pour chaque personne de cette invitation.", yes:"Accepte avec joie", no:"Décline à regret",
     sDays:"À quels moments serez-vous là ?", sDaysSub:"Touchez chacun de ceux où vous serez là.", daysN:"{n} sur 3 sélectionné(s)", dFri:"Soirée de bienvenue du vendredi", dFriS:"16 avril, 20 h, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
     sStay:"Où allez-vous loger ?", sStaySub:"Une chambre à la villa est à vous si vous le souhaitez.", stayVilla:"À la villa, avec vous", stayVillaS:"Les nuits de vendredi et samedi, en tant qu'invités", stayOwn:"Nous nous organisons de notre côté", stayOwnS:"Un hôtel ou un autre logement",
     stayOwnNote:"Nous recommandons deux hôtels près des villas : {hotels}.",
     sFood:"Quelque chose à savoir pour les repas ?", sFoodSub:"Les allergies et régimes sont transmis au traiteur uniquement. Laissez vide si rien à signaler.", foodFor:"Pour {n}", foodOne:"Repas", foodPh:"Végétarien, allergie aux fruits à coque…",
-    sMsg:"Pour finir", sMsgSub:"Les deux sont facultatifs.", song:"Une chanson qui vous fait danser", songPh:"Titre et artiste", msg:"Un mot pour nous", msgPh:"Écrivez ce que vous voulez",
+    sMsg:"Pour finir", sMsgSub:"Facultatif.", song:"Une chanson qui vous fait danser", songPh:"Titre et artiste", msg:"Un mot pour nous", msgPh:"Écrivez ce que vous voulez",
     sSorry:"Vous allez nous manquer", sSorrySub:"Laissez-nous un mot si vous le souhaitez.",
     sCheck:"Vérifiez votre réponse", kWho:"Présents", kNot:"Absents", kDays:"Moments", kStay:"Logement", kFood:"Repas", kSong:"Chanson", kMsg:"Mot", none:"Personne",
     back:"Retour", next:"Suivant", send:"Envoyer", edit:"Modifier ma réponse", close:"Retour à l'invitation",
@@ -1051,12 +1081,11 @@ function answers(){
 function coming(){ var a = answers(); return people().filter(function(n){ return a[n] === "yes"; }); }
 function steps(){
   var a = answers(), undecided = !people().length || people().some(function(n){ return !a[n]; });
-  if (!undecided && !coming().length) return ["who", "sorry", "check"];
-  var s = ["who", "days"];
+  if (!undecided && !coming().length) return ["who", "fun:reason", "sorry", "check"];
+  var s = ["who", "fun:dancer", "days", "fun:gift"];          // practical, then silly, in turn
+  if (R.fun.gift === 0) s.push("fun:cash");
   if (GUEST.stay !== "own") s.push("stay");
-  s.push("food");
-  FUN.forEach(function(f){ s.push("fun:" + f.id); });
-  return s.concat(["msg", "check"]);
+  return s.concat(["fun:cry", "fun:car", "fun:floor", "food", "song", "msg", "check"]);
 }
 function canNext(id){
   if (id === "who"){
@@ -1071,9 +1100,38 @@ function canNext(id){
 }
 function kicker(id){
   if (id === "who") return T("kStart");
-  if (id.indexOf("fun:") === 0) return T("kFun");
+  if (id.indexOf("fun:") === 0){ var f = funOf(id.slice(4)); return T(f.why ? "kWhy" : f.serious ? "kPractical" : "kFun"); }
+  if (id === "song") return T("kMusic");
   if (id === "msg" || id === "check" || id === "sorry") return T("kEnd");
   return T("kPractical");
+}
+/* ---------- an answer's picture, GIF or video, from the Planner (media/{slot}, in parts) ---------- */
+var MEDIA = {}, SHOWFX = false;
+function getMedia(slot){
+  if (MEDIA[slot] || !fdb) return;
+  var m = MEDIA[slot] = { state:"loading" };
+  fdb.doc("media/" + slot).get().then(function(d){
+    var x = d.exists ? d.data() || {} : {};
+    if (!(x.parts > 0) || typeof x.type !== "string") return null;
+    var gets = [];
+    for (var i = 0; i < x.parts; i++) gets.push(fdb.doc("media/" + slot + "/p/" + i).get());
+    return Promise.all(gets).then(function(ps){
+      var b64 = ps.map(function(p){ return (p.data() || {}).data || ""; }).join("");
+      return fetch("data:" + x.type + ";base64," + b64).then(function(r){ return r.blob(); }).then(function(b){ m.type = x.type; m.url = URL.createObjectURL(b); });
+    });
+  }).then(function(){ m.state = m.url ? "ok" : "none"; }, function(e){ console.warn(e); m.state = "none"; })
+    .then(function(){ if ($("#quiz").classList.contains("on") && $(".fx-m.wait")) { SHOWFX = true; renderQ(0); } });
+}
+function mediaEl(slot, sound){
+  getMedia(slot);
+  var m = MEDIA[slot];
+  if (!m || m.state === "none") return null;
+  if (m.state === "loading") return h("div", { class:"fx-m wait", "aria-hidden":"true" });
+  if (!/^video/.test(m.type)) return h("div", { class:"fx-m" }, h("img", { src:m.url, alt:"" }));
+  var v = h("video", { src:m.url, playsinline:true, autoplay:true, controls:sound ? true : null, loop:sound ? null : true });
+  v.muted = !sound;                                   // the "can't come" video has sound: the tap just now lets it play
+  requestAnimationFrame(function(){ var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play().catch(function(){}); }); });
+  return h("div", { class:"fx-m" }, v);
 }
 var JUST = -1;                                        // which option was just tapped, so the redraw can settle it
 function opt(label, pressed, fn, small, wide){
@@ -1094,12 +1152,13 @@ function go(d){ clearTimeout(autoNext); var list = steps(); at = Math.max(0, Mat
 
 /* A runaway option: it glides away from the finger a few times, then gives up and comes home.
    It only ever moves with transform, so nothing else on the screen shifts. */
-function makeDodgy(btn, box){
-  var left = 3;
+function makeDodgy(btn, box, hops){
+  var left = hops || 3, last = 0;
   function hop(e){
     if (left <= 0) return;
     if (e && e.cancelable) e.preventDefault();
-    left--;
+    if (Date.now() - last < 300) return;               // one touch (or one mouse approach and click) is one hop
+    last = Date.now(); left--;
     var room = Math.max(0, box.clientWidth - btn.offsetWidth), x0 = btn.offsetLeft, hh = btn.offsetHeight;
     var dx = Math.round(Math.random() * room) - x0, dy = Math.round((left % 2 ? -1 : 1) * hh * (1.1 + Math.random() * .5));
     btn.classList.add("dodge");
@@ -1168,23 +1227,26 @@ function renderQ(dir){
     coming().forEach(function(n){ card.append(field(coming().length > 1 ? T("foodFor", label(n)) : T("foodOne"), R.food[n], T("foodPh"), function(v){ R.food[n] = v; })); });
   }
   if (id.indexOf("fun:") === 0){
-    var f = FUN.filter(function(x){ return "fun:" + x.id === id; })[0], picked = R.fun[f.id];
+    var f = funOf(id.slice(4)), picked = R.fun[f.id];
     var box = h("div", { class:"opts" + (f.dodge != null ? " play" : "") });
     f.opts.forEach(function(o, i){
-      var b = opt(L(o), picked === i, function(){
-        R.fun[f.id] = i; renderQ(0);
-        clearTimeout(autoNext);
-        autoNext = setTimeout(function(){ if (steps()[at] === id) go(1); }, 1900);
-      }, null, true);
-      if (f.dodge === i && picked == null) makeDodgy(b, box);
+      var b = opt(L(o), picked === i, function(){ R.fun[f.id] = i; SHOWFX = true; renderQ(0); }, null, true);
+      if (f.dodge === i && picked == null) makeDodgy(b, box, f.hops);
       box.append(b);
     });
-    card.append(h("h2", { text:L(f.q) }), box);
-    if (picked != null && f.opts[picked].react) card.append(h("p", { class:"react", text:L(f.opts[picked].react) }));
+    card.append(h("h2", { text:L(f.q) }), f.sub ? h("p", { class:"q-sub", text:L(f.sub) }) : "", box);
+    if (picked != null){
+      var o = f.opts[picked], fx = h("div", { class:"fx" }), m = o.media ? mediaEl(o.media, f.why) : null;
+      if (m) fx.append(m);
+      if (o.react) fx.append(h("p", { class:"react", text:L(o.react) }));
+      if (fx.childNodes.length) card.append(fx);
+    }
+  }
+  if (id === "song"){
+    card.append(h("h2", { text:T("sSong") }), h("p", { class:"q-sub", text:T("sSongSub") }), field(T("song"), R.song, T("songPh"), function(v){ R.song = v; }));
   }
   if (id === "msg" || id === "sorry"){
     card.append(h("h2", { text:T(id === "msg" ? "sMsg" : "sSorry") }), h("p", { class:"q-sub", text:T(id === "msg" ? "sMsgSub" : "sSorrySub") }));
-    if (id === "msg") card.append(field(T("song"), R.song, T("songPh"), function(v){ R.song = v; }));
     card.append(field(T("msg"), R.msg, T("msgPh"), function(v){ R.msg = v; }, true));
   }
   if (id === "check"){
@@ -1196,10 +1258,19 @@ function renderQ(dir){
       row("kNot", no.length ? joinNames(no.map(label)) : ""),
       yes.length ? row("kDays", ["fri", "sat", "sun"].filter(function(d){ return R.days[d]; }).map(function(d){ return T(d); }).join(" · ")) : null,
       yes.length ? row("kStay", R.stay === "hotel" && mine(HOTELS)[0] ? T(mine(HOTELS)[0][0]) : T(R.stay === "villa" ? "vShort" : R.stay === "hotel" ? "hShort" : "oShort")) : null,
+      yes.length && R.fun.car != null ? row("kCar", L(funOf("car").opts[R.fun.car])) : null,
+      !yes.length && R.fun.reason != null ? row("kReason", L(funOf("reason").opts[R.fun.reason])) : null,
       row("kFood", food), row("kSong", R.song.trim()), row("kMsg", R.msg.trim())));
   }
   body.append(card);
   body.scrollTop = dir ? 0 : keep;                      // answering never moves the screen
+  [list[at], list[at + 1], id === "fun:gift" ? "fun:cash" : ""].forEach(function(x){
+    var ff = x && x.indexOf("fun:") === 0 ? funOf(x.slice(4)) : null;
+    if (ff) ff.opts.forEach(function(o){ if (o.media) getMedia(o.media); });
+  });
+  var fxNow = $(".fx", card);
+  if (SHOWFX && fxNow) requestAnimationFrame(function(){ fxNow.scrollIntoView({ block:"nearest", behavior:REDUCED ? "auto" : "smooth" }); });
+  SHOWFX = false;
   if (JUST >= 0){
     var b = $$(".opt", card)[JUST]; JUST = -1;
     if (b){ b.classList.add("just"); if (document.activeElement === document.body) b.focus({ preventScroll:true }); }
@@ -1374,7 +1445,8 @@ function reply(){
   var a = answers(), att = {}, food = {}, fun = {}, yes = coming();
   people().forEach(function(n){ if (a[n]) att[n] = a[n]; });
   yes.forEach(function(n){ var f = String(R.food[n] || "").trim(); if (f) food[n] = f.slice(0, 200); });
-  FUN.forEach(function(f){ if (R.fun[f.id] != null && f.opts[R.fun[f.id]]) fun[f.id] = f.opts[R.fun[f.id]].en; });
+  var path = steps();
+  FUN.forEach(function(f){ if (path.indexOf("fun:" + f.id) >= 0 && R.fun[f.id] != null && f.opts[R.fun[f.id]]) fun[f.id] = f.opts[R.fun[f.id]].en; });
   return { att:att, days:yes.length ? { fri:!!R.days.fri, sat:!!R.days.sat, sun:!!R.days.sun } : {},
     stay:yes.length ? (GUEST.stay === "own" ? "own" : R.stay || GUEST.stay) : "", food:food, fun:fun,
     song:R.song.trim().slice(0, 200), msg:R.msg.trim().slice(0, 1500), lang:lang, at:new Date().toISOString() };

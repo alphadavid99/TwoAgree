@@ -131,6 +131,23 @@ test("slides: anyone reads; only the Planner adds or removes them", async () => 
   await assertFails(db.doc("slides/s2").set({ data: "https://x/y.jpg", n: 3, nx: chain("s", 3) }));
 });
 
+test("media: anyone reads; only the Planner's proof writes the slot and its parts", async () => {
+  const db = anyone();
+  await assertSucceeds(db.doc("media/fun-cash").set({ type: "image/gif", parts: 2, size: 1200000, n: 9, nx: chain("m", 9), at: "t", by: "dave" }));
+  await assertSucceeds(db.doc("media/fun-cash/p/0").set({ data: "R0lGODlh".repeat(1000), n: 9, nx: chain("p0", 9) }));
+  await assertSucceeds(db.doc("media/fun-cash/p/0").get());
+  await assertSucceeds(db.doc("media/fun-cash").get());
+  await assertFails(db.doc("media/fun-cash/p/0").set({ data: "R0lG", n: 8, nx: chain("x", 8) }));
+  await assertSucceeds(db.doc("media/fun-cash/p/0").set({ data: "R0lG", n: 8, nx: chain("p0", 8) }));
+  await assertFails(db.doc("media/fun-cash").set({ type: "image/gif", parts: 0, size: 0, n: 8, nx: chain("x", 8) }));
+  await assertSucceeds(db.doc("media/fun-cash").set({ type: "image/gif", parts: 0, size: 0, n: 8, nx: chain("m", 8) }));
+  await assertFails(db.doc("media/fun-cash").delete());
+  await assertFails(db.doc("media/x").set({ type: "text/html", parts: 1, size: 9, n: 3, nx: chain("x", 3) }));
+  await assertFails(db.doc("media/x").set({ type: "video/mp4", parts: 21, size: 9, n: 3, nx: chain("x", 3) }));
+  await assertFails(db.doc("media/x/p/0").set({ data: "<script>", n: 3, nx: chain("x", 3) }));
+  await assertFails(db.doc("media/x/p/0").set({ data: "A".repeat(900001), n: 3, nx: chain("x", 3) }));
+});
+
 test("the old planner data is closed", async () => {
   await env.withSecurityRulesDisabled(c => c.firestore().doc("tasks/a").set({ title: "x" }));
   const db = anyone();

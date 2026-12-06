@@ -136,6 +136,7 @@ body[data-page="weekend"] .top .where-am{color:var(--caramel)}
 .lang button[aria-pressed="true"]::after{transform:none}
 
 /* ---------- pages ---------- */
+main{overflow-x:hidden;overflow-x:clip}   /* the page glide must never widen the page: phones zoom out for a frame and the dock jumps */
 .page{display:none;min-height:calc(100svh - 55px);padding-bottom:calc(var(--navh) + 44px)}
 .page.on{display:block;animation:glide var(--dur-enter) var(--ease-glide)}
 .page.on.back{animation-name:glideback}
@@ -290,17 +291,14 @@ body.settled .hero .in,body.settled .pol,body.settled .pols .amp,body.settled .d
 .nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:0 max(8px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px);background:rgba(250,240,230,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transition:transform var(--dur-enter) var(--ease-glide)}
 body:not(.opened) .nav{transform:translateY(110%)}
 .nav-in{position:relative;display:contents}
-.nav-pill{position:absolute;top:-1px;left:max(8px,env(safe-area-inset-left,0px));width:calc((100% - 2 * max(8px,env(safe-area-inset-left,0px))) / 5);height:2px;transform:translateX(calc(var(--at,0) * 100%));transition:transform var(--dur-enter) var(--ease-spring)}
-.nav-pill::before{content:"";position:absolute;left:30%;right:30%;top:0;bottom:0;background:var(--choc)}
+.nav-pill{position:absolute;top:8px;left:max(8px,env(safe-area-inset-left,0px));width:calc((100% - 2 * max(8px,env(safe-area-inset-left,0px))) / 5);height:46px;transform:translateX(calc(var(--at,0) * 100%));transition:transform var(--dur-enter) var(--ease-spring)}
+.nav-pill::before{content:"";position:absolute;inset:0 6px;border-radius:2px;background:var(--choc)}
+.nav a{z-index:1}
+.nav a[aria-current="page"]{color:var(--cream)}
 .nav a{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:62px;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--brown);transition:color .2s;-webkit-tap-highlight-color:transparent}
 .nav a svg{width:21px;height:21px;transition:transform var(--dur-enter) var(--ease-spring)}
 .nav a:active svg{transform:scale(.92);transition-duration:0s}
-.nav a[aria-current="page"]{color:var(--choc)}
-.nav a[aria-current="page"] svg{transform:translateY(-1px)}
-.nav a.rs{color:var(--cream);isolation:isolate}
-.nav a.rs::before{content:"";position:absolute;inset:8px 6px;border-radius:2px;background:var(--choc);z-index:-1;transition:transform var(--dur-enter) var(--ease-spring)}
-@media (hover:hover){.nav a.rs:hover::before{transform:scale(1.04)}}
-.nav a.rs:active::before{transform:scale(.95);transition-duration:0s}
+
 
 /* ---------- RSVP: the full-screen game ---------- */
 /* rises from the bottom edge like the app's sheets, and falls back on close */
@@ -327,6 +325,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .q-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 60%;animation:settle 1400ms var(--ease-glide) both}
 @keyframes settle{from{transform:scale(1.07)}}
 .q-start{gap:14px}
+.q-count-days{text-align:center;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel)}
 .q-top{z-index:3}
 .quiz.st .q-body{position:absolute;inset:0;overflow:hidden}
 .quiz.st .q-foot{display:none}
@@ -716,7 +715,7 @@ var STR = {
 
     kStart:"Let's begin", kPractical:"The practical bit", kFun:"Just for fun", kEnd:"Nearly there",
     sStartK:"You're invited", sStart:"Will you join us?", sStartSub:"A few quick questions, and a few silly ones. About two minutes.", start:"Start", sWho:"Who's coming?", sWhoSub:"Answer for each person on this invitation.", yes:"Joyfully accepts", no:"Regretfully declines",
-    sDays:"Which parts will you join?", sDaysSub:"Pick everything you'll be there for.", dFri:"Friday welcome get-together", dFriS:"16 April, 8pm, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
+    sDays:"Which parts will you join?", sDaysSub:"Tap each one you'll be there for.", daysN:"{n} of 3 selected", dFri:"Friday welcome get-together", dFriS:"16 April, 8pm, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
     sStay:"Where will you stay?", sStaySub:"A room at the villa is yours if you'd like it.", stayVilla:"At the villa, with you", stayVillaS:"Friday and Saturday night, as your guests", stayOwn:"We'll sort out our own place", stayOwnS:"A hotel or somewhere else",
     stayOwnNote:"We recommend two hotels near the villas: {hotels}.",
     sFood:"Anything we should know about food?", sFoodSub:"Allergies and dietary needs go to the caterer only. Leave blank if none.", foodFor:"For {n}", foodOne:"Food", foodPh:"Vegetarian, nut allergy…",
@@ -761,7 +760,7 @@ var STR = {
 
     kStart:"C'est parti", kPractical:"Le côté pratique", kFun:"Juste pour rire", kEnd:"Presque fini",
     sStartK:"Vous êtes invités", sStart:"Serez-vous des nôtres ?", sStartSub:"Quelques questions rapides, et quelques-unes pour rire. Environ deux minutes.", start:"Commencer", sWho:"Qui vient ?", sWhoSub:"Répondez pour chaque personne de cette invitation.", yes:"Accepte avec joie", no:"Décline à regret",
-    sDays:"À quels moments serez-vous là ?", sDaysSub:"Cochez tous ceux où vous serez présents.", dFri:"Soirée de bienvenue du vendredi", dFriS:"16 avril, 20 h, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
+    sDays:"À quels moments serez-vous là ?", sDaysSub:"Touchez chacun de ceux où vous serez là.", daysN:"{n} sur 3 sélectionné(s)", dFri:"Soirée de bienvenue du vendredi", dFriS:"16 avril, 20 h, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
     sStay:"Où allez-vous loger ?", sStaySub:"Une chambre à la villa est à vous si vous le souhaitez.", stayVilla:"À la villa, avec vous", stayVillaS:"Les nuits de vendredi et samedi, en tant qu'invités", stayOwn:"Nous nous organisons de notre côté", stayOwnS:"Un hôtel ou un autre logement",
     stayOwnNote:"Nous recommandons deux hôtels près des villas : {hotels}.",
     sFood:"Quelque chose à savoir pour les repas ?", sFoodSub:"Les allergies et régimes sont transmis au traiteur uniquement. Laissez vide si rien à signaler.", foodFor:"Pour {n}", foodOne:"Repas", foodPh:"Végétarien, allergie aux fruits à coque…",
@@ -1024,7 +1023,7 @@ $$("[data-cal]").forEach(function(b){ b.addEventListener("click", function(){
    RSVP: the full-screen game
    ============================================================ */
 function fresh(){
-  var r = { att:{}, days:{ fri:true, sat:true, sun:true }, stay:GUEST.stay === "villa" ? "" : GUEST.stay, food:{}, fun:{}, song:"", msg:"", sent:false, started:false, people:[""], pa:[""] };
+  var r = { att:{}, days:{ fri:false, sat:false, sun:false }, stay:GUEST.stay === "villa" ? "" : GUEST.stay, food:{}, fun:{}, song:"", msg:"", sent:false, started:false, people:[""], pa:[""] };
   GUEST.names.forEach(function(n){ r.att[n] = ""; });
   var g = GUEST.reply;                                   // a reply already sent: start from it
   if (g){
@@ -1150,6 +1149,8 @@ function renderQ(dir){
     [["fri", "dFri", "dFriS"], ["sat", "dSat", "dSatS"], ["sun", "dSun", "dSunS"]].forEach(function(d){
       card.append(opt(T(d[1]), R.days[d[0]], function(){ R.days[d[0]] = !R.days[d[0]]; redraw(); }, T(d[2])));
     });
+    var nd = ["fri", "sat", "sun"].filter(function(d){ return R.days[d]; }).length;
+    card.append(h("p", { class:"q-count-days", text:T("daysN", nd) }));
   }
   if (id === "stay"){
     var bh = GUEST.stay === "hotel" ? mine(HOTELS)[0] : null, hn = bh ? T(bh[0]) : T("aHotel"), v2 = GUEST.place === "v2" || GUEST.place === "v3";

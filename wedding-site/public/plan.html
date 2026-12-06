@@ -18,6 +18,10 @@
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .card h2{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .card h2 .link{font-size:13.5px}
+.wl{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:3px}
+.seg{display:inline-flex;gap:0;margin:0 0 14px;border:1px solid var(--line, rgba(0,0,0,.12));border-radius:999px;overflow:hidden}
+.seg button{border:0;background:none;padding:7px 14px;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink, #1c2540);color:#fff}
 .ph-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ph-slot{display:grid;gap:6px;align-content:start}
 .ph-img{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--tile-soft);display:grid;place-items:center;font-size:12.5px;color:var(--muted);text-align:center;padding:0}
@@ -175,7 +179,7 @@ en: {
   /* overview */
   oNext:"Next up", oAll:"All to-dos", oNothing:"Nothing due. Enjoy it.", oPay:"Next payments", oNoPay:"No payments with a date yet.", oMoney:"Budget", oGuests:"Guests", oOpen:"Open",
   /* to-do */
-  howTodo:"Everything you both said yes to on the wish list is here as a to-do, with a suggested date, plus the planning jobs every wedding abroad needs. Tick things off, give each one an owner, change the dates, and add your own.",
+  howTodo:"The jobs to get done for the wedding, built from what you agreed on the wish list. Under each job is what you wished for. Tick things off, give each one an owner, change the dates, and add your own.", byCatT:"By category", byDateT:"By date", stillOpen:"Still to agree:", ctxWish:"From your wish list", ctxOpen:"Still to agree between you",
   fOpen:"To do", fMine:"Mine", fLate:"Overdue", fDone:"Done", fGone:"Removed",
   bLate:"Overdue", bWeekend:"Wedding weekend", bAfter:"After the wedding", bNone:"No date",
   kd:"Decide together", kw:"Book or arrange", kt:"Organise", kg:"Planning", kc:"Added by {0}", kc0:"Added",
@@ -217,7 +221,7 @@ fr: {
   sTodo:"Tâches faites : {0} sur {1}", sMoney:"{0} prévus sur {1}", sMoneyNone:"{0} prévus · pas de budget fixé", sGuests:"Présents : {0} sur {1} invités", sGuestsNone:"Aucun invité ajouté",
   add:"Ajouter", save:"Enregistrer", cancel:"Annuler", del:"Supprimer", close:"Fermer",
   oNext:"À venir", oAll:"Toutes les tâches", oNothing:"Rien à faire pour l'instant.", oPay:"Prochains paiements", oNoPay:"Aucun paiement daté pour l'instant.", oMoney:"Budget", oGuests:"Invités", oOpen:"Ouvrir",
-  howTodo:"Tout ce que vous avez voulu tous les deux dans la liste d'envies est ici sous forme de tâche, avec une date suggérée, ainsi que l'organisation qu'exige tout mariage à l'étranger. Coche au fur et à mesure, attribue chaque tâche, change les dates et ajoute les tiennes.",
+  howTodo:"Les choses à faire pour le mariage, établies à partir de ce que vous avez décidé dans la liste d'envies. Sous chaque tâche figure ce que vous avez souhaité. Coche au fur et à mesure, attribue chaque tâche, change les dates et ajoute les tiennes.", byCatT:"Par catégorie", byDateT:"Par date", stillOpen:"Encore à décider :", ctxWish:"De votre liste d'envies", ctxOpen:"Encore à décider entre vous",
   fOpen:"À faire", fMine:"Les miennes", fLate:"En retard", fDone:"Faites", fGone:"Retirées",
   bLate:"En retard", bWeekend:"Week-end du mariage", bAfter:"Après le mariage", bNone:"Sans date",
   kd:"À décider ensemble", kw:"À réserver ou organiser", kt:"À organiser", kg:"Organisation", kc:"Ajoutée par {0}", kc0:"Ajoutée",
@@ -259,34 +263,98 @@ var STATUSES = ["idea","asked","booked","paid"];
 var CURS = ["EUR","GBP"];
 
 /* When each wish-list section is usually sorted, with the exceptions that need to happen sooner or later. */
-var GROUP_DUE = {
-  "Big decisions":"2026-12-20", "Venue and stay":"2027-01-31", "Guests and invitations":"2027-01-15", "Guest travel":"2027-02-28",
-  "Weekend events":"2027-02-15", "Ceremony":"2027-02-28", "Wedding party and family":"2027-01-15", "Outfits and beauty":"2027-01-31",
-  "Food and drink":"2027-01-31", "Music and entertainment":"2027-01-31", "Photo and video":"2027-01-10", "Flowers and decor":"2027-02-15",
-  "Gifts and money":"2027-01-31", "Afterwards":"2027-02-28"
-};
-var LINE_DUE = {
-  "wedding-planner-or-coordinator":"2026-12-15", "on-the-day-coordinator-only":"2027-01-15", "local-fixer-in-northern-portugal":"2026-12-20", "wedding-insurance":"2027-01-15",
-  "covered-area-or-marquee-in-case-of-rain":"2027-01-31", "extra-nights-for-us-before-or-after":"2027-01-15",
-  "save-the-dates":"2026-12-15", "wedding-website":"2027-01-10", "invitations-paper-digital-or-both":"2027-01-31", "bilingual-wording":"2027-01-10",
-  "guest-whatsapp-group-or-broadcast-list":"2027-03-15", "guest-info-pack":"2027-03-01", "dress-code-for-guests":"2027-01-10",
-  "welcome-bags-in-rooms":"2027-03-31", "friday-welcome-dinner-or-drinks":"2027-01-31", "families-meeting-before-the-weekend":"2027-03-15",
-  "rehearsal-or-walkthrough":"2027-03-31", "saturday-ceremony":"2027-01-15", "music-and-dancing-late-into-the-night":"2026-12-20", "hen-and-stag-celebrations":"2027-02-01",
-  "officiant-or-celebrant":"2027-01-15", "marriage-preparation-sessions":"2027-01-15", "vows-our-own-or-traditional":"2027-03-31", "readings-and-readers":"2027-03-15",
-  "processional-signing-and-recessional-music":"2027-03-15", "order-of-service-booklets":"2027-03-31", "confetti-or-petal-toss":"2027-03-31", "reserved-seats-for-family":"2027-03-31",
-  "a-moment-for-loved-ones-who-cannot-be-there":"2027-03-31", "unplugged-ceremony":"2027-03-31",
-  "wedding-party-outfits":"2027-02-15", "gifts-for-the-wedding-party":"2027-03-31", "gifts-for-parents":"2027-03-31",
-  "hair-and-makeup-trial":"2027-03-01", "barber-and-grooming":"2027-04-10", "skincare-nails-and-spa-beforehand":"2027-04-10", "getting-ready-robes-or-outfits":"2027-03-15", "getting-ready-rooms":"2027-03-15",
-  "food-on-the-morning":"2027-03-31", "menu-tasting":"2027-02-28", "cake-tasting":"2027-02-28", "wine-and-drinks-tasting":"2027-02-28", "children-s-meals":"2027-03-26",
-  "must-play-and-do-not-play-lists":"2027-03-31", "first-dance-song":"2027-03-01", "dance-lessons":"2027-01-31", "entrance-song":"2027-03-31", "parent-dances":"2027-03-31",
-  "speeches-who-speaks-and-when":"2027-02-28", "speech-translations":"2027-04-05", "games":"2027-03-31",
-  "photographer":"2026-12-31", "videographer":"2027-01-10", "family-group-shot-list":"2027-03-31", "shared-guest-photo-album":"2027-03-31", "disposable-cameras-on-tables":"2027-03-31",
-  "album-and-prints-afterwards":"2027-06-30",
-  "florist":"2027-01-31", "seating-plan-and-display":"2027-04-03", "place-cards":"2027-04-03", "table-names-or-numbers":"2027-03-31", "printed-menus":"2027-03-31",
-  "welcome-sign":"2027-03-31", "signs-for-bar-schedule-and-directions":"2027-03-31", "guest-book":"2027-03-15", "card-box":"2027-03-15", "favours":"2027-03-15",
-  "gift-list-or-registry":"2027-01-10", "honeymoon-or-cash-fund":"2027-01-10", "thank-you-cards":"2027-06-30",
-  "honeymoon-or-minimoon":"2027-01-31", "dress-cleaning-and-preserving":"2027-05-31", "sharing-photos-and-video-with-guests":"2027-06-30", "celebration-at-home-for-those-who-could-not-travel":"2027-06-30"
-};
+/* To-do categories, in the order they show. [key, English, French] */
+var TCATS = [
+  ["admin", "Admin and money", "Administratif et budget"], ["venue", "Venue and set-up", "Lieu et installation"],
+  ["guests", "Guests and invitations", "Invités et invitations"], ["travel", "Travel", "Voyage"],
+  ["ceremony", "Ceremony", "Cérémonie"], ["people", "Wedding party and family", "Cortège et famille"],
+  ["outfits", "Outfits and beauty", "Tenues et beauté"], ["food", "Food and drink", "Repas et boissons"],
+  ["party", "Music and party", "Musique et fête"], ["photo", "Photo and video", "Photo et vidéo"],
+  ["decor", "Flowers and decor", "Fleurs et décoration"], ["weekend", "The weekend itself", "Le week-end lui-même"],
+  ["after", "Afterwards", "Après le mariage"], ["own", "Other", "Autre"]
+];
+/* The jobs that come from the wish list. Each one shows when at least one of its wish-list lines
+   made it through (or always, when the last field is 1), and lists the agreed lines under it.
+   [key, category, due, English, French, help EN, help FR, wish-list lines, always] */
+var PLAN = [
+  ["budget", "admin", "2026-12-20", "Agree the total budget and who is contributing", "Fixer le budget total et qui contribue", "Then set it in the Budget tab.", "Puis le saisir dans l'onglet Budget.", ["overall-budget-and-who-is-contributing", "top-three-priorities-each"]],
+  ["planner", "admin", "2026-12-20", "Find and book planning help", "Trouver et réserver de l'aide pour l'organisation", "Ask for quotes, and check they speak English, French and Portuguese where it matters.", "Demander des devis, et vérifier qu'ils parlent anglais, français et portugais là où c'est utile.", ["wedding-planner-or-coordinator", "on-the-day-coordinator-only", "local-fixer-in-northern-portugal"]],
+  ["insurance", "admin", "2027-01-15", "Take out wedding insurance", "Souscrire une assurance mariage", "", "", ["wedding-insurance"]],
+  ["gifts", "admin", "2027-01-10", "Set up how guests can give, and add it to the invite", "Mettre en place la façon d'offrir un cadeau, et l'ajouter à l'invitation", "", "", ["gift-list-or-registry", "honeymoon-or-cash-fund"]],
+
+  ["layout", "venue", "2027-01-31", "Fix the garden layout: ceremony, dinner tables, dance floor", "Arrêter le plan du jardin : cérémonie, tables du dîner, piste de danse", "Sketch it and share it with the caterer and anyone setting up.", "Faire un croquis et le partager avec le traiteur et ceux qui installent.", ["ceremony-spot-at-the-venue", "dinner-and-party-space", "lounge-seating"], 1],
+  ["rain", "venue", "2027-01-31", "Book the rain plan: a marquee or covered area", "Réserver le plan B pluie : chapiteau ou espace couvert", "", "", ["covered-area-or-marquee-in-case-of-rain"]],
+  ["heat", "venue", "2027-02-28", "Hire heaters or buy blankets for the evening", "Louer des chauffages ou acheter des plaids pour la soirée", "", "", ["heaters-or-blankets-for-the-evening"]],
+  ["hire", "venue", "2027-02-15", "Hire the tables, chairs, linen, tableware and glassware", "Louer tables, chaises, linge, vaisselle et verres", "Ask the caterer first: they often supply these.", "Demander d'abord au traiteur : il les fournit souvent.", ["tableware-and-glassware"]],
+
+  ["guest-rules", "guests", "2026-12-15", "Settle the guest numbers, plus ones and children", "Arrêter le nombre d'invités, les accompagnants et les enfants", "", "", ["guest-count-ceiling", "plus-one-policy", "children-invited-or-adults-only"]],
+  ["save-dates", "guests", "2026-12-15", "Send the save-the-dates", "Envoyer les save-the-date", "", "", ["save-the-dates"]],
+  ["invites", "guests", "2026-12-13", "Send every household its invitation link", "Envoyer à chaque foyer son lien d'invitation", "From the Guests tab. Check the invite first with Preview: schedule, stay, dress code and the RSVP.", "Depuis l'onglet Invités. Vérifier d'abord l'invitation avec Aperçu : programme, séjour, tenue et réponse.", ["wedding-website", "invitations-paper-digital-or-both", "bilingual-wording", "dress-code-for-guests"], 1],
+  ["info", "guests", "2027-03-01", "Send guests the practical information", "Envoyer aux invités les informations pratiques", "What to wear, the weather, what to bring, what is paid for, and how to reach you.", "Tenue, météo, quoi apporter, ce qui est pris en charge, et comment vous joindre.", ["guest-info-pack", "clear-note-on-who-pays-for-rooms-meals-and-transfers", "guest-whatsapp-group-or-broadcast-list"]],
+  ["welcome-bags", "guests", "2027-03-31", "Put together the welcome bags", "Préparer les sacs de bienvenue", "", "", ["welcome-bags-in-rooms"]],
+  ["seating", "guests", "2027-04-03", "Make the seating plan", "Faire le plan de table", "Once the replies are in.", "Une fois les réponses reçues.", ["seating-plan-and-display"]],
+
+  ["transfers", "travel", "2027-02-28", "Book guest transport", "Réserver le transport des invités", "Get quotes once you know roughly who lands when.", "Demander des devis une fois connues les arrivées.", ["airport-coach-or-transfers-from-porto", "shuttles-between-the-hotel-the-villas-and-the-main-villa", "return-transfers-on-sunday"]],
+  ["extra-nights", "travel", "2027-01-15", "Book our extra nights in Portugal", "Réserver nos nuits supplémentaires au Portugal", "", "", ["extra-nights-for-us-before-or-after"]],
+  ["honeymoon", "travel", "2027-01-31", "Plan and book the honeymoon", "Organiser et réserver le voyage de noces", "", "", ["honeymoon-or-minimoon"]],
+
+  ["officiant", "ceremony", "2027-01-15", "Choose and book the officiant", "Choisir et réserver l'officiant", "", "", ["officiant-or-celebrant", "ceremony-style"], 1],
+  ["prep", "ceremony", "2027-01-15", "Book the marriage preparation sessions", "Réserver les séances de préparation au mariage", "", "", ["marriage-preparation-sessions"]],
+  ["ceremony-plan", "ceremony", "2027-03-15", "Write the ceremony running order with the officiant", "Écrire le déroulé de la cérémonie avec l'officiant", "Who walks in with whom, each moment in order, and who does what.", "Qui entre avec qui, chaque moment dans l'ordre, et qui fait quoi.", ["saturday-ceremony", "bilingual-ceremony-or-printed-translations", "who-walks-whom-down-the-aisle", "ring-exchange", "ring-bearer-or-flower-girl", "unity-ritual", "traditions-from-both-families", "a-moment-for-loved-ones-who-cannot-be-there"]],
+  ["vows", "ceremony", "2027-03-31", "Write our vows", "Écrire nos vœux", "", "", ["vows-our-own-or-traditional"]],
+  ["readings", "ceremony", "2027-03-15", "Choose the readings and ask the readers", "Choisir les lectures et demander aux lecteurs", "", "", ["readings-and-readers"]],
+  ["ceremony-music", "ceremony", "2027-03-15", "Choose the ceremony music and who plays it", "Choisir la musique de la cérémonie et qui la joue", "", "", ["processional-signing-and-recessional-music", "live-musician-for-the-ceremony"]],
+  ["ceremony-setup", "ceremony", "2027-02-28", "Order the ceremony set-up", "Commander l'installation de la cérémonie", "", "", ["arch-or-backdrop", "chairs-and-aisle-decor"]],
+  ["ceremony-bits", "ceremony", "2027-03-31", "Buy and prepare the small things for the ceremony", "Acheter et préparer les petites choses pour la cérémonie", "", "", ["confetti-or-petal-toss", "symbolic-certificate-signing", "reserved-seats-for-family", "unplugged-ceremony"]],
+  ["rehearsal", "ceremony", "2027-03-31", "Set the rehearsal time and tell everyone in it", "Fixer l'heure de la répétition et prévenir les personnes concernées", "", "", ["rehearsal-or-walkthrough"]],
+
+  ["ask-party", "people", "2027-01-15", "Ask our wedding party and give everyone their role", "Demander à nos témoins et donner un rôle à chacun", "", "", ["best-man-and-maid-of-honour", "groomsmen-and-bridesmaids", "roles-for-parents-and-siblings", "ushers", "bilingual-mc"]],
+  ["party-outfits", "people", "2027-02-15", "Agree and order the wedding party's outfits", "Choisir et commander les tenues du cortège", "", "", ["wedding-party-outfits"]],
+  ["thank-gifts", "people", "2027-03-31", "Buy the thank-you gifts", "Acheter les cadeaux de remerciement", "", "", ["gifts-for-the-wedding-party", "gifts-for-parents"]],
+  ["families", "people", "2027-03-15", "Arrange for our two families to meet", "Organiser la rencontre de nos deux familles", "", "", ["families-meeting-before-the-weekend"]],
+  ["hen-stag", "people", "2027-02-01", "Fix the dates for the hen and stag", "Fixer les dates des enterrements de vie de jeune fille et de garçon", "", "", ["hen-and-stag-celebrations"]],
+
+  ["extra-outfits", "outfits", "2027-02-15", "Choose and order the extra outfits", "Choisir et commander les tenues supplémentaires", "", "", ["second-outfit-for-the-party", "traditional-or-cultural-outfits", "getting-ready-robes-or-outfits"]],
+  ["hair-makeup", "outfits", "2027-01-31", "Book hair and makeup", "Réserver coiffure et maquillage", "", "", ["hair-stylist", "makeup-artist", "hair-and-makeup-trial"]],
+  ["grooming", "outfits", "2027-04-01", "Book grooming and pampering for the week before", "Réserver les soins de la semaine précédente", "", "", ["barber-and-grooming", "skincare-nails-and-spa-beforehand"]],
+  ["getting-ready", "outfits", "2027-03-31", "Plan Saturday morning: who gets ready where, and when", "Organiser le samedi matin : qui se prépare où, et quand", "", "", ["getting-ready-rooms", "food-on-the-morning", "keeping-our-outfits-a-surprise-from-each-other-until-the-cer"]],
+
+  ["caterer", "food", "2026-12-31", "Hire the caterer", "Engager le traiteur", "Get two or three quotes for your guest number, and ask what they bring: staff, tables, tableware.", "Demander deux ou trois devis pour votre nombre d'invités, et ce qu'ils apportent : personnel, tables, vaisselle.", ["who-cooks-caterer-private-chef-or-local-restaurant", "service-style"], 1],
+  ["menu", "food", "2027-02-28", "Agree the menu with the caterer", "Arrêter le menu avec le traiteur", "", "", ["menu-tasting", "cocktail-hour", "canapes", "local-portuguese-dishes", "dishes-from-both-our-cultures", "children-s-meals", "cheese-course-or-cheese-table", "dessert-table", "late-night-food"]],
+  ["cake", "food", "2027-02-15", "Order the wedding cake", "Commander le gâteau de mariage", "", "", ["wedding-cake", "cake-tasting", "cake-cutting-moment"]],
+  ["drinks", "food", "2027-02-28", "Plan the bar and order the drinks", "Organiser le bar et commander les boissons", "", "", ["open-bar-or-limited-bar", "wine-selection", "wine-and-drinks-tasting", "sparkling-wine-for-toasts", "signature-cocktails", "alcohol-free-options", "coffee-and-tea-station"]],
+
+  ["music", "party", "2027-01-15", "Book the music for the party", "Réserver la musique de la fête", "Check the villa's music curfew first.", "Vérifier d'abord l'heure de fin de musique de la villa.", ["dj", "live-band", "dancing-and-party", "music-and-dancing-late-into-the-night"]],
+  ["playlists", "party", "2027-03-31", "Send the DJ or band our song lists", "Envoyer nos listes de chansons au DJ ou au groupe", "Guests' song requests are on each reply in the Guests tab.", "Les chansons demandées par les invités sont sur chaque réponse, dans l'onglet Invités.", ["must-play-and-do-not-play-lists", "music-that-gets-both-families-dancing", "entrance-song", "parent-dances"]],
+  ["first-dance", "party", "2027-03-01", "Choose our first dance and practise it", "Choisir notre première danse et la répéter", "", "", ["first-dance-song", "dance-lessons"]],
+  ["speeches", "party", "2027-02-28", "Ask the speakers and set the order of speeches", "Demander aux orateurs et fixer l'ordre des discours", "", "", ["speeches-who-speaks-and-when", "speech-translations"]],
+  ["extras", "party", "2027-02-28", "Book the party extras", "Réserver les animations de la fête", "", "", ["games", "photo-booth", "sparklers-or-fireworks", "surprise-performance", "after-party"]],
+  ["party-kit", "party", "2027-02-15", "Hire the dance floor and lighting", "Louer la piste de danse et l'éclairage", "", "", ["dance-floor", "party-lighting", "string-lights"]],
+
+  ["photographer", "photo", "2026-12-31", "Book the photographer", "Réserver le photographe", "", "", ["photographer", "second-photographer", "coverage-of-friday-and-sunday", "pre-wedding-shoot"], 1],
+  ["video", "photo", "2027-01-10", "Book the videographer", "Réserver le vidéaste", "", "", ["videographer", "drone-footage", "content-creator-for-social-clips"]],
+  ["guest-photos", "photo", "2027-03-31", "Set up how guests share their photos", "Mettre en place le partage des photos des invités", "", "", ["shared-guest-photo-album", "disposable-cameras-on-tables"]],
+
+  ["florist", "decor", "2027-01-31", "Book the florist and agree the flowers", "Réserver le fleuriste et choisir les fleurs", "Send them your colours and photos of the garden.", "Leur envoyer vos couleurs et des photos du jardin.", ["florist", "wedding-style-and-mood", "colour-palette", "ceremony-flowers", "bridesmaid-bouquets", "buttonholes", "table-centrepieces"]],
+  ["decor", "decor", "2027-03-15", "Buy or hire the decor", "Acheter ou louer la décoration", "", "", ["candles-and-lanterns"]],
+  ["print", "decor", "2027-03-31", "Design and print everything for the day", "Créer et imprimer tout ce qu'il faut pour le jour J", "", "", ["order-of-service-booklets", "printed-menus", "welcome-sign", "signs-for-bar-schedule-and-directions", "place-cards", "table-names-or-numbers"]],
+  ["keepsakes", "decor", "2027-03-15", "Buy the guest book, card box and favours", "Acheter le livre d'or, l'urne et les cadeaux d'invités", "", "", ["guest-book", "card-box", "favours"]],
+
+  ["friday", "weekend", "2027-01-31", "Organise Friday's welcome evening", "Organiser la soirée de bienvenue du vendredi", "Food, drinks, and who sets up.", "Repas, boissons, et qui installe.", ["friday-welcome-dinner-or-drinks"]],
+  ["sunday", "weekend", "2027-02-28", "Organise Sunday's farewell breakfast", "Organiser le petit-déjeuner d'au revoir du dimanche", "", "", ["sunday-farewell-brunch"]],
+
+  ["thank-you", "after", "2027-06-30", "Send the thank-you cards", "Envoyer les cartes de remerciement", "", "", ["thank-you-cards"]],
+  ["share-photos", "after", "2027-06-30", "Share the photos and video with guests", "Partager les photos et la vidéo avec les invités", "", "", ["sharing-photos-and-video-with-guests"]],
+  ["album", "after", "2027-06-30", "Order the album and prints", "Commander l'album et les tirages", "", "", ["album-and-prints-afterwards"]],
+  ["dress-clean", "after", "2027-05-31", "Have the dress cleaned and preserved", "Faire nettoyer et conserver la robe", "", "", ["dress-cleaning-and-preserving"]],
+  ["home-party", "after", "2027-06-30", "Plan the celebration at home", "Organiser la fête à la maison", "", "", ["celebration-at-home-for-those-who-could-not-travel"]]
+];
+/* where the general planning jobs below sit, and the wish-list lines two of them draw on */
+var GEN_CAT = { legal:"admin", passports:"admin", "villa-rules":"venue", "guest-list":"guests", contacts:"guests", "our-flights":"travel", "guest-stay":"guests",
+  "travel-insurance":"admin", payments:"admin", rings:"ceremony", outfits:"outfits", contracts:"admin", rooms:"venue", "rsvp-chase":"guests", "photo-list":"photo",
+  fittings:"outfits", "final-numbers":"food", "run-sheet":"weekend", "outfits-travel":"outfits", confirm:"weekend", "final-payments":"admin", "day-contact":"weekend",
+  cash:"weekend", kit:"weekend", weather:"weekend", pack:"weekend", "return-hire":"after", reviews:"after", "name-change":"after" };
+var GEN_LINES = { "photo-list":["family-group-shot-list", "getting-ready-photos", "a-first-look-before-the-ceremony", "golden-hour-couple-portraits"] };
 
 /* Planning jobs every wedding abroad needs, whatever is on the wish list. [key, due, English, French, help EN, help FR] */
 var GENERAL = [
@@ -303,7 +371,7 @@ var GENERAL = [
   ["outfits", "2027-01-15", "Choose and order our wedding outfits", "Choisir et commander nos tenues de mariage", "Allow time for delivery and alterations.", "Prévoir le temps de livraison et des retouches."],
   ["contracts", "2027-02-28", "Get a written contract or confirmation from every booked supplier", "Obtenir un contrat ou une confirmation écrite de chaque prestataire réservé", "", ""],
   ["rooms", "2027-02-15", "Decide who sleeps in which villa room and at the hotel", "Décider qui dort dans quelle chambre des villas et à l'hôtel", "", ""],
-  ["rsvp-chase", "2027-03-01", "Chase the replies still missing", "Relancer les réponses manquantes", "", ""],
+  ["rsvp-chase", "2027-01-07", "Chase the replies still missing", "Relancer les réponses manquantes", "", ""],
   ["photo-list", "2027-03-31", "Write the must-have photo list for the photographer", "Écrire la liste des photos indispensables pour le photographe", "", ""],
   ["fittings", "2027-03-31", "Final outfit fittings", "Derniers essayages des tenues", "", ""],
   ["final-numbers", "2027-03-26", "Give final numbers and dietary needs to the caterer", "Donner le nombre final et les régimes alimentaires au traiteur", "", ""],
@@ -416,18 +484,28 @@ CATALOG.forEach(function(g){
 function answer(who, id){ var c = live.picks[who] && live.picks[who].c; return c && typeof c[id] === "string" ? c[id] : ""; }
 function wishNote(who, id){ var n = live.picks[who] && live.picks[who].n; return n && typeof n[id] === "string" ? n[id] : ""; }
 
-/* Every to-do: the agreed wish-list lines, the general planning jobs, and the ones you add. Saved changes sit on top. */
+/* Where a wish-list line stands: "yes" both said yes, "open" still being talked about, "" not wanted or not answered. */
+function lineState(id){
+  var a = answer("dave", id), b = answer("marilou", id);
+  if (!a && !b) return "";
+  if (a === "no" && b === "no") return "";
+  if ((a === "no" && !b) || (b === "no" && !a)) return "";
+  return a === "yes" && b === "yes" ? "yes" : "open";
+}
+var LINE_NAME = {};
+LINES.forEach(function(l){ LINE_NAME[l.id] = l; });
+function lineTitle(id){ var l = LINE_NAME[id]; return l ? L(l.en, l.fr) : id; }
+/* Every to-do: the wedding jobs your wish list calls for, the general planning jobs, and the ones you add. Saved changes sit on top. */
 function allTasks(){
   var out = [], o;
-  LINES.forEach(function(l){
-    var a = answer("dave", l.id), b = answer("marilou", l.id);
-    if (!a && !b) return;                                   // nobody has answered yet
-    if (a === "no" && b === "no") return;                   // both said no
-    if ((a === "no" && !b) || (b === "no" && !a)) return;   // one no, the other hasn't answered
-    var agreed = a === "yes" && b === "yes";
-    out.push({ id:"w-" + l.id, src:"wish", line:l.id, title:L(l.en, l.fr), kind:l.kind, due:LINE_DUE[l.id] || GROUP_DUE[l.group] || "", talk:!agreed });
-  });
-  GENERAL.forEach(function(g){ out.push({ id:"g-" + g[0], src:"gen", title:L(g[2], g[3]), help:L(g[4], g[5]), kind:"g", due:g[1] }); });
+  function add(id, cat, due, en, fr, he, hf, lines, always){
+    var yes = [], open = [];
+    (lines || []).forEach(function(l){ var st = lineState(l); if (st === "yes") yes.push(l); else if (st === "open") open.push(l); });
+    if (!always && !yes.length && !open.length) return;       // nothing on the wish list asks for it
+    out.push({ id:id, src:"plan", cat:cat, title:L(en, fr), help:L(he, hf), due:due, wish:yes, open:open, talk:!always && !yes.length });
+  }
+  PLAN.forEach(function(p){ add("t-" + p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]); });
+  GENERAL.forEach(function(g){ add("g-" + g[0], GEN_CAT[g[0]] || "admin", g[1], g[2], g[3], g[4], g[5], GEN_LINES[g[0]], 1); });
   out.forEach(function(t){
     o = live.tasks[t.id] || {};
     t.done = o.done === true; t.who = PEOPLE[o.who] || o.who === "both" ? o.who : "";
@@ -437,11 +515,12 @@ function allTasks(){
   Object.keys(live.tasks).forEach(function(id){
     o = live.tasks[id];
     if (o.custom !== true || typeof o.title !== "string" || !o.title.trim()) return;
-    out.push({ id:id, src:"own", title:o.title, kind:"c", by:o.by, due:typeof o.due === "string" ? o.due : "",
-      done:o.done === true, who:PEOPLE[o.who] || o.who === "both" ? o.who : "", note:typeof o.note === "string" ? o.note : "", gone:false });
+    out.push({ id:id, src:"own", cat:TCATS.some(function(c){ return c[0] === o.cat; }) ? o.cat : "own", title:o.title, by:o.by, due:typeof o.due === "string" ? o.due : "",
+      done:o.done === true, who:PEOPLE[o.who] || o.who === "both" ? o.who : "", note:typeof o.note === "string" ? o.note : "", gone:false, wish:[], open:[] });
   });
   return out;
 }
+function tcatName(k){ for (var i = 0; i < TCATS.length; i++) if (TCATS[i][0] === k) return L(TCATS[i][1], TCATS[i][2]); return L("Other", "Autre"); }
 function byDue(a, b){ return (a.due || "9999") < (b.due || "9999") ? -1 : (a.due || "9999") > (b.due || "9999") ? 1 : a.title.localeCompare(b.title, loc()); }
 function isMine(t){ return me && (t.who === me || t.who === "both"); }
 function isLate(t){ return !t.done && t.due && t.due < todayIso(); }
@@ -569,13 +648,16 @@ function taskRow(t){
   var meta = [];
   if (t.due) meta.push(h("span", { class:isLate(t) ? "late" : null, text:T("due", fmtDate(t.due)) }));
   meta.push(h("span", { class:isMine(t) ? "mine" : null, text:t.who === "both" ? T("both") : t.who ? PEOPLE[t.who] : T("unassigned") }));
-  meta.push(h("span", { text: t.kind === "c" ? (PEOPLE[t.by] ? T("kc", PEOPLE[t.by]) : T("kc0")) : T("k" + t.kind) }));
+  if (todoBy === "date") meta.push(h("span", { text:tcatName(t.cat) }));
+  if (t.src === "own") meta.push(h("span", { text:PEOPLE[t.by] ? T("kc", PEOPLE[t.by]) : T("kc0") }));
   if (t.talk) meta.push(h("span", { class:"late", text:T("notAgreed") }));
+  var wl = t.wish.length ? h("span", { class:"wl", text:t.wish.map(lineTitle).join(" · ") }) : null;
+  var ol = t.open.length ? h("span", { class:"wl", text:T("stillOpen") + " " + t.open.map(lineTitle).join(" · ") }) : null;
   var li = h("li", { class:"trow" + (t.done ? " done" : ""), "data-id":t.id },
     h("button", { type:"button", class:"tick", "aria-pressed":String(t.done), "aria-label":T("fDoneCb") + ": " + t.title,
       onclick:function(){ setDoc("tasks", t.id, { done:!t.done }, true); live.tasks[t.id] = Object.assign({}, live.tasks[t.id], { done:!t.done }); render(); } }, svg(TICK)),
     h("button", { type:"button", class:"tmain", onclick:function(){ editTask(t.id); } },
-      h("span", { class:"tt", text:t.title }), h("span", { class:"tm" }, meta), t.note ? h("span", { class:"note", text:t.note }) : null));
+      h("span", { class:"tt", text:t.title }), h("span", { class:"tm" }, meta), wl, ol, t.note ? h("span", { class:"note", text:t.note }) : null));
   return li;
 }
 function group(title, count, items){
@@ -745,8 +827,12 @@ function guestNums(){
     h("div", {}, h("dt", { text:T("gKids") }), h("dd", { text:String(g.kids) })));
 }
 
+var todoBy = lsGet("wed-plan-todo-by") === "date" ? "date" : "cat";
 function viewTodo(v){
   v.append(h("p", { class:"how", text:T("howTodo") }));
+  v.append(h("div", { class:"seg", role:"group" }, [["cat", "byCatT"], ["date", "byDateT"]].map(function(o){
+    return h("button", { type:"button", "aria-pressed":String(todoBy === o[0]), text:T(o[1]), onclick:function(){ todoBy = o[0]; lsSet("wed-plan-todo-by", todoBy); render(); } });
+  })));
   var f = filt.todo, ts = allTasks().filter(function(t){
     if (f === "gone") return t.gone;
     if (t.gone) return false;
@@ -758,6 +844,13 @@ function viewTodo(v){
   }).sort(byDue);
   if (!ts.length) { v.append(empty(T({ open:"eOpen", mine:"eMine", late:"eLate", done:"eDone", gone:"eGone" }[f]))); return; }
   if (f === "done" || f === "gone") { v.append(group(T(f === "done" ? "fDone" : "fGone"), ts.length, ts.map(taskRow))); return; }
+  if (todoBy === "cat") {
+    TCATS.forEach(function(c){
+      var list = ts.filter(function(t){ return t.cat === c[0]; });
+      if (list.length) v.append(group(L(c[1], c[2]), list.length, list.map(taskRow)));
+    });
+    return;
+  }
   var buckets = [], map = {};
   ts.forEach(function(t){
     var k = !t.due ? "none" : isLate(t) ? "late" : t.due >= WEEKEND[0] && t.due <= WEEKEND[2] ? "weekend" : t.due > WEEKEND[2] ? "after" : t.due.slice(0, 7);
@@ -1110,15 +1203,20 @@ function whoOpts(){ return [["", T("unassigned")], ["dave", "David"], ["marilou"
 function editTask(id){
   var t = id && allTasks().filter(function(x){ return x.id === id; })[0], isNew = !t;
   var own = isNew || t.src === "own", ctx = [];
-  if (t && t.src === "wish") {
-    var info = typeof INFO !== "undefined" && INFO[t.line];
-    if (info) ctx.push([T("ctxWhat"), L(info[0], info[1])]);
-    var notes = ["dave","marilou"].map(function(w){ var n = wishNote(w, t.line); return n ? PEOPLE[w] + ": " + n : ""; }).filter(Boolean).join("\n");
-    ctx.push([T("ctxNotes"), notes]);
+  if (t && t.src === "plan") {
+    var wishText = function(ids){
+      return ids.map(function(id){
+        var notes = ["dave","marilou"].map(function(w){ var n = wishNote(w, id); return n ? "   " + PEOPLE[w] + ": " + n : ""; }).filter(Boolean);
+        return ["• " + lineTitle(id)].concat(notes).join("\n");
+      }).join("\n");
+    };
+    if (t.wish.length) ctx.push([T("ctxWish"), wishText(t.wish)]);
+    if (t.open.length) ctx.push([T("ctxOpen"), wishText(t.open)]);
   }
   if (t && t.help) ctx.push([T("ctxHelp"), t.help]);
   var fields = [];
   if (own) fields.push({ k:"title", label:T("fTitle"), value:t ? t.title : "", req:true, max:200 });
+  if (own) fields.push({ k:"cat", label:T("fCat"), type:"select", opts:TCATS.map(function(c){ return [c[0], L(c[1], c[2])]; }), value:t ? t.cat : "own" });
   fields.push({ k:"due", label:T("fDue"), type:"date", value:t ? t.due : "", half:true });
   fields.push({ k:"who", label:T("fWho"), type:"select", opts:whoOpts(), value:t ? t.who : (me || ""), half:true });
   fields.push({ k:"note", label:T("fNote"), type:"textarea", value:t ? t.note : "" });
@@ -1130,7 +1228,7 @@ function editTask(id){
   openEditor(isNew ? T("newTask") : (own ? T("edTask") : t.title), ctx, fields, function(v){
     var d = { due:/^\d{4}-\d{2}-\d{2}$/.test(v.due) ? v.due : "", who:v.who, note:str(v.note, 1000) };
     if (!isNew) d.done = v.done === true;
-    if (own) { d.title = str(v.title); d.custom = true; if (isNew) { d.done = false; if (me) d.by = me; } }
+    if (own) { d.title = str(v.title); d.custom = true; d.cat = str(v.cat, 12); if (isNew) { d.done = false; if (me) d.by = me; } }
     var tid = isNew ? newId("tasks") : t.id;
     setDoc("tasks", tid, d, !isNew);
     live.tasks[tid] = Object.assign({}, live.tasks[tid], d);

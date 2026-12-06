@@ -58,8 +58,8 @@ service cloud.firestore {
       match /tasks/{id} {
         allow read, delete: if unlocked(k);
         allow create, update: if unlocked(k) && id.size() <= 80
-          && d().keys().hasOnly(['title', 'due', 'who', 'note', 'done', 'gone', 'custom', 'at', 'by'])
-          && str('title', 200) && str('due', 10) && str('who', 10) && str('note', 1000)
+          && d().keys().hasOnly(['title', 'due', 'who', 'note', 'done', 'gone', 'custom', 'cat', 'at', 'by'])
+          && str('cat', 12) && str('title', 200) && str('due', 10) && str('who', 10) && str('note', 1000)
           && flag('done') && flag('gone') && flag('custom') && stamps();
       }
 

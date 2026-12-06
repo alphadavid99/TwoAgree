@@ -44,7 +44,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--cream)}
+html{background:var(--cream);touch-action:manipulation}
 body{margin:0;background:var(--cream);color:var(--choc);font-family:var(--ui);font-weight:400;font-size:16.5px;line-height:1.65;-webkit-text-size-adjust:100%;overflow-x:hidden}
 body.locked{overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
@@ -959,6 +959,18 @@ function route(){
   onScroll();
 }
 addEventListener("hashchange", route);
+/* If the page gets zoomed (a pinch), phones leave fixed bars where they were, so the dock
+   would hang half off the screen. Keep it on the bottom of what's showing, at its usual size. */
+if (window.visualViewport) (function(){
+  var vv = visualViewport, nav = $("#nav");
+  function pin(){
+    var s = vv.scale || 1;
+    if (s < 1.01){ nav.style.transform = ""; nav.style.transition = ""; return; }
+    nav.style.transition = "none"; nav.style.transformOrigin = "0 100%";
+    nav.style.transform = "translate(" + vv.offsetLeft + "px," + (vv.offsetTop + vv.height - document.documentElement.clientHeight) + "px) scale(" + (1 / s) + ")";
+  }
+  vv.addEventListener("resize", pin); vv.addEventListener("scroll", pin);
+})();
 $$("[data-down]").forEach(function(b){ b.addEventListener("click", function(){
   var cover = b.closest(".cover"), y = cover.getBoundingClientRect().bottom + scrollY - $("#topbar").offsetHeight;
   scrollTo({ top:y, behavior:REDUCED ? "auto" : "smooth" });

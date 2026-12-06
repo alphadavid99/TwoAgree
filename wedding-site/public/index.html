@@ -712,6 +712,7 @@ var FUN = [
     ] },
   { id:"giftno", why:true,
     q:{ en:"Will you still be sending a gift?", fr:"Allez-vous quand même envoyer un cadeau ?" },
+    sub:{ en:"Please don't feel obliged to.", fr:"Ne vous sentez surtout pas obligés." },
     opts:[ { en:"Yes", fr:"Oui", media:"nogo-gift" }, { en:"No", fr:"Non", media:"rsvp-no" } ] }
 ];
 function funOf(id){ return FUN.filter(function(f){ return f.id === id; })[0]; }
@@ -749,12 +750,12 @@ var STR = {
     q3:"We have an allergy or a dietary need.", a3:"Tell us in the reply, for each person. We pass it to the caterer and nobody else.",
     q4:"Who do we contact?", a4:"Message David or Marilou directly. We're happy to help with travel or anything else.",
 
-    kStart:"Let's begin", kPractical:"The practical bit", kFun:"Just for fun", kEnd:"Nearly there", kWhy:"Just so we know", kMusic:"For the playlist", sSong:"Request a song", sSongSub:"One song that will get you on the dance floor.", kCar:"Car", kReason:"Why",
+    kStart:"Let's begin", kPractical:"The practical bit", kFun:"Just for fun", kEnd:"Nearly there", kWhy:"Just so we know", kMusic:"For the playlist", sSong:"Request a song", sSongSub:"Optional. One song that will get you on the dance floor.", kCar:"Car", kReason:"Why",
     sStartK:"You're invited", sStart:"Will you join us?", sStartSub:"A few quick questions, and a few silly ones. About two minutes.", start:"Start", sWho:"Who's coming?", sWhoSub:"Answer for each person on this invitation.", yes:"Joyfully accepts", no:"Regretfully declines",
     sDays:"Which parts will you join?", sDaysSub:"Tap each one you'll be there for.", daysN:"{n} of 3 selected", dFri:"Friday welcome get-together", dFriS:"16 April, 8pm, at the main villa", dSat:"Saturday, the wedding", dSatS:"17 April", dSun:"Sunday farewell breakfast", dSunS:"18 April",
     sStay:"Where will you stay?", sStaySub:"A room at the villa is yours if you'd like it.", stayVilla:"At the villa, with you", stayVillaS:"Friday and Saturday night, as your guests", stayOwn:"We'll sort out our own place", stayOwnS:"A hotel or somewhere else",
     stayOwnNote:"We recommend two hotels near the villas: {hotels}.",
-    sFood:"Anything we should know about food?", sFoodSub:"Allergies and dietary needs go to the caterer only. Leave blank if none.", foodFor:"For {n}", foodOne:"Food", foodPh:"Vegetarian, nut allergy…",
+    sFood:"Anything we should know about food?", sFoodSub:"Optional. Allergies and dietary needs go to the caterer only. Leave blank if none.", foodFor:"For {n}", foodOne:"Food", foodPh:"Vegetarian, nut allergy…",
     sMsg:"Last thing", sMsgSub:"Optional.", song:"A song that gets you dancing", songPh:"Song and artist", msg:"A note for us", msgPh:"Write anything you like",
     sSorry:"We'll miss you", sSorrySub:"Leave us a note if you like.",
     sCheck:"Check your reply", kWho:"Coming", kNot:"Can't come", kDays:"Joining", kStay:"Staying", kFood:"Food", kSong:"Song", kMsg:"Note", none:"Nobody",
@@ -794,12 +795,12 @@ var STR = {
     q3:"Nous avons une allergie ou un régime particulier.", a3:"Indiquez-le dans la réponse, pour chaque personne. Nous le transmettons au traiteur et à personne d'autre.",
     q4:"Qui contacter ?", a4:"Écrivez directement à David ou à Marilou. Nous vous aiderons volontiers pour le voyage ou toute autre question.",
 
-    kStart:"C'est parti", kPractical:"Le côté pratique", kFun:"Juste pour rire", kEnd:"Presque fini", kWhy:"Juste pour savoir", kMusic:"Pour la playlist", sSong:"Demandez une chanson", sSongSub:"Une chanson qui vous fera danser.", kCar:"Voiture", kReason:"Pourquoi",
+    kStart:"C'est parti", kPractical:"Le côté pratique", kFun:"Juste pour rire", kEnd:"Presque fini", kWhy:"Juste pour savoir", kMusic:"Pour la playlist", sSong:"Demandez une chanson", sSongSub:"Facultatif. Une chanson qui vous fera danser.", kCar:"Voiture", kReason:"Pourquoi",
     sStartK:"Vous êtes invités", sStart:"Serez-vous des nôtres ?", sStartSub:"Quelques questions rapides, et quelques-unes pour rire. Environ deux minutes.", start:"Commencer", sWho:"Qui vient ?", sWhoSub:"Répondez pour chaque personne de cette invitation.", yes:"Accepte avec joie", no:"Décline à regret",
     sDays:"À quels moments serez-vous là ?", sDaysSub:"Touchez chacun de ceux où vous serez là.", daysN:"{n} sur 3 sélectionné(s)", dFri:"Soirée de bienvenue du vendredi", dFriS:"16 avril, 20 h, à la villa principale", dSat:"Samedi, le mariage", dSatS:"17 avril", dSun:"Petit-déjeuner d'au revoir du dimanche", dSunS:"18 avril",
     sStay:"Où allez-vous loger ?", sStaySub:"Une chambre à la villa est à vous si vous le souhaitez.", stayVilla:"À la villa, avec vous", stayVillaS:"Les nuits de vendredi et samedi, en tant qu'invités", stayOwn:"Nous nous organisons de notre côté", stayOwnS:"Un hôtel ou un autre logement",
     stayOwnNote:"Nous recommandons deux hôtels près des villas : {hotels}.",
-    sFood:"Quelque chose à savoir pour les repas ?", sFoodSub:"Les allergies et régimes sont transmis au traiteur uniquement. Laissez vide si rien à signaler.", foodFor:"Pour {n}", foodOne:"Repas", foodPh:"Végétarien, allergie aux fruits à coque…",
+    sFood:"Quelque chose à savoir pour les repas ?", sFoodSub:"Facultatif. Les allergies et régimes sont transmis au traiteur uniquement. Laissez vide si rien à signaler.", foodFor:"Pour {n}", foodOne:"Repas", foodPh:"Végétarien, allergie aux fruits à coque…",
     sMsg:"Pour finir", sMsgSub:"Facultatif.", song:"Une chanson qui vous fait danser", songPh:"Titre et artiste", msg:"Un mot pour nous", msgPh:"Écrivez ce que vous voulez",
     sSorry:"Vous allez nous manquer", sSorrySub:"Laissez-nous un mot si vous le souhaitez.",
     sCheck:"Vérifiez votre réponse", kWho:"Présents", kNot:"Absents", kDays:"Moments", kStay:"Logement", kFood:"Repas", kSong:"Chanson", kMsg:"Mot", none:"Personne",

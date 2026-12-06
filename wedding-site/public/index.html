@@ -156,9 +156,28 @@ body[data-page="weekend"] .top .where-am{color:var(--caramel)}
 .next-page a:active .circ{transform:scale(.92);transition-duration:0s}
 .next-page svg{width:18px;height:18px}
 
+/* ---------- the opener: every page starts with one full screen, then an arrow down ---------- */
+.cover{position:relative;height:calc(100svh - 55px - var(--navh) - env(safe-area-inset-top,0px));min-height:460px;overflow:hidden;background:var(--choc);color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end}
+.cover > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
+.cover > img:not([src]){display:none}
+.cover:has(> img[src])::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,10,4,0) 30%,rgba(20,10,4,.78))}
+.cover > .wrap{position:relative;z-index:1;width:100%;padding-bottom:104px}
+.cover .ph{border:0;margin:0;padding:0}
+.cover .ph .num{color:var(--caramel)}
+.cover .ph .eyebrow{color:var(--cream);opacity:.85}
+.cover .ph p{color:rgba(250,240,230,.85)}
+.cover.plain{background:none;color:var(--choc);justify-content:center}
+.cover.plain > .wrap{padding-bottom:84px}
+.down{position:absolute;left:50%;bottom:24px;translate:-50% 0;z-index:2;width:52px;height:52px;border-radius:50%;border:1px solid rgba(250,240,230,.55);background:rgba(20,10,4,.22);color:var(--cream);display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform var(--dur-enter) var(--ease-spring)}
+.down svg{width:20px;height:20px}
+.down:active{transform:scale(.92);transition-duration:0s}
+@media (hover:hover){.down:hover{transform:translateY(3px)}}
+.plain .down{border-color:var(--line);background:none;color:var(--choc);-webkit-backdrop-filter:none;backdrop-filter:none}
+.cover + .wrap{padding-top:40px}
+
 /* ---------- 01 the invitation ---------- */
 .hero{text-align:center;overflow:hidden}
-.hero > .wrap{padding-top:28px}
+.hero .cover > .wrap{padding-top:20px}
 /* The opening is the one slow moment, like the app's reveal: the polaroids drop in one after
    the other and develop, then the rest arrives in place. A tap anywhere skips to the end.
    Returning guests skip the drop: everything arrives in place, 30ms apart. */
@@ -246,7 +265,6 @@ body.settled .hero .in,body.settled .pol,body.settled .pols .amp,body.settled .d
 .place-map:has(.town[src]){height:auto;aspect-ratio:3/2}
 .place-map:has(.town[src]) .pin{display:none}
 .place-ph{margin:0 0 18px;overflow:hidden;aspect-ratio:3/2;background:var(--blush)}
-.place-ph.top{width:calc(100% + 48px);margin:-38px -24px 6px;aspect-ratio:16/10}
 .place-ph img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 18s ease-in-out infinite alternate}
 .place-ph:has(img:not([src])){display:none}
 .rows .place-ph{margin:0;border-bottom:1px solid var(--line);padding-bottom:18px;background:none}
@@ -309,6 +327,18 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .q-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 60%;animation:settle 1400ms var(--ease-glide) both}
 @keyframes settle{from{transform:scale(1.07)}}
 .q-start{gap:14px}
+.q-top{z-index:3}
+.quiz.st .q-body{position:absolute;inset:0;overflow:hidden}
+.quiz.st .q-foot{display:none}
+.q-cover{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:14px;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.q-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 60%;animation:kb 20s ease-in-out infinite alternate}
+.q-cover img:not([src]){display:none}
+.q-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,10,4,.35),rgba(20,10,4,0) 25%,rgba(20,10,4,0) 45%,rgba(20,10,4,.82))}
+.q-cover > :not(img){position:relative;z-index:1}
+.q-cover h2{font-size:clamp(2.2rem,9.5vw,3rem);max-width:10em}
+.q-cover .q-sub{margin:0;max-width:24em}
+.q-cover .btn{min-width:200px;margin-top:6px}
+.q-cover .link{color:var(--on-dark-dim);min-height:44px}
 .q-start h2{margin-top:6px}
 .q-kick{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--caramel);text-align:center}
 .q-card h2{font-size:clamp(2rem,8.5vw,2.6rem);text-align:center}
@@ -375,7 +405,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .sh-x svg{width:18px;height:18px}
 .sh-hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:2;margin:0;text-align:center;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5);transition:opacity .8s ease}
 .sh-hint.off{opacity:0}
-@media (prefers-reduced-motion:reduce){.sl-cover img,.sh-ph img,.place-ph img,.place-map .town{animation:none}.sh-scene{transition-duration:.3s}}
+@media (prefers-reduced-motion:reduce){.cover > img,.q-cover img,.sl-cover img,.sh-ph img,.place-ph img,.place-map .town{animation:none}.sh-scene{transition-duration:.3s}}
 .done .s{font-family:var(--display);font-size:3rem;line-height:1.05;letter-spacing:-.02em}
 .saveln{font-size:14px;color:var(--on-dark-dim);min-height:1.6em}
 .saveln.pv{border:1px dashed var(--caramel);padding:6px 12px;color:var(--caramel)}
@@ -432,14 +462,19 @@ body:not(.opened) .nav{transform:translateY(110%)}
 <main>
 <!-- ============ Invite ============ -->
 <section class="page hero" data-page="home">
-  <div class="wrap">
-        <p class="dear in" style="--d:0" id="dear"></p>
+  <div class="cover plain">
+   <div class="wrap">
+    <p class="dear in" style="--d:0" id="dear"></p>
     <h1 class="kids in" style="--d:60" data-i18n="kids"></h1>
     <div class="pols">
       <figure class="pol l" style="--d:150"><svg class="clip" viewBox="0 0 16 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 30V8a3 3 0 0 1 6 0v26a5 5 0 0 1-10 0V12"/></svg><img data-photo="dave-young" alt="David as a child" width="640" height="640"><span class="dev" aria-hidden="true"></span><figcaption>David</figcaption></figure>
       <span class="amp" style="--d:900" aria-hidden="true">&amp;</span>
       <figure class="pol r" style="--d:520"><svg class="clip" viewBox="0 0 16 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 30V8a3 3 0 0 1 6 0v26a5 5 0 0 1-10 0V12"/></svg><img data-photo="marilou-young" alt="Marilou as a child" width="640" height="640"><span class="dev" aria-hidden="true"></span><figcaption>Marilou</figcaption></figure>
     </div>
+   </div>
+   <button class="down in" style="--d:1100" type="button" data-down aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  </div>
+  <div class="wrap">
     <p class="when in" style="--d:1100" data-i18n="when"></p>
     <p class="where label in" style="--d:1130">Celorico de Basto · Portugal</p>
     <p class="lead2 in" style="--d:1160" data-i18n="lead"></p>
@@ -459,8 +494,12 @@ body:not(.opened) .nav{transform:translateY(110%)}
 
 <!-- ============ The weekend ============ -->
 <section class="page dark" data-page="weekend">
+  <div class="cover">
+    <img data-photo="place-town" alt="">
+    <div class="wrap"><div class="ph"><span class="num">02</span><p class="eyebrow" data-i18n="wkEyebrow"></p><h2 data-i18n="wkTitle"></h2><p data-i18n="wkIntro"></p></div></div>
+    <button class="down" type="button" data-down aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  </div>
   <div class="wrap">
-    <div class="ph rv"><span class="num">02</span><p class="eyebrow" data-i18n="wkEyebrow"></p><h2 data-i18n="wkTitle"></h2><p data-i18n="wkIntro"></p></div>
     <div class="tl" id="tl">
       <span class="tl-line"></span><span class="tl-fill"></span>
       <article class="day rv">
@@ -491,8 +530,12 @@ body:not(.opened) .nav{transform:translateY(110%)}
 
 <!-- ============ Travel and stay ============ -->
 <section class="page" data-page="stay">
+  <div class="cover">
+    <img id="stayCover" data-photo="place-main" alt="">
+    <div class="wrap"><div class="ph"><span class="num">03</span><p class="eyebrow" data-i18n="stEyebrow"></p><h2 data-i18n="stTitle"></h2></div></div>
+    <button class="down" type="button" data-down aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  </div>
   <div class="wrap">
-    <div class="ph rv"><span class="num">03</span><p class="eyebrow" data-i18n="stEyebrow"></p><h2 data-i18n="stTitle"></h2></div>
     <div class="frame rv" id="stayCard"></div>
     <div class="sec rv"><h3>Celorico de Basto</h3><span class="label" data-i18n="plEyebrow"></span></div>
     <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
@@ -510,6 +553,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span> <a class="tlink" href="https://www.airbnb.co.uk/rooms/965084441706647138" target="_blank" rel="noopener" data-i18n="seeMain"></a></p></div>
       <figure class="place-ph rv"><img data-photo="place-main" alt=""></figure>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5h-.5a1 1 0 0 1-1-1V12l2-4.7A1.5 1.5 0 0 1 5.9 6.5h12.2a1.5 1.5 0 0 1 1.4.8l2 4.7v3.5a1 1 0 0 1-1 1H20M2.5 12h19M9.5 16.5h5"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><h3 data-i18n="plCar"></h3><p><span data-i18n="plCarT"></span> <a class="tlink" id="carLink" href="https://cars.booking.com/search-results?locationIata=OPO&amp;dropLocationIata=OPO&amp;puDay=16&amp;puMonth=4&amp;puYear=2027&amp;puHour=10&amp;puMinute=0&amp;doDay=18&amp;doMonth=4&amp;doYear=2027&amp;doHour=14&amp;doMinute=0" target="_blank" rel="noopener" data-i18n="plCarBtn"></a></p></div>
     </div>
     <div class="next-page"><a href="#details"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="navDetails"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
@@ -517,9 +561,13 @@ body:not(.opened) .nav{transform:translateY(110%)}
 
 <!-- ============ Details and questions ============ -->
 <section class="page" data-page="details">
+  <div class="cover">
+    <img data-photo="place-arch" alt="">
+    <div class="wrap"><div class="ph"><span class="num">04</span><p class="eyebrow" data-i18n="dtEyebrow"></p><h2 data-i18n="dtTitle"></h2></div></div>
+    <button class="down" type="button" data-down aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  </div>
   <div class="wrap">
-    <div class="ph rv"><span class="num">04</span><p class="eyebrow" data-i18n="dtEyebrow"></p><h2 data-i18n="dtTitle"></h2></div>
-    <div class="rows">
+    <div class="rows" style="border-top:0">
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span data-i18n="dCodeT"></span><span class="sw" aria-hidden="true"><i style="background:var(--choc)"></i><i style="background:var(--brown)"></i><i style="background:var(--caramel)"></i><i style="background:var(--blush)"></i></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.5v1.3M3.8 9H2.5M4.4 4.4l.9.9M13.6 4.4l-.9.9"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 .3-7 4.5 4.5 0 0 0-8.6.9 3 3 0 0 0-.7 6.1z"/></svg><h3 data-i18n="dWeather"></h3><p data-i18n="dWeatherT"></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span data-i18n="dGiftsT"></span> <span id="giftOnline"></span></p></div>
@@ -566,11 +614,14 @@ body:not(.opened) .nav{transform:translateY(110%)}
   <summary>Preview</summary>
   <div class="pv-box">
     <b>Show the invite as sent to:</b>
-    <button type="button" data-stay="villa">A villa guest (choice of villa or own)</button>
-    <button type="button" data-stay="hotel">A hotel guest (room provided)</button>
-    <button type="button" data-stay="own">A guest booking their own</button>
+    <button type="button" data-place="main">Main villa</button>
+    <button type="button" data-place="v2">Villa 2</button>
+    <button type="button" data-place="v3">Villa 3</button>
+    <button type="button" data-place="lam">Lam Hotel (room booked)</button>
+    <button type="button" data-place="agua">Água Hotel (room booked)</button>
+    <button type="button" data-place="own">Booking their own</button>
     <button type="button" id="replay">Replay the opening</button>
-    <span>Replies in preview are not saved.</span>
+    <span>Replies in preview are not saved, but the stay page follows them until you reload.</span>
   </div>
 </details>
 
@@ -587,13 +638,15 @@ body:not(.opened) .nav{transform:translateY(110%)}
    ?preview=1 on any link lets them try the reply without saving.
    ============================================================ */
 var qs = new URLSearchParams(location.search);
+var PLACE_STAY = { main:"villa", v2:"villa", v3:"villa", lam:"hotel", agua:"hotel", own:"own" };
 var CODE = (/^\/i\/([a-z0-9]{10,24})\/?$/.exec(location.pathname) || [])[1] || "";
 var OWNER = !!store("wed-key");
 var PREVIEW = qs.has("preview") || (!CODE && OWNER);
 var GUEST = { names:[], stay:"own", place:"", open:false, reply:null, state:CODE ? "loading" : "none" };
 if (!CODE && OWNER){
   GUEST.names = (qs.get("to") || "Tom,Anna").split(",").map(function(s){ return s.trim(); }).filter(Boolean).slice(0, 8);
-  GUEST.stay = ["villa", "hotel", "own"].indexOf(qs.get("stay")) >= 0 ? qs.get("stay") : "villa";
+  GUEST.place = PLACE_STAY[qs.get("place")] ? qs.get("place") : "main";
+  GUEST.stay = PLACE_STAY[GUEST.place];
 }
 var fdb = null, SAVE = "";
 var START = new Date("2027-04-16T17:00:00+01:00");       // the weekend begins (Portugal time)
@@ -648,8 +701,9 @@ var STR = {
     plEyebrow:"The place", plIntro:"A small town in the green hills of the Basto region, among the Vinho Verde vineyards, about an hour and a quarter from Porto.",
     plVenue:"The villas", plVenueT:"The wedding is at the main villa, just outside the town.",
     plFly:"Getting there", plFlyT:"Fly to Porto (OPO). From there it is about 1 hour 15 minutes by car.",
+    plCar:"Hiring a car", plCarT:"We recommend hiring a car at Porto airport. It is usually good value, often just a few pounds a day, while taxis out here are expensive and hard to find. Please talk to us before you book your flights: if your times line up with guests who are driving, we can help you share a car.", plCarBtn:"Find a car on Booking.com",
     stEyebrow:"Where you'll sleep", stTitle:"Your stay",
-    stVillaTag:"A room is waiting for you", stVillaH:"Stay with us at the villa", stVillaP:"We would love you to stay at the villa with us for the weekend, as our guests. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVillaP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", vMain:"The main villa", vMainS:"Where the wedding is", v2:"The second villa", v2S:"Also for our guests", v3:"The third villa", v3S:"Next door to the second villa", seeMain:"See the main villa", villasH:"The villas", hotelsH:"Our two hotels", orHotel:"Prefer a hotel? We recommend", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"We recommend it", hBooked:"Your room is booked here", orHotel1:"Prefer another hotel? We also recommend", stayHotel:"In our room at {n}", stayHotelS:"Friday and Saturday night", sStayHotelSub:"We have booked you a room at {n}.", stayOwnNote1:"We would suggest {hotels}.", tPlace:"Place photos",
+    stVillaTag:"A room is waiting for you", stVillaH:"Stay with us at the villa", stVillaP:"We would love you to stay at the villa with us for the weekend, as our guests. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVillaP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", vMain:"The main villa", vMainS:"Where the wedding is", v2:"The second villa", v2S:"Also for our guests", v3:"The third villa", v3S:"Next door to the second villa", seeMain:"See the main villa", villasH:"The villas", hotelsH:"Our two hotels", orHotel:"Prefer a hotel? We recommend", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"We recommend it", hBooked:"Your room is booked here", orHotel1:"Prefer another hotel? We also recommend", stayHotel:"In our room at {n}", stayHotelS:"Friday and Saturday night", sStayHotelSub:"We have booked you a room at {n}.", stayOwnNote1:"We would suggest {hotels}.", ownRec:"Arranging your own place? We recommend", tPlace:"Place photos",
     stHotelTag:"Your room is booked", stHotelH:"You're staying at {n}", stHotelP:"We have booked you a room there for Friday and Saturday night.", stHotelP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", stHotelBtn:"See the hotel",
     stOwnTag:"Our suggestion", stOwnH:"Where to stay", stOwnP:"We recommend these two hotels near the villas, where many of our guests are staying.", stOwnP2:"", stOwnBtn:"See the hotel",
     dtEyebrow:"Good to know", dtTitle:"The details", dCode:"Dress code", dWeather:"The weather", dWeatherT:"April is mild, around 10 to 19°C, with cool evenings and a chance of showers. Bring a layer.", dCodeT:"We would love you to wear the colours of our day: chocolate, brown, caramel or blush pink. It isn't a must, so wear whatever colour you feel good in. We only ask: no white, ivory or light cream.", dGiftsT:"Having you with us is the gift. If you would like to give something, we would love cash rather than presents, as we fly home after the wedding. There will be a box for cards at the wedding.", dGiftsOnline:"You can also give online:", dGiftsBtn:"Give with Revolut", dGifts:"Gifts",
@@ -691,8 +745,9 @@ var STR = {
     plEyebrow:"Le lieu", plIntro:"Une petite ville dans les collines verdoyantes de la région de Basto, au milieu des vignes du Vinho Verde, à environ une heure et quart de Porto.",
     plVenue:"Les villas", plVenueT:"Le mariage a lieu à la villa principale, juste à côté de la ville.",
     plFly:"Comment venir", plFlyT:"Prenez un vol pour Porto (OPO). De là, comptez environ 1 h 15 en voiture.",
+    plCar:"Louer une voiture", plCarT:"Nous vous conseillons de louer une voiture à l'aéroport de Porto. C'est en général avantageux, souvent quelques euros par jour, alors qu'ici les taxis sont chers et rares. Parlez-nous-en avant de réserver vos vols : si vos horaires correspondent à ceux d'invités qui ont une voiture, nous pourrons vous aider à la partager.", plCarBtn:"Trouver une voiture sur Booking.com",
     stEyebrow:"Où vous dormirez", stTitle:"Votre séjour",
-    stVillaTag:"Une chambre vous attend", stVillaH:"Séjournez avec nous à la villa", stVillaP:"Nous serions ravis de vous accueillir à la villa pour le week-end, vous êtes nos invités. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVillaP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", vMain:"La villa principale", vMainS:"Là où a lieu le mariage", v2:"La deuxième villa", v2S:"Aussi pour nos invités", v3:"La troisième villa", v3S:"Juste à côté de la deuxième", seeMain:"Voir la villa principale", villasH:"Les villas", hotelsH:"Nos deux hôtels", orHotel:"Vous préférez l'hôtel ? Nous recommandons", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"Nous le recommandons", hBooked:"Votre chambre y est réservée", orHotel1:"Un autre hôtel ? Nous recommandons aussi", stayHotel:"Dans notre chambre au {n}", stayHotelS:"Les nuits de vendredi et samedi", sStayHotelSub:"Nous vous avons réservé une chambre au {n}.", stayOwnNote1:"Nous vous suggérons {hotels}.", tPlace:"Photos des lieux",
+    stVillaTag:"Une chambre vous attend", stVillaH:"Séjournez avec nous à la villa", stVillaP:"Nous serions ravis de vous accueillir à la villa pour le week-end, vous êtes nos invités. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVillaP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", vMain:"La villa principale", vMainS:"Là où a lieu le mariage", v2:"La deuxième villa", v2S:"Aussi pour nos invités", v3:"La troisième villa", v3S:"Juste à côté de la deuxième", seeMain:"Voir la villa principale", villasH:"Les villas", hotelsH:"Nos deux hôtels", orHotel:"Vous préférez l'hôtel ? Nous recommandons", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"Nous le recommandons", hBooked:"Votre chambre y est réservée", orHotel1:"Un autre hôtel ? Nous recommandons aussi", stayHotel:"Dans notre chambre au {n}", stayHotelS:"Les nuits de vendredi et samedi", sStayHotelSub:"Nous vous avons réservé une chambre au {n}.", stayOwnNote1:"Nous vous suggérons {hotels}.", ownRec:"Vous organisez votre logement ? Nous recommandons", tPlace:"Photos des lieux",
     stHotelTag:"Votre chambre est réservée", stHotelH:"Vous séjournez au {n}", stHotelP:"Nous vous y avons réservé une chambre pour les nuits de vendredi et samedi.", stHotelP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", stHotelBtn:"Voir l'hôtel",
     stOwnTag:"Notre suggestion", stOwnH:"Où séjourner", stOwnP:"Nous vous recommandons ces deux hôtels près des villas, où logent beaucoup de nos invités.", stOwnP2:"", stOwnBtn:"Voir l'hôtel",
     dtEyebrow:"Bon à savoir", dtTitle:"Les détails", dCode:"Tenue", dWeather:"La météo", dWeatherT:"En avril, il fait doux, entre 10 et 19 °C, avec des soirées fraîches et quelques averses possibles. Prévoyez une petite laine.", dCodeT:"Nous aimerions que vous portiez les couleurs de notre journée : chocolat, marron, caramel ou rose poudré. Ce n'est pas obligatoire, portez la couleur dans laquelle vous vous sentez bien. Nous vous demandons seulement d'éviter le blanc, l'ivoire et le crème clair.", dGiftsT:"Votre présence est notre plus beau cadeau. Si vous souhaitez nous offrir quelque chose, nous préférons une participation à des cadeaux, car nous rentrons en avion après le mariage. Une urne pour les cartes sera à disposition le jour du mariage.", dGiftsOnline:"Vous pouvez aussi participer en ligne :", dGiftsBtn:"Participer avec Revolut", dGifts:"Cadeaux",
@@ -766,7 +821,7 @@ function paint(){
   if ($("#quiz").classList.contains("on")) renderQ(0);
   if (painted) [$(".page.on"), $("#nav"), $("#whereAm")].forEach(swapIn);
   painted = true;
-  $$("[data-stay]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-stay") === GUEST.stay)); });
+  $$("[data-place]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-place") === GUEST.place)); });
 }
 $$("[data-lang]").forEach(function(b){ b.addEventListener("click", function(){ lang = b.getAttribute("data-lang"); store("wed-inv-lang", lang); paint(); }); });
 
@@ -801,19 +856,23 @@ function paintGifts(){
 function paintStay(){
   var k = GUEST.stay === "villa" ? "Villa" : GUEST.stay === "hotel" ? "Hotel" : "Own";
   var c = $("#stayCard"); c.textContent = "";
-  var hotel = mine(HOTELS)[0], villa = mine(VILLAS), place = (hotel || villa[0] || [])[3];
-  var big = place ? photoOf(place) : null;
-  if (big) c.append(h("figure", { class:"place-ph top" }, big));
+  var hotel = mine(HOTELS)[0], villa = mine(VILLAS), place = (hotel || villa[0] || [])[3] || "main";
+  var ownWay = !!(GUEST.reply && GUEST.reply.stay === "own");   // they told us they'll arrange their own
+  var cov = $("#stayCover"), src = PHOTOS["place-" + place];
+  cov.setAttribute("data-photo", "place-" + place);
+  if (src) cov.src = src; else cov.removeAttribute("src");
   c.append(
     h("span", { class:"label", text:T("st" + k + "Tag") }),
     h("h3", { text:k === "Hotel" ? T("stHotelH", hotel ? T(hotel[0]) : T("aHotel")) : T("st" + k + "H") }),
     h("p", { text:T("st" + k + "P") }),
     STR[lang]["st" + k + "P2"] ? h("p", { text:T("st" + k + "P2") }) : "");
-  if (k === "Villa") c.append(h("p", { class:"go-h", text:T(villa.length ? "yourVilla" : "villasH") }), goList(villa.length ? villa : VILLAS),
-    h("p", { class:"go-h", text:T("orHotel") }), goList(HOTELS));
-  if (k === "Hotel") {
+  if (k === "Villa"){
+    c.append(h("p", { class:"go-h", text:T(villa.length ? "yourVilla" : "villasH") }), goList(villa.length ? villa : VILLAS));
+    if (ownWay) c.append(h("p", { class:"go-h", text:T("ownRec") }), goList(HOTELS));
+  }
+  if (k === "Hotel"){
     c.append(goList(hotel ? [[hotel[0], "hBooked", hotel[2], hotel[3]]] : HOTELS));
-    if (hotel) c.append(h("p", { class:"go-h", text:T("orHotel1") }), goList(HOTELS.filter(function(x){ return x !== hotel; })));
+    if (hotel && ownWay) c.append(h("p", { class:"go-h", text:T("ownRec") }), goList(HOTELS.filter(function(x){ return x !== hotel; })));
   }
   if (k === "Own") c.append(h("p", { class:"go-h", text:T("hotelsH") }), goList(HOTELS));
 }
@@ -861,8 +920,9 @@ $("#replay").addEventListener("click", function(){
   CEREMONY.forEach(function(e){ e.style.setProperty("--d", e.getAttribute("data-d")); });
   $("#open").classList.remove("go", "gone");
 });
-$$("[data-stay]").forEach(function(b){ b.addEventListener("click", function(){
-  GUEST.stay = b.getAttribute("data-stay"); R = fresh(); paint(); $("#pv").open = false; location.hash = "#stay";
+$$("[data-place]").forEach(function(b){ b.addEventListener("click", function(){
+  GUEST.place = b.getAttribute("data-place"); GUEST.stay = PLACE_STAY[GUEST.place]; GUEST.reply = null;
+  R = fresh(); paint(); $("#pv").open = false; location.hash = "#stay";
 }); });
 
 /* ---------- pages ---------- */
@@ -899,6 +959,10 @@ function route(){
   onScroll();
 }
 addEventListener("hashchange", route);
+$$("[data-down]").forEach(function(b){ b.addEventListener("click", function(){
+  var cover = b.closest(".cover"), y = cover.getBoundingClientRect().bottom + scrollY - $("#topbar").offsetHeight;
+  scrollTo({ top:y, behavior:REDUCED ? "auto" : "smooth" });
+}); });
 
 /* ---------- scroll: reveals, top bar, the timeline ---------- */
 var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
@@ -1036,6 +1100,7 @@ function makeDodgy(btn, box){
 function renderQ(dir){
   var body = $("#qbody"), foot = $("#qfoot"), keep = body.scrollTop;
   body.textContent = ""; foot.textContent = "";
+  $("#quiz").classList.remove("st");
   if (R.sent) return renderDone(body, foot);
   if (!R.started) return renderStart(body, foot);
   var list = steps(); at = Math.min(at, list.length - 1);
@@ -1135,7 +1200,7 @@ function renderQ(dir){
 function renderStart(body, foot){
   $("#qbar").style.setProperty("--w", "0");
   $("#qcount").textContent = "";
-  var can = PREVIEW || GUEST.state === "ok", title = T("sStart"), sub = T("sStartSub"), go = T("start");
+  var can = PREVIEW || GUEST.state === "ok", title = T("sStart"), sub = "", go = T("start");
   if (!can){
     title = T(GUEST.state === "loading" ? "sStart" : GUEST.state === "invalid" ? "sBad" : "sNoLink");
     sub = T(GUEST.state === "loading" ? "sLoading" : GUEST.state === "invalid" ? "sBadSub" : "sNoLinkSub");
@@ -1143,16 +1208,16 @@ function renderStart(body, foot){
     sub = T("sReplied", new Date(GUEST.reply.at).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day:"numeric", month:"long" }));
     go = T("change");
   }
-  body.append(h("div", { class:"q-card q-start mid" },
-    h("figure", { class:"q-photo", style:"margin:0 auto" }, h("div", null, h("img", { src:PHOTOS.proposal || null, "data-photo":"proposal", alt:"David and Marilou the day they got engaged", width:"760", height:"950" }))),
-    h("p", { class:"q-kick", text:T("sStartK") }),
+  $("#quiz").classList.add("st");
+  body.append(h("div", { class:"q-cover" },
+    h("img", { src:PHOTOS.proposal || null, "data-photo":"proposal", alt:"David and Marilou the day they got engaged" }),
     h("h2", { text:title }),
-    h("p", { class:"q-sub", text:sub })));
+    sub ? h("p", { class:"q-sub", text:sub }) : null,
+    can || GUEST.state === "loading"
+      ? h("button", { type:"button", class:"btn light", disabled:!can, text:go, on:{ click:function(){ R.started = true; at = 0; renderQ(1); } } })
+      : h("button", { type:"button", class:"btn light", text:T("close"), on:{ click:leaveQuiz } }),
+    GUEST.reply && !PREVIEW && can ? h("button", { type:"button", class:"link", text:T("seePhotos"), on:{ click:function(){ loadSlides(openShow); } } }) : null));
   body.scrollTop = 0;
-  var back = GUEST.reply && !PREVIEW && can ? h("button", { type:"button", class:"link", style:"color:var(--on-dark-dim);min-height:44px", text:T("seePhotos"), on:{ click:function(){ loadSlides(openShow); } } }) : h("span");
-  foot.append(back, can || GUEST.state === "loading"
-    ? h("button", { type:"button", class:"btn light", disabled:!can, text:go, on:{ click:function(){ R.started = true; at = 0; renderQ(1); } } })
-    : h("button", { type:"button", class:"btn light", text:T("close"), on:{ click:leaveQuiz } }));
 }
 function renderDone(body, foot){
   var yes = coming().length > 0;
@@ -1300,7 +1365,7 @@ function reply(){
 }
 function send(){
   R.sent = true; renderQ(1); if (coming().length) petals();
-  if (PREVIEW || !CODE || !fdb){ SAVE = "preview"; paintSave(); return; }
+  if (PREVIEW || !CODE || !fdb){ SAVE = "preview"; paintSave(); if (PREVIEW) { GUEST.reply = reply(); paintStay(); } return; }
   var body = reply(), slow;
   SAVE = "saving"; paintSave();
   slow = setTimeout(function(){ if (SAVE === "saving"){ SAVE = "waiting"; paintSave(); } }, 6000);
@@ -1381,10 +1446,10 @@ function showPhotos(){
       if (!R.started && !R.sent) R = fresh();             // never disturb a reply in progress
       paint();
     }, function(e){ console.warn(e); });
-    ["dave-young", "marilou-young", "proposal", "place-main", "place-v2", "place-v3", "place-lam", "place-agua", "place-town"].forEach(function(id){
+    ["dave-young", "marilou-young", "proposal", "place-main", "place-v2", "place-v3", "place-lam", "place-agua", "place-town", "place-arch"].forEach(function(id){
       fdb.doc("photos/" + id).onSnapshot(function(d){
         var x = d.exists ? d.data() || {} : {}; if (!x.data) return;
-        PHOTOS[id] = x.data; showPhotos();
+        PHOTOS[id] = x.data; showPhotos(); if (id.indexOf("place-") === 0) paintStay();
         var keep = {}; ["dave-young", "marilou-young", "proposal"].forEach(function(k){ if (PHOTOS[k]) keep[k] = PHOTOS[k]; });
         store("wed-inv-photos", JSON.stringify(keep));   // next visit paints these straight away
       }, function(e){ console.warn(e); });

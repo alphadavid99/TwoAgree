@@ -1088,7 +1088,10 @@ function coming(){ var a = answers(); return people().filter(function(n){ return
 function steps(){
   var a = answers(), undecided = !people().length || people().some(function(n){ return !a[n]; }), s;
   // only when nobody on the invitation can come; otherwise it runs for those who can
-  if (!undecided && !coming().length) s = ["who", "fun:reason", "fun:giftno", "sorry", "check"];
+  if (!undecided && !coming().length){
+    var dm = MEDIA.declined;                                 // their "declined" GIF first, if the Planner has one
+    s = (fdb && (!dm || dm.state !== "none") ? ["who", "declined"] : ["who"]).concat(["fun:reason", "fun:giftno", "sorry", "check"]);
+  }
   else {
     s = ["who", "days", "fun:dancer", "fun:gift"];            // practical, then silly, in turn
     if (R.fun.gift === 0) s.push("fun:cash");
@@ -1122,6 +1125,7 @@ function kicker(id){
   if (id.indexOf("fun:") === 0) return funOf(id.slice(4)).serious ? T("kPractical") : "";
   if (id.indexOf("fx:") === 0) return L(funOf(id.slice(3)).opts[R.fun[id.slice(3)]]);   // their answer, above its picture
   if (id === "song") return T("kMusic");
+  if (id === "declined") return "";
   if (id === "msg" || id === "check" || id === "sorry") return T("kEnd");
   return T("kPractical");
 }
@@ -1257,6 +1261,11 @@ function renderQ(dir){
     });
     card.append(h("h2", { text:L(f.q) }), f.sub ? h("p", { class:"q-sub", text:L(f.sub) }) : "", box);
   }
+  if (id === "declined"){
+    var dg = mediaEl("declined");
+    card.classList.add("mid");
+    if (dg) card.append(h("div", { class:"fx big" }, dg));
+  }
   if (id.indexOf("fx:") === 0){
     var fo = funOf(id.slice(3)).opts[R.fun[id.slice(3)]], fx = h("div", { class:"fx big" }), fm = fo.media ? mediaEl(fo.media) : null;
     if (fm) fx.append(fm);
@@ -1286,6 +1295,7 @@ function renderQ(dir){
   }
   body.append(card);
   body.scrollTop = dir ? 0 : keep;                      // answering never moves the screen
+  if (id === "who") getMedia("declined");
   [list[at], list[at + 1], id === "fun:gift" ? "fun:cash" : ""].forEach(function(x){
     var ff = x && x.indexOf("fun:") === 0 ? funOf(x.slice(4)) : null;
     if (ff) ff.opts.forEach(function(o){ if (o.media) getMedia(o.media); });

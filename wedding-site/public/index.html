@@ -330,6 +330,9 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .fx-m img,.fx-m video{display:block;max-width:100%;max-height:40svh;border-radius:2px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .fx-m.wait{height:160px;border:1px dashed var(--dark-line);border-radius:2px}
 .fx .react{margin:0}
+.fx.big{gap:18px}
+.fx.big .fx-m img,.fx.big .fx-m video{max-height:58svh}
+.fx.big .react{font-size:1.7rem}
 .q-count-days{text-align:center;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel)}
 .q-top{z-index:3}
 .quiz.st .q-body{position:absolute;inset:0;overflow:hidden}
@@ -1083,12 +1086,25 @@ function answers(){
 }
 function coming(){ var a = answers(); return people().filter(function(n){ return a[n] === "yes"; }); }
 function steps(){
-  var a = answers(), undecided = !people().length || people().some(function(n){ return !a[n]; });
-  if (!undecided && !coming().length) return ["who", "fun:reason", "fun:giftno", "sorry", "check"];
-  var s = ["who", "days", "fun:dancer", "fun:gift"];          // practical, then silly, in turn
-  if (R.fun.gift === 0) s.push("fun:cash");
-  if (GUEST.stay !== "own") s.push("stay");
-  return s.concat(["fun:cry", "fun:car", "fun:floor", "food", "song", "msg", "check"]);
+  var a = answers(), undecided = !people().length || people().some(function(n){ return !a[n]; }), s;
+  // only when nobody on the invitation can come; otherwise it runs for those who can
+  if (!undecided && !coming().length) s = ["who", "fun:reason", "fun:giftno", "sorry", "check"];
+  else {
+    s = ["who", "days", "fun:dancer", "fun:gift"];            // practical, then silly, in turn
+    if (R.fun.gift === 0) s.push("fun:cash");
+    if (GUEST.stay !== "own") s.push("stay");
+    s = s.concat(["fun:cry", "fun:car", "fun:floor", "food", "song", "msg", "check"]);
+  }
+  var out = [];
+  s.forEach(function(x){ out.push(x); if (x.indexOf("fun:") === 0 && reveal(x.slice(4))) out.push("fx:" + x.slice(4)); });
+  return out;
+}
+/* the answer picked has something to show: its picture or GIF (unless the Planner has none) or its words */
+function reveal(fid){
+  var f = funOf(fid), i = R.fun[fid], o = f && i != null ? f.opts[i] : null;
+  if (!o) return false;
+  var m = o.media && MEDIA[o.media];
+  return !!(o.react || (o.media && fdb && (!m || m.state !== "none")));
 }
 function canNext(id){
   if (id === "who"){
@@ -1104,12 +1120,13 @@ function canNext(id){
 function kicker(id){
   if (id === "who") return T("kStart");
   if (id.indexOf("fun:") === 0) return funOf(id.slice(4)).serious ? T("kPractical") : "";
+  if (id.indexOf("fx:") === 0) return L(funOf(id.slice(3)).opts[R.fun[id.slice(3)]]);   // their answer, above its picture
   if (id === "song") return T("kMusic");
   if (id === "msg" || id === "check" || id === "sorry") return T("kEnd");
   return T("kPractical");
 }
 /* ---------- an answer's picture, GIF or video, from the Planner (media/{slot}, in parts) ---------- */
-var MEDIA = {}, SHOWFX = false;
+var MEDIA = {};
 function getMedia(slot){
   if (MEDIA[slot] || !fdb) return;
   var m = MEDIA[slot] = { state:"loading" };
@@ -1123,7 +1140,7 @@ function getMedia(slot){
       return fetch("data:" + x.type + ";base64," + b64).then(function(r){ return r.blob(); }).then(function(b){ m.type = x.type; m.url = URL.createObjectURL(b); });
     });
   }).then(function(){ m.state = m.url ? "ok" : "none"; }, function(e){ console.warn(e); m.state = "none"; })
-    .then(function(){ if ($("#quiz").classList.contains("on") && $(".fx-m.wait")) { SHOWFX = true; renderQ(0); } });
+    .then(function(){ if ($("#quiz").classList.contains("on") && $(".fx-m.wait")) renderQ(0); });
 }
 function mediaEl(slot, sound){
   getMedia(slot);
@@ -1182,8 +1199,9 @@ function renderQ(dir){
   var list = steps(); at = Math.min(at, list.length - 1);
   var id = list[at], card = h("div", { class:"q-card" + (dir < 0 ? " back" : dir ? "" : " still") });
   var redraw = function(){ renderQ(0); };
+  var qs = list.filter(function(x){ return x.indexOf("fx:") !== 0; }), qn = list.slice(0, at + 1).filter(function(x){ return x.indexOf("fx:") !== 0; }).length;
   $("#qbar").style.setProperty("--w", (at / list.length).toFixed(3));
-  $("#qcount").textContent = (at + 1) + " / " + list.length;
+  $("#qcount").textContent = qn + " / " + qs.length;
   if (kicker(id)) card.append(h("p", { class:"q-kick", text:kicker(id) }));
 
   if (id === "who"){
@@ -1233,17 +1251,18 @@ function renderQ(dir){
     var f = funOf(id.slice(4)), picked = R.fun[f.id];
     var box = h("div", { class:"opts" + (f.dodge != null ? " play" : "") });
     f.opts.forEach(function(o, i){
-      var b = opt(L(o), picked === i, function(){ R.fun[f.id] = i; SHOWFX = true; renderQ(0); }, null, true);
+      var b = opt(L(o), picked === i, function(){ R.fun[f.id] = i; renderQ(0); }, null, true);
       if (f.dodge === i && picked == null) makeDodgy(b, box, f.hops);
       box.append(b);
     });
     card.append(h("h2", { text:L(f.q) }), f.sub ? h("p", { class:"q-sub", text:L(f.sub) }) : "", box);
-    if (picked != null){
-      var o = f.opts[picked], fx = h("div", { class:"fx" }), m = o.media ? mediaEl(o.media) : null;
-      if (m) fx.append(m);
-      if (o.react) fx.append(h("p", { class:"react", text:L(o.react) }));
-      if (fx.childNodes.length) card.append(fx);
-    }
+  }
+  if (id.indexOf("fx:") === 0){
+    var fo = funOf(id.slice(3)).opts[R.fun[id.slice(3)]], fx = h("div", { class:"fx big" }), fm = fo.media ? mediaEl(fo.media) : null;
+    if (fm) fx.append(fm);
+    if (fo.react) fx.append(h("p", { class:"react", text:L(fo.react) }));
+    card.classList.add("mid");
+    card.append(fx);
   }
   if (id === "song"){
     card.append(h("h2", { text:T("sSong") }), h("p", { class:"q-sub", text:T("sSongSub") }), field(T("song"), R.song, T("songPh"), function(v){ R.song = v; }));
@@ -1271,9 +1290,6 @@ function renderQ(dir){
     var ff = x && x.indexOf("fun:") === 0 ? funOf(x.slice(4)) : null;
     if (ff) ff.opts.forEach(function(o){ if (o.media) getMedia(o.media); });
   });
-  var fxNow = $(".fx", card);
-  if (SHOWFX && fxNow) requestAnimationFrame(function(){ fxNow.scrollIntoView({ block:"nearest", behavior:REDUCED ? "auto" : "smooth" }); });
-  SHOWFX = false;
   if (JUST >= 0){
     var b = $$(".opt", card)[JUST]; JUST = -1;
     if (b){ b.classList.add("just"); if (document.activeElement === document.body) b.focus({ preventScroll:true }); }

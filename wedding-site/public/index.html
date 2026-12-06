@@ -570,9 +570,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
   </div>
   <div class="wrap">
     <div class="frame rv" id="stayCard"></div>
-    <div class="sec rv"><h3>Celorico de Basto</h3><span class="label" data-i18n="plEyebrow"></span></div>
-    <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
-    <div class="place-map rv" aria-hidden="true">
+    <div class="place-map rv" style="margin-top:44px" aria-hidden="true">
       <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
         <rect width="600" height="190" fill="#F5CAC3"/>
         <path d="M0 150C90 110 150 140 230 112 300 88 330 40 352 22 374 44 404 96 470 110 530 122 560 108 600 120V190H0Z" fill="#E3B49A"/>
@@ -582,9 +580,11 @@ body:not(.opened) .nav{transform:translateY(110%)}
       <img class="town" data-photo="place-town" alt="">
       <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
     </div>
+    <div class="sec rv" style="margin-top:20px"><h3>Celorico de Basto</h3><span class="label" data-i18n="plEyebrow"></span></div>
+    <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
+    <figure class="place-ph rv" style="margin:26px 0 0"><img data-photo="place-main" alt=""></figure>
     <div class="rows">
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span> <a class="tlink" href="https://www.airbnb.co.uk/rooms/965084441706647138" target="_blank" rel="noopener" data-i18n="seeMain"></a></p></div>
-      <figure class="place-ph rv"><img data-photo="place-main" alt=""></figure>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5h-.5a1 1 0 0 1-1-1V12l2-4.7A1.5 1.5 0 0 1 5.9 6.5h12.2a1.5 1.5 0 0 1 1.4.8l2 4.7v3.5a1 1 0 0 1-1 1H20M2.5 12h19M9.5 16.5h5"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><h3 data-i18n="plCar"></h3><p><span data-i18n="plCarT"></span> <a class="tlink" id="carLink" href="https://cars.booking.com/search-results?locationIata=OPO&amp;dropLocationIata=OPO&amp;puDay=16&amp;puMonth=4&amp;puYear=2027&amp;puHour=10&amp;puMinute=0&amp;doDay=18&amp;doMonth=4&amp;doYear=2027&amp;doHour=14&amp;doMinute=0" target="_blank" rel="noopener" data-i18n="plCarBtn"></a></p></div>
     </div>
@@ -761,7 +761,7 @@ var STR = {
     satDate:"Saturday 17 April", satTitle:"The wedding", satText:"The main day: the ceremony, dinner, and dancing into the night.", satA:"Ceremony", tSatA:"2pm", tSatB:"3pm", tSatP:"3–5pm", tSatD:"6pm", tSatC:"9pm", satB:"Canapés and drinks", satP:"Photos", satD:"Dinner", satC:"Music and dancing",
     sunDate:"Sunday 18 April", sunTitle:"Farewell breakfast", sunText:"One last breakfast together, and one last croissant: a chance for us to thank you and say goodbye before we all head our separate ways.", tSun:"9:30am", sunA:"Breakfast and farewell at the main villa",
     addCal:"Add to calendar",
-    plEyebrow:"The place", plIntro:"A small town in the green hills of the Basto region, among the Vinho Verde vineyards, about an hour and a quarter from Porto.",
+    plEyebrow:"The town", plIntro:"A small town in the green hills of the Basto region, among the Vinho Verde vineyards, about an hour and a quarter from Porto.",
     plVenue:"The villas", plVenueT:"The wedding is at the main villa, just outside the town.",
     plFly:"Getting there", plFlyT:"Fly to Porto (OPO). From there it is about 1 hour 15 minutes by car.",
     plCar:"Hiring a car", plCarT:"We suggest hiring a car at Porto airport: it's cheap, and taxis here are rare. Tell us before you book flights, and we'll try to pair you with someone driving.", plCarBtn:"Find a car on Booking.com",
@@ -807,7 +807,7 @@ var STR = {
     satDate:"Samedi 17 avril", satTitle:"Le mariage", satText:"Le grand jour : la cérémonie, le dîner, et la fête jusqu'au bout de la nuit.", satA:"Cérémonie", tSatA:"14 h", tSatB:"15 h", tSatP:"15 h–17 h", tSatD:"18 h", tSatC:"21 h", satB:"Cocktail et canapés", satP:"Photos", satD:"Dîner", satC:"Musique et danse",
     sunDate:"Dimanche 18 avril", sunTitle:"Petit-déjeuner d'au revoir", sunText:"Un dernier petit-déjeuner ensemble, et un dernier croissant : l'occasion de vous remercier et de vous dire au revoir avant que chacun reprenne sa route.", tSun:"9 h 30", sunA:"Petit-déjeuner et au revoir à la villa principale",
     addCal:"Ajouter au calendrier",
-    plEyebrow:"Le lieu", plIntro:"Une petite ville dans les collines verdoyantes de la région de Basto, au milieu des vignes du Vinho Verde, à environ une heure et quart de Porto.",
+    plEyebrow:"La ville", plIntro:"Une petite ville dans les collines verdoyantes de la région de Basto, au milieu des vignes du Vinho Verde, à environ une heure et quart de Porto.",
     plVenue:"Les villas", plVenueT:"Le mariage a lieu à la villa principale, juste à côté de la ville.",
     plFly:"Comment venir", plFlyT:"Prenez un vol pour Porto (OPO). De là, comptez environ 1 h 15 en voiture.",
     plCar:"Louer une voiture", plCarT:"Nous vous conseillons de louer une voiture à l'aéroport de Porto : c'est bon marché, et les taxis sont rares ici. Prévenez-nous avant de réserver vos vols, nous essaierons de vous faire partager une voiture.", plCarBtn:"Trouver une voiture sur Booking.com",

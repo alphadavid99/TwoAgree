@@ -116,13 +116,13 @@ service cloud.firestore {
       allow get: if true;
       allow list: if false;
       allow create: if code.size() >= 10 && code.size() <= 24 && chained() && !('rsvp' in d()) && household();
-      allow update: if (proven() && household()) || guestReply();
+      allow update: if (proven() && household()) || guestReply() || guestSeen();
       allow delete: if false;
     }
     function household() {
-      return d().keys().hasOnly(['names', 'stay', 'place', 'open', 'gone', 'lang', 'n', 'nx', 'rsvp', 'at'])
+      return d().keys().hasOnly(['names', 'stay', 'place', 'open', 'gone', 'lang', 'n', 'nx', 'rsvp', 'seen', 'at'])
         && d().names is list && d().names.size() <= 8
-        && d().stay in ['villa', 'hotel', 'own'] && (!('place' in d()) || d().place in ['main', 'v2', 'v3', 'lam', 'agua', 'own']) && flag('open') && flag('gone') && str('lang', 2) && str('at', 40);
+        && d().stay in ['villa', 'hotel', 'own'] && (!('place' in d()) || d().place in ['main', 'v2', 'v3', 'lam', 'agua', 'own']) && flag('open') && flag('gone') && str('lang', 2) && str('at', 40) && str('seen', 40);
     }
     // A guest may change their reply and nothing else.
     function guestReply() {
@@ -139,6 +139,27 @@ service cloud.firestore {
         && d().rsvp.get('msg', '') is string && d().rsvp.get('msg', '').size() <= 1500
         && d().rsvp.get('lang', '') is string && d().rsvp.get('lang', '').size() <= 2
         && d().rsvp.get('at', '') is string && d().rsvp.get('at', '').size() <= 40;
+    }
+
+    // A guest may also note when they last read the updates, and nothing else.
+    function guestSeen() {
+      return d().diff(resource.data).affectedKeys().hasOnly(['seen'])
+        && resource.data.get('gone', false) != true
+        && d().seen is string && d().seen.size() <= 40;
+    }
+
+    // Updates for guests, written in the Planner: one document holding the list, so guests
+    // read it without listing anything and only the Planner's proof can change it.
+    match /news/{id} {
+      allow get: if id == 'main';
+      allow list: if false;
+      allow create: if id == 'main' && news() && chained();
+      allow update: if news() && proven();
+      allow delete: if false;
+    }
+    function news() {
+      return d().keys().hasOnly(['items', 'n', 'nx', 'at', 'by']) && stamps()
+        && d().items is list && d().items.size() <= 100;
     }
 
     // The three photos on the invitation, each one small image stored inline. Fixed now;

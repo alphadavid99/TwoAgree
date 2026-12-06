@@ -131,6 +131,29 @@ test("slides: anyone reads; only the Planner adds or removes them", async () => 
   await assertFails(db.doc("slides/s2").set({ data: "https://x/y.jpg", n: 3, nx: chain("s", 3) }));
 });
 
+test("updates: one document anyone reads, only the Planner's proof writes; a guest may mark them read", async () => {
+  const db = anyone(), item = { id: "n1", en: "Shuttle at 3pm", to: "all", at: "2026-12-06T10:00:00Z" };
+  await assertFails(db.doc("news/other").set({ items: [item], n: 9, nx: chain("nw", 9) }));
+  await assertFails(db.doc("news/main").set({ items: "x", n: 9, nx: chain("nw", 9) }));
+  await assertSucceeds(db.doc("news/main").set({ items: [item], n: 9, nx: chain("nw", 9), at: "t", by: "dave" }));
+  await assertSucceeds(db.doc("news/main").get());
+  await assertFails(db.collection("news").get());
+  await assertFails(db.doc("news/main").set({ items: [], n: 8, nx: chain("x", 8) }));
+  await assertFails(db.doc("news/main").update({ items: [] }));
+  await assertSucceeds(db.doc("news/main").set({ items: [], n: 8, nx: chain("nw", 8), at: "t" }));
+  await assertFails(db.doc("news/main").delete());
+  // the guest's side: when they last read, kept on their invitation
+  await db.doc(INV).set(invite());
+  await assertSucceeds(db.doc(INV).update({ seen: "2026-12-06T11:00:00Z" }));
+  await assertFails(db.doc(INV).update({ seen: "x".repeat(41) }));
+  await assertFails(db.doc(INV).update({ seen: 5 }));
+  await assertFails(db.doc(INV).update({ seen: "t", names: ["Eve"] }));
+  // the Planner's change keeps it
+  await assertSucceeds(db.doc(INV).set(invite(49, { seen: "2026-12-06T11:00:00Z" })));
+  await assertSucceeds(db.doc(INV).set(invite(48, { gone: true, seen: "t" })));
+  await assertFails(db.doc(INV).update({ seen: "later" }));
+});
+
 test("media: anyone reads; only the Planner's proof writes the slot and its parts", async () => {
   const db = anyone();
   await assertSucceeds(db.doc("media/fun-cash").set({ type: "image/gif", parts: 2, size: 1200000, n: 9, nx: chain("m", 9), at: "t", by: "dave" }));

@@ -128,7 +128,22 @@ h3{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.2;l
 .top .where-am{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
 body[data-page="weekend"] .top{background:rgba(59,26,8,.94);color:var(--cream);border-color:var(--dark-line)}
 body[data-page="weekend"] .top .where-am{color:var(--caramel)}
-.lang{justify-self:end;display:inline-flex;gap:2px}
+.top-r{justify-self:end;display:inline-flex;align-items:center}
+.lang{display:inline-flex}
+.bell{position:relative;border:0;background:none;color:inherit;width:40px;height:44px;display:inline-grid;place-items:center;padding:0}
+.bell:active{transform:scale(.94)}
+.bell i{position:absolute;top:7px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#B3261E;color:#fff;font:600 10px/16px var(--ui,system-ui);font-style:normal;text-align:center}
+.news{position:fixed;inset:0;z-index:90;background:rgba(20,9,3,.55);display:flex;align-items:flex-end;justify-content:center}
+.news-in{width:100%;max-width:520px;max-height:82vh;overflow:auto;background:var(--cream);color:var(--choc);border-radius:14px 14px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.news-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+.news-h h2{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0}
+.news-x{border:0;background:none;color:inherit;min-width:44px;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.news-it{padding:16px 0;border-top:1px solid var(--line)}
+.news-it .when{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--brown);margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.news-it .when b{background:var(--choc);color:var(--cream);font-weight:500;letter-spacing:.1em;padding:2px 7px;border-radius:2px;font-size:10.5px}
+.news-it .txt{margin:0;white-space:pre-line;line-height:1.5;overflow-wrap:anywhere}
+.news-it .txt a{color:inherit}
+.news-none{margin:14px 0 6px;color:var(--brown)}
 .lang button{border:0;background:none;min-width:44px;min-height:44px;font-size:12px;font-weight:500;letter-spacing:.16em;color:inherit;opacity:.5;position:relative;transition:opacity .2s,transform var(--dur-enter) var(--ease-spring)}
 .lang button:active{transform:scale(.95);transition-duration:0s}
 .lang button::after{content:"";position:absolute;left:13px;right:13px;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transition:transform var(--dur-enter) var(--ease-glide)}
@@ -460,8 +475,14 @@ body:not(.opened) .nav{transform:translateY(110%)}
   <div class="wrap">
     <a class="mono" href="#home">D &amp; M</a>
     <span class="where-am" id="whereAm"></span>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
+    <div class="top-r">
+      <button type="button" class="bell" id="bell" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <i id="bellDot" hidden></i>
+      </button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
+      </div>
     </div>
   </div>
 </header>
@@ -719,6 +740,7 @@ function funOf(id){ return FUN.filter(function(f){ return f.id === id; })[0]; }
 
 var STR = {
   en: {
+    nwTitle:"Updates", nwNone:"No updates yet. Anything new from us will show here.", nwNew:"New", nwClose:"Close", nwBell:"Updates from David and Marilou", nwUnread:"{n} new",
     tap:"Tap to open", skip:"Skip", dear:"Dear {n},", openTo:"For {n}", dearAll:"Dear friends,", openAll:"For you",
     sWhoOpen:"Type the name of each person replying.", namePh:"Name", addPerson:"Add another person",
     sNoLink:"Reply with your own link", sNoLinkSub:"We've sent each household its own link to reply. Please open yours.",
@@ -764,6 +786,7 @@ var STR = {
     fri:"Fri", sat:"Sat", sun:"Sun", vShort:"The villa", oShort:"Own place", hShort:"The hotel (booked)"
   },
   fr: {
+    nwTitle:"Nouvelles", nwNone:"Pas encore de nouvelles. Tout ce que nous ajouterons s'affichera ici.", nwNew:"Nouveau", nwClose:"Fermer", nwBell:"Nouvelles de David et Marilou", nwUnread:"{n} nouvelles",
     tap:"Touchez pour ouvrir", skip:"Passer", dear:"{n},", openTo:"Pour {n}", dearAll:"Chers amis,", openAll:"Pour vous",
     sWhoOpen:"Tapez le nom de chaque personne qui répond.", namePh:"Nom", addPerson:"Ajouter une personne",
     sNoLink:"Répondez avec votre propre lien", sNoLinkSub:"Nous avons envoyé à chaque foyer son propre lien pour répondre. Ouvrez le vôtre, s'il vous plaît.",
@@ -847,6 +870,51 @@ function joinNames(a){
 }
 
 /* ---------- words ---------- */
+/* ---------- updates from the couple: a bell, with what's been read kept on the invitation ---------- */
+var NEWS = [], SEEN = store("wed-inv-news") || "";
+function myNews(){
+  return NEWS.filter(function(x){ return x && typeof x.at === "string" && (x.to === "all" || x.to === GUEST.stay || x.to === GUEST.place); })
+    .sort(function(a, b){ return a.at < b.at ? 1 : -1; });
+}
+function newsText(x){ var t = lang === "fr" ? (x.fr || x.en) : (x.en || x.fr); return typeof t === "string" ? t : ""; }
+function paintBell(){
+  var bell = $("#bell"), dot = $("#bellDot");
+  bell.hidden = !(OWNER || (CODE && GUEST.state === "ok"));
+  var n = myNews().filter(function(x){ return x.at > SEEN; }).length;
+  dot.hidden = !n; dot.textContent = n ? String(n) : "";
+  bell.setAttribute("aria-label", T("nwBell") + (n ? " (" + T("nwUnread", n) + ")" : ""));
+}
+function linked(t){
+  var out = [], re = /https?:\/\/[^\s]+/g, i = 0, m;
+  while ((m = re.exec(t))){
+    var u = m[0].replace(/[.,;:!?)]+$/, "");
+    if (m.index > i) out.push(t.slice(i, m.index));
+    out.push(h("a", { href:u, target:"_blank", rel:"noopener", text:u })); i = m.index + u.length; re.lastIndex = i;
+  }
+  if (i < t.length) out.push(t.slice(i));
+  return out;
+}
+function openNews(){
+  var was = SEEN, list = myNews(), box = h("div", { class:"news-in", role:"dialog", "aria-modal":"true", "aria-label":T("nwTitle") });
+  var el = h("div", { class:"news", id:"news" }, box), shut = function(){ el.remove(); $("#bell").focus(); };
+  box.append(h("div", { class:"news-h" }, h("h2", { text:T("nwTitle") }), h("button", { type:"button", class:"news-x", text:T("nwClose"), on:{ click:shut } })));
+  if (!list.length) box.append(h("p", { class:"news-none", text:T("nwNone") }));
+  list.forEach(function(x){
+    var d = new Date(x.at), when = h("p", { class:"when" }, isNaN(d) ? "" : d.toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day:"numeric", month:"long" }));
+    if (x.at > was) when.append(h("b", { text:T("nwNew") }));
+    var txt = h("p", { class:"txt" }); linked(newsText(x)).forEach(function(n){ txt.append(n); });
+    box.append(h("div", { class:"news-it" }, when, txt));
+  });
+  el.addEventListener("click", function(e){ if (e.target === el) shut(); });
+  el.addEventListener("keydown", function(e){ if (e.key === "Escape") shut(); });
+  document.body.append(el); box.querySelector(".news-x").focus();
+  if (list.length && list[0].at > SEEN){
+    SEEN = new Date().toISOString(); store("wed-inv-news", SEEN); paintBell();
+    if (CODE && fdb && GUEST.state === "ok") fdb.doc("inv/" + CODE).update({ seen:SEEN }).catch(function(e){ console.warn(e); });
+  }
+}
+$("#bell").addEventListener("click", openNews);
+
 function paint(){
   document.documentElement.lang = lang;
   $$("[data-i18n]").forEach(function(e){ e.textContent = T(e.getAttribute("data-i18n")); });
@@ -854,6 +922,7 @@ function paint(){
   $("#dear").textContent = realNames().length ? T("dear", joinNames(realNames())) : T("dearAll");
   $("#openTo").textContent = realNames().length ? T("openTo", joinNames(realNames())) : T("openAll");
   $("#pv").hidden = !OWNER;
+  paintBell();
   $("#envelope").setAttribute("aria-label", T("tap"));
   paintStay(); paintGifts(); paintWhere();
   if ($("#quiz").classList.contains("on")) renderQ(0);
@@ -1559,10 +1628,15 @@ function showPhotos(){
         GUEST.stay = ["villa", "hotel", "own"].indexOf(x.stay) >= 0 ? x.stay : "own";
         GUEST.place = typeof x.place === "string" ? x.place : "";
         GUEST.reply = x.rsvp && typeof x.rsvp.at === "string" ? x.rsvp : null;
+        if (typeof x.seen === "string" && x.seen > SEEN) SEEN = x.seen;   // read on another phone counts too
         if ((x.lang === "en" || x.lang === "fr") && !store("wed-inv-lang")) lang = x.lang;   // David's side English, Marilou's French
       }
       if (!R.started && !R.sent) R = fresh();             // never disturb a reply in progress
       paint();
+    }, function(e){ console.warn(e); });
+    fdb.doc("news/main").onSnapshot(function(d){
+      var x = d.exists ? d.data() || {} : {};
+      NEWS = Array.isArray(x.items) ? x.items : []; paintBell();
     }, function(e){ console.warn(e); });
     ["dave-young", "marilou-young", "proposal", "place-main", "place-v2", "place-v3", "place-lam", "place-agua", "place-town", "place-arch"].forEach(function(id){
       fdb.doc("photos/" + id).onSnapshot(function(d){

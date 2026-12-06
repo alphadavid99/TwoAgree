@@ -22,6 +22,12 @@
 .seg{display:inline-flex;gap:0;margin:0 0 14px;border:1px solid var(--line, rgba(0,0,0,.12));border-radius:999px;overflow:hidden}
 .seg button{border:0;background:none;padding:7px 14px;font-size:13px;font-weight:500;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--ink, #1c2540);color:#fff}
+.nw-list{display:flex;flex-direction:column}
+.nw-it{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.nw-meta{margin:0;font-size:12.5px;color:var(--muted);font-weight:600}
+.nw-txt{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.nw-fr{color:var(--muted)}
+.nw-act{display:flex;gap:8px;flex-wrap:wrap}
 .ph-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ph-slot{display:grid;gap:6px;align-content:start}
 .ph-img{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--tile-soft);display:grid;place-items:center;font-size:12.5px;color:var(--muted);text-align:center;padding:0}
@@ -170,6 +176,7 @@ var PEOPLE = { dave:"David", marilou:"Marilou" };
 /* ---------- words ---------- */
 var STR = {
 en: {
+  nwTitle:"Updates for guests", nwHow:"Write an update and it shows under the bell on each guest's invitation, with a red dot until they open it. Then send them a message yourselves so they know to look. Guests can't be told automatically.", nwAdd:"Write an update", nwEn:"The update, in English", nwFr:"In French (optional: French guests see the English if this is empty)", nwTo:"Who sees it", nwAll:"Everyone", nwVilla:"Everyone in a villa", nwHotel:"Everyone in a hotel", nwOwn:"Guests finding their own place", nwPost:"Post", nwNone:"Nothing posted yet.", nwSeen:"Opened by {0} of {1}", nwWait:"Not opened yet: ", nwCopy:"Copy the text", nwCopied:"Copied", nwDel:"Remove", nwDelQ:"Remove this update from every guest's invitation?", nwNoOne:"No invitations match yet",
   mdTitle:"RSVP pictures and videos", mdHow:"Each one shows after a guest taps that answer. GIFs, pictures or videos (MP4 is best), up to 13 MB each. Smaller loads faster on a phone.", mdDeclined:"Can't come: straight after saying no", mdNo:"Can't come, no gift", mdNoGift:"Can't come, sending a gift anyway", mdDanceD:"Better dancer: David doesn't dance", mdDanceM:"Better dancer: Marilou, of course", mdDanceS:"Better dancer: David might surprise us", mdGiftNo:"Gift: not bringing one", mdCashY:"Gift: yes, it's cash", mdCashN:"Gift: not cash", mdCryD:"Likely to cry: David", mdCryM:"Likely to cry: Marilou", mdCryMe:"Likely to cry: me", mdFloor:"Dance floor: yes", mdNone:"Nothing yet: shows the words only", mdVideo:"Video", mdAdd:"Add", mdPic:"Picture", mdSaving:"Uploading… {0}%", mdBig:"That file is over 13 MB. Try a shorter or smaller one (an MP4 of a GIF is much smaller).", mdType:"Use a GIF, a picture (JPEG, PNG, WebP) or a video (MP4).", mdDelQ:"Take this out? Guests will see the words only.", lockQ:"Another phone", lockHow:"Send the unlock link to the other phone so it can open the Planner and the wish list. Only send it to each other.", lockShare:"Send unlock link", lockCopied:"Link copied. Paste it in a message to the other phone.", plMain:"Main villa", plV2:"Villa 2", plV3:"Villa 3", plLam:"Lam Hotel (paid)", plAgua:"Água Hotel (paid)", plOwn:"Booking their own", iImport:"Add a list", iImportL:"Paste the list. A line in brackets says where the people below it stay: [main] [v2] [v3] [lam] [agua] [own]. Then one household per line, names split by commas, ending / D for David's side, / M for Marilou's, / B for both. +1 is a plus one, +child 1 a child.", iImportDone:"Added {0} invitations. {1} were already there.", iImportNone:"Nothing to add. Check the list follows the pattern.", iNamesHow:"+1 for a plus one, +child 1 for a child", iTitle:"Invitations", iHow:"One link per household. Send it however you like; their reply comes straight into the guest list below.", iNew:"New invitation", iEd:"Invitation", iNames:"Who it's for, one name per line", iStay:"Where they stay", iOpen:"Spare link: whoever opens it types their own names", iOpenTag:"Spare link", iSend:"Send", iCopied:"Copied", iPreview:"Preview", iDel:"Delete this invitation", iDelQ:"Delete this invitation? Its link stops working, and the people it added to the guest list are removed.", iEdit:"Edit", iWait:"No reply yet", iReplied:"Replied {0}", iComing:"{0} coming", iNone:"Not coming", iEmpty:"No invitations yet.", iNeed:"Add at least one name, or make it a spare link.", iStayVilla:"Villa (can choose own place)", iStayHotel:"Hotel, room provided", iStayOwn:"Booking their own", iNote:"Their note", iSong:"Their song", iFun:"Just for fun", iFailed:"That didn't save. Check the connection and try again.", shareText:"David & Marilou's wedding invitation · Invitation au mariage de David & Marilou", ppTitle:"Place photos", ppHow:"Each page of the invite opens on a full-screen photo. The stay page shows each guest their villa or hotel (the main villa if they book their own). Save a photo on your phone and add it here.", plLamN:"Lam Hotel", plAguaN:"Água Hotel", plTown:"Celorico de Basto (weekend page)", plArch:"The arch (details page)", slTitle:"Slideshow", slHow:"Guests see these photos once they have sent their reply, in the order you added them.", slNone:"Add photos for the slideshow guests see once they have sent their reply.", slAdd:"Add photos", slSaving:"Saving {0}…", slDel:"Remove", slDelQ:"Remove this photo from the slideshow?", phView:"See the invite", phHow:"These show on the invitation. Pick a photo from your phone and it is shrunk to load fast.", phDave:"David as a child", phMarilou:"Marilou as a child", phProposal:"Proposal (RSVP start)", phAdd:"Add photo", phChange:"Change", phSaving:"Saving…", phNone:"No photo yet", phBig:"That photo could not be used. Try another one.", navList:"Wish list", navPlan:"Planner", eyebrow:"16 to 18 April 2027 · Celorico de Basto, Portugal",
   days:"days to go", day:"day to go", weekend:"It's the weekend", married:"Married",
   settings:"Settings", whoAs:"I'm {0}", whoNone:"Who's using this phone?", whoQ:"Who's using this phone?", langQ:"Language", done:"Done",
@@ -214,6 +221,7 @@ en: {
   need:"Please fill this in."
 },
 fr: {
+  nwTitle:"Nouvelles pour les invités", nwHow:"Écrivez une nouvelle : elle s'affiche sous la cloche de chaque invitation, avec un point rouge tant qu'elle n'est pas ouverte. Envoyez ensuite un message vous-mêmes pour prévenir. Les invités ne sont pas avertis automatiquement.", nwAdd:"Écrire une nouvelle", nwEn:"La nouvelle, en anglais", nwFr:"En français (facultatif : sinon l'anglais s'affiche)", nwTo:"Qui la voit", nwAll:"Tout le monde", nwVilla:"Tous ceux en villa", nwHotel:"Tous ceux à l'hôtel", nwOwn:"Ceux qui se logent eux-mêmes", nwPost:"Publier", nwNone:"Rien de publié pour l'instant.", nwSeen:"Ouverte par {0} sur {1}", nwWait:"Pas encore ouverte : ", nwCopy:"Copier le texte", nwCopied:"Copié", nwDel:"Retirer", nwDelQ:"Retirer cette nouvelle de toutes les invitations ?", nwNoOne:"Aucune invitation concernée pour l'instant",
   mdTitle:"Photos et vidéos du RSVP", mdHow:"Chacune s'affiche quand un invité touche cette réponse. GIF, photos ou vidéos (MP4 de préférence), 13 Mo maximum chacune. Plus c'est léger, plus ça charge vite sur un téléphone.", mdDeclined:"Absent : juste après avoir dit non", mdNo:"Absent, sans cadeau", mdNoGift:"Absent, mais envoie un cadeau", mdDanceD:"Qui danse le mieux : David ne danse pas", mdDanceM:"Qui danse le mieux : Marilou, bien sûr", mdDanceS:"Qui danse le mieux : David pourrait surprendre", mdGiftNo:"Cadeau : n'en apporte pas", mdCashY:"Cadeau : oui, en argent", mdCashN:"Cadeau : pas en argent", mdCryD:"Qui va pleurer : David", mdCryM:"Qui va pleurer : Marilou", mdCryMe:"Qui va pleurer : moi", mdFloor:"Piste de danse : oui", mdNone:"Rien pour l'instant : seulement le texte", mdVideo:"Vidéo", mdAdd:"Ajouter", mdPic:"Photo", mdSaving:"Envoi… {0} %", mdBig:"Ce fichier dépasse 13 Mo. Essayez-en un plus court ou plus léger (un MP4 d'un GIF est bien plus léger).", mdType:"Utilisez un GIF, une photo (JPEG, PNG, WebP) ou une vidéo (MP4).", mdDelQ:"Retirer ? Les invités verront seulement le texte.", lockQ:"Un autre téléphone", lockHow:"Envoie le lien à l'autre téléphone pour qu'il ouvre l'organisation et la liste d'envies. Seulement entre vous.", lockShare:"Envoyer le lien", lockCopied:"Lien copié. Colle-le dans un message vers l'autre téléphone.", plMain:"Villa principale", plV2:"Villa 2", plV3:"Villa 3", plLam:"Lam Hotel (payé)", plAgua:"Água Hotel (payé)", plOwn:"Réserve lui-même", iImport:"Ajouter une liste", iImportL:"Colle la liste. Une ligne entre crochets dit où dorment les personnes en dessous : [main] [v2] [v3] [lam] [agua] [own]. Puis un foyer par ligne, noms séparés par des virgules, finissant par / D pour le côté de David, / M pour celui de Marilou, / B pour les deux. +1 est un accompagnant, +child 1 un enfant.", iImportDone:"{0} invitations ajoutées. {1} existaient déjà.", iImportNone:"Rien à ajouter. Vérifie que la liste suit le modèle.", iNamesHow:"+1 pour un accompagnant, +child 1 pour un enfant", iTitle:"Invitations", iHow:"Un lien par foyer. Envoie-le comme tu veux ; leur réponse arrive directement dans la liste des invités ci-dessous.", iNew:"Nouvelle invitation", iEd:"Invitation", iNames:"Pour qui, un nom par ligne", iStay:"Où ils dorment", iOpen:"Lien de réserve : la personne qui l'ouvre tape son nom", iOpenTag:"Lien de réserve", iSend:"Envoyer", iCopied:"Copié", iPreview:"Aperçu", iDel:"Supprimer cette invitation", iDelQ:"Supprimer cette invitation ? Son lien ne fonctionnera plus, et les personnes ajoutées à la liste des invités seront retirées.", iEdit:"Modifier", iWait:"Pas encore de réponse", iReplied:"Réponse le {0}", iComing:"{0} présent(s)", iNone:"Absents", iEmpty:"Aucune invitation pour l'instant.", iNeed:"Ajoute au moins un nom, ou fais-en un lien de réserve.", iStayVilla:"Villa (peut choisir son logement)", iStayHotel:"Hôtel, chambre offerte", iStayOwn:"Réserve lui-même", iNote:"Leur mot", iSong:"Leur chanson", iFun:"Pour rire", iFailed:"Ce n'est pas enregistré. Vérifie la connexion et réessaie.", shareText:"Invitation au mariage de David & Marilou · David & Marilou's wedding invitation", ppTitle:"Photos des lieux", ppHow:"Chaque page de l'invitation s'ouvre sur une photo plein écran. La page séjour montre à chaque invité sa villa ou son hôtel (la villa principale s'il réserve lui-même). Enregistre une photo sur ton téléphone et ajoute-la ici.", plLamN:"Lam Hotel", plAguaN:"Água Hotel", plTown:"Celorico de Basto (page week-end)", plArch:"L'arche (page infos)", slTitle:"Diaporama", slHow:"Les invités voient ces photos une fois leur réponse envoyée, dans l'ordre où vous les avez ajoutées.", slNone:"Ajoutez des photos pour le diaporama que les invités voient une fois leur réponse envoyée.", slAdd:"Ajouter des photos", slSaving:"Enregistrement de {0}…", slDel:"Retirer", slDelQ:"Retirer cette photo du diaporama ?", phView:"Voir l'invitation", phHow:"Elles s'affichent sur l'invitation. Choisissez une photo sur votre téléphone, elle est réduite pour se charger vite.", phDave:"David enfant", phMarilou:"Marilou enfant", phProposal:"Demande en mariage (début du RSVP)", phAdd:"Ajouter", phChange:"Changer", phSaving:"Enregistrement…", phNone:"Pas encore de photo", phBig:"Impossible d'utiliser cette photo. Essayez-en une autre.", navList:"Liste d'envies", navPlan:"Organisation", eyebrow:"Du 16 au 18 avril 2027 · Celorico de Basto, Portugal",
   days:"jours restants", day:"jour restant", weekend:"C'est le week-end", married:"Mariés",
   settings:"Réglages", whoAs:"Je suis {0}", whoNone:"Qui utilise ce téléphone ?", whoQ:"Qui utilise ce téléphone ?", langQ:"Langue", done:"OK",
@@ -469,7 +477,7 @@ function money(n){
 function catName(k){ for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === k) return L(CATS[i][1], CATS[i][2]); return L("Other", "Autre"); }
 
 /* ---------- data ---------- */
-var db = null, fdb = null, live = { tasks:{}, costs:{}, guests:{}, timeline:{}, picks:{ dave:{}, marilou:{} }, settings:{}, photos:{}, slides:{}, media:{}, households:{}, inv:{} };
+var db = null, fdb = null, live = { tasks:{}, costs:{}, guests:{}, timeline:{}, picks:{ dave:{}, marilou:{} }, settings:{}, photos:{}, slides:{}, media:{}, households:{}, inv:{}, news:{} };
 var online = navigator.onLine !== false, dbDead = false, saveFail = false;
 var TABS = ["home","todo","money","guests","days"], connecting = true;
 var tab = TABS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : TABS.indexOf(lsGet("wed-plan-tab")) >= 0 ? lsGet("wed-plan-tab") : "home";
@@ -684,7 +692,7 @@ function viewHome(v){
   v.append(c2);
 
   v.append(h("section", { class:"card" }, h("h2", {}, T("oGuests"), h("button", { type:"button", class:"link", text:T("oOpen"), onclick:function(){ go("guests"); } })), guestNums()));
-  v.append(slideCard(), placeCard(), mediaCard());
+  v.append(newsCard(), slideCard(), placeCard(), mediaCard());
 }
 
 /* ---------- invitation photos ---------- */
@@ -777,6 +785,51 @@ function slideRows(){
   return Object.keys(live.slides).map(function(id){ return Object.assign({ id:id }, live.slides[id]); })
     .filter(function(s){ return s.gone !== true && typeof s.data === "string"; })
     .sort(function(a, b){ return String(a.at || "") < String(b.at || "") ? -1 : 1; });
+}
+/* ---------- updates for guests: one public document, news/main, holding the list ---------- */
+function newsItems(){ return (Array.isArray(live.news.items) ? live.news.items : []).filter(function(x){ return x && typeof x.at === "string"; }); }
+function newsTos(){
+  return [["all", T("nwAll")], ["villa", T("nwVilla")], ["hotel", T("nwHotel")], ["own", T("nwOwn")]]
+    .concat(PLACES.filter(function(p){ return p[0] !== "own"; }).map(function(p){ return [p[0], T(p[2])]; }));
+}
+function saveNews(items){
+  live.news = Object.assign({}, live.news, { items:items }); render();
+  return WedLock.publish(fdb, "news/main", { items:items, by:me || "", at:nowIso() }).catch(failed);
+}
+function writeNews(){
+  openEditor(T("nwAdd"), [], [
+    { k:"en", label:T("nwEn"), type:"textarea", tall:true, max:600 },
+    { k:"fr", label:T("nwFr"), type:"textarea", tall:true, max:600 },
+    { k:"to", label:T("nwTo"), type:"select", opts:newsTos(), value:"all" }
+  ], function(v){
+    var en = str(v.en, 600), fr = str(v.fr, 600); if (!en && !fr) return false;
+    var it = { id:"n" + Date.now().toString(36), en:en || fr, to:v.to || "all", at:nowIso() }; if (fr) it.fr = fr;
+    saveNews(newsItems().concat([it]).slice(-100));
+  });
+}
+function newsCard(){
+  var items = newsItems().sort(function(a, b){ return a.at < b.at ? 1 : -1; }), hh = hhRows(), tos = newsTos();
+  var list = h("div", { class:"nw-list" });
+  items.forEach(function(x){
+    var forThem = hh.filter(function(r){ return x.to === "all" || x.to === r.stay || x.to === r.place; });
+    var seen = forThem.filter(function(r){ var iv = live.inv[r.code]; return iv && typeof iv.seen === "string" && iv.seen >= x.at; });
+    var wait = forThem.filter(function(r){ return seen.indexOf(r) < 0; }).map(function(r){ return r.names.filter(function(n){ return !isPlus(n); }).join(" & ") || r.names.join(" & "); });
+    var toName = (tos.filter(function(t){ return t[0] === x.to; })[0] || ["", x.to])[1];
+    var copy = h("button", { type:"button", class:"btn", text:T("nwCopy"), onclick:async function(){
+      try { await navigator.clipboard.writeText(x.en + (x.fr ? "\n\n" + x.fr : "")); copy.textContent = T("nwCopied"); } catch (e) { prompt(T("nwCopy"), x.en); }
+    } });
+    list.append(h("div", { class:"nw-it" },
+      h("p", { class:"nw-meta", text:toName + " · " + shortDate(x.at) + " · " + (forThem.length ? T("nwSeen", seen.length, forThem.length) : T("nwNoOne")) }),
+      h("p", { class:"nw-txt", text:x.en }), x.fr ? h("p", { class:"nw-txt nw-fr", text:x.fr }) : "",
+      wait.length && seen.length + wait.length === forThem.length && wait.length <= 40 ? h("p", { class:"note", text:T("nwWait") + wait.join(", ") }) : "",
+      h("div", { class:"nw-act" }, copy, h("button", { type:"button", class:"btn", text:T("nwDel"), onclick:function(){
+        if (confirm(T("nwDelQ"))) saveNews(newsItems().filter(function(y){ return y.id !== x.id; }));
+      } }))));
+  });
+  return h("section", { class:"card" }, h("h2", {}, T("nwTitle"), h("a", { class:"link", href:"/?preview=1", target:"_blank", rel:"noopener", text:T("phView") })),
+    h("p", { class:"note", text:T("nwHow") }),
+    h("button", { type:"button", class:"btn primary", text:T("nwAdd"), onclick:writeNews }),
+    items.length ? list : h("p", { class:"note", text:T("nwNone") }));
 }
 function slideCard(){
   var rows = slideRows(), input = h("input", { type:"file", accept:"image/*", multiple:true, hidden:true });
@@ -1372,6 +1425,7 @@ if (!me) openWho();
   fdb.collection("slides").onSnapshot(intoMap("slides"), dead);
   fdb.collection("photos").onSnapshot(intoMap("photos"), dead);
   fdb.collection("media").onSnapshot(intoMap("media"), dead);
+  fdb.doc("news/main").onSnapshot(function(d){ live.news = d.exists ? d.data() || {} : {}; later(); }, dead);
   db.collection("households").onSnapshot(function(snap){
     var m = {}; snap.docs.forEach(function(d){ m[d.id] = d.data() || {}; });
     live.households = m; watchInvites();

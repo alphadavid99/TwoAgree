@@ -122,19 +122,16 @@ h3{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.2;l
 .open.go .open-hint,.open.go .open-to,.open.go .open-skip{opacity:0}
 
 /* ---------- running header ---------- */
-.top{position:sticky;top:0;z-index:20;background:rgba(250,240,230,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
+.top{position:sticky;top:0;z-index:26;background:rgba(250,240,230,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line);transition:background .4s,color .4s,border-color .4s}
 .top .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:54px;position:relative}
 .mono{position:relative;z-index:1;font-family:var(--display);font-size:1.05rem;letter-spacing:.08em;text-decoration:none;justify-self:start}
 .top .where-am{position:absolute;left:0;right:0;text-align:center;pointer-events:none;white-space:pre;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brown)}
 body[data-page="weekend"] .top{background:rgba(59,26,8,.94);color:var(--cream);border-color:var(--dark-line)}
 body[data-page="weekend"] .top .where-am{color:var(--caramel)}
-@media (max-width:419px){.top .where-am .num{display:none}}
-@media (max-width:339px){.top .where-am{display:none}}
+@media (max-width:359px){.top .where-am .num{display:none}}
 .top-r{justify-self:end;position:relative;z-index:1;display:inline-flex;align-items:center;margin-right:-10px}
 .lang{display:inline-flex}
-.bell{position:relative;border:0;background:none;color:inherit;width:40px;height:44px;display:inline-grid;place-items:center;padding:0;margin-left:2px;opacity:.85}
-.top-r .lang button{min-width:34px}
-.top-r .lang button::after{left:9px;right:9px}
+.bell{position:relative;border:0;background:none;color:inherit;width:40px;height:44px;display:inline-grid;place-items:center;padding:0;opacity:.85}
 .bell:active{transform:scale(.94)}
 .bell i{position:absolute;top:8px;right:4px;min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:var(--choc);color:var(--cream);font:600 9px/14px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--cream)}
 body[data-page="weekend"] .bell i{background:var(--caramel);color:var(--choc);box-shadow:0 0 0 2px var(--choc)}
@@ -149,11 +146,13 @@ body[data-page="weekend"] .bell i{background:var(--caramel);color:var(--choc);bo
 .news-it .txt{margin:0;white-space:pre-line;line-height:1.5;overflow-wrap:anywhere}
 .news-it .txt a{color:inherit}
 .news-none{margin:14px 0 6px;color:var(--brown)}
-.lang button{border:0;background:none;min-width:44px;min-height:44px;font-size:12px;font-weight:500;letter-spacing:.16em;color:inherit;opacity:.5;position:relative;transition:opacity .2s,transform var(--dur-enter) var(--ease-spring)}
-.lang button:active{transform:scale(.95);transition-duration:0s}
-.lang button::after{content:"";position:absolute;left:13px;right:13px;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transition:transform var(--dur-enter) var(--ease-glide)}
-.lang button[aria-pressed="true"]{opacity:1}
-.lang button[aria-pressed="true"]::after{transform:none}
+.globe{border:0;background:none;color:inherit;width:40px;height:44px;display:inline-grid;place-items:center;padding:0;opacity:.85}
+.globe:active{transform:scale(.94)}
+.lang-menu{position:absolute;top:calc(100% + 4px);right:6px;min-width:150px;background:var(--cream);color:var(--choc);border:1px solid var(--line);box-shadow:0 10px 30px rgba(59,26,8,.18);padding:6px;display:grid}
+.lang-menu[hidden]{display:none}
+.lang-menu button{border:0;background:none;color:inherit;text-align:left;min-height:44px;padding:0 12px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lang-menu button[aria-pressed="true"]{background:rgba(59,26,8,.07)}
+.lang-menu button[aria-pressed="true"]::after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px)}
 
 /* ---------- pages ---------- */
 main{overflow-x:hidden;overflow-x:clip}   /* the page glide must never widen the page: phones zoom out for a frame and the dock jumps */
@@ -481,8 +480,13 @@ body:not(.opened) .nav{transform:translateY(110%)}
     <a class="mono" href="#home">D &amp; M</a>
     <span class="where-am" id="whereAm"></span>
     <div class="top-r">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
+      <div class="lang">
+        <button type="button" class="globe" id="globe" aria-haspopup="true" aria-expanded="false" aria-label="Language · Langue">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3Z"/></svg>
+        </button>
+        <div class="lang-menu" id="langMenu" role="group" aria-label="Language · Langue" hidden>
+          <button type="button" data-lang="en">English</button><button type="button" data-lang="fr">Français</button>
+        </div>
       </div>
       <button type="button" class="bell" id="bell" hidden>
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
@@ -935,7 +939,11 @@ function paint(){
   painted = true;
   $$("[data-place]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-place") === GUEST.place)); });
 }
-$$("[data-lang]").forEach(function(b){ b.addEventListener("click", function(){ lang = b.getAttribute("data-lang"); store("wed-inv-lang", lang); paint(); }); });
+function langMenu(open){ $("#langMenu").hidden = !open; $("#globe").setAttribute("aria-expanded", String(open)); }
+$$("[data-lang]").forEach(function(b){ b.addEventListener("click", function(){ lang = b.getAttribute("data-lang"); store("wed-inv-lang", lang); langMenu(false); paint(); }); });
+$("#globe").addEventListener("click", function(e){ e.stopPropagation(); langMenu($("#langMenu").hidden); });
+document.addEventListener("click", function(e){ if (!e.target.closest("#langMenu")) langMenu(false); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") langMenu(false); });
 
 var painted = false;
 /* a word becoming another word in the same place blurs across (180ms) */

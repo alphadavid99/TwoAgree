@@ -141,6 +141,8 @@ test("updates: one document anyone reads, only the Planner's proof writes; a gue
   await assertFails(db.doc("news/main").set({ items: [], n: 8, nx: chain("x", 8) }));
   await assertFails(db.doc("news/main").update({ items: [] }));
   await assertSucceeds(db.doc("news/main").set({ items: [], n: 8, nx: chain("nw", 8), at: "t" }));
+  await assertFails(db.doc("news/main").set({ items: [], venue: "x", n: 7, nx: chain("nw", 7) }));
+  await assertSucceeds(db.doc("news/main").set({ items: [], venue: { park: { en: "On the lane" } }, n: 7, nx: chain("nw", 7), at: "t" }));
   await assertFails(db.doc("news/main").delete());
   // the guest's side: when they last read, kept on their invitation
   await db.doc(INV).set(invite());

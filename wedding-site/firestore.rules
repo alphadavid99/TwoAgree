@@ -148,7 +148,8 @@ service cloud.firestore {
         && d().seen is string && d().seen.size() <= 40;
     }
 
-    // Updates for guests, written in the Planner: one document holding the list, so guests
+    // Updates for guests, written in the Planner: one document holding the list (and, in venue,
+    // how to get to the wedding), so guests
     // read it without listing anything and only the Planner's proof can change it.
     match /news/{id} {
       allow get: if id == 'main';
@@ -158,8 +159,9 @@ service cloud.firestore {
       allow delete: if false;
     }
     function news() {
-      return d().keys().hasOnly(['items', 'n', 'nx', 'at', 'by']) && stamps()
-        && d().items is list && d().items.size() <= 100;
+      return d().keys().hasOnly(['items', 'venue', 'n', 'nx', 'at', 'by']) && stamps()
+        && d().items is list && d().items.size() <= 100
+        && (!('venue' in d()) || (d().venue is map && d().venue.size() <= 20));
     }
 
     // The three photos on the invitation, each one small image stored inline. Fixed now;

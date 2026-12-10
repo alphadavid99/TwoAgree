@@ -408,9 +408,9 @@ body:not(.opened) .nav{transform:translateY(110%)}
 .q-bar{flex:1;height:1px;background:var(--dark-line)}
 .q-bar i{display:block;height:1px;background:var(--caramel);transform-origin:left;transform:scaleX(var(--w,0));transition:transform var(--dur-enter) var(--ease-glide);box-shadow:0 0 0 .5px var(--caramel)}
 .q-count{font-family:var(--display);font-size:1rem;color:var(--on-dark-dim);min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums lining-nums}
-.q-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--dark-line);background:none;color:var(--cream);display:grid;place-items:center;transition:transform var(--dur-enter) var(--ease-spring)}
+.q-x{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(250,240,230,.7);background:rgba(250,240,230,.12);color:var(--cream);display:grid;place-items:center;transition:transform var(--dur-enter) var(--ease-spring)}
 .q-x:active{transform:scale(.92);transition-duration:0s}
-.q-x svg{width:16px;height:16px}
+.q-x svg{width:19px;height:19px}
 .q-body{position:relative;flex:1;overflow-y:auto;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
 /* a question sits at the top and stays put while you answer; only a new step moves */
 .q-card{width:100%;max-width:520px;margin:0 auto;padding:24px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;animation:glide var(--dur-enter) var(--ease-glide)}
@@ -748,7 +748,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
   <div class="q-top">
     <div class="q-bar"><i id="qbar"></i></div>
     <span class="q-count" id="qcount"></span>
-    <button class="q-x" id="qx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="q-x" id="qx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="q-body" id="qbody" aria-live="polite"></div>
   <div class="q-foot" id="qfoot"></div>

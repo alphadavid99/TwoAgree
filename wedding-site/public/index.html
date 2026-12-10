@@ -77,6 +77,7 @@ h3{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.2;l
 .dark .ph p{color:var(--on-dark-dim)}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:44px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .sec h3{font-size:1.7rem}
+[data-stop] > .sec:first-child{margin-top:0}
 .band{height:14px;background:var(--diamonds) center/14px 14px repeat-x;opacity:.55}
 
 /* ---------- buttons ---------- */
@@ -662,14 +663,20 @@ body:not(.opened) .nav{transform:translateY(110%)}
     <div class="sec rv" style="margin-top:20px"><h3>Celorico de Basto</h3><span class="label" data-i18n="plEyebrow"></span></div>
     <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
     </div>
-    <div class="rows" data-stop>
+    <div data-stop>
+      <div class="sec rv"><h3 data-i18n="trTitle"></h3><span class="label" data-i18n="trEyebrow"></span></div>
+    <div class="rows" style="border-top:0">
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5h-.5a1 1 0 0 1-1-1V12l2-4.7A1.5 1.5 0 0 1 5.9 6.5h12.2a1.5 1.5 0 0 1 1.4.8l2 4.7v3.5a1 1 0 0 1-1 1H20M2.5 12h19M9.5 16.5h5"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><h3 data-i18n="plCar"></h3><p><span data-i18n="plCarT"></span> <a class="tlink" id="carLink" href="https://cars.booking.com/search-results?locationIata=OPO&amp;dropLocationIata=OPO&amp;puDay=16&amp;puMonth=4&amp;puYear=2027&amp;puHour=10&amp;puMinute=0&amp;doDay=18&amp;doMonth=4&amp;doYear=2027&amp;doHour=14&amp;doMinute=0" target="_blank" rel="noopener" data-i18n="plCarBtn"></a></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.5v1.3M3.8 9H2.5M4.4 4.4l.9.9M13.6 4.4l-.9.9"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 .3-7 4.5 4.5 0 0 0-8.6.9 3 3 0 0 0-.7 6.1z"/></svg><h3 data-i18n="dWeather"></h3><p data-i18n="dWeatherT"></p></div>
     </div>
-    <div class="rows" data-stop>
+    </div>
+    <div data-stop>
+      <div class="sec rv"><h3 data-i18n="dyTitle"></h3><span class="label" data-i18n="dyEyebrow"></span></div>
+    <div class="rows" style="border-top:0">
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span data-i18n="dCodeT"></span><span class="sw" aria-hidden="true"><i style="background:var(--choc)"></i><i style="background:var(--brown)"></i><i style="background:var(--caramel)"></i><i style="background:var(--blush)"></i></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span data-i18n="dGiftsT"></span> <span id="giftOnline"></span></p></div>
+    </div>
     </div>
     <div class="faq" data-stop>
       <div class="sec rv"><h3 data-i18n="fqTitle"></h3><span class="label" data-i18n="fqEyebrow"></span></div>
@@ -841,7 +848,7 @@ var STR = {
     stVilla2Tag:"Your villa is booked", stVilla2H:"We've booked you a villa stay", stVilla2P:"We have booked you a room in one of the villas for Friday and Saturday night. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVilla2P2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", sStayVilla2Sub:"We have booked you a room in one of the villas.", stayVilla2:"In our room at the villa", stayVilla2S:"Friday and Saturday night",
     stOwnTag:"Our suggestion", stOwnH:"Where to stay", stOwnP:"We recommend these two hotels near the villas, where many of our guests are staying.", stOwnP2:"", stOwnBtn:"See the hotel",
     dtEyebrow:"Good to know", dtTitle:"The details", dCode:"Dress code", dWeather:"The weather", dWeatherT:"April is mild, around 10 to 19°C, with cool evenings and a chance of showers. Bring a layer.", dCodeT:"We would love you to wear the colours of our day: chocolate, brown, caramel or blush pink. However, this isn't mandatory. We only ask: no white, ivory or light cream.", dGiftsT:"Having you with us is the gift. If you would like to give something, we would prefer cash rather than presents, as we fly home after the wedding. There will be a box for cards at the wedding.", dGiftsOnline:"You can also give online:", dGiftsBtn:"Give with Revolut", dGifts:"Gifts",
-    fqEyebrow:"Questions", fqTitle:"Before you ask",
+    fqEyebrow:"Questions", fqTitle:"Quick answers", trTitle:"The journey", trEyebrow:"Travel", dyTitle:"For the day", dyEyebrow:"Dress and gifts",
     q1:"Do we need to reply for all three days?", a1:"Yes please. The reply asks about Friday evening, Saturday and Sunday breakfast separately, so we can plan the food.",
     q2:"Can we change our reply later?", a2:"Yes. Open your invitation link again and change your answers, up to the reply date.",
     q3:"We have an allergy or a dietary need.", a3:"Tell us in the reply, for each person. We pass it to the caterer and nobody else.",
@@ -891,7 +898,7 @@ var STR = {
     stVilla2Tag:"Votre villa est réservée", stVilla2H:"Nous vous avons réservé une villa", stVilla2P:"Nous vous avons réservé une chambre dans l'une des villas pour les nuits de vendredi et samedi. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVilla2P2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", sStayVilla2Sub:"Nous vous avons réservé une chambre dans l'une des villas.", stayVilla2:"Dans notre chambre à la villa", stayVilla2S:"Les nuits de vendredi et samedi",
     stOwnTag:"Notre suggestion", stOwnH:"Où séjourner", stOwnP:"Nous vous recommandons ces deux hôtels près des villas, où logent beaucoup de nos invités.", stOwnP2:"", stOwnBtn:"Voir l'hôtel",
     dtEyebrow:"Bon à savoir", dtTitle:"Les détails", dCode:"Tenue", dWeather:"La météo", dWeatherT:"En avril, il fait doux, entre 10 et 19 °C, avec des soirées fraîches et quelques averses possibles. Prévoyez une petite laine.", dCodeT:"Nous aimerions que vous portiez les couleurs de notre journée : chocolat, marron, caramel ou rose poudré. Ce n'est toutefois pas obligatoire. Nous vous demandons seulement d'éviter le blanc, l'ivoire et le crème clair.", dGiftsT:"Votre présence est notre plus beau cadeau. Si vous souhaitez nous offrir quelque chose, nous préférons une enveloppe plutôt que des cadeaux, car nous rentrons en avion après le mariage. Une urne pour les cartes sera à disposition le jour du mariage.", dGiftsOnline:"Vous pouvez aussi participer en ligne :", dGiftsBtn:"Participer avec Revolut", dGifts:"Cadeaux",
-    fqEyebrow:"Questions", fqTitle:"Avant de demander",
+    fqEyebrow:"Questions", fqTitle:"Réponses rapides", trTitle:"Le voyage", trEyebrow:"Trajet", dyTitle:"Pour le jour J", dyEyebrow:"Tenue et cadeaux",
     q1:"Faut-il répondre pour les trois jours ?", a1:"Oui, s'il vous plaît. La réponse porte séparément sur la soirée du vendredi, le samedi et le petit-déjeuner du dimanche, pour que nous puissions prévoir les repas.",
     q2:"Peut-on modifier notre réponse ?", a2:"Oui. Rouvrez le lien de votre invitation et modifiez vos réponses, jusqu'à la date limite.",
     q3:"Nous avons une allergie ou un régime particulier.", a3:"Indiquez-le dans la réponse, pour chaque personne. Nous le transmettons au traiteur et à personne d'autre.",

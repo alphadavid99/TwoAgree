@@ -354,11 +354,29 @@ body.settled .hero .in,body.settled .pol,body.settled .pols .amp,body.settled .d
 .place-ph:has(img:not([src])){display:none}
 #stayPh{aspect-ratio:2/1;margin-bottom:14px}
 /* the stay page never scrolls: the picture takes whatever height the card leaves */
-section[data-page=stay] .leaf > .wrap{padding-top:18px;padding-bottom:10px}
-section[data-page=stay] .leaf > .wrap > [data-stop]{height:100%;display:flex;flex-direction:column;justify-content:center}
-section[data-page=stay] #stayPh{flex:1 1 0;min-height:72px;max-height:46%;aspect-ratio:auto;margin-bottom:12px}
-section[data-page=stay] #stayCard{flex:none;margin:0;padding:26px 20px 22px;gap:9px}
-section[data-page=stay] #stayCard h3{font-size:1.75rem}
+section[data-page=stay] .leaf > .wrap{padding:0 0 8px;max-width:none}
+section[data-page=stay] .leaf > .wrap > [data-stop]{height:100%;display:flex;flex-direction:column}
+/* a booked place: its picture runs edge to edge with the name on it, the dates sit underneath */
+section[data-page=stay] #stayPh{position:relative;flex:1 1 0;min-height:120px;aspect-ratio:auto;margin:0;background:var(--choc)}
+section[data-page=stay] #stayPh:has(img:not([src])){display:block;flex:0 0 150px}
+section[data-page=stay] #stayPh img:not([src]){display:none}
+section[data-page=stay] #stayPh::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,10,4,0) 35%,rgba(20,10,4,.72))}
+.stay-cap{position:absolute;z-index:1;left:24px;right:24px;bottom:16px;display:grid;gap:4px;color:var(--cream)}
+.stay-cap .label{color:var(--cream);opacity:.9}
+.stay-cap h3{font-size:clamp(1.9rem,9vw,2.6rem);line-height:1.05;text-wrap:balance}
+.stay-info{flex:none;display:grid;gap:16px;padding:24px 24px 0}
+.stay-io{display:grid;grid-template-columns:1fr 1fr}
+.stay-io > div{display:grid;gap:5px;align-content:start}
+.stay-io > div + div{border-left:1px solid var(--line);padding-left:22px}
+.stay-io b{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.14}
+.stay-io i{font-style:normal;color:var(--brown)}
+.stay-info > p{color:var(--brown)}
+.stay-info .btn{width:100%;text-transform:none;letter-spacing:.02em;font-size:16px}
+.stay-info .btn svg{width:15px;height:15px}
+.stay-info .fine{text-align:center;font-size:14.5px;margin:0}
+.stay-info .fine a{color:var(--choc);text-underline-offset:3px}
+section[data-page=stay] #stayCard.frame{flex:none;margin:18px 24px 0;padding:26px 20px 22px;gap:9px}
+section[data-page=stay] #stayCard.frame h3{font-size:1.75rem}
 [data-page=stay] .frame{padding:26px 20px;gap:9px}
 [data-page=stay] .next-page{margin-top:22px}
 .rows .place-ph{margin:0;border-bottom:1px solid var(--line);padding-bottom:18px;background:none}
@@ -865,7 +883,7 @@ function funOf(id){ return FUN.filter(function(f){ return f.id === id; })[0]; }
 var STR = {
   en: {
     nwTitle:"Updates", nwNone:"No updates yet. Anything new from us will show here.", nwNew:"New", nwClose:"Close", nwBell:"Updates from David and Marilou", nwUnread:"{n} new",
-    stAtUs:"You're staying with us at", stAtVilla:"We've booked you into", stAtHotel:"We've booked you a room at", stNights:"Friday and Saturday night.", stTimes:"Check-in from 5pm on Friday, check-out by 11am on Sunday.", stTimesLam:"Check-in from 3pm on Friday, check-out by 12pm on Sunday.", stSeeVilla:"See the villa", stSeeHotel:"See the hotel", stOwnNote:"Rather arrange your own place? Just tell us in your reply.",
+    stAtUs:"You're staying with us at", stAtVilla:"We've booked you into", stAtHotel:"We've booked you a room at", stNights:"Friday and Saturday night.", stIn:"Check-in", stOut:"Check-out", stFri:"Friday", stFriD:"16 April", stSun:"Sunday", stSunD:"18 April", stFrom:"from", stBy:"by", stTwo:"Two nights: Friday and Saturday.", stOwnA:"Rather arrange your own place? Just tell us in ", stOwnB:"your reply", stTimes:"Check-in from 5pm on Friday, check-out by 11am on Sunday.", stTimesLam:"Check-in from 3pm on Friday, check-out by 12pm on Sunday.", stSeeVilla:"See the villa", stSeeHotel:"See the hotel", stOwnNote:"Rather arrange your own place? Just tell us in your reply.",
     vnBack:"Back to Details", vnEyebrow:"Getting there", vnTitle:"The venue", vnIntro:"The ceremony and reception are at a private villa in the hills of Celorico de Basto, about 1 hour by car from Porto airport.", vnSoon:"Directions, parking and timings will be here closer to the day.", vnTodo:"Not written yet. Add it in the Planner, under Venue details.",
     vnAddr:"Address", vnDrive:"Driving from Porto airport", vnLast:"The last stretch", vnPark:"Parking", vnLift:"Shuttle and taxis", vnWhen:"When to arrive", vnDay:"Good to know", vnAccess:"Access", vnCall:"On the day, call",
     scrollMore:"Scroll for more", wkMore:"Full timings and directions will follow closer to the day.", sendingH:"Sending your reply…", failedSub:"Nothing is lost. Check your connection and try again.",
@@ -915,7 +933,7 @@ var STR = {
   },
   fr: {
     nwTitle:"Nouvelles", nwNone:"Pas encore de nouvelles. Tout ce que nous ajouterons s'affichera ici.", nwNew:"Nouveau", nwClose:"Fermer", nwBell:"Nouvelles de David et Marilou", nwUnread:"{n} nouvelles",
-    stAtUs:"Vous séjournez avec nous à", stAtVilla:"Nous vous avons réservé", stAtHotel:"Nous vous avons réservé une chambre à", stNights:"Les nuits de vendredi et samedi.", stTimes:"Arrivée à partir de 17 h le vendredi, départ avant 11 h le dimanche.", stTimesLam:"Arrivée à partir de 15 h le vendredi, départ avant 12 h le dimanche.", stSeeVilla:"Voir la villa", stSeeHotel:"Voir l'hôtel", stOwnNote:"Vous préférez organiser votre propre hébergement ? Dites-le-nous dans votre réponse.",
+    stAtUs:"Vous séjournez avec nous à", stAtVilla:"Nous vous avons réservé", stAtHotel:"Nous vous avons réservé une chambre à", stNights:"Les nuits de vendredi et samedi.", stIn:"Arrivée", stOut:"Départ", stFri:"Vendredi", stFriD:"16 avril", stSun:"Dimanche", stSunD:"18 avril", stFrom:"à partir de", stBy:"avant", stTwo:"Deux nuits : vendredi et samedi.", stOwnA:"Vous préférez vous organiser ? Dites-le-nous dans ", stOwnB:"votre réponse", stTimes:"Arrivée à partir de 17 h le vendredi, départ avant 11 h le dimanche.", stTimesLam:"Arrivée à partir de 15 h le vendredi, départ avant 12 h le dimanche.", stSeeVilla:"Voir la villa", stSeeHotel:"Voir l'hôtel", stOwnNote:"Vous préférez organiser votre propre hébergement ? Dites-le-nous dans votre réponse.",
     vnBack:"Retour aux détails", vnEyebrow:"Comment venir", vnTitle:"Le lieu", vnIntro:"La cérémonie et la réception ont lieu dans une villa privée sur les hauteurs de Celorico de Basto, à environ 1 h en voiture de l'aéroport de Porto.", vnSoon:"L'itinéraire, le stationnement et les horaires seront ici à l'approche du jour J.", vnTodo:"Pas encore écrit. À ajouter dans le Planner, sous Infos sur le lieu.",
     vnAddr:"Adresse", vnDrive:"En voiture depuis l'aéroport de Porto", vnLast:"Les derniers mètres", vnPark:"Stationnement", vnLift:"Navette et taxis", vnWhen:"Quand arriver", vnDay:"Bon à savoir", vnAccess:"Accessibilité", vnCall:"Le jour J, appelez",
     scrollMore:"Faites défiler", wkMore:"Les horaires détaillés et l'itinéraire suivront à l'approche du week-end.", sendingH:"Envoi de votre réponse…", failedSub:"Rien n'est perdu. Vérifiez votre connexion et réessayez.",
@@ -1139,15 +1157,25 @@ function paintStay(){
   pic.setAttribute("data-place", place);
   if (showPic) { if (pic.getAttribute("src") !== own) pic.src = own; } else pic.removeAttribute("src");
   var mineIs = hotel || villa[0], out = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  var ph = $("#stayPh"), cap = $(".stay-cap", ph); if (cap) cap.remove();
+  c.classList.toggle("frame", !mineIs); c.classList.toggle("stay-info", !!mineIs);
   if (mineIs){
-    // a booked place: where, when, one link
-    c.append(
+    // a booked place: its name on the picture, then check-in and check-out side by side, one button
+    ph.hidden = false;
+    ph.append(h("figcaption", { class:"stay-cap" },
       h("span", { class:"label", text:T(hotel ? "stAtHotel" : GUEST.place === "main" ? "stAtUs" : "stAtVilla") }),
-      h("h3", { text:T(mineIs[0]) }),
-      h("p", { text:T("stNights") + (!hotel ? " " + T("stTimes") : hotel[3] === "lam" ? " " + T("stTimesLam") : "") }),
-      h("a", { class:"see", href:mineIs[2], target:"_blank", rel:"noopener" }, T(hotel ? "stSeeHotel" : "stSeeVilla"), h("span", { html:out })));
+      h("h3", { text:T(mineIs[0]) })));
+    var fr = lang === "fr", tIn = !hotel ? (fr ? "17 h" : "5pm") : hotel[3] === "lam" ? (fr ? "15 h" : "3pm") : "",
+        tOut = !hotel ? (fr ? "11 h" : "11am") : hotel[3] === "lam" ? (fr ? "12 h" : "12pm") : "";
+    function io(lab, day, date, word, t){
+      return h("div", null, h("span", { class:"label", text:T(lab) }), h("b", { html:T(day) + "<br>" + T(date) }), t ? h("i", { text:T(word) + " " + t }) : "");
+    }
+    c.append(
+      h("div", { class:"stay-io" }, io("stIn", "stFri", "stFriD", "stFrom", tIn), io("stOut", "stSun", "stSunD", "stBy", tOut)),
+      h("p", { text:T("stTwo") }),
+      h("a", { class:"btn", href:mineIs[2], target:"_blank", rel:"noopener" }, T(hotel ? "stSeeHotel" : "stSeeVilla"), h("span", { html:out, style:"display:contents" })));
     if (ownWay) c.append(h("p", { class:"go-h", text:T("ownRec") }), goList(HOTELS.filter(function(x){ return x !== hotel; })));
-    else c.append(h("p", { class:"fine", text:T("stOwnNote") }));
+    else c.append(h("p", { class:"fine" }, T("stOwnA"), h("a", { href:"#rsvp", text:T("stOwnB") }), "."));
     return;
   }
   var kk = k === "Villa" ? "Villa2" : k;

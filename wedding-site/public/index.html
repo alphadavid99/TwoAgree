@@ -159,14 +159,14 @@ body[data-page="weekend"] .bell i{background:var(--caramel);color:var(--choc);bo
 
 /* ---------- pages ---------- */
 main{overflow-x:hidden;overflow-x:clip}   /* the page glide must never widen the page: phones zoom out for a frame and the dock jumps */
-:where(section).page{display:none;min-height:calc(var(--vh) - 55px);padding-bottom:calc(var(--navh) + 44px)}
-:where(section).page.on{display:block;animation:glide var(--dur-enter) var(--ease-glide)}
-:where(section).page.on.back{animation-name:glideback}
-:where(section).page.on.still{animation:none}
+.page{display:none;min-height:calc(var(--vh) - 55px);padding-bottom:calc(var(--navh) + 44px)}
+.page.on{display:block;animation:glide var(--dur-enter) var(--ease-glide)}
+.page.on.back{animation-name:glideback}
+.page.on.still{animation:none}
 @keyframes glide{from{opacity:0;transform:translateX(16px)}}
 @keyframes glideback{from{opacity:0;transform:translateX(-16px)}}
-:where(section).page > .wrap{padding-top:36px}
-:where(section).page.dark{background:var(--choc);color:var(--on-dark)}
+.page > .wrap{padding-top:36px}
+.page.dark{background:var(--choc);color:var(--on-dark)}
 @supports (height:100dvh){:root{--vh:100dvh}}
 .wk-more{margin:28px 0 0;padding-left:34px;font-size:14px;color:var(--on-dark-dim)}
 .next-page{display:flex;justify-content:flex-end;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
@@ -184,11 +184,11 @@ main{overflow-x:hidden;overflow-x:clip}   /* the page glide must never widen the
 /* ---------- the book: each section is a few pages that turn; nothing scrolls but a page that is too long ---------- */
 html,body{height:100%}
 body{overflow:hidden}
-:where(section).page{position:fixed;z-index:1;left:0;right:0;top:var(--toph,55px);bottom:var(--dockh);min-height:0;padding:0;perspective:1700px;perspective-origin:0% 50%;background:var(--choc);animation:none}
-:where(section).page.on{display:block;animation:none}
+.page{position:fixed;z-index:1;left:0;right:0;top:var(--toph,55px);bottom:var(--dockh);min-height:0;padding:0;perspective:1700px;perspective-origin:0% 50%;background:var(--choc);animation:none}
+.page.on{display:block;animation:none}
 .leaf{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;background:var(--cream);transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .leaf[hidden]{display:none}
-:where(section).page.dark .leaf{background:var(--choc)}
+.page.dark .leaf{background:var(--choc)}
 /* a text page stops above the arrows; if it is too long it scrolls there, never under them */
 .leaf > .wrap{height:calc(100% - 86px);overflow:hidden auto;overscroll-behavior:contain;padding-top:30px;padding-bottom:16px}
 section[data-page=venue] .leaf > .wrap{height:100%;padding-bottom:40px}
@@ -220,19 +220,13 @@ body:not(.opened) .bk,.bk[hidden]{display:none}
 .bk small b{font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:0;text-transform:none}
 .bk small[hidden]{display:none}
 .bk-n{position:absolute;left:0;right:0;text-align:center;pointer-events:none;font-size:11px;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:var(--caramel)}
-/* the paper turn (turn.js): for the length of a turn, copies of the two pages sit in a flipbook over the real ones */
-.tb{position:fixed;z-index:4;left:0;right:0;top:var(--toph,55px);bottom:var(--dockh);overflow:hidden;background:var(--choc);pointer-events:none}
-.tb section.page{position:absolute;inset:0;width:auto;translate:none;z-index:auto;display:block;box-shadow:none;perspective:none}
-.tb .leaf{display:block}
-.tb .cover > img{animation:none}
-@media (min-width:760px){.tb{left:50%;right:auto;width:min(620px,100%);translate:-50% 0}}
 @keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.bk .next .c svg{animation:none}}
 .nav a svg{display:none}
 .nav a{font-size:13px}
 @media (min-width:760px){
-  :where(section).page,.bk{left:50%;right:auto;width:min(620px,100%);translate:-50% 0}
-  :where(section).page{box-shadow:0 0 0 1px var(--line)}
+  .page,.bk{left:50%;right:auto;width:min(620px,100%);translate:-50% 0}
+  .page{box-shadow:0 0 0 1px var(--line)}
 }
 
 /* ---------- the opener: every section starts with one full-screen page ---------- */
@@ -1382,58 +1376,7 @@ var Book = (function(){
       if (k < 1) requestAnimationFrame(step); else done();
     })(t0);
   }
-  /* the paper turn. turn.js wants a book of fixed-size pages it owns, so for the length of one turn it gets
-     a two-page book made of copies; the real pages are swapped underneath when it lands. Until the library
-     has loaded (or if it fails) the hinge flip above does the job. */
-  var jq = null, span = [0, 1];
-  function paper(to, fwd){
-    if (!jq || REDUCED || TN || to == null || to === at || !L[to]) return false;
-    var from = at, r = L[from].sec.getBoundingClientRect(), same = L[to].sec === L[from].sec;
-    L[to].el.hidden = false; L[to].sec.classList.add("on");                    // lay the next page out so its copy is the right size
-    var sc = L[to].el.firstElementChild; if (sc) sc.scrollTop = 0; fit(L[to]);
-    function copy(f){ var shell = f.sec.cloneNode(false), c = f.el.cloneNode(true); shell.removeAttribute("style"); shell.classList.add("on"); c.hidden = false; c.removeAttribute("style"); shell.append(c); return h("div", null, shell); }
-    var ov = h("div", { class:"tb", "aria-hidden":"true" }), fb = h("div", { class:"flipbook" }), over = false, goal = fwd ? 2 : 1;
-    (fwd ? [L[from], L[to]] : [L[to], L[from]]).forEach(function(f){ fb.append(copy(f)); });
-    L[to].el.hidden = true; if (!same) L[to].sec.classList.remove("on");
-    ov.append(fb); document.body.append(ov);
-    at = to; paint(); at = from;                                               // the arrows are the next page's from the start
-    function done(quiet){
-      if (over) return; over = true;
-      back[L[from].id] = from; show(to);                                       // the real page first, then the copies go
-      try { jq(fb).turn("destroy"); } catch (e) {}
-      ov.remove(); TN = null;
-      if (quiet !== true && L[at].id !== current){ pending = at; location.hash = "#" + L[at].id; }
-    }
-    TN = { paper:true, to:to, stop:function(){ done(true); } };   // cut short by a tap elsewhere: that tap decides where we are
-    span = fwd ? [0, 0.56] : [0.44, 1];
-    try {
-      jq(fb).turn({ width:Math.round(r.width), height:Math.round(r.height), display:"single", gradients:true, acceleration:true, duration:700, elevation:60, page:fwd ? 1 : 2,
-        when:{ turned:function(e, pg){ if (pg === goal) setTimeout(done, 30); } } });
-      jq(fb).turn(fwd ? "next" : "previous");
-    } catch (e) { console.warn(e); done(); }
-    setTimeout(function(){ done(); }, 2600);
-    return true;
-  }
-  function turn(to, fwd){ if (TN && TN.stop) TN.stop(); if (paper(to, fwd)) return; if (begin(to, fwd)) settle(true); }
-  // jQuery is kept off the page's own $: it is handed to turn.js and to nothing else
-  function lib(src, then){ var el = document.createElement("script"); el.src = src; el.onload = then; el.onerror = function(){ delete window.module; }; document.head.append(el); }
-  setTimeout(function(){
-    if (REDUCED || window.module) return;
-    window.module = { exports:{} };
-    lib("/vendor/jquery-3.7.1.min.js", function(){
-      var j = window.module && window.module.exports; delete window.module;
-      if (typeof j !== "function") return;
-      window.jQuery = j;
-      lib("/vendor/turn.js", function(){
-        if (!j.fn || !j.fn.turn) return;
-        // turn.js throws the page across in the first third, and with one page showing half the turn happens off the screen:
-        // this plays only the half you can see, at an even pace
-        var af = j.fn.animatef;
-        if (af) j.fn.animatef = function(a){ if (a && a.turning && !a.easing) a.easing = function(x, t, b, c, d){ var e = 0.5 - Math.cos(Math.PI * t / d) / 2; return c * (span[0] + (span[1] - span[0]) * e) + b; }; return af.apply(this, arguments); };
-        jq = j;
-      });
-    });
-  }, 900);
+  function turn(to, fwd){ if (TN && TN.stop) TN.stop(); if (begin(to, fwd)) settle(true); }
 
   $("#bkNext").addEventListener("click", function(){ var nx = nextOf(at);
     if (nx === "rsvp") location.hash = "#rsvp";
@@ -1455,7 +1398,6 @@ var Book = (function(){
       if (Math.abs(dx) < 14) { if (Math.abs(dy) > 14) drag = null; return; }
       if (Math.abs(dx) < Math.abs(dy) * 1.4){ drag = null; return; }
       var fwd = dx < 0, to = fwd ? nextOf(at) : backOf(at);
-      if (jq && !REDUCED){ drag = null; if (to !== "rsvp") turn(to, fwd); return; }   // with the paper turn a swipe sets the page going
       if (to === "rsvp" || !begin(to, fwd)){ drag = null; return; }
       drag.on = true;
     }
@@ -1481,7 +1423,6 @@ var Book = (function(){
       if (TN && TN.stop) TN.stop();
       if (to === at) return paint();
       if (!dir || at < 0 || REDUCED) return show(to);
-      if (paper(to, dir > 0)) return;
       if (begin(to, dir > 0)) settle(true);
     },
     paint:paint

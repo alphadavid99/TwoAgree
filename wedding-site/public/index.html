@@ -40,6 +40,7 @@
   --ease-spring:cubic-bezier(.34,1.56,.64,1); --ease-glide:cubic-bezier(.22,1,.36,1); --ease-arrive:cubic-bezier(.2,.8,.2,1);
   --ease:var(--ease-glide);
   --navh:calc(64px + env(safe-area-inset-bottom,0px));
+  --vh:100svh;
   --diamonds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M7 1l6 6-6 6-6-6z' fill='%23C8955A'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
@@ -156,7 +157,7 @@ body[data-page="weekend"] .bell i{background:var(--caramel);color:var(--choc);bo
 
 /* ---------- pages ---------- */
 main{overflow-x:hidden;overflow-x:clip}   /* the page glide must never widen the page: phones zoom out for a frame and the dock jumps */
-.page{display:none;min-height:calc(100svh - 55px);padding-bottom:calc(var(--navh) + 44px)}
+.page{display:none;min-height:calc(var(--vh) - 55px);padding-bottom:calc(var(--navh) + 44px)}
 .page.on{display:block;animation:glide var(--dur-enter) var(--ease-glide)}
 .page.on.back{animation-name:glideback}
 .page.on.still{animation:none}
@@ -164,12 +165,13 @@ main{overflow-x:hidden;overflow-x:clip}   /* the page glide must never widen the
 @keyframes glideback{from{opacity:0;transform:translateX(-16px)}}
 .page > .wrap{padding-top:36px}
 .page.dark{background:var(--choc);color:var(--on-dark)}
+@supports (height:100dvh){:root{--vh:100dvh}}
 html{scroll-snap-type:y proximity;scroll-padding-top:81px}
 .cover{scroll-snap-align:start;scroll-margin-top:-26px}
 [data-stop]{position:relative;scroll-snap-align:start}
-[data-stop].more{min-height:calc(100svh - 55px - var(--navh) - 60px);padding-bottom:96px}
-[data-stop].last{min-height:calc(100svh - 55px - var(--navh) - 170px)}
-.tl [data-stop].last{min-height:calc(100svh - 55px - var(--navh) - 330px)}
+[data-stop].more{min-height:calc(var(--vh) - 55px - var(--navh) - 60px);padding-bottom:96px}
+[data-stop].last{min-height:calc(var(--vh) - 55px - var(--navh) - 170px)}
+.tl [data-stop].last{min-height:calc(var(--vh) - 55px - var(--navh) - 330px)}
 .tl{gap:0}.tl [data-stop].more{margin-bottom:40px}
 .page:not(.dark) [data-stop].more{margin-bottom:36px}
 .step{position:absolute;left:50%;bottom:20px;translate:-50% 0;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--choc);display:grid;place-items:center;padding:0;cursor:pointer;transition:transform var(--dur-select)}
@@ -191,7 +193,7 @@ html{scroll-snap-type:y proximity;scroll-padding-top:81px}
 .next-page svg{width:18px;height:18px}
 
 /* ---------- the opener: every page starts with one full screen, then an arrow down ---------- */
-.cover{position:relative;height:calc(100svh - 55px - var(--navh) - env(safe-area-inset-top,0px));min-height:460px;overflow:hidden;background:var(--choc);color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end}
+.cover{position:relative;height:calc(var(--vh) - 55px - var(--navh) - env(safe-area-inset-top,0px));min-height:460px;overflow:hidden;background:var(--choc);color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end}
 .cover > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
 .cover > img:not([src]){display:none}
 .cover:has(> img[src])::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,10,4,0) 30%,rgba(20,10,4,.78))}
@@ -315,6 +317,9 @@ body.settled .hero .in,body.settled .pol,body.settled .pols .amp,body.settled .d
 .place-ph{margin:0 0 18px;overflow:hidden;aspect-ratio:3/2;background:var(--blush)}
 .place-ph img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 18s ease-in-out infinite alternate}
 .place-ph:has(img:not([src])){display:none}
+#stayPh{aspect-ratio:2/1;margin-bottom:14px}
+[data-page=stay] .frame{padding:26px 20px;gap:9px}
+[data-page=stay] .next-page{margin-top:22px}
 .rows .place-ph{margin:0;border-bottom:1px solid var(--line);padding-bottom:18px;background:none}
 .rows .place-ph img{aspect-ratio:3/2;height:auto}
 .go a .tx{flex:1;min-width:0}
@@ -341,7 +346,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
 @media (min-width:760px){
   .nav{left:50%;right:auto;bottom:20px;width:min(560px,calc(100% - 48px));translate:-50% 0;padding:0 8px;border:1px solid var(--line);border-radius:3px;box-shadow:0 14px 40px rgba(59,26,8,.16)}
   .nav-pill{left:8px;width:calc((100% - 16px) / 5)}
-  .cover{height:calc(100svh - 55px - env(safe-area-inset-top,0px))}
+  .cover{height:calc(var(--vh) - 55px - env(safe-area-inset-top,0px))}
   .cover > .wrap{padding-bottom:214px}
   .cover.plain > .wrap{padding-bottom:198px}
   .down{bottom:136px}

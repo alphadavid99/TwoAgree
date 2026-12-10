@@ -41,6 +41,7 @@
   --ease:var(--ease-glide);
   --navh:calc(64px + env(safe-area-inset-bottom,0px));
   --vh:100svh;
+  --dockh:var(--navh);
   --diamonds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M7 1l6 6-6 6-6-6z' fill='%23C8955A'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
@@ -167,19 +168,6 @@ main{overflow-x:hidden;overflow-x:clip}   /* the page glide must never widen the
 .page > .wrap{padding-top:36px}
 .page.dark{background:var(--choc);color:var(--on-dark)}
 @supports (height:100dvh){:root{--vh:100dvh}}
-html{scroll-snap-type:y proximity;scroll-padding-top:81px}
-.cover{scroll-snap-align:start;scroll-margin-top:-26px}
-[data-stop]{position:relative;scroll-snap-align:start}
-[data-stop].more{min-height:calc(var(--vh) - 55px - var(--navh) - 60px);padding-bottom:96px}
-[data-stop].last{min-height:calc(var(--vh) - 55px - var(--navh) - 170px)}
-.tl [data-stop].last{min-height:calc(var(--vh) - 55px - var(--navh) - 330px)}
-.tl{gap:0}.tl [data-stop].more{margin-bottom:40px}
-.page:not(.dark) [data-stop].more{margin-bottom:36px}
-.step{position:absolute;left:50%;bottom:20px;translate:-50% 0;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--choc);display:grid;place-items:center;padding:0;cursor:pointer;transition:transform var(--dur-select)}
-.step svg{width:19px;height:19px}
-.step:active{transform:scale(.94)}
-.dark .step{border-color:rgba(250,240,230,.4);color:var(--cream)}
-.tl .step{left:calc(50% - 17px)}
 .wk-more{margin:28px 0 0;padding-left:34px;font-size:14px;color:var(--on-dark-dim)}
 .next-page{display:flex;justify-content:flex-end;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
 .dark .next-page{border-color:var(--dark-line)}
@@ -193,7 +181,47 @@ html{scroll-snap-type:y proximity;scroll-padding-top:81px}
 .next-page a:active .circ{transform:scale(.92);transition-duration:0s}
 .next-page svg{width:18px;height:18px}
 
-/* ---------- the opener: every page starts with one full screen, then an arrow down ---------- */
+/* ---------- the book: each section is a few pages that turn; nothing scrolls but a page that is too long ---------- */
+html,body{height:100%}
+body{overflow:hidden}
+.page{position:fixed;z-index:1;left:0;right:0;top:var(--toph,55px);bottom:var(--dockh);min-height:0;padding:0;perspective:1700px;perspective-origin:0% 50%;background:var(--choc);animation:none}
+.page.on{display:block;animation:none}
+.leaf{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--cream);transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf[hidden]{display:none}
+.page.dark .leaf{background:var(--choc)}
+.leaf > .wrap{padding-top:30px;padding-bottom:108px}
+.leaf > .cover{height:100%;min-height:0}
+.leaf > .cover > .wrap,.leaf > .cover.plain > .wrap{padding-bottom:112px}
+.hero .leaf > .wrap{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.leaf .tl::before{content:"";position:absolute;left:6px;top:8px;bottom:0;width:1px;background:var(--dark-line)}
+.leaf .down,.leaf .down-hint,.leaf .next-page,.tl-line,.tl-fill,.where-am .num,.cover .ph .num{display:none}
+.cover .ph{display:block}
+.bk{position:fixed;z-index:20;left:0;right:0;bottom:calc(var(--dockh) + 18px);height:52px;display:flex;align-items:center;justify-content:space-between;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px));pointer-events:none;color:var(--choc);transition:color .3s}
+.bk.light{color:var(--cream)}
+body:not(.opened) .bk,.bk[hidden]{display:none}
+.bk button{pointer-events:auto;display:flex;align-items:center;gap:12px;min-height:52px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bk button[hidden]{display:none}
+.bk button.prev[hidden]{display:flex;visibility:hidden}
+.bk .c{width:52px;height:52px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;background:rgba(250,240,230,.06);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform var(--dur-select)}
+.bk button:active .c{transform:scale(.93)}
+.bk svg{width:20px;height:20px}
+.bk .prev svg{rotate:180deg}
+
+.bk .next .c svg{animation:nudge 1.9s var(--ease-glide) infinite}
+.bk small{display:grid;text-align:right;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.3}
+.bk small b{font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:0;text-transform:none}
+.bk small[hidden]{display:none}
+.bk-n{flex:1;text-align:center;font-size:11px;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:var(--caramel)}
+@keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.bk .next .c svg{animation:none}}
+.nav a svg{display:none}
+.nav a{font-size:13px}
+@media (min-width:760px){
+  .page,.bk{left:50%;right:auto;width:min(620px,100%);translate:-50% 0}
+  .page{box-shadow:0 0 0 1px var(--line)}
+}
+
+/* ---------- the opener: every section starts with one full-screen page ---------- */
 .cover{position:relative;height:calc(var(--vh) - 55px - var(--navh) - env(safe-area-inset-top,0px));min-height:460px;overflow:hidden;background:var(--choc);color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end}
 .cover > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
 .cover > img:not([src]){display:none}
@@ -206,8 +234,6 @@ html{scroll-snap-type:y proximity;scroll-padding-top:81px}
 .cover.plain{background:none;color:var(--choc);justify-content:center}
 .cover.plain > .wrap{padding-bottom:104px}
 .down{position:absolute;left:50%;bottom:42px;translate:-50% 0;z-index:2;width:52px;height:52px;border-radius:50%;border:1px solid rgba(250,240,230,.55);background:rgba(20,10,4,.22);color:var(--cream);display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform var(--dur-enter) var(--ease-spring)}
-.down svg{width:20px;height:20px;animation:nudge 1.9s var(--ease-glide) infinite}
-@keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateY(6px)}}
 .down-hint{position:absolute;left:0;right:0;bottom:16px;z-index:2;margin:0;text-align:center;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);opacity:.7;pointer-events:none}
 .plain .down-hint{color:var(--brown)}
 @media (prefers-reduced-motion:reduce){.down svg{animation:none}}
@@ -347,6 +373,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
 @media (min-width:760px){
   .nav{left:50%;right:auto;bottom:20px;width:min(560px,calc(100% - 48px));translate:-50% 0;padding:0 8px;border:1px solid var(--line);border-radius:3px;box-shadow:0 14px 40px rgba(59,26,8,.16)}
   .nav-pill{left:8px;width:calc((100% - 16px) / 5)}
+  :root{--dockh:104px}
   .cover{height:calc(var(--vh) - 55px - env(safe-area-inset-top,0px))}
   .cover > .wrap{padding-bottom:214px}
   .cover.plain > .wrap{padding-bottom:198px}
@@ -692,6 +719,13 @@ body:not(.opened) .nav{transform:translateY(110%)}
 </section>
 </main>
 
+<!-- ============ Turning the pages ============ -->
+<div class="bk" id="bk" hidden>
+  <button type="button" class="prev" id="bkPrev" aria-label="Previous page"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  <span class="bk-n" id="bkN" aria-live="polite"></span>
+  <button type="button" class="next" id="bkNext" aria-label="Next page"><small id="bkTo"><span data-i18n="nextUp"></span><b id="bkToName"></b></small><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div>
+
 <!-- ============ Bottom navigation ============ -->
 <nav class="nav" id="nav" aria-label="Pages">
   <span class="nav-pill" aria-hidden="true"></span>
@@ -1027,7 +1061,8 @@ var painted = false;
 function swapIn(e){ if (!e || REDUCED) return; e.classList.remove("swap"); void e.offsetWidth; e.classList.add("swap"); }
 function paintWhere(){
   var i = Math.max(0, PAGES.indexOf(topOf(current || "home")));
-  $("#whereAm").textContent = ""; $("#whereAm").append(h("span", { class:"num", text:"0" + (i + 1) + "  ·  " }), T(["navHome", "navWeekend", "navStay", "navDetails"][i]));
+  $("#whereAm").textContent = T(["navHome", "navWeekend", "navStay", "navDetails"][i]);
+  if (typeof Book === "object" && Book) Book.paint();
 }
 
 /* ---------- your stay, by group ---------- */
@@ -1175,23 +1210,12 @@ function route(){
   closeQuiz();
   if (PAGES.indexOf(id) < 0 && !SUB[id]) id = "home";
   lastPage = id;
-  var first = current == null, dir = first ? 1 : (PAGES.indexOf(topOf(id)) - PAGES.indexOf(topOf(current))) || (SUB[current] ? -1 : 1);
   if (id !== current){
-    var page = null;
-    $$(".page").forEach(function(p){
-      var on = p.getAttribute("data-page") === id;
-      p.classList.toggle("on", on);
-      p.classList.toggle("back", on && dir < 0);
-      p.classList.toggle("still", on && first);       // the first page has its own entrance
-      if (on) page = p;
-    });
+    var dir = current == null ? 0 : SUB[id] ? 1 : SUB[current] ? -1 : (PAGES.indexOf(id) - PAGES.indexOf(current)) || 1;
+    var to = Book.target(id, current);
     current = id;
     document.body.setAttribute("data-page", id);
-    scrollTo(0, 0);
-    // what is on screen moves with the page in one glide; the rest arrives as you scroll
-    $$(".rv:not(.on)", page).forEach(function(e){
-      if (e.getBoundingClientRect().top < innerHeight){ e.classList.add("on", "now"); if (io) io.unobserve(e); }
-    });
+    Book.go(to, dir);
   }
   var i = PAGES.indexOf(topOf(id));
   $$("#nav a[data-to]").forEach(function(a){ if (a.getAttribute("data-to") === topOf(id)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -1212,24 +1236,141 @@ if (window.visualViewport) (function(){
   }
   vv.addEventListener("resize", pin); vv.addEventListener("scroll", pin);
 })();
-function glideTo(el){
-  var y = el.getBoundingClientRect().top + scrollY - $("#topbar").offsetHeight - 26;
-  scrollTo({ top:Math.max(0, y), behavior:REDUCED ? "auto" : "smooth" });
-}
-$$("[data-down]").forEach(function(b){ b.addEventListener("click", function(){
-  var cover = b.closest(".cover"), first = $("[data-stop]", cover.parentNode);
-  if (first) return glideTo(first);
-  scrollTo({ top:cover.getBoundingClientRect().bottom + scrollY - $("#topbar").offsetHeight, behavior:REDUCED ? "auto" : "smooth" });
-}); });
-/* each part but the last ends in a down arrow, so the page can be stepped through like slides */
-$$(".page").forEach(function(pg){
-  var stops = $$("[data-stop]", pg);
-  if (stops.length) stops[stops.length - 1].classList.add("last");
-  stops.slice(0, -1).forEach(function(st, i){
-    st.classList.add("more");
-    st.append(h("button", { type:"button", class:"step", "aria-label":"Next part", html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>', on:{ click:function(){ glideTo(stops[i + 1]); } } }));
+/* ---------- the book ----------
+   Each section is cut into pages: its cover, then one page per part. Only one page shows.
+   A page turns on its left edge like a book's: forward, the page in front swings away;
+   back, the earlier page swings in over it. Arrows, a drag, or the arrow keys turn it. */
+var Book = (function(){
+  var L = [], at = -1, TN = null, pending = null, back = {};
+  $$(".page").forEach(function(sec){
+    var id = sec.getAttribute("data-page"), cover = $(":scope > .cover", sec), wrap = $(":scope > .wrap", sec), stops = $$("[data-stop]", sec), leaves = [];
+    function leaf(){ var l = h("div", { class:"leaf", hidden:true }); for (var i = 0; i < arguments.length; i++) l.append(arguments[i]); leaves.push(l); return l; }
+    if (cover) leaf(cover);
+    if (stops.length){
+      stops.forEach(function(st){
+        var inTl = !!st.closest(".tl");
+        leaf(h("div", { class:"wrap" }, inTl ? h("div", { class:"tl" }, st) : st));
+      });
+      $$(".wk-more", wrap).forEach(function(x){ $(".wrap", leaves[leaves.length - 1]).append(x); });
+      wrap.remove();
+    } else if (wrap) leaf(wrap);
+    leaves.forEach(function(l, i){ sec.append(l); L.push({ el:l, sec:sec, id:id, pi:i, n:leaves.length }); });
   });
-});
+  $$(".rv").forEach(function(e){ e.classList.add("on", "now"); });
+  $$(".day").forEach(function(d){ d.classList.add("lit"); });
+
+  function first(id){ for (var i = 0; i < L.length; i++) if (L[i].id === id) return i; return 0; }
+  function nextOf(i){
+    var f = L[i]; if (!f || SUB[f.id]) return null;
+    if (f.pi < f.n - 1) return i + 1;
+    var p = PAGES[PAGES.indexOf(f.id) + 1];
+    return p ? first(p) : "rsvp";
+  }
+  function prevOf(i){ var f = L[i]; return f && f.pi > 0 ? i - 1 : null; }
+  function W(){ return L[at].sec.clientWidth || innerWidth; }
+  function clear(f){ ["transform", "filter", "zIndex"].forEach(function(k){ f.el.style[k] = ""; }); f.sec.style.zIndex = ""; }
+  function show(i){                                   // exactly one page, nothing mid-turn
+    at = i;
+    L.forEach(function(f, j){ f.el.hidden = j !== i; clear(f); });
+    $$(".page").forEach(function(sec){ sec.classList.toggle("on", sec === L[i].sec); });
+    paint();
+  }
+  function paint(){
+    var f = L[at], bk = $("#bk"); if (!f) return;
+    var nx = nextOf(at), cross = nx === "rsvp" || (nx != null && L[nx].id !== f.id);
+    bk.hidden = !!SUB[f.id];
+    $("#bkPrev").hidden = prevOf(at) == null;
+    $("#bkNext").hidden = nx == null;
+    $("#bkTo").hidden = !cross;
+    if (cross) $("#bkToName").textContent = nx === "rsvp" ? "RSVP" : T({ weekend:"navWeekend", stay:"navStay", details:"navDetails" }[L[nx].id]);
+    $("#bkN").textContent = f.n > 1 ? (f.pi + 1) + " / " + f.n : "";
+    var onPic = f.pi === 0 && !!$(".cover:not(.plain)", f.el);
+    bk.classList.toggle("light", onPic || f.sec.classList.contains("dark"));
+  }
+  function fold(k){                                   // k: 0 lying flat, 1 turned away
+    k = Math.max(0, Math.min(1, k)); TN.k = k;
+    TN.page.el.style.transform = "rotateY(" + (-108 * k) + "deg)";
+    TN.page.el.style.filter = "brightness(" + (1 - .5 * k) + ")";     // the turning page darkens as it swings away
+    TN.other.el.style.filter = "brightness(" + (.55 + .45 * k) + ")"; // and its shadow lifts off the page beneath
+  }
+  function begin(to, fwd){
+    if (TN || to == null || to === at || !L[to]) return false;
+    var page = fwd ? L[at] : L[to], other = fwd ? L[to] : L[at];
+    TN = { to:to, fwd:fwd, page:page, other:other };
+    L[to].el.hidden = false; L[to].el.scrollTop = 0; L[to].sec.classList.add("on");
+    page.el.style.zIndex = 3; other.el.style.zIndex = 1;
+    if (page.sec !== other.sec){ page.sec.style.zIndex = 3; other.sec.style.zIndex = 2; }
+    fold(fwd ? 0 : 1);
+    return true;
+  }
+  function settle(commit, now){
+    var t = TN, from = t.k, goal = (commit ? t.fwd : !t.fwd) ? 1 : 0, t0 = performance.now(), ms = 240 + 460 * Math.abs(goal - from);
+    function done(){
+      if (TN !== t) return;
+      TN = null; back[L[at].id] = at; show(commit ? t.to : at);
+      if (L[at].id !== current){ pending = at; location.hash = "#" + L[at].id; }   // a turn that crossed into the next section
+    }
+    if (now || REDUCED) return done();
+    t.stop = done;
+    (function step(n){
+      if (TN !== t) return;
+      var k = Math.min(1, (n - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      fold(from + (goal - from) * e);
+      if (k < 1) requestAnimationFrame(step); else done();
+    })(t0);
+  }
+  function turn(to, fwd){ if (TN && TN.stop) TN.stop(); if (begin(to, fwd)) settle(true); }
+
+  $("#bkNext").addEventListener("click", function(){ var nx = nextOf(at);
+    if (nx === "rsvp") location.hash = "#rsvp";
+    else if (nx != null && L[nx].id !== L[at].id){ pending = nx; location.hash = "#" + L[nx].id; }   // the top bar changes with the turn
+    else turn(nx, true);
+  });
+  $("#bkPrev").addEventListener("click", function(){ turn(prevOf(at), false); });
+  // tapping the section you are already in goes back to its cover
+  $$("#nav a[data-to]").forEach(function(a){ a.addEventListener("click", function(){
+    var id = a.getAttribute("data-to"); if (id === current && at >= 0 && L[at].pi > 0) turn(first(id), false);
+  }); });
+  // drag a page with a finger; past a third of the way it turns, otherwise it falls back
+  var drag = null, main = $("main");
+  main.addEventListener("touchstart", function(e){ drag = TN || e.touches.length > 1 ? null : { x:e.touches[0].clientX, y:e.touches[0].clientY, on:false }; }, { passive:true });
+  main.addEventListener("touchmove", function(e){
+    if (!drag) return;
+    var dx = e.touches[0].clientX - drag.x, dy = e.touches[0].clientY - drag.y;
+    if (!drag.on){
+      if (Math.abs(dx) < 14) { if (Math.abs(dy) > 14) drag = null; return; }
+      if (Math.abs(dx) < Math.abs(dy) * 1.4){ drag = null; return; }
+      var fwd = dx < 0, to = fwd ? nextOf(at) : prevOf(at);
+      if (to === "rsvp" || !begin(to, fwd)){ drag = null; return; }
+      drag.on = true;
+    }
+    fold(TN.fwd ? -dx * 1.15 / W() : 1 - dx * 1.15 / W());
+  }, { passive:true });
+  function drop(){ if (!drag) return; var on = drag.on; drag = null; if (on && TN) settle(TN.fwd ? TN.k > .3 : TN.k < .7); }
+  main.addEventListener("touchend", drop); main.addEventListener("touchcancel", drop);
+  addEventListener("keydown", function(e){
+    if (!finished || $("#quiz").classList.contains("on") || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "")) return;
+    if (e.key === "ArrowRight"){ var nx = nextOf(at); if (nx != null && nx !== "rsvp") turn(nx, true); }
+    if (e.key === "ArrowLeft") turn(prevOf(at), false);
+  });
+  function toph(){ document.documentElement.style.setProperty("--toph", $("#topbar").offsetHeight + "px"); }
+  toph(); addEventListener("resize", toph);
+
+  return {
+    // where a section opens: the page a turn was already heading for, the page you left to read a side page, or its cover
+    target:function(id, from){
+      var t = pending != null && L[pending] && L[pending].id === id ? pending : SUB[from] === id && back[id] != null ? back[id] : first(id);
+      pending = null; return t;
+    },
+    go:function(to, dir){
+      if (TN && TN.stop) TN.stop();
+      if (to === at) return paint();
+      if (!dir || at < 0 || REDUCED) return show(to);
+      if (begin(to, dir > 0)) settle(true);
+    },
+    paint:paint
+  };
+})();
 
 /* ---------- scroll: reveals, top bar, the timeline ---------- */
 var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
@@ -1238,17 +1379,7 @@ var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es
 }, { rootMargin:"0px 0px -6% 0px", threshold:.06 }) : null;
 $$(".rv").forEach(function(e){ if (io) io.observe(e); else e.classList.add("on"); });
 
-var tl = $("#tl"), days = $$(".day", tl), ticking = false;
-function onScroll(){
-  ticking = false;
-  $("#topbar").classList.toggle("scrolled", scrollY > 4);
-  if (current !== "weekend") return;
-  var vh = innerHeight, r = tl.getBoundingClientRect();
-  tl.style.setProperty("--p", Math.max(0, Math.min(1, (vh * .62 - r.top) / r.height)).toFixed(3));
-  days.forEach(function(d){ d.classList.toggle("lit", d.getBoundingClientRect().top < vh * .62); });
-}
-addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
-addEventListener("resize", onScroll);
+function onScroll(){}                                // pages turn now; nothing follows the scroll
 
 /* ---------- countdown ---------- */
 function tick(){

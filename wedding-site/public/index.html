@@ -613,23 +613,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
   <div class="wrap">
     <div data-stop><div class="frame rv" id="stayCard"></div></div>
     <div data-stop>
-    <div class="place-map rv" aria-hidden="true">
-      <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
-        <rect width="600" height="190" fill="#F5CAC3"/>
-        <path d="M0 150C90 110 150 140 230 112 300 88 330 40 352 22 374 44 404 96 470 110 530 122 560 108 600 120V190H0Z" fill="#E3B49A"/>
-        <path d="M0 172C80 148 170 166 250 148 340 128 420 160 600 140V190H0Z" fill="#C8955A"/>
-        <path d="M-10 96C80 70 120 120 210 104 300 88 320 150 420 134 500 122 540 150 610 138" fill="none" stroke="#FFFAF5" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-      </svg>
-      <img class="town" data-photo="place-town" alt="">
-      <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-    </div>
-    <div class="sec rv" style="margin-top:20px"><h3>Celorico de Basto</h3><span class="label" data-i18n="plEyebrow"></span></div>
-    <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
-    </div>
-    <div data-stop>
-    <figure class="place-ph rv" style="margin:0"><img data-photo="place-main" alt=""></figure>
     <div class="rows">
-      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span></p><a class="btn ghost row-btn" href="#venue" data-i18n="seeMain"></a></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5h-.5a1 1 0 0 1-1-1V12l2-4.7A1.5 1.5 0 0 1 5.9 6.5h12.2a1.5 1.5 0 0 1 1.4.8l2 4.7v3.5a1 1 0 0 1-1 1H20M2.5 12h19M9.5 16.5h5"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><h3 data-i18n="plCar"></h3><p><span data-i18n="plCarT"></span> <a class="tlink" id="carLink" href="https://cars.booking.com/search-results?locationIata=OPO&amp;dropLocationIata=OPO&amp;puDay=16&amp;puMonth=4&amp;puYear=2027&amp;puHour=10&amp;puMinute=0&amp;doDay=18&amp;doMonth=4&amp;doYear=2027&amp;doHour=14&amp;doMinute=0" target="_blank" rel="noopener" data-i18n="plCarBtn"></a></p></div>
     </div>
@@ -641,7 +625,7 @@ body:not(.opened) .nav{transform:translateY(110%)}
 <!-- ============ The venue: how to get there (opened from Stay) ============ -->
 <section class="page" data-page="venue">
   <div class="wrap">
-    <a class="vn-back" href="#stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="vnBack"></span></a>
+    <a class="vn-back" href="#details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="vnBack"></span></a>
     <figure class="place-ph" style="margin:0"><img data-photo="place-main" alt=""></figure>
     <div class="sec" style="margin-top:20px"><h3 data-i18n="vnTitle"></h3><span class="label" data-i18n="vnEyebrow"></span></div>
     <p class="muted" data-i18n="vnIntro" style="margin-bottom:18px"></p>
@@ -657,7 +641,27 @@ body:not(.opened) .nav{transform:translateY(110%)}
     <button class="down" type="button" data-down aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><p class="down-hint" data-i18n="scrollMore" aria-hidden="true"></p>
   </div>
   <div class="wrap">
-    <div class="rows" style="border-top:0" data-stop>
+    <div data-stop>
+    <figure class="place-ph rv" style="margin:0"><img data-photo="place-main" alt=""></figure>
+    <div class="rows" style="border-top:0">
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span></p><a class="btn ghost row-btn" href="#venue" data-i18n="seeMain"></a></div>
+    </div>
+    </div>
+    <div data-stop>
+    <div class="place-map rv" aria-hidden="true">
+      <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="190" fill="#F5CAC3"/>
+        <path d="M0 150C90 110 150 140 230 112 300 88 330 40 352 22 374 44 404 96 470 110 530 122 560 108 600 120V190H0Z" fill="#E3B49A"/>
+        <path d="M0 172C80 148 170 166 250 148 340 128 420 160 600 140V190H0Z" fill="#C8955A"/>
+        <path d="M-10 96C80 70 120 120 210 104 300 88 320 150 420 134 500 122 540 150 610 138" fill="none" stroke="#FFFAF5" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+      </svg>
+      <img class="town" data-photo="place-town" alt="">
+      <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    </div>
+    <div class="sec rv" style="margin-top:20px"><h3>Celorico de Basto</h3><span class="label" data-i18n="plEyebrow"></span></div>
+    <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
+    </div>
+    <div class="rows" data-stop>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span data-i18n="dCodeT"></span><span class="sw" aria-hidden="true"><i style="background:var(--choc)"></i><i style="background:var(--brown)"></i><i style="background:var(--caramel)"></i><i style="background:var(--blush)"></i></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.5v1.3M3.8 9H2.5M4.4 4.4l.9.9M13.6 4.4l-.9.9"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 .3-7 4.5 4.5 0 0 0-8.6.9 3 3 0 0 0-.7 6.1z"/></svg><h3 data-i18n="dWeather"></h3><p data-i18n="dWeatherT"></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span data-i18n="dGiftsT"></span> <span id="giftOnline"></span></p></div>
@@ -804,7 +808,7 @@ var STR = {
   en: {
     nwTitle:"Updates", nwNone:"No updates yet. Anything new from us will show here.", nwNew:"New", nwClose:"Close", nwBell:"Updates from David and Marilou", nwUnread:"{n} new",
     stAtUs:"You're staying with us at", stAtVilla:"We've booked you into", stAtHotel:"We've booked you a room at", stNights:"Friday and Saturday night, as our guests.", stTimes:"Check-in from 5pm on Friday, check-out by 11am on Sunday.", stSeeVilla:"See the villa", stSeeHotel:"See the hotel", stOwnNote:"Rather arrange your own place? Just tell us in your reply.",
-    vnBack:"Back to Stay", vnEyebrow:"Getting there", vnTitle:"The venue", vnIntro:"The ceremony and reception are at a private villa in the hills of Celorico de Basto, about 1 hour 15 minutes by car from Porto airport.", vnSoon:"Directions, parking and timings will be here closer to the day.", vnTodo:"Not written yet. Add it in the Planner, under Venue details.",
+    vnBack:"Back to Details", vnEyebrow:"Getting there", vnTitle:"The venue", vnIntro:"The ceremony and reception are at a private villa in the hills of Celorico de Basto, about 1 hour 15 minutes by car from Porto airport.", vnSoon:"Directions, parking and timings will be here closer to the day.", vnTodo:"Not written yet. Add it in the Planner, under Venue details.",
     vnAddr:"Address", vnDrive:"Driving from Porto airport", vnLast:"The last stretch", vnPark:"Parking", vnLift:"Shuttle and taxis", vnWhen:"When to arrive", vnDay:"Good to know", vnAccess:"Access", vnCall:"On the day, call",
     scrollMore:"Scroll for more", wkMore:"Full timings and directions will follow closer to the day.", sendingH:"Sending your reply…", failedSub:"Nothing is lost. Check your connection and try again.",
     tap:"Tap to open", skip:"Skip", dear:"Dear {n},", openTo:"For {n}", dearAll:"Dear friends,", openAll:"For you",
@@ -820,12 +824,12 @@ var STR = {
     wkEyebrow:"16 to 18 April", wkTitle:"The weekend", wkIntro:"Three days in the hills of northern Portugal.",
     friDate:"Friday 16 April", friTitle:"Welcome get-together", friText:"A relaxed evening at the family villa to welcome everyone. Come as you are.", friA:"Get-together at the family villa", tFri:"8pm",
     satDate:"Saturday 17 April", satTitle:"The wedding", satText:"The main day: the ceremony, dinner, and dancing into the night.", satA:"Ceremony", tSatA:"2pm", tSatB:"3pm", tSatP:"3–5pm", tSatD:"6pm", tSatC:"9pm", satB:"Canapés and drinks", satP:"Photos", satD:"Dinner", satC:"Music and dancing",
-    sunDate:"Sunday 18 April", sunTitle:"Farewell breakfast", sunText:"One last breakfast together, and one last croissant: a chance for us to thank you and say goodbye before we all head our separate ways.", tSun:"9:30am", sunA:"Breakfast and farewell at the family villa",
+    sunDate:"Sunday 18 April", sunTitle:"Farewell breakfast", sunText:"Breakfast together, and one last croissant: a chance for us to thank you and say goodbye before we all head our separate ways.", tSun:"9:30am", sunA:"Breakfast and farewell at the family villa",
     addCal:"Add to calendar",
     plEyebrow:"The town", plIntro:"A small town in the green hills of the Basto region, among the Vinho Verde vineyards, about an hour and a quarter from Porto.",
     plVenue:"The venue", plVenueT:"The wedding ceremony and reception take place at a villa in the hills of Celorico de Basto.",
     plFly:"Getting there", plFlyT:"Fly to Porto (OPO). From there it is about 1 hour 15 minutes by car.",
-    plCar:"Hiring a car", plCarT:"We suggest hiring a car at Porto airport: it's cheap, and taxis here are rare. Tell us before you book flights, and we'll try to pair you with someone driving.", plCarBtn:"Find a car on Booking.com",
+    plCar:"Hiring a car", plCarT:"We suggest hiring a car at Porto airport: it's cheap, and taxis to Celorico can be quite expensive. Tell us before you book flights, and we'll try to pair you with someone driving.", plCarBtn:"Find a car on Booking.com",
     stEyebrow:"Where you'll sleep", stTitle:"Your stay",
     stVillaTag:"A room is waiting for you", stVillaH:"Stay with us at the villa", stVillaP:"We would love you to stay at the villa with us for the weekend, as our guests. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVillaP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", vMain:"The family villa", vMainS:"Where the wedding is", v2:"Duke T8 Villa", v2S:"For our guests", v3:"Draper T6 Villa", v3S:"For our guests", seeMain:"Venue details", villasH:"The villas", hotelsH:"Our two hotels", orHotel:"Prefer a hotel? We recommend", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"We recommend it", hBooked:"Your room is booked here", orHotel1:"Prefer another hotel? We also recommend", stayHotel:"In our room at {n}", stayHotelS:"Friday and Saturday night", sStayHotelSub:"We have booked you a room at {n}.", stayOwnNote1:"We would suggest {hotels}.", ownRec:"Arranging your own place? We recommend", tPlace:"Place photos",
     stHotelTag:"Your room is booked", stHotelH:"You're staying at {n}", stHotelP:"We have booked you a room there for Friday and Saturday night.", stHotelP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", stHotelBtn:"See the hotel",
@@ -854,7 +858,7 @@ var STR = {
   fr: {
     nwTitle:"Nouvelles", nwNone:"Pas encore de nouvelles. Tout ce que nous ajouterons s'affichera ici.", nwNew:"Nouveau", nwClose:"Fermer", nwBell:"Nouvelles de David et Marilou", nwUnread:"{n} nouvelles",
     stAtUs:"Vous séjournez avec nous à", stAtVilla:"Nous vous avons réservé", stAtHotel:"Nous vous avons réservé une chambre à", stNights:"Les nuits de vendredi et samedi, vous êtes nos invités.", stTimes:"Arrivée à partir de 17 h le vendredi, départ avant 11 h le dimanche.", stSeeVilla:"Voir la villa", stSeeHotel:"Voir l'hôtel", stOwnNote:"Vous préférez organiser votre propre hébergement ? Dites-le-nous dans votre réponse.",
-    vnBack:"Retour au séjour", vnEyebrow:"Comment venir", vnTitle:"Le lieu", vnIntro:"La cérémonie et la réception ont lieu dans une villa privée sur les hauteurs de Celorico de Basto, à environ 1 h 15 en voiture de l'aéroport de Porto.", vnSoon:"L'itinéraire, le stationnement et les horaires seront ici à l'approche du jour J.", vnTodo:"Pas encore écrit. À ajouter dans le Planner, sous Infos sur le lieu.",
+    vnBack:"Retour aux détails", vnEyebrow:"Comment venir", vnTitle:"Le lieu", vnIntro:"La cérémonie et la réception ont lieu dans une villa privée sur les hauteurs de Celorico de Basto, à environ 1 h 15 en voiture de l'aéroport de Porto.", vnSoon:"L'itinéraire, le stationnement et les horaires seront ici à l'approche du jour J.", vnTodo:"Pas encore écrit. À ajouter dans le Planner, sous Infos sur le lieu.",
     vnAddr:"Adresse", vnDrive:"En voiture depuis l'aéroport de Porto", vnLast:"Les derniers mètres", vnPark:"Stationnement", vnLift:"Navette et taxis", vnWhen:"Quand arriver", vnDay:"Bon à savoir", vnAccess:"Accessibilité", vnCall:"Le jour J, appelez",
     scrollMore:"Faites défiler", wkMore:"Les horaires détaillés et l'itinéraire suivront à l'approche du week-end.", sendingH:"Envoi de votre réponse…", failedSub:"Rien n'est perdu. Vérifiez votre connexion et réessayez.",
     tap:"Touchez pour ouvrir", skip:"Passer", dear:"{n},", openTo:"Pour {n}", dearAll:"Chers amis,", openAll:"Pour vous",
@@ -870,12 +874,12 @@ var STR = {
     wkEyebrow:"Du 16 au 18 avril", wkTitle:"Le week-end", wkIntro:"Trois jours dans les collines du nord du Portugal.",
     friDate:"Vendredi 16 avril", friTitle:"Soirée de bienvenue", friText:"Une soirée décontractée à la villa familiale pour accueillir tout le monde. Venez comme vous êtes.", friA:"Soirée à la villa familiale", tFri:"20 h",
     satDate:"Samedi 17 avril", satTitle:"Le mariage", satText:"Le grand jour : la cérémonie, le dîner, et la fête jusqu'au bout de la nuit.", satA:"Cérémonie", tSatA:"14 h", tSatB:"15 h", tSatP:"15 h–17 h", tSatD:"18 h", tSatC:"21 h", satB:"Cocktail et canapés", satP:"Photos", satD:"Dîner", satC:"Musique et danse",
-    sunDate:"Dimanche 18 avril", sunTitle:"Petit-déjeuner d'au revoir", sunText:"Un dernier petit-déjeuner ensemble, et un dernier croissant : l'occasion de vous remercier et de vous dire au revoir avant que chacun reprenne sa route.", tSun:"9 h 30", sunA:"Petit-déjeuner et au revoir à la villa familiale",
+    sunDate:"Dimanche 18 avril", sunTitle:"Petit-déjeuner d'au revoir", sunText:"Un petit-déjeuner ensemble, et un dernier croissant : l'occasion de vous remercier et de vous dire au revoir avant que chacun reprenne sa route.", tSun:"9 h 30", sunA:"Petit-déjeuner et au revoir à la villa familiale",
     addCal:"Ajouter au calendrier",
     plEyebrow:"La ville", plIntro:"Une petite ville dans les collines verdoyantes de la région de Basto, au milieu des vignes du Vinho Verde, à environ une heure et quart de Porto.",
     plVenue:"Le lieu", plVenueT:"La cérémonie et la réception auront lieu dans une villa sur les hauteurs de Celorico de Basto.",
     plFly:"Comment venir", plFlyT:"Prenez un vol pour Porto (OPO). De là, comptez environ 1 h 15 en voiture.",
-    plCar:"Louer une voiture", plCarT:"Nous vous conseillons de louer une voiture à l'aéroport de Porto : c'est bon marché, et les taxis sont rares ici. Prévenez-nous avant de réserver vos vols, nous essaierons de vous faire partager une voiture.", plCarBtn:"Trouver une voiture sur Booking.com",
+    plCar:"Louer une voiture", plCarT:"Nous vous conseillons de louer une voiture à l'aéroport de Porto : c'est bon marché, et les taxis jusqu'à Celorico peuvent coûter assez cher. Prévenez-nous avant de réserver vos vols, nous essaierons de vous faire partager une voiture.", plCarBtn:"Trouver une voiture sur Booking.com",
     stEyebrow:"Où vous dormirez", stTitle:"Votre séjour",
     stVillaTag:"Une chambre vous attend", stVillaH:"Séjournez avec nous à la villa", stVillaP:"Nous serions ravis de vous accueillir à la villa pour le week-end, vous êtes nos invités. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVillaP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", vMain:"La villa familiale", vMainS:"Là où a lieu le mariage", v2:"Villa Duke T8", v2S:"Pour nos invités", v3:"Villa Draper T6", v3S:"Pour nos invités", seeMain:"Infos sur le lieu", villasH:"Les villas", hotelsH:"Nos deux hôtels", orHotel:"Vous préférez l'hôtel ? Nous recommandons", hLam:"Lam Hotel", hAgua:"Água Hotels Mondim de Basto", hS:"Nous le recommandons", hBooked:"Votre chambre y est réservée", orHotel1:"Un autre hôtel ? Nous recommandons aussi", stayHotel:"Dans notre chambre au {n}", stayHotelS:"Les nuits de vendredi et samedi", sStayHotelSub:"Nous vous avons réservé une chambre au {n}.", stayOwnNote1:"Nous vous suggérons {hotels}.", ownRec:"Vous organisez votre logement ? Nous recommandons", tPlace:"Photos des lieux",
     stHotelTag:"Votre chambre est réservée", stHotelH:"Vous séjournez au {n}", stHotelP:"Nous vous y avons réservé une chambre pour les nuits de vendredi et samedi.", stHotelP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", stHotelBtn:"Voir l'hôtel",
@@ -1097,7 +1101,7 @@ function paintStay(){
 }
 
 /* ---------- the opening ---------- */
-var opened = false, finished = false, openT = null, PAGES = ["home", "weekend", "stay", "details"], SUB = { venue:"stay" }, current = null, lastPage = "home";
+var opened = false, finished = false, openT = null, PAGES = ["home", "weekend", "stay", "details"], SUB = { venue:"details" }, current = null, lastPage = "home";
 function topOf(id){ return SUB[id] || id; }
 var CEREMONY = $$(".hero [style*='--d']");
 CEREMONY.forEach(function(e){ e.setAttribute("data-d", e.style.getPropertyValue("--d")); });

@@ -1307,6 +1307,13 @@ var Book = (function(){
     return p ? first(p) : "rsvp";
   }
   function prevOf(i){ var f = L[i]; return f && f.pi > 0 ? i - 1 : null; }
+  // a swipe (or the left key) also goes back across sections: from a cover to the last page of the section before
+  function backOf(i){
+    var f = L[i], p = prevOf(i); if (p != null || !f) return p;
+    var before = PAGES[PAGES.indexOf(f.id) - 1]; if (!before) return null;
+    for (var j = L.length - 1; j >= 0; j--) if (L[j].id === before) return j;
+    return null;
+  }
   function W(){ return L[at].sec.clientWidth || innerWidth; }
   function clear(f){ ["transform", "filter", "zIndex"].forEach(function(k){ f.el.style[k] = ""; }); f.sec.style.zIndex = ""; }
   // a text page that is too tall for the screen (small phone, large text setting) is drawn smaller until it fits
@@ -1390,7 +1397,7 @@ var Book = (function(){
     if (!drag.on){
       if (Math.abs(dx) < 14) { if (Math.abs(dy) > 14) drag = null; return; }
       if (Math.abs(dx) < Math.abs(dy) * 1.4){ drag = null; return; }
-      var fwd = dx < 0, to = fwd ? nextOf(at) : prevOf(at);
+      var fwd = dx < 0, to = fwd ? nextOf(at) : backOf(at);
       if (to === "rsvp" || !begin(to, fwd)){ drag = null; return; }
       drag.on = true;
     }
@@ -1401,7 +1408,7 @@ var Book = (function(){
   addEventListener("keydown", function(e){
     if (!finished || $("#quiz").classList.contains("on") || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "")) return;
     if (e.key === "ArrowRight"){ var nx = nextOf(at); if (nx != null && nx !== "rsvp") turn(nx, true); }
-    if (e.key === "ArrowLeft") turn(prevOf(at), false);
+    if (e.key === "ArrowLeft") turn(backOf(at), false);
   });
   function toph(){ document.documentElement.style.setProperty("--toph", $("#topbar").offsetHeight + "px"); }
   toph(); addEventListener("resize", function(){ toph(); if (L[at]) fit(L[at]); });

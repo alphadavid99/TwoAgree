@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#3B1A08">
 <title>David &amp; Marilou · 17 April 2027</title>
@@ -1281,10 +1281,20 @@ var Book = (function(){
   function prevOf(i){ var f = L[i]; return f && f.pi > 0 ? i - 1 : null; }
   function W(){ return L[at].sec.clientWidth || innerWidth; }
   function clear(f){ ["transform", "filter", "zIndex"].forEach(function(k){ f.el.style[k] = ""; }); f.sec.style.zIndex = ""; }
+  // a text page that is too tall for the screen (small phone, large text setting) is drawn smaller until it fits
+  function fit(f){
+    var w = f && $(":scope > .wrap", f.el); if (!w || SUB[f.id] || $("details[open]", w)) return;
+    var z = 1; w.style.zoom = ""; w.style.height = "";
+    while (w.scrollHeight > w.clientHeight + 1 && z > .72){
+      z = Math.round((z - .04) * 100) / 100;
+      w.style.zoom = z; w.style.height = "calc(100% - " + Math.round(86 / z) + "px)";
+    }
+  }
   function show(i){                                   // exactly one page, nothing mid-turn
     at = i;
     L.forEach(function(f, j){ f.el.hidden = j !== i; clear(f); });
     $$(".page").forEach(function(sec){ sec.classList.toggle("on", sec === L[i].sec); });
+    fit(L[i]);
     paint();
   }
   function paint(){
@@ -1309,7 +1319,7 @@ var Book = (function(){
     if (TN || to == null || to === at || !L[to]) return false;
     var page = fwd ? L[at] : L[to], other = fwd ? L[to] : L[at];
     TN = { to:to, fwd:fwd, page:page, other:other };
-    L[to].el.hidden = false; var sc = L[to].el.firstElementChild; if (sc) sc.scrollTop = 0; L[to].sec.classList.add("on");
+    L[to].el.hidden = false; var sc = L[to].el.firstElementChild; if (sc) sc.scrollTop = 0; fit(L[to]); L[to].sec.classList.add("on");
     page.el.style.zIndex = 3; other.el.style.zIndex = 1;
     if (page.sec !== other.sec){ page.sec.style.zIndex = 3; other.sec.style.zIndex = 2; }
     fold(fwd ? 0 : 1);
@@ -1366,7 +1376,7 @@ var Book = (function(){
     if (e.key === "ArrowLeft") turn(prevOf(at), false);
   });
   function toph(){ document.documentElement.style.setProperty("--toph", $("#topbar").offsetHeight + "px"); }
-  toph(); addEventListener("resize", toph);
+  toph(); addEventListener("resize", function(){ toph(); if (L[at]) fit(L[at]); });
 
   return {
     // where a section opens: the page a turn was already heading for, the page you left to read a side page, or its cover

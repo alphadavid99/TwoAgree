@@ -186,13 +186,16 @@ html,body{height:100%}
 body{overflow:hidden}
 .page{position:fixed;z-index:1;left:0;right:0;top:var(--toph,55px);bottom:var(--dockh);min-height:0;padding:0;perspective:1700px;perspective-origin:0% 50%;background:var(--choc);animation:none}
 .page.on{display:block;animation:none}
-.leaf{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--cream);transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;background:var(--cream);transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .leaf[hidden]{display:none}
 .page.dark .leaf{background:var(--choc)}
-.leaf > .wrap{padding-top:30px;padding-bottom:108px}
+/* a text page stops above the arrows; if it is too long it scrolls there, never under them */
+.leaf > .wrap{height:calc(100% - 86px);overflow:hidden auto;overscroll-behavior:contain;padding-top:30px;padding-bottom:16px}
+section[data-page=venue] .leaf > .wrap{height:100%;padding-bottom:40px}
+.leaf .rows .row:last-child{border-bottom:0}
 .leaf > .cover{height:100%;min-height:0}
 .leaf > .cover > .wrap,.leaf > .cover.plain > .wrap{padding-bottom:112px}
-.hero .leaf > .wrap{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero .leaf > .wrap{display:flex;flex-direction:column;justify-content:center}
 .leaf .tl::before{content:"";position:absolute;left:6px;top:8px;bottom:0;width:1px;background:var(--dark-line)}
 .leaf .down,.leaf .down-hint,.leaf .next-page,.tl-line,.tl-fill,.where-am .num,.cover .ph .num{display:none}
 .cover .ph{display:block}
@@ -202,16 +205,16 @@ body:not(.opened) .bk,.bk[hidden]{display:none}
 .bk button{pointer-events:auto;display:flex;align-items:center;gap:12px;min-height:52px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bk button[hidden]{display:none}
 .bk button.prev[hidden]{display:flex;visibility:hidden}
-.bk .c{width:52px;height:52px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;background:rgba(250,240,230,.06);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform var(--dur-select)}
+.bk .c{width:52px;height:52px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 38%,transparent);display:grid;place-items:center;background:rgba(250,240,230,.06);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform var(--dur-select)}
 .bk button:active .c{transform:scale(.93)}
-.bk svg{width:20px;height:20px}
+.bk svg{width:19px;height:19px;opacity:.72}
 .bk .prev svg{rotate:180deg}
 
 .bk .next .c svg{animation:nudge 1.9s var(--ease-glide) infinite}
 .bk small{display:grid;text-align:right;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.3}
 .bk small b{font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:0;text-transform:none}
 .bk small[hidden]{display:none}
-.bk-n{flex:1;text-align:center;font-size:11px;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:var(--caramel)}
+.bk-n{position:absolute;left:0;right:0;text-align:center;pointer-events:none;font-size:11px;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:var(--caramel)}
 @keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.bk .next .c svg{animation:none}}
 .nav a svg{display:none}
@@ -277,7 +280,7 @@ body.settled .hero .in,body.settled .pol,body.settled .pols .amp,body.settled .d
 .where{margin-bottom:18px}
 .hero .lead2{max-width:21em;margin:0 auto 24px;text-wrap:balance;font-size:15px;color:var(--brown)}
 .by{margin-top:12px;font-size:14.5px;color:var(--brown)}
-.clock{display:grid;grid-template-columns:repeat(3,1fr);margin:36px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:420px}
+.clock{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin:36px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:420px}
 .clock div{display:grid;gap:2px;padding:16px 0}
 .clock div + div{border-left:1px solid var(--line)}
 .clock b{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums lining-nums;display:block}
@@ -691,7 +694,6 @@ body:not(.opened) .nav{transform:translateY(110%)}
     <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
     </div>
     <div data-stop>
-      <div class="sec rv"><h3 data-i18n="trTitle"></h3><span class="label" data-i18n="trEyebrow"></span></div>
     <div class="rows" style="border-top:0">
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5h-.5a1 1 0 0 1-1-1V12l2-4.7A1.5 1.5 0 0 1 5.9 6.5h12.2a1.5 1.5 0 0 1 1.4.8l2 4.7v3.5a1 1 0 0 1-1 1H20M2.5 12h19M9.5 16.5h5"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><h3 data-i18n="plCar"></h3><p><span data-i18n="plCarT"></span> <a class="tlink" id="carLink" href="https://cars.booking.com/search-results?locationIata=OPO&amp;dropLocationIata=OPO&amp;puDay=16&amp;puMonth=4&amp;puYear=2027&amp;puHour=10&amp;puMinute=0&amp;doDay=18&amp;doMonth=4&amp;doYear=2027&amp;doHour=14&amp;doMinute=0" target="_blank" rel="noopener" data-i18n="plCarBtn"></a></p></div>
@@ -699,7 +701,6 @@ body:not(.opened) .nav{transform:translateY(110%)}
     </div>
     </div>
     <div data-stop>
-      <div class="sec rv"><h3 data-i18n="dyTitle"></h3><span class="label" data-i18n="dyEyebrow"></span></div>
     <div class="rows" style="border-top:0">
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span data-i18n="dCodeT"></span><span class="sw" aria-hidden="true"><i style="background:var(--choc)"></i><i style="background:var(--brown)"></i><i style="background:var(--caramel)"></i><i style="background:var(--blush)"></i></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span data-i18n="dGiftsT"></span> <span id="giftOnline"></span></p></div>
@@ -1283,7 +1284,7 @@ var Book = (function(){
     $("#bkNext").hidden = nx == null;
     $("#bkTo").hidden = !cross;
     if (cross) $("#bkToName").textContent = nx === "rsvp" ? "RSVP" : T({ weekend:"navWeekend", stay:"navStay", details:"navDetails" }[L[nx].id]);
-    $("#bkN").textContent = f.n > 1 ? (f.pi + 1) + " / " + f.n : "";
+    $("#bkN").textContent = prevOf(at) != null && nx != null && !cross ? (f.pi + 1) + " / " + f.n : "";   // only between two bare arrows
     var onPic = f.pi === 0 && !!$(".cover:not(.plain)", f.el);
     bk.classList.toggle("light", onPic || f.sec.classList.contains("dark"));
   }
@@ -1297,7 +1298,7 @@ var Book = (function(){
     if (TN || to == null || to === at || !L[to]) return false;
     var page = fwd ? L[at] : L[to], other = fwd ? L[to] : L[at];
     TN = { to:to, fwd:fwd, page:page, other:other };
-    L[to].el.hidden = false; L[to].el.scrollTop = 0; L[to].sec.classList.add("on");
+    L[to].el.hidden = false; var sc = L[to].el.firstElementChild; if (sc) sc.scrollTop = 0; L[to].sec.classList.add("on");
     page.el.style.zIndex = 3; other.el.style.zIndex = 1;
     if (page.sec !== other.sec){ page.sec.style.zIndex = 3; other.sec.style.zIndex = 2; }
     fold(fwd ? 0 : 1);

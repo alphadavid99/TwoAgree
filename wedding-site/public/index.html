@@ -606,12 +606,12 @@ body:not(.opened) .nav{transform:translateY(110%)}
 <!-- ============ Travel and stay ============ -->
 <section class="page" data-page="stay">
   <div class="cover">
-    <img id="stayCover" data-photo="place-main" alt="">
+    <img id="stayCover" alt="">
     <div class="wrap"><div class="ph"><span class="num">03</span><p class="eyebrow" data-i18n="stEyebrow"></p><h2 data-i18n="stTitle"></h2></div></div>
     <button class="down" type="button" data-down aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><p class="down-hint" data-i18n="scrollMore" aria-hidden="true"></p>
   </div>
   <div class="wrap">
-    <div data-stop><div class="frame rv" id="stayCard"></div></div>
+    <div data-stop><figure class="place-ph rv" id="stayPh" hidden><img id="stayPic" alt=""></figure><div class="frame rv" id="stayCard"></div></div>
     <div data-stop>
     <div class="rows">
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
@@ -835,7 +835,7 @@ var STR = {
     stHotelTag:"Your room is booked", stHotelH:"You're staying at {n}", stHotelP:"We have booked you a room there for Friday and Saturday night.", stHotelP2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", stHotelBtn:"See the hotel",
     stVilla2Tag:"Your villa is booked", stVilla2H:"We've booked you a villa stay", stVilla2P:"We have booked you a room in one of the villas for Friday and Saturday night. Check-in is from 5pm on Friday and check-out is 11am on Sunday.", stVilla2P2:"Would you rather arrange your own place? That's fine too. Just tell us in your reply.", sStayVilla2Sub:"We have booked you a room in one of the villas.", stayVilla2:"In our room at the villa", stayVilla2S:"Friday and Saturday night",
     stOwnTag:"Our suggestion", stOwnH:"Where to stay", stOwnP:"We recommend these two hotels near the villas, where many of our guests are staying.", stOwnP2:"", stOwnBtn:"See the hotel",
-    dtEyebrow:"Good to know", dtTitle:"The details", dCode:"Dress code", dWeather:"The weather", dWeatherT:"April is mild, around 10 to 19°C, with cool evenings and a chance of showers. Bring a layer.", dCodeT:"We would love you to wear the colours of our day: chocolate, brown, caramel or blush pink. It isn't a must, so wear whatever colour you feel good in. We only ask: no white, ivory or light cream.", dGiftsT:"Having you with us is the gift. If you would like to give something, we would love cash rather than presents, as we fly home after the wedding. There will be a box for cards at the wedding.", dGiftsOnline:"You can also give online:", dGiftsBtn:"Give with Revolut", dGifts:"Gifts",
+    dtEyebrow:"Good to know", dtTitle:"The details", dCode:"Dress code", dWeather:"The weather", dWeatherT:"April is mild, around 10 to 19°C, with cool evenings and a chance of showers. Bring a layer.", dCodeT:"We would love you to wear the colours of our day: chocolate, brown, caramel or blush pink. However, this isn't mandatory. We only ask: no white, ivory or light cream.", dGiftsT:"Having you with us is the gift. If you would like to give something, we would prefer cash rather than presents, as we fly home after the wedding. There will be a box for cards at the wedding.", dGiftsOnline:"You can also give online:", dGiftsBtn:"Give with Revolut", dGifts:"Gifts",
     fqEyebrow:"Questions", fqTitle:"Before you ask",
     q1:"Do we need to reply for all three days?", a1:"Yes please. The reply asks about Friday evening, Saturday and Sunday breakfast separately, so we can plan the food.",
     q2:"Can we change our reply later?", a2:"Yes. Open your invitation link again and change your answers, up to the reply date.",
@@ -885,7 +885,7 @@ var STR = {
     stHotelTag:"Votre chambre est réservée", stHotelH:"Vous séjournez au {n}", stHotelP:"Nous vous y avons réservé une chambre pour les nuits de vendredi et samedi.", stHotelP2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", stHotelBtn:"Voir l'hôtel",
     stVilla2Tag:"Votre villa est réservée", stVilla2H:"Nous vous avons réservé une villa", stVilla2P:"Nous vous avons réservé une chambre dans l'une des villas pour les nuits de vendredi et samedi. Arrivée à partir de 17 h le vendredi, départ à 11 h le dimanche.", stVilla2P2:"Vous préférez organiser votre propre hébergement ? Aucun souci. Dites-le-nous simplement dans votre réponse.", sStayVilla2Sub:"Nous vous avons réservé une chambre dans l'une des villas.", stayVilla2:"Dans notre chambre à la villa", stayVilla2S:"Les nuits de vendredi et samedi",
     stOwnTag:"Notre suggestion", stOwnH:"Où séjourner", stOwnP:"Nous vous recommandons ces deux hôtels près des villas, où logent beaucoup de nos invités.", stOwnP2:"", stOwnBtn:"Voir l'hôtel",
-    dtEyebrow:"Bon à savoir", dtTitle:"Les détails", dCode:"Tenue", dWeather:"La météo", dWeatherT:"En avril, il fait doux, entre 10 et 19 °C, avec des soirées fraîches et quelques averses possibles. Prévoyez une petite laine.", dCodeT:"Nous aimerions que vous portiez les couleurs de notre journée : chocolat, marron, caramel ou rose poudré. Ce n'est pas obligatoire, portez la couleur dans laquelle vous vous sentez bien. Nous vous demandons seulement d'éviter le blanc, l'ivoire et le crème clair.", dGiftsT:"Votre présence est notre plus beau cadeau. Si vous souhaitez nous offrir quelque chose, nous préférons une enveloppe plutôt que des cadeaux, car nous rentrons en avion après le mariage. Une urne pour les cartes sera à disposition le jour du mariage.", dGiftsOnline:"Vous pouvez aussi participer en ligne :", dGiftsBtn:"Participer avec Revolut", dGifts:"Cadeaux",
+    dtEyebrow:"Bon à savoir", dtTitle:"Les détails", dCode:"Tenue", dWeather:"La météo", dWeatherT:"En avril, il fait doux, entre 10 et 19 °C, avec des soirées fraîches et quelques averses possibles. Prévoyez une petite laine.", dCodeT:"Nous aimerions que vous portiez les couleurs de notre journée : chocolat, marron, caramel ou rose poudré. Ce n'est toutefois pas obligatoire. Nous vous demandons seulement d'éviter le blanc, l'ivoire et le crème clair.", dGiftsT:"Votre présence est notre plus beau cadeau. Si vous souhaitez nous offrir quelque chose, nous préférons une enveloppe plutôt que des cadeaux, car nous rentrons en avion après le mariage. Une urne pour les cartes sera à disposition le jour du mariage.", dGiftsOnline:"Vous pouvez aussi participer en ligne :", dGiftsBtn:"Participer avec Revolut", dGifts:"Cadeaux",
     fqEyebrow:"Questions", fqTitle:"Avant de demander",
     q1:"Faut-il répondre pour les trois jours ?", a1:"Oui, s'il vous plaît. La réponse porte séparément sur la soirée du vendredi, le samedi et le petit-déjeuner du dimanche, pour que nous puissions prévoir les repas.",
     q2:"Peut-on modifier notre réponse ?", a2:"Oui. Rouvrez le lien de votre invitation et modifiez vos réponses, jusqu'à la date limite.",
@@ -1071,9 +1071,14 @@ function paintStay(){
   var c = $("#stayCard"); c.textContent = "";
   var hotel = mine(HOTELS)[0], villa = mine(VILLAS), place = (hotel || villa[0] || [])[3] || "main";
   var ownWay = !!(GUEST.reply && GUEST.reply.stay === "own");   // they told us they'll arrange their own
-  var cov = $("#stayCover"), src = PHOTOS["place-" + place];
-  cov.setAttribute("data-photo", "place-" + place);
-  if (src) cov.src = src; else cov.removeAttribute("src");
+  // the cover is one picture for everyone (until it is uploaded, their own place stands in);
+  // the picture of where they sleep sits above their card
+  var cov = $("#stayCover"), own = PHOTOS["place-" + place], src = PHOTOS["place-stay"] || own;
+  if (src) { if (cov.getAttribute("src") !== src) cov.src = src; } else cov.removeAttribute("src");
+  var pic = $("#stayPic"), showPic = !!(own && (hotel || villa[0]));
+  $("#stayPh").hidden = !showPic;
+  pic.setAttribute("data-place", place);
+  if (showPic) { if (pic.getAttribute("src") !== own) pic.src = own; } else pic.removeAttribute("src");
   var mineIs = hotel || villa[0], out = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
   if (mineIs){
     // a booked place: where, when, one link
@@ -1789,7 +1794,7 @@ function showPhotos(){
       NEWS = Array.isArray(x.items) ? x.items : []; paintBell();
       VENUE = x.venue && typeof x.venue === "object" ? x.venue : {}; paintVenue();
     }, function(e){ console.warn(e); });
-    ["dave-young", "marilou-young", "proposal", "place-main", "place-v2", "place-v3", "place-lam", "place-agua", "place-town", "place-arch"].forEach(function(id){
+    ["dave-young", "marilou-young", "proposal", "place-main", "place-v2", "place-v3", "place-lam", "place-agua", "place-town", "place-arch", "place-stay"].forEach(function(id){
       fdb.doc("photos/" + id).onSnapshot(function(d){
         var x = d.exists ? d.data() || {} : {}; if (!x.data) return;
         PHOTOS[id] = x.data; showPhotos(); if (id.indexOf("place-") === 0) paintStay();

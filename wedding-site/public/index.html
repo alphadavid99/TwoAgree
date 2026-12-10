@@ -164,9 +164,11 @@ main{overflow-x:hidden;overflow-x:clip}   /* the page glide must never widen the
 @keyframes glideback{from{opacity:0;transform:translateX(-16px)}}
 .page > .wrap{padding-top:36px}
 .page.dark{background:var(--choc);color:var(--on-dark)}
-[data-stop]{position:relative;scroll-margin-top:80px}
+html{scroll-snap-type:y proximity;scroll-padding-top:81px}
+.cover{scroll-snap-align:start;scroll-margin-top:-26px}
+[data-stop]{position:relative;scroll-snap-align:start}
 [data-stop].more{min-height:calc(100svh - 55px - var(--navh) - 60px);padding-bottom:96px}
-[data-stop].last{min-height:calc(100svh - 55px - var(--navh) - 210px)}
+[data-stop].last{min-height:calc(100svh - 55px - var(--navh) - 170px)}
 .tl [data-stop].last{min-height:calc(100svh - 55px - var(--navh) - 330px)}
 .tl{gap:0}.tl [data-stop].more{margin-bottom:40px}
 .page:not(.dark) [data-stop].more{margin-bottom:36px}
@@ -612,12 +614,6 @@ body:not(.opened) .nav{transform:translateY(110%)}
   </div>
   <div class="wrap">
     <div data-stop><figure class="place-ph rv" id="stayPh" hidden><img id="stayPic" alt=""></figure><div class="frame rv" id="stayCard"></div></div>
-    <div data-stop>
-    <div class="rows">
-      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
-      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5h-.5a1 1 0 0 1-1-1V12l2-4.7A1.5 1.5 0 0 1 5.9 6.5h12.2a1.5 1.5 0 0 1 1.4.8l2 4.7v3.5a1 1 0 0 1-1 1H20M2.5 12h19M9.5 16.5h5"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><h3 data-i18n="plCar"></h3><p><span data-i18n="plCarT"></span> <a class="tlink" id="carLink" href="https://cars.booking.com/search-results?locationIata=OPO&amp;dropLocationIata=OPO&amp;puDay=16&amp;puMonth=4&amp;puYear=2027&amp;puHour=10&amp;puMinute=0&amp;doDay=18&amp;doMonth=4&amp;doYear=2027&amp;doHour=14&amp;doMinute=0" target="_blank" rel="noopener" data-i18n="plCarBtn"></a></p></div>
-    </div>
-    </div>
     <div class="next-page"><a href="#details"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="navDetails"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
 </section>
@@ -662,8 +658,12 @@ body:not(.opened) .nav{transform:translateY(110%)}
     <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
     </div>
     <div class="rows" data-stop>
-      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span data-i18n="dCodeT"></span><span class="sw" aria-hidden="true"><i style="background:var(--choc)"></i><i style="background:var(--brown)"></i><i style="background:var(--caramel)"></i><i style="background:var(--blush)"></i></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5h-.5a1 1 0 0 1-1-1V12l2-4.7A1.5 1.5 0 0 1 5.9 6.5h12.2a1.5 1.5 0 0 1 1.4.8l2 4.7v3.5a1 1 0 0 1-1 1H20M2.5 12h19M9.5 16.5h5"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><h3 data-i18n="plCar"></h3><p><span data-i18n="plCarT"></span> <a class="tlink" id="carLink" href="https://cars.booking.com/search-results?locationIata=OPO&amp;dropLocationIata=OPO&amp;puDay=16&amp;puMonth=4&amp;puYear=2027&amp;puHour=10&amp;puMinute=0&amp;doDay=18&amp;doMonth=4&amp;doYear=2027&amp;doHour=14&amp;doMinute=0" target="_blank" rel="noopener" data-i18n="plCarBtn"></a></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.5v1.3M3.8 9H2.5M4.4 4.4l.9.9M13.6 4.4l-.9.9"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 .3-7 4.5 4.5 0 0 0-8.6.9 3 3 0 0 0-.7 6.1z"/></svg><h3 data-i18n="dWeather"></h3><p data-i18n="dWeatherT"></p></div>
+    </div>
+    <div class="rows" data-stop>
+      <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span data-i18n="dCodeT"></span><span class="sw" aria-hidden="true"><i style="background:var(--choc)"></i><i style="background:var(--brown)"></i><i style="background:var(--caramel)"></i><i style="background:var(--blush)"></i></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span data-i18n="dGiftsT"></span> <span id="giftOnline"></span></p></div>
     </div>
     <div class="faq" data-stop>
@@ -1212,7 +1212,7 @@ $$("[data-down]").forEach(function(b){ b.addEventListener("click", function(){
 /* each part but the last ends in a down arrow, so the page can be stepped through like slides */
 $$(".page").forEach(function(pg){
   var stops = $$("[data-stop]", pg);
-  if (stops.length > 1) stops[stops.length - 1].classList.add("last");
+  if (stops.length) stops[stops.length - 1].classList.add("last");
   stops.slice(0, -1).forEach(function(st, i){
     st.classList.add("more");
     st.append(h("button", { type:"button", class:"step", "aria-label":"Next part", html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>', on:{ click:function(){ glideTo(stops[i + 1]); } } }));

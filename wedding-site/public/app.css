@@ -6,34 +6,35 @@ img{max-width:100%}
    countdown and each person's progress; a sticky filter bar sits under it; the list is grouped
    blocks where every line has your three-way answer (yes / maybe / no) and shows the other's. */
 :root{
-  --bg:#F3F6FB; --surface:#FFFFFF; --ink:#152242; --muted:#5A6786; --line:#DCE3F0;
-  --tile:#1E4BA6; --tile-soft:#E4ECFB; --on-solid:#FFFFFF;
-  --hero:#173B87; --hero-ink:#FFFFFF; --hero-dim:rgba(255,255,255,.76);
+  /* the invite's palette: chocolate, brown, caramel on cream */
+  --bg:#FAF0E6; --surface:#FFFDFA; --ink:#3B1A08; --muted:#7B5A45; --line:#E8D9C8;
+  --tile:#7B4A2A; --tile-soft:#F3E3D2; --on-solid:#FFFFFF;
+  --hero:#3B1A08; --hero-ink:#FFFFFF; --hero-dim:rgba(255,255,255,.76);
   --hero-line:rgba(255,255,255,.10); --hero-track:rgba(255,255,255,.20);
   --h-yes:#7BE3B0; --h-maybe:#F5CE78; --h-no:rgba(255,255,255,.55); --h-diff:#FFA193;
   --yes:#1B8A57; --yes-soft:#E1F3EA; --maybe:#A96A0C; --maybe-soft:#FAEFD6;
-  --no:#77819A; --no-soft:#EAEEF5; --diff:#B3362B; --diff-soft:#FBE6E3; --danger:#B3362B;
-  --scrim:rgba(10,18,40,.5); --shadow:0 8px 24px rgba(21,34,66,.22);
+  --no:#8A7A6E; --no-soft:#EFE6DC; --diff:#B3362B; --diff-soft:#FBE6E3; --danger:#B3362B;
+  --scrim:rgba(40,18,6,.5); --shadow:0 8px 24px rgba(59,26,8,.22);
   --font-display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
   --font-ui:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0C1322; --surface:#141D31; --ink:#E7ECF7; --muted:#98A4C0; --line:#25304C;
-    --tile:#86A8F5; --tile-soft:#1A2948; --on-solid:#0C1322;
-    --hero:#102A62;
+    --bg:#1A0F08; --surface:#26170D; --ink:#F6EADD; --muted:#BCA694; --line:#3D2A1C;
+    --tile:#E0B27A; --tile-soft:#3A2616; --on-solid:#1A0F08;
+    --hero:#2B1509;
     --yes:#49C489; --yes-soft:#133324; --maybe:#E2B255; --maybe-soft:#372B10;
-    --no:#8792AB; --no-soft:#1D2740; --diff:#F08A7E; --diff-soft:#3B1B18; --danger:#F08A7E;
+    --no:#9A8A7C; --no-soft:#2E2015; --diff:#F08A7E; --diff-soft:#3B1B18; --danger:#F08A7E;
     --scrim:rgba(0,0,0,.6); --shadow:0 8px 24px rgba(0,0,0,.5);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0C1322; --surface:#141D31; --ink:#E7ECF7; --muted:#98A4C0; --line:#25304C;
-  --tile:#86A8F5; --tile-soft:#1A2948; --on-solid:#0C1322;
-  --hero:#102A62;
+  --bg:#1A0F08; --surface:#26170D; --ink:#F6EADD; --muted:#BCA694; --line:#3D2A1C;
+  --tile:#E0B27A; --tile-soft:#3A2616; --on-solid:#1A0F08;
+  --hero:#2B1509;
   --yes:#49C489; --yes-soft:#133324; --maybe:#E2B255; --maybe-soft:#372B10;
-  --no:#8792AB; --no-soft:#1D2740; --diff:#F08A7E; --diff-soft:#3B1B18; --danger:#F08A7E;
+  --no:#9A8A7C; --no-soft:#2E2015; --diff:#F08A7E; --diff-soft:#3B1B18; --danger:#F08A7E;
   --scrim:rgba(0,0,0,.6); --shadow:0 8px 24px rgba(0,0,0,.5);
   color-scheme:dark;
 }

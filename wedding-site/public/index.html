@@ -224,9 +224,6 @@ body:not(.opened) .bk,.bk[hidden]{display:none}
 .tb{position:fixed;z-index:4;left:0;right:0;top:var(--toph,55px);bottom:var(--dockh);overflow:hidden;background:var(--choc);pointer-events:none}
 .tb section.page{position:absolute;inset:0;width:auto;translate:none;z-index:auto;display:block;box-shadow:none;perspective:none}
 .tb .leaf{display:block}
-#bk{transition:opacity .18s}
-body.turning #bk{opacity:0;transition:none}   /* the arrows step aside while the paper passes */
-.tb .p-temporal{background:var(--env)}   /* the back of the turning page: solid paper, never see-through */
 .tb .cover > img{animation:none}
 @media (min-width:760px){.tb{left:50%;right:auto;width:min(620px,100%);translate:-50% 0}}
 @keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateX(5px)}}
@@ -1398,13 +1395,13 @@ var Book = (function(){
     var ov = h("div", { class:"tb", "aria-hidden":"true" }), fb = h("div", { class:"flipbook" }), over = false, goal = fwd ? 2 : 1;
     (fwd ? [L[from], L[to]] : [L[to], L[from]]).forEach(function(f){ fb.append(copy(f)); });
     L[to].el.hidden = true; if (!same) L[to].sec.classList.remove("on");
-    ov.append(fb); document.body.append(ov); document.body.classList.add("turning");
+    ov.append(fb); document.body.append(ov);
     at = to; paint(); at = from;                                               // the arrows are the next page's from the start
     function done(quiet){
       if (over) return; over = true;
       back[L[from].id] = from; show(to);                                       // the real page first, then the copies go
       try { jq(fb).turn("destroy"); } catch (e) {}
-      ov.remove(); TN = null; document.body.classList.remove("turning");
+      ov.remove(); TN = null;
       if (quiet !== true && L[at].id !== current){ pending = at; location.hash = "#" + L[at].id; }
     }
     TN = { paper:true, to:to, stop:function(){ done(true); } };   // cut short by a tap elsewhere: that tap decides where we are

@@ -164,6 +164,18 @@ main{overflow-x:hidden;overflow-x:clip}   /* the page glide must never widen the
 @keyframes glideback{from{opacity:0;transform:translateX(-16px)}}
 .page > .wrap{padding-top:36px}
 .page.dark{background:var(--choc);color:var(--on-dark)}
+[data-stop]{position:relative;scroll-margin-top:80px}
+[data-stop].more{min-height:calc(100svh - 55px - var(--navh) - 60px);padding-bottom:96px}
+[data-stop].last{min-height:calc(100svh - 55px - var(--navh) - 210px)}
+.tl [data-stop].last{min-height:calc(100svh - 55px - var(--navh) - 330px)}
+.tl{gap:0}.tl [data-stop].more{margin-bottom:40px}
+.page:not(.dark) [data-stop].more{margin-bottom:36px}
+.step{position:absolute;left:50%;bottom:20px;translate:-50% 0;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--choc);display:grid;place-items:center;padding:0;cursor:pointer;transition:transform var(--dur-select)}
+.step svg{width:19px;height:19px}
+.step:active{transform:scale(.94)}
+.dark .step{border-color:rgba(250,240,230,.4);color:var(--cream)}
+.tl .step{left:calc(50% - 17px)}
+.wk-more{margin:28px 0 0;padding-left:34px;font-size:14px;color:var(--on-dark-dim)}
 .next-page{display:flex;justify-content:flex-end;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
 .dark .next-page{border-color:var(--dark-line)}
 .next-page a{display:inline-flex;align-items:center;gap:16px;text-decoration:none}
@@ -253,7 +265,6 @@ body.settled .hero .in,body.settled .pol,body.settled .pols .amp,body.settled .d
 .day .dt{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel)}
 .day h3{font-size:2rem;margin:4px 0 8px}
 .day ul{list-style:none;margin:16px 0 0;padding:0}
-.cal.where{margin-left:22px}
 .day li{display:grid;grid-template-columns:6em 1fr;gap:12px;align-items:baseline;border-top:1px solid var(--dark-line);padding:9px 0}
 .day li b{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel)}
 .cal{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--caramel);text-underline-offset:5px}
@@ -565,12 +576,12 @@ body:not(.opened) .nav{transform:translateY(110%)}
   <div class="wrap">
     <div class="tl" id="tl">
       <span class="tl-line"></span><span class="tl-fill"></span>
-      <article class="day rv">
+      <article class="day rv" data-stop>
         <p class="dt" data-i18n="friDate"></p><h3 data-i18n="friTitle"></h3><p data-i18n="friText"></p>
         <ul><li><b data-i18n="tFri"></b><span data-i18n="friA"></span></li></ul>
-        <button class="cal" type="button" data-cal="fri" data-i18n="addCal"></button><a class="cal where" href="#venue" data-i18n="wkWhere"></a>
+        <button class="cal" type="button" data-cal="fri" data-i18n="addCal"></button>
       </article>
-      <article class="day rv">
+      <article class="day rv" data-stop>
         <p class="dt" data-i18n="satDate"></p><h3 data-i18n="satTitle"></h3><p data-i18n="satText"></p>
         <ul>
           <li><b data-i18n="tSatA"></b><span data-i18n="satA"></span></li>
@@ -579,14 +590,15 @@ body:not(.opened) .nav{transform:translateY(110%)}
           <li><b data-i18n="tSatD"></b><span data-i18n="satD"></span></li>
           <li><b data-i18n="tSatC"></b><span data-i18n="satC"></span></li>
         </ul>
-        <button class="cal" type="button" data-cal="sat" data-i18n="addCal"></button><a class="cal where" href="#venue" data-i18n="wkWhere"></a>
+        <button class="cal" type="button" data-cal="sat" data-i18n="addCal"></button>
       </article>
-      <article class="day rv">
+      <article class="day rv" data-stop>
         <p class="dt" data-i18n="sunDate"></p><h3 data-i18n="sunTitle"></h3><p data-i18n="sunText"></p>
         <ul><li><b data-i18n="tSun"></b><span data-i18n="sunA"></span></li></ul>
-        <button class="cal" type="button" data-cal="sun" data-i18n="addCal"></button><a class="cal where" href="#venue" data-i18n="wkWhere"></a>
+        <button class="cal" type="button" data-cal="sun" data-i18n="addCal"></button>
       </article>
     </div>
+    <p class="wk-more rv" data-i18n="wkMore"></p>
     <div class="next-page"><a href="#stay"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="navStay"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
 </section>
@@ -599,8 +611,9 @@ body:not(.opened) .nav{transform:translateY(110%)}
     <button class="down" type="button" data-down aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><p class="down-hint" data-i18n="scrollMore" aria-hidden="true"></p>
   </div>
   <div class="wrap">
-    <div class="frame rv" id="stayCard"></div>
-    <div class="place-map rv" style="margin-top:44px" aria-hidden="true">
+    <div data-stop><div class="frame rv" id="stayCard"></div></div>
+    <div data-stop>
+    <div class="place-map rv" aria-hidden="true">
       <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
         <rect width="600" height="190" fill="#F5CAC3"/>
         <path d="M0 150C90 110 150 140 230 112 300 88 330 40 352 22 374 44 404 96 470 110 530 122 560 108 600 120V190H0Z" fill="#E3B49A"/>
@@ -612,11 +625,14 @@ body:not(.opened) .nav{transform:translateY(110%)}
     </div>
     <div class="sec rv" style="margin-top:20px"><h3>Celorico de Basto</h3><span class="label" data-i18n="plEyebrow"></span></div>
     <p class="muted rv" data-i18n="plIntro" style="margin-bottom:18px"></p>
-    <figure class="place-ph rv" style="margin:26px 0 0"><img data-photo="place-main" alt=""></figure>
+    </div>
+    <div data-stop>
+    <figure class="place-ph rv" style="margin:0"><img data-photo="place-main" alt=""></figure>
     <div class="rows">
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg><h3 data-i18n="plVenue"></h3><p><span data-i18n="plVenueT"></span></p><a class="btn ghost row-btn" href="#venue" data-i18n="seeMain"></a></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16.5l19-6.5M10 13.5L6 21h2.5l6-9.5M7.5 11.6L4 7h2l5 3"/></svg><h3 data-i18n="plFly"></h3><p><span data-i18n="plFlyT"></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5h-.5a1 1 0 0 1-1-1V12l2-4.7A1.5 1.5 0 0 1 5.9 6.5h12.2a1.5 1.5 0 0 1 1.4.8l2 4.7v3.5a1 1 0 0 1-1 1H20M2.5 12h19M9.5 16.5h5"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><h3 data-i18n="plCar"></h3><p><span data-i18n="plCarT"></span> <a class="tlink" id="carLink" href="https://cars.booking.com/search-results?locationIata=OPO&amp;dropLocationIata=OPO&amp;puDay=16&amp;puMonth=4&amp;puYear=2027&amp;puHour=10&amp;puMinute=0&amp;doDay=18&amp;doMonth=4&amp;doYear=2027&amp;doHour=14&amp;doMinute=0" target="_blank" rel="noopener" data-i18n="plCarBtn"></a></p></div>
+    </div>
     </div>
     <div class="next-page"><a href="#details"><span class="t"><small data-i18n="nextUp"></small><span data-i18n="navDetails"></span></span><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
@@ -641,12 +657,12 @@ body:not(.opened) .nav{transform:translateY(110%)}
     <button class="down" type="button" data-down aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><p class="down-hint" data-i18n="scrollMore" aria-hidden="true"></p>
   </div>
   <div class="wrap">
-    <div class="rows" style="border-top:0">
+    <div class="rows" style="border-top:0" data-stop>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5a1.8 1.8 0 1 1 1.8-1.8c0 1.3-1.8 1.6-1.8 3.1M12 7.8L3 15.5c-.7.6-.3 1.5.6 1.5h16.8c.9 0 1.3-.9.6-1.5z"/></svg><h3 data-i18n="dCode"></h3><p><span data-i18n="dCodeT"></span><span class="sw" aria-hidden="true"><i style="background:var(--choc)"></i><i style="background:var(--brown)"></i><i style="background:var(--caramel)"></i><i style="background:var(--blush)"></i></span></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 2.5v1.3M3.8 9H2.5M4.4 4.4l.9.9M13.6 4.4l-.9.9"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 .3-7 4.5 4.5 0 0 0-8.6.9 3 3 0 0 0-.7 6.1z"/></svg><h3 data-i18n="dWeather"></h3><p data-i18n="dWeatherT"></p></div>
       <div class="row rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx=".5"/><path d="M3 7h18v3H3zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5-.3M12 7c1.5-3.5 5.5-3 4.5-.3"/></svg><h3 data-i18n="dGifts"></h3><p><span data-i18n="dGiftsT"></span> <span id="giftOnline"></span></p></div>
     </div>
-    <div class="faq">
+    <div class="faq" data-stop>
       <div class="sec rv"><h3 data-i18n="fqTitle"></h3><span class="label" data-i18n="fqEyebrow"></span></div>
       <div class="rv">
         <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
@@ -790,7 +806,7 @@ var STR = {
     stAtUs:"You're staying with us at", stAtVilla:"We've booked you into", stAtHotel:"We've booked you a room at", stNights:"Friday and Saturday night, as our guests.", stTimes:"Check-in from 5pm on Friday, check-out by 11am on Sunday.", stSeeVilla:"See the villa", stSeeHotel:"See the hotel", stOwnNote:"Rather arrange your own place? Just tell us in your reply.",
     vnBack:"Back to Stay", vnEyebrow:"Getting there", vnTitle:"The venue", vnIntro:"The ceremony and reception are at a private villa in the hills of Celorico de Basto, about 1 hour 15 minutes by car from Porto airport.", vnSoon:"Directions, parking and timings will be here closer to the day.", vnTodo:"Not written yet. Add it in the Planner, under Venue details.",
     vnAddr:"Address", vnDrive:"Driving from Porto airport", vnLast:"The last stretch", vnPark:"Parking", vnLift:"Shuttle and taxis", vnWhen:"When to arrive", vnDay:"Good to know", vnAccess:"Access", vnCall:"On the day, call",
-    scrollMore:"Scroll for more", wkWhere:"How to get there", sendingH:"Sending your reply…", failedSub:"Nothing is lost. Check your connection and try again.",
+    scrollMore:"Scroll for more", wkMore:"Full timings and directions will follow closer to the day.", sendingH:"Sending your reply…", failedSub:"Nothing is lost. Check your connection and try again.",
     tap:"Tap to open", skip:"Skip", dear:"Dear {n},", openTo:"For {n}", dearAll:"Dear friends,", openAll:"For you",
     sWhoOpen:"Type the name of each person replying.", namePh:"Name", addPerson:"Add another person",
     sNoLink:"Reply with your own link", sNoLinkSub:"We've sent each household its own link to reply. Please open yours.",
@@ -840,7 +856,7 @@ var STR = {
     stAtUs:"Vous séjournez avec nous à", stAtVilla:"Nous vous avons réservé", stAtHotel:"Nous vous avons réservé une chambre à", stNights:"Les nuits de vendredi et samedi, vous êtes nos invités.", stTimes:"Arrivée à partir de 17 h le vendredi, départ avant 11 h le dimanche.", stSeeVilla:"Voir la villa", stSeeHotel:"Voir l'hôtel", stOwnNote:"Vous préférez organiser votre propre hébergement ? Dites-le-nous dans votre réponse.",
     vnBack:"Retour au séjour", vnEyebrow:"Comment venir", vnTitle:"Le lieu", vnIntro:"La cérémonie et la réception ont lieu dans une villa privée sur les hauteurs de Celorico de Basto, à environ 1 h 15 en voiture de l'aéroport de Porto.", vnSoon:"L'itinéraire, le stationnement et les horaires seront ici à l'approche du jour J.", vnTodo:"Pas encore écrit. À ajouter dans le Planner, sous Infos sur le lieu.",
     vnAddr:"Adresse", vnDrive:"En voiture depuis l'aéroport de Porto", vnLast:"Les derniers mètres", vnPark:"Stationnement", vnLift:"Navette et taxis", vnWhen:"Quand arriver", vnDay:"Bon à savoir", vnAccess:"Accessibilité", vnCall:"Le jour J, appelez",
-    scrollMore:"Faites défiler", wkWhere:"Comment venir", sendingH:"Envoi de votre réponse…", failedSub:"Rien n'est perdu. Vérifiez votre connexion et réessayez.",
+    scrollMore:"Faites défiler", wkMore:"Les horaires détaillés et l'itinéraire suivront à l'approche du week-end.", sendingH:"Envoi de votre réponse…", failedSub:"Rien n'est perdu. Vérifiez votre connexion et réessayez.",
     tap:"Touchez pour ouvrir", skip:"Passer", dear:"{n},", openTo:"Pour {n}", dearAll:"Chers amis,", openAll:"Pour vous",
     sWhoOpen:"Tapez le nom de chaque personne qui répond.", namePh:"Nom", addPerson:"Ajouter une personne",
     sNoLink:"Répondez avec votre propre lien", sNoLinkSub:"Nous avons envoyé à chaque foyer son propre lien pour répondre. Ouvrez le vôtre, s'il vous plaît.",
@@ -1175,10 +1191,24 @@ if (window.visualViewport) (function(){
   }
   vv.addEventListener("resize", pin); vv.addEventListener("scroll", pin);
 })();
+function glideTo(el){
+  var y = el.getBoundingClientRect().top + scrollY - $("#topbar").offsetHeight - 26;
+  scrollTo({ top:Math.max(0, y), behavior:REDUCED ? "auto" : "smooth" });
+}
 $$("[data-down]").forEach(function(b){ b.addEventListener("click", function(){
-  var cover = b.closest(".cover"), y = cover.getBoundingClientRect().bottom + scrollY - $("#topbar").offsetHeight;
-  scrollTo({ top:y, behavior:REDUCED ? "auto" : "smooth" });
+  var cover = b.closest(".cover"), first = $("[data-stop]", cover.parentNode);
+  if (first) return glideTo(first);
+  scrollTo({ top:cover.getBoundingClientRect().bottom + scrollY - $("#topbar").offsetHeight, behavior:REDUCED ? "auto" : "smooth" });
 }); });
+/* each part but the last ends in a down arrow, so the page can be stepped through like slides */
+$$(".page").forEach(function(pg){
+  var stops = $$("[data-stop]", pg);
+  if (stops.length > 1) stops[stops.length - 1].classList.add("last");
+  stops.slice(0, -1).forEach(function(st, i){
+    st.classList.add("more");
+    st.append(h("button", { type:"button", class:"step", "aria-label":"Next part", html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>', on:{ click:function(){ glideTo(stops[i + 1]); } } }));
+  });
+});
 
 /* ---------- scroll: reveals, top bar, the timeline ---------- */
 var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){

@@ -93,6 +93,53 @@
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sheet-a .danger{margin-right:auto}
 .fab{display:flex}
+/* ---- the shell: one slim bar on top, a dock at the bottom (a sidebar on a computer) ---- */
+.pbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.pbar-in{display:flex;align-items:center;gap:10px;height:52px}
+.pbar h1{font-family:var(--font-ui);font-style:normal;flex:1;min-width:0;margin:0;font-size:1.2rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pback{width:36px;height:36px;margin-left:-8px;display:grid;place-items:center;border:0;background:none;color:var(--ink);border-radius:50%}
+.pback[hidden]{display:none}
+.pbar svg,.dock svg,.more-row svg,.find svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ppill{flex:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--hero);color:var(--hero-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pwho{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;padding:0}
+.tools{top:calc(53px + env(safe-area-inset-top,0px))}
+.tools[hidden]{display:none}
+.tools-in{gap:8px;padding-block:8px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--tile-soft);border-radius:11px;padding:3px}
+.seg2[hidden],.find[hidden]{display:none}
+.seg2 button{border:0;background:none;padding:8px 0;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg2 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.find{display:flex;align-items:center;gap:8px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);color:var(--muted)}
+.find svg{width:17px;height:17px;flex:none}
+.find input{flex:1;min-width:0;border:0;background:none;outline:0;padding:9px 0;font:inherit;color:var(--ink)}
+.tools .chip{padding:6px 12px;font-size:13.5px}
+.dock{position:fixed;z-index:25;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+.dock button{display:grid;justify-items:center;gap:2px;border:0;background:none;padding:5px 0;border-radius:10px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.dock button[aria-pressed="true"]{color:var(--tile)}
+.dock button[aria-pressed="true"] svg{stroke-width:2.2}
+.dock .sub{display:none}
+.fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:150px}
+main{padding-top:12px}
+.gsum{margin:0;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.more-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:13px 2px;border-top:1px solid var(--line)}
+.more-row:first-child{border-top:0}
+.more-row svg{flex:none;color:var(--tile)}
+.more-row span{display:flex;flex-direction:column;gap:1px}
+.more-row b{font-weight:600}
+.more-row small{font-size:13px;color:var(--muted)}
+.inv-a .btn{min-height:36px}
+@media (min-width:900px){
+  body{padding-left:216px}
+  .dock{right:auto;top:0;width:216px;display:flex;flex-direction:column;gap:2px;border-top:0;border-right:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 10px 18px}
+  .dock button{display:flex;align-items:center;justify-items:start;gap:12px;padding:10px 12px;font-size:15px}
+  .dock button[aria-pressed="true"]{background:var(--tile-soft)}
+  .dock .sub{display:flex}
+  .dock [data-tab=more]{display:none}
+  .pback{display:none}
+  .fab{bottom:24px;right:max(24px,calc((100vw - 216px - 720px) / 2))}
+  footer{padding-bottom:90px}
+}
 .inv-a{display:flex;gap:8px;flex:none}
 .inv-a .btn{min-height:40px;padding:0 12px;font-size:13.5px}
 .card .how2{margin:0;font-size:14px;color:var(--muted)}
@@ -100,36 +147,34 @@
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap hero-in">
-    <nav class="pages"><a href="/wish" data-i18n="navList"></a><a href="/plan" aria-current="page" data-i18n="navPlan"></a></nav>
-    <p class="eyebrow" data-i18n="eyebrow"></p>
-    <div class="hero-top">
-      <h1>David <span class="amp">&amp;</span> Marilou</h1>
-      <div class="count"><span class="count-n" id="days"></span><span class="count-l" id="daysLabel"></span></div>
-    </div>
-    <button type="button" class="who" id="whoBtn"><span id="whoText"></span><span class="who-c" data-i18n="settings"></span></button>
-    <div class="stats">
-      <div class="stat" id="statTodo"><span></span><span class="bar"><i></i></span></div>
-      <div class="stat" id="statMoney"><span></span><span class="bar"><i></i></span></div>
-      <div class="stat" id="statGuests"><span></span><span class="bar"><i></i></span></div>
-    </div>
+<header class="pbar">
+  <div class="wrap pbar-in">
+    <button type="button" class="pback" id="pBack" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="pTitle"></h1>
+    <span class="ppill" id="days"></span>
+    <button type="button" class="pwho" id="whoBtn"></button>
   </div>
 </header>
 
-<div class="tools">
-  <div class="wrap tools-in">
-    <div class="chips tabs" id="tabs" role="tablist">
-      <button type="button" class="chip" role="tab" data-tab="home" data-i18n="tHome"></button>
-      <button type="button" class="chip" role="tab" data-tab="todo"><b data-i18n="tTodo"></b> <span id="cTodo"></span></button>
-      <button type="button" class="chip" role="tab" data-tab="money" data-i18n="tMoney"></button>
-      <button type="button" class="chip" role="tab" data-tab="guests"><b data-i18n="tGuests"></b> <span id="cGuests"></span></button>
-      <button type="button" class="chip" role="tab" data-tab="days" data-i18n="tDays"></button>
-      <button type="button" class="chip" role="tab" data-tab="media" data-i18n="tMedia"></button>
-    </div>
-    <div class="chips" id="filters" role="group" hidden></div>
+<div class="tools" id="tools" hidden>
+  <div class="wrap tools-in" id="filters">
+    <div class="seg2" id="gSeg" hidden></div>
+    <label class="find" id="gFindBox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></svg><input type="search" id="gFind" autocomplete="off"></label>
+    <div class="chips" id="chipBox" role="group"></div>
   </div>
 </div>
+
+<nav class="dock" id="tabs">
+  <button type="button" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></svg><span data-i18n="dHome"></span></button>
+  <button type="button" data-tab="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M13 7h7M13 14h7M4 20h16"/></svg><span data-i18n="tTodo"></span></button>
+  <button type="button" data-tab="guests"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.500s6 2.200 6 5.500M16 5.200a3.200 3.200 0 0 1 0 5.600M17.500 14.800c2 .7 3.500 2.500 3.500 5.200"/></svg><span data-i18n="tGuests"></span></button>
+  <button type="button" data-tab="money"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.600"/></svg><span data-i18n="tMoney"></span></button>
+  <button type="button" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="19" cy="12" r="1.300"/></svg><span data-i18n="tMore"></span></button>
+  <button type="button" data-tab="days" class="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-i18n="tDays"></span></button>
+  <button type="button" data-tab="media" class="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-4 4 3 3-2 6 4"/><circle cx="9" cy="9.500" r="1.400"/></svg><span data-i18n="tMedia"></span></button>
+  <button type="button" data-tab="news" class="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 19a2 2 0 0 0 4 0"/></svg><span data-i18n="tNews"></span></button>
+  <button type="button" data-tab="venue" class="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-7.300 7-12a7 7 0 0 0-14 0c0 4.700 7 12 7 12z"/><circle cx="12" cy="9" r="2.400"/></svg><span data-i18n="vdTitle"></span></button>
+</nav>
 
 <main class="wrap">
   <p class="banner" id="banner" hidden></p>
@@ -192,7 +237,7 @@ en: {
   mdTitle:"RSVP pictures and videos", mdHow:"Each one shows after a guest taps that answer. GIFs, pictures or videos (MP4 is best), up to 13 MB each. Smaller loads faster on a phone.", mdDeclined:"Can't come: straight after saying no", mdNo:"Can't come, no gift", mdNoGift:"Can't come, sending a gift anyway", mdDanceD:"Better dancer: David doesn't dance", mdDanceM:"Better dancer: Marilou, of course", mdDanceS:"Better dancer: David might surprise us", mdGiftNo:"Gift: not bringing one", mdCashY:"Gift: yes, it's cash", mdCashN:"Gift: not cash", mdCryD:"Likely to cry: David", mdCryM:"Likely to cry: Marilou", mdCryMe:"Likely to cry: me", mdFloor:"Dance floor: yes", mdNone:"Nothing yet: shows the words only", mdVideo:"Video", mdAdd:"Add", mdPic:"Picture", mdSaving:"Uploading… {0}%", mdBig:"That file is over 13 MB. Try a shorter or smaller one (an MP4 of a GIF is much smaller).", mdType:"Use a GIF, a picture (JPEG, PNG, WebP) or a video (MP4).", mdDelQ:"Take this out? Guests will see the words only.", lockQ:"Another phone", lockHow:"Send the unlock link to the other phone so it can open the Planner and the wish list. Only send it to each other.", lockShare:"Send unlock link", lockCopied:"Link copied. Paste it in a message to the other phone.", plMain:"Family villa", plV2:"Duke T8 Villa", plV3:"Draper T6 Villa", plLam:"Lam Hotel (paid)", plAgua:"Água Hotel (paid)", plOwn:"Booking their own", iImport:"Add a list", iImportL:"Paste the list. A line in brackets says where the people below it stay: [main] [v2] [v3] [lam] [agua] [own]. Then one household per line, names split by commas, ending / D for David's side, / M for Marilou's, / B for both. +1 is a plus one, +child 1 a child.", iImportDone:"Added {0} invitations. {1} were already there.", iImportNone:"Nothing to add. Check the list follows the pattern.", iNamesHow:"+1 for a plus one, +child 1 for a child", iTitle:"Invitations", iHow:"One link per household. Send it however you like; their reply comes straight into the guest list below.", iNew:"New invitation", iEd:"Invitation", iNames:"Who it's for, one name per line", iStay:"Where they stay", iOpen:"Spare link: whoever opens it types their own names", iOpenTag:"Spare link", iSend:"Send", iCopied:"Copied", iPreview:"Preview", iDel:"Delete this invitation", iDelQ:"Delete this invitation? Its link stops working, and the people it added to the guest list are removed.", iEdit:"Edit", iWait:"No reply yet", iReplied:"Replied {0}", iComing:"{0} coming", iNone:"Not coming", iEmpty:"No invitations yet.", iNeed:"Add at least one name, or make it a spare link.", iStayVilla:"Villa (can choose own place)", iStayHotel:"Hotel, room provided", iStayOwn:"Booking their own", iNote:"Their note", iSong:"Their song", iFun:"Just for fun", iFailed:"That didn't save. Check the connection and try again.", shareText:"David & Marilou's wedding invitation · Invitation au mariage de David & Marilou", ppTitle:"Place photos", ppHow:"Each page of the invite opens on a full-screen photo. The stay page shows each guest their villa or hotel (the main villa if they book their own). Save a photo on your phone and add it here.", plLamN:"Lam Hotel", plAguaN:"Água Hotel", plTown:"Celorico de Basto (weekend page)", plArch:"The arch (details page)", plStay:"Stay page cover (same for everyone)", slTitle:"Slideshow", slHow:"Guests see these photos once they have sent their reply, in this order. Use the arrows to move a photo.", slNone:"Add photos for the slideshow guests see once they have sent their reply.", slAdd:"Add photos", slSaving:"Saving {0}…", slDel:"Remove", slDelQ:"Remove this photo from the slideshow?", phView:"See the invite", phHow:"These show on the invitation. Pick a photo from your phone and it is shrunk to load fast.", phDave:"David as a child", phMarilou:"Marilou as a child", phProposal:"Proposal (RSVP start)", phAdd:"Add photo", phChange:"Change", phSaving:"Saving…", phNone:"No photo yet", phBig:"That photo could not be used. Try another one.", navList:"Wish list", navPlan:"Planner", eyebrow:"16 to 18 April 2027 · Celorico de Basto, Portugal",
   days:"days to go", day:"day to go", weekend:"It's the weekend", married:"Married",
   settings:"Settings", whoAs:"I'm {0}", whoNone:"Who's using this phone?", whoQ:"Who's using this phone?", langQ:"Language", done:"Done",
-  tHome:"Overview", tTodo:"To-do", tMoney:"Budget", tGuests:"Guests", tDays:"Weekend", tMedia:"Media", slLeft:"Move earlier", slRight:"Move later",
+  tHome:"Overview", tTodo:"To-do", tMoney:"Budget", tGuests:"Guests", tDays:"Weekend", tMedia:"Media", dHome:"Home", tMore:"More", tNews:"Updates", daysShort:"days", dayShort:"day", gInv:"Invitations", gPeople:"People", gFind:"Search a name", gSum:"{0} invited · {1} yes · {2} waiting · {3} no", moDays:"The three days, hour by hour", moMedia:"Slideshow, place photos, RSVP clips", moNews:"What guests see behind the bell", moVenue:"Directions, parking, timings", moWish:"What each of you wished for", moSet:"Who is using this phone, and the language", back:"Back", slLeft:"Move earlier", slRight:"Move later",
   sTodo:"{0} of {1} to-dos done", sMoney:"{0} planned of {1}", sMoneyNone:"{0} planned · no budget set", sGuests:"{0} coming of {1} invited", sGuestsNone:"No guests added yet",
   add:"Add", save:"Save", cancel:"Cancel", del:"Delete", close:"Close",
   /* overview */
@@ -240,7 +285,7 @@ fr: {
   mdTitle:"Photos et vidéos du RSVP", mdHow:"Chacune s'affiche quand un invité touche cette réponse. GIF, photos ou vidéos (MP4 de préférence), 13 Mo maximum chacune. Plus c'est léger, plus ça charge vite sur un téléphone.", mdDeclined:"Absent : juste après avoir dit non", mdNo:"Absent, sans cadeau", mdNoGift:"Absent, mais envoie un cadeau", mdDanceD:"Qui danse le mieux : David ne danse pas", mdDanceM:"Qui danse le mieux : Marilou, bien sûr", mdDanceS:"Qui danse le mieux : David pourrait surprendre", mdGiftNo:"Cadeau : n'en apporte pas", mdCashY:"Cadeau : oui, en argent", mdCashN:"Cadeau : pas en argent", mdCryD:"Qui va pleurer : David", mdCryM:"Qui va pleurer : Marilou", mdCryMe:"Qui va pleurer : moi", mdFloor:"Piste de danse : oui", mdNone:"Rien pour l'instant : seulement le texte", mdVideo:"Vidéo", mdAdd:"Ajouter", mdPic:"Photo", mdSaving:"Envoi… {0} %", mdBig:"Ce fichier dépasse 13 Mo. Essayez-en un plus court ou plus léger (un MP4 d'un GIF est bien plus léger).", mdType:"Utilisez un GIF, une photo (JPEG, PNG, WebP) ou une vidéo (MP4).", mdDelQ:"Retirer ? Les invités verront seulement le texte.", lockQ:"Un autre téléphone", lockHow:"Envoie le lien à l'autre téléphone pour qu'il ouvre l'organisation et la liste d'envies. Seulement entre vous.", lockShare:"Envoyer le lien", lockCopied:"Lien copié. Colle-le dans un message vers l'autre téléphone.", plMain:"Villa familiale", plV2:"Duke T8 Villa", plV3:"Draper T6 Villa", plLam:"Lam Hotel (payé)", plAgua:"Água Hotel (payé)", plOwn:"Réserve lui-même", iImport:"Ajouter une liste", iImportL:"Colle la liste. Une ligne entre crochets dit où dorment les personnes en dessous : [main] [v2] [v3] [lam] [agua] [own]. Puis un foyer par ligne, noms séparés par des virgules, finissant par / D pour le côté de David, / M pour celui de Marilou, / B pour les deux. +1 est un accompagnant, +child 1 un enfant.", iImportDone:"{0} invitations ajoutées. {1} existaient déjà.", iImportNone:"Rien à ajouter. Vérifie que la liste suit le modèle.", iNamesHow:"+1 pour un accompagnant, +child 1 pour un enfant", iTitle:"Invitations", iHow:"Un lien par foyer. Envoie-le comme tu veux ; leur réponse arrive directement dans la liste des invités ci-dessous.", iNew:"Nouvelle invitation", iEd:"Invitation", iNames:"Pour qui, un nom par ligne", iStay:"Où ils dorment", iOpen:"Lien de réserve : la personne qui l'ouvre tape son nom", iOpenTag:"Lien de réserve", iSend:"Envoyer", iCopied:"Copié", iPreview:"Aperçu", iDel:"Supprimer cette invitation", iDelQ:"Supprimer cette invitation ? Son lien ne fonctionnera plus, et les personnes ajoutées à la liste des invités seront retirées.", iEdit:"Modifier", iWait:"Pas encore de réponse", iReplied:"Réponse le {0}", iComing:"{0} présent(s)", iNone:"Absents", iEmpty:"Aucune invitation pour l'instant.", iNeed:"Ajoute au moins un nom, ou fais-en un lien de réserve.", iStayVilla:"Villa (peut choisir son logement)", iStayHotel:"Hôtel, chambre offerte", iStayOwn:"Réserve lui-même", iNote:"Leur mot", iSong:"Leur chanson", iFun:"Pour rire", iFailed:"Ce n'est pas enregistré. Vérifie la connexion et réessaie.", shareText:"Invitation au mariage de David & Marilou · David & Marilou's wedding invitation", ppTitle:"Photos des lieux", ppHow:"Chaque page de l'invitation s'ouvre sur une photo plein écran. La page séjour montre à chaque invité sa villa ou son hôtel (la villa principale s'il réserve lui-même). Enregistre une photo sur ton téléphone et ajoute-la ici.", plLamN:"Lam Hotel", plAguaN:"Água Hotel", plTown:"Celorico de Basto (page week-end)", plArch:"L'arche (page infos)", plStay:"Couverture de la page séjour (pour tous)", slTitle:"Diaporama", slHow:"Les invités voient ces photos une fois leur réponse envoyée, dans cet ordre. Utilisez les flèches pour déplacer une photo.", slNone:"Ajoutez des photos pour le diaporama que les invités voient une fois leur réponse envoyée.", slAdd:"Ajouter des photos", slSaving:"Enregistrement de {0}…", slDel:"Retirer", slDelQ:"Retirer cette photo du diaporama ?", phView:"Voir l'invitation", phHow:"Elles s'affichent sur l'invitation. Choisissez une photo sur votre téléphone, elle est réduite pour se charger vite.", phDave:"David enfant", phMarilou:"Marilou enfant", phProposal:"Demande en mariage (début du RSVP)", phAdd:"Ajouter", phChange:"Changer", phSaving:"Enregistrement…", phNone:"Pas encore de photo", phBig:"Impossible d'utiliser cette photo. Essayez-en une autre.", navList:"Liste d'envies", navPlan:"Organisation", eyebrow:"Du 16 au 18 avril 2027 · Celorico de Basto, Portugal",
   days:"jours restants", day:"jour restant", weekend:"C'est le week-end", married:"Mariés",
   settings:"Réglages", whoAs:"Je suis {0}", whoNone:"Qui utilise ce téléphone ?", whoQ:"Qui utilise ce téléphone ?", langQ:"Langue", done:"OK",
-  tHome:"Aperçu", tTodo:"Tâches", tMoney:"Budget", tGuests:"Invités", tDays:"Week-end", tMedia:"Médias", slLeft:"Avancer", slRight:"Reculer",
+  tHome:"Aperçu", tTodo:"Tâches", tMoney:"Budget", tGuests:"Invités", tDays:"Week-end", tMedia:"Médias", dHome:"Accueil", tMore:"Plus", tNews:"Nouvelles", daysShort:"jours", dayShort:"jour", gInv:"Invitations", gPeople:"Personnes", gFind:"Chercher un nom", gSum:"{0} invités · {1} oui · {2} en attente · {3} non", moDays:"Les trois jours, heure par heure", moMedia:"Diaporama, photos des lieux, clips du RSVP", moNews:"Ce que les invités voient derrière la cloche", moVenue:"Itinéraire, parking, horaires", moWish:"Ce que chacun de vous a souhaité", moSet:"Qui utilise ce téléphone, et la langue", back:"Retour", slLeft:"Avancer", slRight:"Reculer",
   sTodo:"Tâches faites : {0} sur {1}", sMoney:"{0} prévus sur {1}", sMoneyNone:"{0} prévus · pas de budget fixé", sGuests:"Présents : {0} sur {1} invités", sGuestsNone:"Aucun invité ajouté",
   add:"Ajouter", save:"Enregistrer", cancel:"Annuler", del:"Supprimer", close:"Fermer",
   oNext:"À venir", oAll:"Toutes les tâches", oNothing:"Rien à faire pour l'instant.", oPay:"Prochains paiements", oNoPay:"Aucun paiement daté pour l'instant.", oMoney:"Budget", oGuests:"Invités", oOpen:"Ouvrir",
@@ -494,9 +539,9 @@ function catName(k){ for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === k)
 /* ---------- data ---------- */
 var db = null, fdb = null, live = { tasks:{}, costs:{}, guests:{}, timeline:{}, picks:{ dave:{}, marilou:{} }, settings:{}, photos:{}, slides:{}, media:{}, households:{}, inv:{}, news:{} };
 var online = navigator.onLine !== false, dbDead = false, saveFail = false;
-var TABS = ["home","todo","money","guests","days","media"], connecting = true;
+var TABS = ["home","todo","money","guests","days","media","more","news","venue"], SUBS = ["days","media","news","venue"], connecting = true;
 var tab = TABS.indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : TABS.indexOf(lsGet("wed-plan-tab")) >= 0 ? lsGet("wed-plan-tab") : "home";
-var filt = { todo:"open", guests:"all" };
+var filt = { todo:"open", guests:"all" }, gseg = lsGet("wed-plan-gseg") === "people" ? "people" : "inv", guestQ = "";
 function cur(){ return CURS.indexOf(live.settings.cur) >= 0 ? live.settings.cur : "EUR"; }
 
 var LINES = [];
@@ -608,17 +653,10 @@ function newId(col){ return db ? db.collection(col).doc().id : "x" + Math.random
 function renderHero(){
   var now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   var d = Math.round((Date.UTC(2027, 3, 16) - today) / 864e5);
-  $("days").textContent = d >= 1 ? d : "";
-  $("daysLabel").textContent = d > 1 ? T("days") : d === 1 ? T("day") : d >= -2 ? T("weekend") : T("married");
-  $("whoText").textContent = me ? T("whoAs", PEOPLE[me]) : T("whoNone");
-  var ts = allTasks().filter(function(t){ return !t.gone; }), done = ts.filter(function(t){ return t.done; }).length;
-  bar("statTodo", T("sTodo", done, ts.length), ts.length ? done / ts.length : 0);
-  var m = moneySums();
-  bar("statMoney", m.budget ? T("sMoney", money(m.planned), money(m.budget)) : T("sMoneyNone", money(m.planned)), m.budget ? m.planned / m.budget : 0, m.budget && m.planned > m.budget);
-  var g = guestSums();
-  bar("statGuests", g.invited ? T("sGuests", g.yes, g.invited) : T("sGuestsNone"), g.invited ? g.yes / g.invited : 0);
-  $("cTodo").textContent = ts.length - done;
-  $("cGuests").textContent = g.people || "";
+  $("days").textContent = d >= 1 ? d + " " + T(d > 1 ? "daysShort" : "dayShort") : d >= -2 ? T("weekend") : T("married");
+  $("pTitle").textContent = T({ home:"tHome", todo:"tTodo", money:"tMoney", guests:"tGuests", days:"tDays", media:"tMedia", more:"tMore", news:"tNews", venue:"vdTitle" }[tab]);
+  $("pBack").hidden = SUBS.indexOf(tab) < 0; $("pBack").setAttribute("aria-label", T("back"));
+  $("whoBtn").textContent = me ? PEOPLE[me].charAt(0) : "?"; $("whoBtn").setAttribute("aria-label", T("settings"));
 }
 function bar(id, text, frac, over){
   var el = $(id);
@@ -630,18 +668,43 @@ function bar(id, text, frac, over){
 /* ---------- render: tabs ---------- */
 function render(){
   renderHero();
-  document.querySelectorAll("#tabs [data-tab]").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.tab === tab)); b.setAttribute("aria-pressed", String(b.dataset.tab === tab)); });
+  document.querySelectorAll("#tabs [data-tab]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.tab === tab || (b.dataset.tab === "more" && SUBS.indexOf(tab) >= 0))); });
   renderFilters();
-  var v = $("view"), y = window.scrollY;
-  v.textContent = "";
-  ({ home:viewHome, todo:viewTodo, money:viewMoney, guests:viewGuests, days:viewDays, media:viewMedia })[tab](v);
-  $("fab").hidden = tab === "home" || tab === "media";
+  var y = window.scrollY;
+  renderView();
+  $("fab").hidden = ["todo","money","guests","days"].indexOf(tab) < 0;
   window.scrollTo(0, y);
   status();
 }
+function renderView(){
+  var v = $("view"); v.textContent = "";
+  ({ home:viewHome, todo:viewTodo, money:viewMoney, guests:viewGuests, days:viewDays, media:viewMedia, more:viewMore,
+     news:function(x){ x.append(newsCard()); }, venue:function(x){ x.append(venueCard()); } })[tab](v);
+}
+/* guests: an invitation or a person passes a filter chip by side or by reply, and the search by name */
+function hhState(r){ return r.reply ? (r.yes.length ? "yes" : "no") : "wait"; }
+function gPass(side, state, names){
+  var f = filt.guests, q = guestQ.trim().toLowerCase();
+  if (q && names.join(" ").toLowerCase().indexOf(q) < 0) return false;
+  return f === "all" || (f === "dave" && side !== "marilou") || (f === "marilou" && side !== "dave") || state === f;
+}
+function viewMore(v){
+  var list = h("div", {});
+  [["days","tDays","moDays"],["media","tMedia","moMedia"],["news","tNews","moNews"],["venue","vdTitle","moVenue"]].forEach(function(r){
+    var b = h("button", { type:"button", class:"more-row", onclick:function(){ go(r[0]); } }, h("span", {}, h("b", { text:T(r[1]) }), h("small", { text:T(r[2]) })));
+    b.insertAdjacentHTML("afterbegin", document.querySelector('#tabs [data-tab="' + r[0] + '"] svg').outerHTML); list.append(b);
+  });
+  var w = h("a", { class:"more-row", href:"/wish" }, h("span", {}, h("b", { text:T("navList") }), h("small", { text:T("moWish") })));
+  w.insertAdjacentHTML("afterbegin", document.querySelector('#tabs [data-tab="todo"] svg').outerHTML);
+  var st = h("button", { type:"button", class:"more-row", onclick:openWho }, h("span", {}, h("b", { text:T("settings") }), h("small", { text:T("moSet") })));
+  st.insertAdjacentHTML("afterbegin", document.querySelector('#tabs [data-tab="more"] svg').outerHTML);
+  list.append(w, st);
+  v.append(h("section", { class:"card" }, list));
+}
 function renderFilters(){
-  var f = $("filters"), opts = null, key = tab, counts;
+  var f = $("chipBox"), opts = null, key = tab, counts;
   f.textContent = "";
+  $("gSeg").hidden = $("gFindBox").hidden = tab !== "guests";
   if (tab === "todo") {
     var ts = allTasks();
     counts = {
@@ -654,16 +717,21 @@ function renderFilters(){
     opts = [["open","fOpen"],["mine","fMine"],["late","fLate"],["done","fDone"]];
     if (counts.gone) opts.push(["gone","fGone"]);
   } else if (tab === "guests") {
-    var gs = guestRows();
+    var gs = gseg === "inv" ? hhRows().map(function(r){ return { side:r.side, rsvp:hhState(r) }; }) : guestRows();
     counts = { all:gs.length, dave:0, marilou:0, wait:0, yes:0, no:0 };
     gs.forEach(function(g){ if (g.side !== "marilou") counts.dave++; if (g.side !== "dave") counts.marilou++; counts[g.rsvp]++; });
-    opts = [["all","gAll"],["dave","gDave"],["marilou","gMarilou"],["wait","gWait"],["yes","gYes"],["no","gNo"]];
+    var sg = $("gSeg"); sg.textContent = "";
+    [["inv","gInv"],["people","gPeople"]].forEach(function(o){
+      sg.append(h("button", { type:"button", "aria-pressed":String(gseg === o[0]), text:T(o[1]), onclick:function(){ gseg = o[0]; lsSet("wed-plan-gseg", gseg); render(); window.scrollTo(0, 0); } }));
+    });
+    $("gFind").placeholder = T("gFind"); $("gFind").setAttribute("aria-label", T("gFind"));
+    opts = [["all","gAll"],["wait","gWait"],["yes","gYes"],["no","gNo"],["dave","gDave"],["marilou","gMarilou"]];
   }
-  f.hidden = !opts;
+  $("tools").hidden = !opts;
   if (!opts) return;
   opts.forEach(function(o){
     f.append(h("button", { type:"button", class:"chip", "aria-pressed":String(filt[key] === o[0]),
-      onclick:function(){ filt[key] = o[0]; render(); } }, h("b", { text:T(o[1]) }), " ", h("span", { text:String(counts[o[0]]) })));
+      onclick:function(){ filt[key] = o[0]; render(); window.scrollTo(0, 0); } }, h("b", { text:T(o[1]) }), " ", h("span", { text:String(counts[o[0]]) })));
   });
 }
 
@@ -707,7 +775,6 @@ function viewHome(v){
   v.append(c2);
 
   v.append(h("section", { class:"card" }, h("h2", {}, T("oGuests"), h("button", { type:"button", class:"link", text:T("oOpen"), onclick:function(){ go("guests"); } })), guestNums()));
-  v.append(newsCard(), venueCard());
 }
 /* every photo and video the invite shows lives on its own tab */
 function viewMedia(v){ v.append(slideCard(), placeCard(), mediaCard()); }
@@ -999,16 +1066,14 @@ function viewMoney(v){
 }
 
 function viewGuests(v){
-  v.append(h("p", { class:"how", text:T("howGuests") }));
-  v.append(h("section", { class:"card" }, guestNums(), h("p", { class:"note", text:T("privacy") })));
-  v.append(inviteCard());
-  var all = guestRows(), f = filt.guests;
+  var s = guestSums();
+  v.append(h("p", { class:"gsum", text:T("gSum", s.invited, s.yes).replace("{2}", s.wait).replace("{3}", s.no) }));
+  if (gseg === "inv") { v.append(inviteCard(), h("p", { class:"note", text:T("privacy") })); return; }
+  var all = guestRows();
   if (!all.length) { v.append(empty(T("eGuests"))); return; }
-  var gs = all.filter(function(g){
-    return f === "all" || (f === "dave" && g.side !== "marilou") || (f === "marilou" && g.side !== "dave") || g.rsvp === f;
-  });
+  var gs = all.filter(function(g){ return gPass(g.side, g.rsvp, [g.name]); });
   if (!gs.length) { v.append(empty(T("eGuestsF"))); return; }
-  v.append(group(T({ all:"gAll", dave:"gDave", marilou:"gMarilou", wait:"gWait", yes:"gYes", no:"gNo" }[f]), gs.length, gs.map(function(g){
+  v.append(group(T({ all:"gAll", dave:"gDave", marilou:"gMarilou", wait:"gWait", yes:"gYes", no:"gNo" }[filt.guests]), gs.length, gs.map(function(g){
     var meta = [h("span", { text:g.side === "both" ? T("sideBoth") : PEOPLE[g.side] })];
     if (g.plus) meta.push(h("span", { class:"mine", text:T("plusTag") }));
     if (g.kid) meta.push(h("span", { text:T("kidTag") }));
@@ -1018,7 +1083,7 @@ function viewGuests(v){
     return h("li", { class:"trow", "data-id":g.id },
       h("button", { type:"button", class:"tmain", onclick:function(){ editGuest(g.id); } }, h("span", { class:"tt", text:g.name }), h("span", { class:"tm" }, meta)),
       h("span", { class:"st st-" + g.rsvp, text:T({ wait:"rWait", yes:"rYes", no:"rNo" }[g.rsvp]) }));
-  })));
+  })), h("p", { class:"note", text:T("privacy") }));
 }
 
 /* ---------- invitations: one link per household ----------
@@ -1064,12 +1129,12 @@ async function sendInvite(code, btn){
   if (btn) { var was = btn.textContent; btn.textContent = T("iCopied"); setTimeout(function(){ btn.textContent = was; }, 1800); }
 }
 function inviteCard(){
-  var rows = hhRows(), card = h("section", { class:"card" },
+  var every = hhRows(), rows = every.filter(function(r){ return gPass(r.side, hhState(r), r.names); }), card = h("section", { class:"card" },
     h("h2", {}, T("iTitle"), h("span", { style:"display:flex;gap:14px" },
       h("button", { type:"button", class:"link", text:T("iImport"), onclick:importList }),
-      h("button", { type:"button", class:"link", text:T("iNew"), onclick:function(){ editInvite(null); } }))),
-    h("p", { class:"how2", text:T("iHow") }));
-  if (!rows.length) { card.append(h("p", { class:"note", text:T("iEmpty") })); return card; }
+      h("button", { type:"button", class:"link", text:T("iNew"), onclick:function(){ editInvite(null); } }))));
+  if (!every.length) { card.append(h("p", { class:"how2", text:T("iHow") }), h("p", { class:"note", text:T("iEmpty") })); return card; }
+  if (!rows.length) { card.append(h("p", { class:"note", text:T("eGuestsF") })); return card; }
   var ul = h("ul", { class:"rows" });
   rows.forEach(function(r){
     var meta = [h("span", { text:placeName(r.place) })];
@@ -1080,7 +1145,7 @@ function inviteCard(){
     ul.append(h("li", { class:"trow", "data-code":r.code },
       h("button", { type:"button", class:"tmain", onclick:function(){ editInvite(r.code); } },
         h("span", { class:"tt", text:r.names.length ? r.names.join(", ") : T("iOpenTag") }), h("span", { class:"tm" }, meta)),
-      h("span", { class:"inv-a" }, h("button", { type:"button", class:"btn", text:T("iEdit"), onclick:function(){ editInvite(r.code); } }), send)));
+      h("span", { class:"inv-a" }, send)));
   });
   card.append(ul);
   return card;
@@ -1440,7 +1505,9 @@ $("whoSheet").addEventListener("click", function(ev){
   if (b) { lang = b.dataset.lang; if (me) lsSet("wed-lang-" + me, lang); renderLang(); openWho(); }
 });
 $("tabs").addEventListener("click", function(ev){ var b = ev.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
-$("fab").onclick = function(){ ({ todo:function(){ editTask(null); }, money:function(){ editCost(null); }, guests:function(){ editGuest(null); }, days:function(){ editSlot(null); } })[tab](); };
+$("pBack").onclick = function(){ go("more"); };
+$("gFind").addEventListener("input", function(){ guestQ = this.value; renderView(); });   // only the list is redrawn, so typing keeps its place
+$("fab").onclick = function(){ ({ todo:function(){ editTask(null); }, money:function(){ editCost(null); }, guests:function(){ if (gseg === "inv") editInvite(null); else editGuest(null); }, days:function(){ editSlot(null); } })[tab](); };
 function renderLang(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(function(e){ e.textContent = T(e.dataset.i18n); });

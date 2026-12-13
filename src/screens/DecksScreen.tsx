@@ -112,6 +112,11 @@ export default function DecksScreen({
   // scrolls, never the page.
   const row = useRef<HTMLDivElement>(null);
   const fade = useEdgeFade<HTMLDivElement>();
+  // A newly chosen conversation's parts start at the top.
+  const listRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [sel]);
   const rowRef = useCallback(
     (el: HTMLDivElement | null) => {
       row.current = el;
@@ -164,7 +169,7 @@ export default function DecksScreen({
   };
 
   return (
-    <section>
+    <section className="cv-screen">
       {past ? (
         <div className="past-head">
           {onBack && (
@@ -254,7 +259,9 @@ export default function DecksScreen({
           <div className="cv-parts-h">
             <h2>{firstLabel ?? t("For you", "Pour vous")}</h2>
           </div>
-          {past ? forYou : <div className="card fy-card cv-fy">{forYou}</div>}
+          <div ref={listRef} className="cv-scroll">
+            {past ? forYou : <div className="card fy-card cv-fy">{forYou}</div>}
+          </div>
         </>
       ) : shown.length > 0 && (
         <>
@@ -268,6 +275,9 @@ export default function DecksScreen({
                   : t(...deckDepthWord(ds))}
             </span>
           </div>
+          {/* Only the parts move (Dave, Dec 2026): the two of you, the title
+              and the circles stay put and this list scrolls under them. */}
+          <div ref={listRef} className="cv-scroll">
           <div className="cv-parts">
             {Array.from({ length: n }, (_, i) => {
               if (past && !levelComplete(d, i, role)) return null;
@@ -329,6 +339,7 @@ export default function DecksScreen({
               {t("See every answer side by side", "Voir toutes les réponses côte à côte")}
             </button>
           )}
+          </div>
         </>
       )}
     </section>

@@ -10253,3 +10253,58 @@ html .rc .topbar-title {
 .hhero .hero-body:has(.hinvite-art) {
   padding-top: 0;
 }
+
+/* ---- Conversations: only the parts scroll (Dave, Dec 2026) ----------------
+   The screen is exactly the phone's height, so the page itself never moves:
+   the two of you, the title and the circles stay put, and the chosen
+   conversation's parts scroll in their own area, down behind the dock. The
+   wrapper reaches past the phone frame's bottom padding (36px + the home
+   indicator) to the very bottom of the screen. */
+.tabwrap:has(.cv-screen) {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - env(safe-area-inset-top, 0px) - 24px);
+  margin-bottom: calc(-36px - env(safe-area-inset-bottom, 0px));
+  padding-bottom: 0;
+}
+.tabwrap:has(.cv-screen) > .pane-in,
+.tabwrap:has(.cv-screen) > .pane-in > section,
+.cv-screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cv-screen > * {
+  flex: none;
+}
+.cv-screen > .cv-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* Full bleed, so the rows' shadows are not cut at the sides. */
+  margin: 0 -20px;
+  padding: 10px 20px calc(env(safe-area-inset-bottom, 0px) + 112px);
+  /* Rows fade out as they pass under the heading. */
+  -webkit-mask-image: linear-gradient(transparent, black 12px);
+  mask-image: linear-gradient(transparent, black 12px);
+}
+.cv-screen > .cv-scroll::-webkit-scrollbar {
+  display: none;
+}
+.cv-screen .cv-parts-h {
+  margin-bottom: 0;
+}
+/* The pane fades in here without its 5px rise: the rise's travel counted as
+   page overflow and let the whole screen scroll by those 5px. */
+.tabwrap:has(.cv-screen) > .pane-in {
+  animation-name: cvPaneIn;
+}
+@keyframes cvPaneIn {
+  from {
+    opacity: 0;
+  }
+}

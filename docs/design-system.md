@@ -108,7 +108,7 @@ Fast, quiet and for a reason: celebration and feedback only, never on private te
 ## Details
 
 - **Concentric corners:** an inner shape near a corner takes the outer radius minus its gap (a part row is 38px: its 26px circle plus the 12px gap). Once the gap is as big as the radius, the inner radius is free.
-- **Icon lines are fixed in pixels** at every size (`iconLine`): 1.75px under 22px, 2px up to 40px, 2.5px above.
+- **Icon lines are fixed in pixels** at every size (`iconLine`): 1.25px under 17px (an icon inside a chip), 1.75px under 22px, 2px up to 40px, 2.5px above. An icon is always from the line set, never a text character such as ♡.
 - **Sideways scrollers fade** only the edge with more past it (`useEdgeFade`).
 - **Lines over the waves or glass** use `--app-hairline` (claret 10%), not a solid colour. `--ta-line` stays for lines on plain white.
 

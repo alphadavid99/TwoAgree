@@ -8998,7 +8998,9 @@ html .revcard .bignum {
   position: absolute;
   top: 16px;
   right: 16px;
-  z-index: 2;
+  z-index: 2;  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 html .revcard .revcard-body {
   align-items: center;

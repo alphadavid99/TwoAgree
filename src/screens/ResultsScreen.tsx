@@ -15,7 +15,7 @@ import { shareTopic } from "../lib/shareTopic";
 import { revealWords } from "../lib/reveal";
 import { talkNext } from "../lib/talkNext";
 import { useT, useLang } from "../lib/i18n";
-import { RotateCw } from "lucide-react";
+import { Heart, RotateCw } from "lucide-react";
 import { iconLine } from "../lib/iconLine";
 
 const firstOf = (n: string) => n.trim().split(/\s+/)[0] || n;
@@ -155,7 +155,7 @@ export default function ResultsScreen({
   const flipChip = (label: string) => (
     <button className="tgflip-btn" type="button" onClick={() => setStats((v) => !v)}>
       <span>
-        <RotateCw size={14} strokeWidth={iconLine(14)} absoluteStrokeWidth aria-hidden="true" /> {label}
+        <RotateCw size={15} strokeWidth={iconLine(15)} absoluteStrokeWidth aria-hidden="true" /> {label}
       </span>
     </button>
   );
@@ -174,7 +174,7 @@ export default function ResultsScreen({
             {flipChip(t("Stats", "Chiffres"))}
             {knownPct != null && (
               <span className="revcard-pill">
-                <span aria-hidden="true">&#9825;</span> {t(`${knownPct}% known`, `${knownPct} % connus`)}
+                <Heart size={15} strokeWidth={iconLine(15)} absoluteStrokeWidth aria-hidden="true" /> {t(`${knownPct}% known`, `${knownPct} % connus`)}
               </span>
             )}
             <span className="revtop" aria-hidden="true">

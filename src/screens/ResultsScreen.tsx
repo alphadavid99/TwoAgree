@@ -15,12 +15,14 @@ import { shareTopic } from "../lib/shareTopic";
 import { revealWords } from "../lib/reveal";
 import { talkNext } from "../lib/talkNext";
 import { useT, useLang } from "../lib/i18n";
+import { RotateCw } from "lucide-react";
+import { iconLine } from "../lib/iconLine";
 
 const firstOf = (n: string) => n.trim().split(/\s+/)[0] || n;
 
 // Together (Dave, Nov 2026): just what you've built so far, as one big card
-// (the two of you, the number front and centre, what you've done), then Past
-// conversations to search and review, and Share. Talk about next moved to
+// (the two of you, the number front and centre), then Past conversations to
+// search and review, and Share. The card turns over for the stats (Dec 2026). Talk about next moved to
 // Home's cards; your conversations live on the Conversations tab.
 export default function ResultsScreen({
   session,
@@ -42,6 +44,7 @@ export default function ResultsScreen({
   const lang = useLang();
   const [sharing, setSharing] = useState(false);
   const [how, setHow] = useState(false);
+  const [stats, setStats] = useState(false);
   const [past, setPast] = useState(rememberPast);
 
   const myName = session.members?.[role]?.name ?? t("You", "Vous");
@@ -149,60 +152,103 @@ export default function ResultsScreen({
     );
   }
 
+  const flipChip = (label: string) => (
+    <button className="tgflip-btn" type="button" onClick={() => setStats((v) => !v)}>
+      <span>
+        <RotateCw size={14} strokeWidth={iconLine(14)} absoluteStrokeWidth aria-hidden="true" /> {label}
+      </span>
+    </button>
+  );
+
   return (
-    <section>
+    <section className="tg-screen">
       <h1 className="pagetitle">{t("Together", "Ensemble")}</h1>
 
-      {/* What you've built so far, as one big card (Dave, Nov 2026): the two
-          of you across the top, the number front and centre, then where to
-          go from here. */}
-      <div className="revcard tgcard">
-        {knownPct != null && (
-          <span className="revcard-pill">
-            <span aria-hidden="true">&#9825;</span> {t(`${knownPct}% known`, `${knownPct} % connus`)}
-          </span>
-        )}
-        <span className="revtop" aria-hidden="true">
-          <span className={`revdisc ${toneFor(role)}`}>{myPhoto ? <img src={myPhoto} alt="" /> : initial(myName)}</span>
-          <span className={`revdisc ${toneFor(other(role))}`}>{partnerPhoto ? <img src={partnerPhoto} alt="" /> : initial(partnerName)}</span>
-        </span>
-        <span className="revcard-body">
-          <span className="bignum-lb">
-            {t(`You and ${firstOf(partnerName)} agree on`, `${firstOf(partnerName)} et vous êtes d’accord sur`)}
-          </span>
-          <span className="bignum">
-            {overallPct ?? "–"}
-            <span className="bignum-pc">%</span>
-          </span>
-          <span className="revcard-basis">
-            {t(`Based on ${basis} question${basis === 1 ? "" : "s"} you both answered`, `Sur ${basis} question${basis === 1 ? "" : "s"} auxquelles vous avez tous deux répondu`)}
-          </span>
-          <span className="tgstats">
-            <span><b>{rows.length}</b> {t(rows.length === 1 ? "conversation" : "conversations", rows.length === 1 ? "conversation" : "conversations")}</span>
-            <span><b>{partsOpened}</b> {t(partsOpened === 1 ? "part opened" : "parts opened", partsOpened === 1 ? "partie ouverte" : "parties ouvertes")}</span>
-            <span><b>{talked.length}</b> {t("talked about", "abordées")}</span>
-          </span>
-        </span>
-        {words && <span className="revcard-line">{words.line}</span>}
-        <span className="revcard-acts">
-          <button
-            className="btn pill"
-            type="button"
-            onClick={() => {
-              rememberPast = true;
-              setPast(true);
-            }}
-          >
-            {t("Past conversations →", "Conversations passées →")}
-          </button>
-          <button className="pcircle revshare" type="button" onClick={() => setSharing(true)} aria-label={t("Share your card", "Partager votre carte")}>
-            <IconShare size={20} />
-          </button>
-        </span>
+      {/* What you've built so far, as one card that turns over (Dave, Dec
+          2026). The front is only the two of you, the number and its line, so
+          the screen never scrolls; the counts behind the number and How scores
+          work are on the back. The face turned away is inert. */}
+      <div className={`tgflip${stats ? " turned" : ""}`}>
+        <div className="tgflip-in">
+          <div className="revcard tgcard" inert={stats} aria-hidden={stats}>
+            {flipChip(t("Stats", "Chiffres"))}
+            {knownPct != null && (
+              <span className="revcard-pill">
+                <span aria-hidden="true">&#9825;</span> {t(`${knownPct}% known`, `${knownPct} % connus`)}
+              </span>
+            )}
+            <span className="revtop" aria-hidden="true">
+              <span className={`revdisc ${toneFor(role)}`}>{myPhoto ? <img src={myPhoto} alt="" /> : initial(myName)}</span>
+              <span className={`revdisc ${toneFor(other(role))}`}>{partnerPhoto ? <img src={partnerPhoto} alt="" /> : initial(partnerName)}</span>
+            </span>
+            <span className="revcard-body">
+              <span className="bignum-lb">
+                {t(`You and ${firstOf(partnerName)} agree on`, `${firstOf(partnerName)} et vous êtes d’accord sur`)}
+              </span>
+              <span className="bignum">
+                {overallPct ?? "–"}
+                <span className="bignum-pc">%</span>
+              </span>
+            </span>
+            {words && <span className="revcard-line">{words.line}</span>}
+            <span className="revcard-acts">
+              <button
+                className="btn pill"
+                type="button"
+                onClick={() => {
+                  rememberPast = true;
+                  setPast(true);
+                }}
+              >
+                {t("Past conversations →", "Conversations passées →")}
+              </button>
+              <button className="pcircle revshare" type="button" onClick={() => setSharing(true)} aria-label={t("Share your card", "Partager votre carte")}>
+                <IconShare size={20} />
+              </button>
+            </span>
+          </div>
+
+          <div className="revcard tgcard tgback" inert={!stats} aria-hidden={!stats}>
+            {flipChip(t("Back", "Retour"))}
+            <h2 className="tgback-h">{t("Your stats", "Vos chiffres")}</h2>
+            <dl className="tgrows">
+              <div>
+                <dt>
+                  {t("Agree", "D’accord")}
+                  <small>
+                    {t(`Based on ${basis} question${basis === 1 ? "" : "s"} you both answered`, `Sur ${basis} question${basis === 1 ? "" : "s"} auxquelles vous avez tous deux répondu`)}
+                  </small>
+                </dt>
+                <dd>{overallPct ?? "–"}%</dd>
+              </div>
+              {knownPct != null && (
+                <div>
+                  <dt>
+                    {t("Known", "Connus")}
+                    <small>{t(`${right} of ${made} guesses right`, `${right} bonnes réponses sur ${made}`)}</small>
+                  </dt>
+                  <dd>{knownPct}%</dd>
+                </div>
+              )}
+              <div>
+                <dt>{t(rows.length === 1 ? "Conversation" : "Conversations", rows.length === 1 ? "Conversation" : "Conversations")}</dt>
+                <dd>{rows.length}</dd>
+              </div>
+              <div>
+                <dt>{t(partsOpened === 1 ? "Part opened" : "Parts opened", partsOpened === 1 ? "Partie ouverte" : "Parties ouvertes")}</dt>
+                <dd>{partsOpened}</dd>
+              </div>
+              <div>
+                <dt>{t("Talked about", "Abordées")}</dt>
+                <dd>{talked.length}</dd>
+              </div>
+            </dl>
+            <button className="linkbtn hero-alt tg-how" type="button" onClick={() => setHow(true)}>
+              {t("How scores work", "Comment fonctionnent les scores")}
+            </button>
+          </div>
+        </div>
       </div>
-      <button className="linkbtn hero-alt tg-how" type="button" onClick={() => setHow(true)}>
-        {t("How scores work", "Comment fonctionnent les scores")}
-      </button>
 
       {how && <HowScores agree={{ pct: overallPct, basis }} known={{ pct: knownPct, right, made }} onClose={() => setHow(false)} />}
 

@@ -276,7 +276,7 @@ Flat paper-cut art compresses well; start at WebP quality 82 and raise it only i
 
 ## Integration notes
 
-Pictures 1 (Welcome gate) and 9 (Home lanterns) are wired in: `src/brand/illustrations.ts`, `src/components/Illustration.tsx`. The rest wait for their screens.
+Picture 9 (Home lanterns) is wired in: `src/brand/illustrations.ts`, `src/components/Illustration.tsx`. Picture 1 (Welcome gate) went live on 3 Dec 2026 and was taken off on 13 Dec: Dave did not like it as the whole screen. Its original stays in `docs/illustration/source/`. The rest wait for their screens.
 
 - **Follow the existing registry pattern.** Icons and scenes are wired as: a string key, one file that maps key to asset, one component (`DECK_GLYPHS` and `DeckIcon` in `src/components/icons.tsx`, `LANDMARKS` and `PathScene` in `src/components/PathScene.tsx`). Add `src/brand/illustrations.ts` mapping each name to its two files, intrinsic width and height, and an `<Illustration name>` component. Swapping a picture is then a one-line change.
 - **Self-hosted only.** Import the files from `src/assets/illustrations/`. Never link to Higgsfield or any other host.

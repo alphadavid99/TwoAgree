@@ -5534,13 +5534,15 @@ a.btn {
   font-size: var(--t-small);
   color: var(--ta-grey);
 }
-/* Share your score: the preview, and the names switch. */
-.sharepreview {
+/* Share your score: the preview, and the names switch. Its own name, not
+   .sharepreview: that is the Together card's image, and its 9:16 box and
+   height cap landed on this wrapper and stretched the picture inside. */
+.sharepv {
   display: flex;
   justify-content: center;
   margin-bottom: 12px;
 }
-.sharepreview img,
+.sharepv img,
 .sharepreview-wait {
   width: 52%;
   aspect-ratio: 9 / 16;
@@ -10238,35 +10240,7 @@ html .rc .topbar-title {
 }
 
 /* ---- Illustrations (Dec 2026, ILLUSTRATION-BRIEF.md) ---------------------
-   Welcome: the gate fills the screen in place of the waves. It is pinned to
-   the bottom so its claret hill always sits under the buttons, whatever the
-   phone's height; a short phone loses sky, never the gate. */
-.phone:has(.obwel-art) .flux {
-  display: none;
-}
-.obwel-art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 100%;
-  pointer-events: none;
-  user-select: none;
-}
-/* The words go in the sky, not the middle, so they stay clear of the gate. */
-.obwel:has(.obwel-art) .obwelcome {
-  margin: 0 0 auto;
-}
-/* Sign in stands on the claret hill: light words, on the hill's own colour so
-   the words keep their contrast even before the picture has loaded. */
-.obwel:has(.obwel-art) .btn.ghost {
-  color: var(--ta-white);
-  background: var(--art-claret);
-  margin-top: 4px;
-}
-/* Home, before your partner joins: two lanterns, one lit, over the heading. */
+   Home, before your partner joins: two lanterns, one lit, over the heading. */
 .hinvite-art {
   display: block;
   width: 112px;

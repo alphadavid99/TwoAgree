@@ -53,6 +53,7 @@ describe("flagField", () => {
 
 describe("iconLine", () => {
   it("keeps lines the same in pixels: thinner small, heavier large", () => {
+    expect(iconLine(15)).toBe(1.25);
     expect(iconLine(18)).toBe(1.75);
     expect(iconLine(24)).toBe(2);
     expect(iconLine(64)).toBe(2.5);

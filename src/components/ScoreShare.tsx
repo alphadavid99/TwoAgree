@@ -80,7 +80,7 @@ export function ScoreShare({
           ))}
         </div>
       )}
-      <div className="sharepreview">
+      <div className="sharepv">
         {url ? (
           <img src={url} alt={t("Your score card", "Votre carte de score")} />
         ) : (

@@ -10308,3 +10308,150 @@ html .rc .topbar-title {
     opacity: 0;
   }
 }
+
+/* ---- Together: the card turns over (Dave, Dec 2026) -----------------------
+   The screen is exactly the phone's height and never scrolls. The front is
+   the two of you, the number and its line; the counts behind the number and
+   How scores work are on the back. Both faces are the same size, the back
+   laid over the front and turned away. */
+.tabwrap:has(.tg-screen) {
+  display: flex;
+  flex-direction: column;
+  /* min-height, not height: on a very short phone the card keeps the room
+     its words need and the page scrolls a little, sooner than clip them. */
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 60px);
+}
+.tabwrap:has(.tg-screen) > .pane-in,
+.tg-screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tabwrap:has(.tg-screen) > .pane-in {
+  animation-name: cvPaneIn;
+}
+.tg-screen > .pagetitle {
+  flex: none;
+}
+.tgflip {
+  position: relative;
+  flex: 1;
+  min-height: 432px;
+  perspective: 1400px;
+}
+.tgflip-in {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease-glide);
+}
+.tgflip.turned .tgflip-in {
+  transform: rotateY(180deg);
+}
+.tgflip .revcard.tgcard {
+  /* The circles and the number give way a little on a short phone. */
+  --tgd: min(38vw, 150px, 17vh);
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  margin: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.tgflip .revcard.tgback {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tgflip-in {
+    transition: none;
+  }
+}
+/* The front: bigger circles, the number clear below them. */
+.tgcard .revtop {
+  padding-top: 60px;
+}
+.tgcard .revdisc {
+  width: var(--tgd);
+  height: var(--tgd);
+}
+html .tgflip .tgcard .revcard-body {
+  padding-top: calc(var(--tgd) + 48px);
+}
+html .tgcard .revcard-line {
+  margin-top: 6px;
+}
+html .tgflip .tgcard .bignum {
+  font-size: min(8.5rem, 15vh);
+}
+.tgflip .revcard.tgback {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+/* Turn it over: a quiet chip top left, 44px to tap. */
+.tgflip-btn {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+.tgflip-btn span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  box-shadow: 0 4px 14px var(--glass-shadow);
+  font-size: var(--t-small);
+  color: var(--app-mauve-deep);
+}
+.tgflip-btn:active span {
+  transform: scale(0.95);
+}
+/* The back. */
+html .tgback-h {
+  margin: 44px 2px 4px;
+  font-family: var(--font-display);
+  font-size: var(--t-question);
+  font-weight: 600;
+  color: var(--ta-ink);
+}
+.tgrows {
+  margin: 0;
+}
+.tgrows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--ta-line);
+}
+.tgrows dt {
+  font-size: var(--t-body);
+  color: var(--ta-ink);
+}
+.tgrows dt small {
+  display: block;
+  font-size: var(--t-small);
+  color: var(--ta-grey);
+}
+html .tgrows dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-title);
+  font-weight: 600;
+  color: var(--ta-ink);
+}
+.tgback .tg-how {
+  margin: auto auto 0;
+}

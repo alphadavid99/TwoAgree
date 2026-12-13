@@ -122,7 +122,7 @@ Fast, quiet and for a reason: celebration and feedback only, never on private te
 
 - Short, warm, direct. "You" and the partner's name.
 - Questions in plain words anyone can follow and a translator can carry: no idioms ("take a back seat", "dropping by"), at most 100 characters. The plain-language pass of Oct 2026 rewrote the 91 that ran longer.
-- Scores always carry their count: "Based on 22 questions you both answered", "7 of 10 guesses right". The one exception is the reveal's result card, whose count sits on the answers screen it leads to.
+- Scores always carry their count: "Based on 22 questions you both answered", "7 of 10 guesses right". Two exceptions: the reveal's result card, whose count sits on the answers screen it leads to, and Together's card, whose counts are on its back (tap Stats to turn it over).
 - "Not a verdict: a place to start talking." on the answers screen that the reveal leads to, except at 100%. It is not on the result card.
 - Scripture is ESV, except Amos 3:3 (NKJV).
 

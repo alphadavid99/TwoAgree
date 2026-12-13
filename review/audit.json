@@ -1,5 +1,5 @@
 {
-  "screens": 125,
+  "screens": 126,
   "results": [
     {
       "id": "kit-sheet",
@@ -710,6 +710,13 @@
     },
     {
       "id": "together-howscores",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "together-stats",
       "small": [],
       "taps": [],
       "contrast": [],

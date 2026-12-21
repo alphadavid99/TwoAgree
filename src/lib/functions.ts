@@ -6,6 +6,7 @@ import {
   connectFunctionsEmulator,
 } from "firebase/functions";
 import { app } from "../firebase";
+import type { Stage } from "../types";
 
 const functions = getFunctions(app, "europe-west1");
 
@@ -40,10 +41,11 @@ export const redeemInvite = httpsCallable<{ token: string }, { code: string }>(
 
 // Lays the couple's path: the fixed steps for their stage. "ready" once it's
 // there; "waiting" when the session has no stage yet, or they're friends (who
-// have no path).
+// have no path). With `stage`, it first puts the stage right: "locked" once
+// either of you has finished a step of the path.
 export const generatePath = httpsCallable<
-  { code: string },
-  { status: "ready" | "waiting"; reason?: "stage-missing" | "no-path" }
+  { code: string; stage?: Stage },
+  { status: "ready" | "waiting" | "locked"; reason?: "stage-missing" | "no-path" }
 >(functions, "generatePath");
 
 // Open a part (or a path step) once both partners have finished it: copies

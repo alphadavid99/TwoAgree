@@ -423,7 +423,7 @@ export const RETIRED: Record<string, Question> = ${JSON.stringify(retiredLiteral
 const FN_OUT_PATH = path.join(ROOT, "functions", "src", "questionBank.generated.ts");
 const bank = {};
 for (const q of live) {
-  bank[q.id] = { store: q.store ?? q.deck, ...(q.checkIn ? { checkIn: true } : {}) };
+  bank[q.id] = { store: q.store ?? q.deck, ...(q.checkIn ? { checkIn: true } : {}), ...(q.stages ? { stages: q.stages } : {}) };
 }
 // The parts of each topic, as question ids (data/decks.json). The publish
 // function copies exactly one part's answers into the shared session once both
@@ -436,6 +436,8 @@ export interface BankEntry {
   store: string;
   /** Describes today, so its part can be opened again after a few months. */
   checkIn?: boolean;
+  /** The stages it's asked at; absent means all of them. */
+  stages?: string[];
 }
 
 /** Every live question, keyed by id. */

@@ -352,11 +352,19 @@ export const FRAMES: FrameDef[] = [
   onboarding(true, { id: 'join-arrive', title: 'You’ve been invited' }),
   {
     id: 'join-stage', flow: 'join', title: 'Is this where you are? (stage)', note: 'Sarah set it; Judah says it’s right, or changes it.',
-    render: () => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code="ABCD" stage="engaged" inviter="Sarah" onDone={() => {}} /></section>),
+    db: dbWith((c) => sessionOf({ host: c.partnerUid, guest: c.uid }, { stage: 'engaged' })),
+    render: (c) => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code={c.code} onDone={() => {}} /></section>),
   },
   {
-    id: 'join-stage-change', flow: 'join', title: 'Is this where you are? Changing it', steps: [{ click: 'Change it' }, { click: 'Married' }],
-    render: () => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code="ABCD" stage="engaged" inviter="Sarah" onDone={() => {}} /></section>),
+    id: 'join-stage-change', flow: 'join', title: 'Is this where you are? Changing it',
+    db: dbWith((c) => sessionOf({ host: c.partnerUid, guest: c.uid }, { stage: 'engaged' })),
+    steps: [{ wait: 200 }, { click: 'Change it' }, { click: 'Married' }],
+    render: (c) => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code={c.code} onDone={() => {}} /></section>),
+  },
+  {
+    id: 'join-stage-locked', flow: 'join', title: 'Is this where you are? Too late to change', note: 'Sarah has already finished a step of the path.',
+    db: dbWith((c) => ({ ...sessionOf({ host: c.partnerUid, guest: c.uid }, { stage: 'engaged' }), pathDone: { 0: { host: true } } })),
+    render: (c) => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code={c.code} onDone={() => {}} /></section>),
   },
   onboarding(true, { id: 'join-about', title: 'What is TwoAgree?', note: 'Opened from the invitation; Back returns to it.', steps: [{ click: /What is TwoAgree/ }] }),
   onboarding(true, { id: 'join-name', title: 'Your name', steps: [{ click: /^Join Sarah/ }] }),

@@ -22,7 +22,7 @@ import {
 import { redeemInvite, joinByCode, createInvite } from "../lib/functions";
 import { inviteLink, type Invite } from "../lib/invite";
 import { useScrollMemory } from "../lib/scroll";
-import { firstName, forGuess, optValue, withNames } from "../lib/who";
+import { forGuess, optValue, withNames } from "../lib/who";
 import { toStage } from "../lib/aud";
 import { lvlQs } from "../lib/leveling";
 import { mergePrivate } from "../lib/privacy";
@@ -244,13 +244,17 @@ export default function Onboarding({
       const c = res.data.code;
       setCode(c);
       setRole("guest");
+      let from: { stage?: string; initiatorName: string } | undefined;
       try {
         const snap = await get(ref(db, `sessions/${c}`));
         const val = snap.val() ?? {};
-        setInitiatorName(val?.members?.host?.name ?? "");
         // The path screen after the reveal is stage-keyed — inherit the stage
         // the initiator set so the invitee sees the same tailored conversations.
-        setStage(toStage(val?.stage) ?? null);
+        const said = toStage(val?.stage);
+        const by = String(val?.members?.host?.name ?? "");
+        from = { stage: said ?? undefined, initiatorName: by };
+        setStage(said ?? null);
+        setInitiatorName(by);
         // Their answers stay private until you've both finished, so this
         // reads only the shared "done" flag on the starter questions.
         const decks = (val.decks ?? {}) as Record<string, { done?: Record<string, { host?: boolean }> }>;
@@ -259,7 +263,7 @@ export default function Onboarding({
         /* count is a nicety */
       }
       setActiveCode(user.uid, c);
-      checkpoint("b", "stage", { code: c, role: "guest" });
+      checkpoint("b", "stage", { code: c, role: "guest", ...from });
       // The token is single-use and now spent — drop it from the URL so a
       // reload can't re-enter the flow and fail on "already used".
       window.history.replaceState({}, "", window.location.pathname);
@@ -387,12 +391,11 @@ export default function Onboarding({
       return shell(
         <StageCheck
           code={code}
-          stage={stage}
-          inviter={firstName(initiatorName)}
-          onDone={(s) => {
+          onDone={(said) => {
+            const s = said ?? stage;
             setStage(s);
             setStepB("questions");
-            checkpoint("b", "questions", { stage: s });
+            checkpoint("b", "questions", { stage: s ?? undefined });
           }}
         />,
       );

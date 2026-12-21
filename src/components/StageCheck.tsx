@@ -1,31 +1,59 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { get, ref } from "firebase/database";
+import { auth, db } from "../firebase";
 import { ONB_STAGES } from "../lib/onboarding";
-import { writeStage } from "../lib/session";
+import { generatePath } from "../lib/functions";
+import { toStage } from "../lib/aud";
+import { firstName } from "../lib/who";
 import { useT } from "../lib/i18n";
-import type { Stage } from "../types";
+import { Loading } from "./Loading";
+import type { Session, Stage } from "../types";
 
-// "Sarah said you're engaged. Is that right?" The one who invites sets the
-// stage and the one who joins confirms it (docs/split/DECISIONS.md), because
-// it decides every question you're both asked. Either answer goes on; it can be
-// put right until one of you has finished a step of the path.
-export function StageCheck({
-  code,
-  stage,
-  inviter,
-  onDone,
-}: {
-  code: string;
+interface Now {
   /** What the inviter chose, if the session has one. */
   stage: Stage | null;
   /** The inviter's first name, or "" when we don't know it. */
   inviter: string;
-  onDone: (stage: Stage) => void;
-}) {
+  /** One of you has finished a step of the path, so its stage stands. */
+  locked: boolean;
+}
+
+// "Sarah said you're engaged. Is that right?" The one who invites sets the
+// stage and the one who joins confirms it (docs/split/DECISIONS.md), because
+// it decides every question you're both asked. Either answer goes on; it can be
+// put right until one of you has finished a step of the path. It reads the
+// session itself, so it's right after a reload too, and it never holds you up:
+// if the session can't be read, you go on.
+export function StageCheck({ code, onDone }: { code: string; onDone: (stage: Stage | null) => void }) {
   const t = useT();
-  const [changing, setChanging] = useState(!stage);
+  const [now, setNow] = useState<Now | null>(null);
+  const [changing, setChanging] = useState(false);
   const [pick, setPick] = useState<Stage | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+
+  const done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => {
+    let live = true;
+    get(ref(db, `sessions/${code}`))
+      .then((snap) => {
+        if (!live) return;
+        const s = snap.val() as Session | null;
+        const stage = toStage(s?.stage) ?? null;
+        const host = s?.members?.host;
+        // Opening your own link: you're the one who chose it.
+        if (!s || (host?.uid && host.uid === auth.currentUser?.uid)) return done.current(stage);
+        setNow({ stage, inviter: host?.name ? firstName(host.name) : "", locked: !!stage && !!s.pathDone });
+      })
+      .catch(() => live && done.current(null));
+    return () => {
+      live = false;
+    };
+  }, [code]);
+
+  if (!now) return <Loading label={t("Joining your partner’s session…", "Connexion à la session de votre partenaire…")} />;
+  const { stage, inviter, locked } = now;
   const said = ONB_STAGES.find((s) => s.key === stage);
 
   const save = async () => {
@@ -34,8 +62,10 @@ export function StageCheck({
     setBusy(true);
     setErr("");
     try {
-      await writeStage(code, pick);
-      onDone(pick);
+      const res = await generatePath({ code, stage: pick });
+      if (res.data.status !== "locked") return onDone(pick);
+      // They finished a step while you were choosing.
+      setNow({ ...now, locked: true });
     } catch {
       setErr(
         t(
@@ -43,8 +73,8 @@ export function StageCheck({
           "Cela n’a pas été enregistré. Vérifiez votre connexion et réessayez.",
         ),
       );
-      setBusy(false);
     }
+    setBusy(false);
   };
 
   return (
@@ -55,7 +85,7 @@ export function StageCheck({
       <p className="sub center" style={{ margin: "0 18px 20px" }}>
         {t("It decides which questions you’re both asked.", "Cela décide des questions posées à vous deux.")}
       </p>
-      {!changing && said ? (
+      {said && (locked || !changing) ? (
         <>
           <div className="card center" style={{ marginBottom: 18 }}>
             <p className="helper" style={{ margin: 0 }}>
@@ -65,12 +95,22 @@ export function StageCheck({
               {t(said.en, said.fr)}
             </p>
           </div>
+          {locked && (
+            <p className="helper center" style={{ margin: "0 18px 18px" }}>
+              {t(
+                "The path has already begun at this stage, so it can’t be changed now.",
+                "Le chemin a déjà commencé à cette étape, elle ne peut donc plus être changée.",
+              )}
+            </p>
+          )}
           <button className="btn pill" type="button" onClick={() => onDone(said.key)}>
-            {t("Yes, that’s right", "Oui, c’est bien ça")}
+            {locked ? t("Continue", "Continuer") : t("Yes, that’s right", "Oui, c’est bien ça")}
           </button>
-          <button className="btn ghost" type="button" onClick={() => setChanging(true)}>
-            {t("Change it", "Le changer")}
-          </button>
+          {!locked && (
+            <button className="btn ghost" type="button" onClick={() => setChanging(true)}>
+              {t("Change it", "Le changer")}
+            </button>
+          )}
         </>
       ) : (
         <>

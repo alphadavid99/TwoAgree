@@ -8,2113 +8,5846 @@ export interface BankEntry {
   store: string;
   /** Describes today, so its part can be opened again after a few months. */
   checkIn?: boolean;
+  /** The stages it's asked at; absent means all of them. */
+  stages?: string[];
 }
 
 /** Every live question, keyed by id. */
 export const BANK: Record<string, BankEntry> = {
   "FIN-018": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-004": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-011": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-025": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-030": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-037": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-019": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-021": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-024": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-026": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-027": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-028": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-033": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-034": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-035": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-036": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-038": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FIN-039": {
-    "store": "finances-money"
+    "store": "finances-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "DEAL-013": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-001": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-002": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-003": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-004": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-006": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-010": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-011": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-012": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-008": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-005": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-007": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-009": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-013": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-014": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-016": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-017": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "NEW-018": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-019": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-020": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-021": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-022": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-023": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-047": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-048": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-021": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-049": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-016": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-002": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-050": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-052": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-053": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-054": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-056": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-012": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-034": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-030": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-032": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-058": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-059": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-060": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-061": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-045": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-013": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-012": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-019": {
-    "store": "where-we-are-now"
+    "store": "where-we-are-now",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-110": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-024": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-025": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-027": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-028": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-029": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-030": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-031": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-032": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-033": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-034": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-036": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-037": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-026": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-035": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-041": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-042": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-043": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-038": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-039": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-040": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-044": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-007": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-010": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-036": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-031": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-003": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-033": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-001": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-004": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-017": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-021": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-020": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-015": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-040": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-028": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-041": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-042": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-043": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-012": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-045": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-025": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-030": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-024": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-046": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-018": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-047": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-022": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-048": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-016": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-049": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-050": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-045": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-048": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-050": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-051": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-052": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-053": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-056": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-046": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-047": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-049": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-054": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-055": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-057": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-059": {
-    "store": "faith"
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-011": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-012": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-013": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-014": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-016": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-017": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-019": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-020": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-021": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-022": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-023": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-024": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-025": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-026": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-027": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-028": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-029": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-030": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "THEO-031": {
-    "store": "theology-beliefs"
+    "store": "theology-beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-060": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-061": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-062": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-063": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-064": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-065": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-066": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-068": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-084": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-069": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-070": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-071": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-072": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-073": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-074": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-075": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-076": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-077": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-078": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-079": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-080": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-081": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-082": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-083": {
-    "store": "beliefs"
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-006": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-014": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-015": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-027": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-026": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "US-088": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "INLAW-013": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-014": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-023": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-024": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-027": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-025": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-028": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-029": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-015": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-016": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-011": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-010": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-012": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-017": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-018": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-009": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-019": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-020": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-021": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INLAW-022": {
-    "store": "in-laws-extended-family"
+    "store": "in-laws-extended-family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-085": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-088": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-086": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-087": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-089": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-090": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-091": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-092": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-093": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-094": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-051": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-011": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-020": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-021": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-023": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-024": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-025": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-037": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAITH-038": {
-    "store": "faith-worship-practice"
+    "store": "faith-worship-practice",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-015": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-026": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-027": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-016": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-017": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-018": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-019": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-013": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "ROLE-014": {
-    "store": "roles-responsibilities"
+    "store": "roles-responsibilities",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-004": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-012": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-013": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-095": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-096": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-097": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-098": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-099": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-100": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-101": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-102": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-103": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "NEW-104": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-013": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-012": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-008": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-006": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-044": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-009": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-018": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-019": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-020": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-015": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-017": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-016": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-007": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-011": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HOME-010": {
-    "store": "in-the-home"
+    "store": "in-the-home",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-009": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-015": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-014": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-017": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-018": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-016": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-011": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-012": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-013": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-019": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-020": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-106": {
-    "store": "everyday-life"
+    "store": "everyday-life",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-107": {
-    "store": "everyday-life"
+    "store": "everyday-life",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-108": {
-    "store": "everyday-life"
+    "store": "everyday-life",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-109": {
-    "store": "everyday-life"
+    "store": "everyday-life",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-110": {
-    "store": "everyday-life"
+    "store": "everyday-life",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-111": {
-    "store": "everyday-life"
+    "store": "everyday-life",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-112": {
-    "store": "everyday-life"
+    "store": "everyday-life",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-113": {
-    "store": "everyday-life"
+    "store": "everyday-life",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-011": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-012": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-013": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-001": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-014": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-015": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-016": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-017": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-018": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-019": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-020": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-021": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-004": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-022": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-023": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-024": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-025": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FAM-026": {
-    "store": "family-children"
+    "store": "family-children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-114": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-115": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-116": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-117": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-118": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-119": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-008": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-011": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-012": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-013": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-014": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-015": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-016": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-017": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-018": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-019": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-020": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-021": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-022": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-023": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-024": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-025": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-026": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-027": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAR-028": {
-    "store": "parenting-style"
+    "store": "parenting-style",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-120": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-121": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-124": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-125": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-126": {
-    "store": "children"
+    "store": "children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-013": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-014": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-015": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-016": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-018": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-019": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-020": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-021": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-022": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-023": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-024": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-025": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-026": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-027": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-028": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-029": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-030": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-031": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-032": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-033": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-034": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-035": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-036": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-037": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-038": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "VAL-039": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "VAL-040": {
-    "store": "values-convictions"
+    "store": "values-convictions",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-127": {
-    "store": "big-issues"
+    "store": "big-issues",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-128": {
-    "store": "big-issues"
+    "store": "big-issues",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-129": {
-    "store": "big-issues"
+    "store": "big-issues",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-130": {
-    "store": "big-issues"
+    "store": "big-issues",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-131": {
-    "store": "big-issues"
+    "store": "big-issues",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-132": {
-    "store": "big-issues"
+    "store": "big-issues",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-133": {
-    "store": "big-issues"
+    "store": "big-issues",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-009": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-016": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-010": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-021": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-022": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-005": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-018": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-019": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-020": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-012": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-013": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-015": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-011": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-023": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-024": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-025": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-026": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-027": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-028": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "LOYAL-029": {
-    "store": "faithfulness-loyalty"
+    "store": "faithfulness-loyalty",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-027": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-014": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-012": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-134": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-135": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-136": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-137": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-138": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-139": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-140": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-012": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-023": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-024": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-025": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-016": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-019": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-018": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-017": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-026": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-027": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-028": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-029": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-030": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-031": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-032": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-033": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-013": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-014": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-008": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-036": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-037": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-038": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "INT-034": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-035": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-001": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-039": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-040": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-041": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-042": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-020": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "INT-021": {
-    "store": "intimacy-physical"
+    "store": "intimacy-physical",
+    "stages": [
+      "engaged",
+      "married"
+    ]
   },
   "NEW-141": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-142": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-143": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-144": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-145": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-146": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-018": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-026": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-020": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-021": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-022": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-023": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-024": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-025": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-009": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-028": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-029": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-030": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-031": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-001": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-005": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-006": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-033": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-034": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "PAST-035": {
-    "store": "past-baggage"
+    "store": "past-baggage",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-147": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-148": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-149": {
-    "store": "family"
+    "store": "family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-150": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-151": {
-    "store": "feelings-stress"
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-034": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship"
+    ]
   },
   "US-062": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship"
+    ]
   },
   "US-063": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship"
+    ]
   },
   "US-061": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship"
+    ]
   },
   "US-029": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-067": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship"
+    ]
   },
   "US-071": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship"
+    ]
   },
   "US-049": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-060": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-064": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "US-065": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "US-066": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "US-069": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "US-072": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "US-073": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "US-048": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "DEAL-023": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-022": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-003": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-004": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "DEAL-007": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "DEAL-006": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "DEAL-008": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "DEAL-021": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-152": {
-    "store": "hopes"
+    "store": "hopes",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-153": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship"
+    ]
   },
   "NEW-154": {
-    "store": "hopes"
+    "store": "hopes",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-155": {
-    "store": "hopes"
+    "store": "hopes",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-156": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship"
+    ]
   },
   "NEW-157": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "NEW-158": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-159": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship"
+    ]
   },
   "US-076": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-077": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-068": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-080": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "CONF-057": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-089": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-090": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-091": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-094": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "US-096": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "US-097": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "US-118": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-004": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-116": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-119": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-114": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-115": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "US-120": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-160": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-161": {
-    "store": "getting-married"
+    "store": "getting-married",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-162": {
-    "store": "getting-married"
+    "store": "getting-married",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-163": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-164": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-165": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "CONF-038": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-039": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-040": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-043": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-041": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-042": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-037": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-008": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-050": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-016": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-035": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-058": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-002": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-038": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-040": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-011": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-121": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-030": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-081": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-082": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-083": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-084": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-092": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-074": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-010": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-085": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-086": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-102": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-095": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-104": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-105": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-106": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-107": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-108": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-109": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-112": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "US-113": {
-    "store": "us-compatibility"
+    "store": "us-compatibility",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-166": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-167": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-168": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-169": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-170": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-171": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-172": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-173": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-174": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-175": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-176": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-177": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-178": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-179": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-180": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-181": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-182": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-183": {
-    "store": "marriage-roles"
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ]
   },
   "NEW-184": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-185": {
-    "store": "love-sex"
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-006": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "DREAM-013": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-014": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "DREAM-015": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-017": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-001": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-003": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-004": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-011": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-021": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-008": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-016": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-010": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DREAM-020": {
-    "store": "dreams-future"
+    "store": "dreams-future",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-001": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-011": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-006": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-008": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-003": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-010": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-005": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-007": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CAREER-009": {
-    "store": "career-ambition"
+    "store": "career-ambition",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-010": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-017": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "DEAL-019": {
-    "store": "deal-breakers"
+    "store": "deal-breakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-186": {
-    "store": "hopes"
+    "store": "hopes",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-187": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-191": {
-    "store": "us"
+    "store": "us",
+    "stages": [
+      "married"
+    ]
   },
   "NEW-189": {
-    "store": "big-issues"
+    "store": "big-issues",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-190": {
-    "store": "work-money"
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-024": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-025": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-026": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-027": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-029": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-030": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-008": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-009": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-010": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-011": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-012": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-013": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-014": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-015": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-032": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-033": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-034": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-036": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-037": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-038": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-016": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-020": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-023": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-019": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-021": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "FUN-039": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-028": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-007": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "FUN-018": {
-    "store": "fun-icebreakers"
+    "store": "fun-icebreakers",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-192": {
-    "store": "fun"
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-193": {
-    "store": "fun"
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-194": {
-    "store": "fun"
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-195": {
-    "store": "fun"
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-196": {
-    "store": "fun"
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-013": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-001": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-004": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-028": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-030": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-031": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-032": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-011": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-033": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-023": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-024": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-029": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-016": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-020": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-015": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-036": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-022": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-018": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-037": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-021": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-038": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-025": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-026": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-039": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-040": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-041": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-042": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-006": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-007": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "SELF-043": {
-    "store": "character-self-awareness"
+    "store": "character-self-awareness",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-046": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "CONF-036": {
-    "store": "conflict-communication"
+    "store": "conflict-communication",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-021": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "HEALTH-022": {
-    "store": "health-lifestyle"
+    "store": "health-lifestyle",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-197": {
-    "store": "character"
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-198": {
-    "store": "character"
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-199": {
-    "store": "character"
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-200": {
-    "store": "character"
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-201": {
-    "store": "character"
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-025": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-026": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-027": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-022": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-002": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship"
+    ]
   },
   "NOW-001": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-003": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-005": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-029": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-009": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-013": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-021": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-030": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-032": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-033": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-034": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-010": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-006": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-007": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-015": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-017": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-023": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-020": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-024": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
   },
   "NOW-012": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-011": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NOW-028": {
     "store": "where-we-are-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   },
   "NEW-202": {
     "store": "right-now",
-    "checkIn": true
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   }
 };
 

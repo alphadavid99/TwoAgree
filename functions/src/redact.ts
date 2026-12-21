@@ -82,6 +82,8 @@ export interface RedactedSession {
   pathDoneBefore?: Record<string, Record<string, unknown>>;
   /** The steps you've opened. */
   pathLamps?: Record<string, boolean>;
+  /** Your guesses and talk list with a partner who has since left (publish.ts). */
+  before?: Record<string, unknown>;
   note: string;
 }
 
@@ -178,6 +180,7 @@ export function withUnpublished(
   space: {
     decks?: Record<string, Record<string, Record<string, unknown> | undefined>>;
     pathLamps?: Record<string, boolean>;
+    before?: Record<string, unknown>;
   } | null,
 ): RedactedSession {
   const decks = { ...r.decks };
@@ -189,5 +192,5 @@ export function withUnpublished(
     }
     if (Object.keys(entry).length) decks[slug] = entry;
   }
-  return { ...r, decks, ...(space?.pathLamps ? { pathLamps: space.pathLamps } : {}) };
+  return { ...r, decks, ...(space?.pathLamps ? { pathLamps: space.pathLamps } : {}), ...(space?.before ? { before: space.before } : {}) };
 }

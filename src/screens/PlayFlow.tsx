@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
-import { writeAnswer, keepAnswer, withdrawAnswer, writeGuess, writeImportance, clearImportance } from "../lib/session";
+import { writeAnswer, keepAnswer, leaveAnswer, withdrawAnswer, writeGuess, writeImportance, clearImportance } from "../lib/session";
 import { firstName, forGuess, optIndex, optValue, withNames, type Names } from "../lib/who";
 import { type Question } from "../lib/questions";
 import { localizeQuestion } from "../lib/questions.fr";
@@ -72,6 +72,9 @@ function useSaveQueue() {
   return { state, run, retry, flush };
 }
 
+/** An answer as it was before this visit touched it. */
+type Prior = { a: AnswerValue | null; imp: number | null; via?: Via };
+
 type Phase = "keep" | "answer" | "guess";
 
 // The answering flow for one part of a conversation or one step of the path
@@ -134,7 +137,7 @@ export default function PlayFlow({
   // What was given in this visit, so stepping back and forth never depends on
   // a save having landed yet. Falls back to what's already in the session.
   const given = useRef(
-    new Map<string, { a?: AnswerValue | null; imp?: number | null; g?: AnswerValue; met?: boolean }>(),
+    new Map<string, { a?: AnswerValue | null; imp?: number | null; g?: AnswerValue; met?: boolean; prior?: Prior }>(),
   );
   const was = (q: Question) => {
     const v = given.current.get(q.id) ?? {};
@@ -146,7 +149,13 @@ export default function PlayFlow({
     };
   };
   const remember = (q: Question, v: { a?: AnswerValue | null; imp?: number | null; g?: AnswerValue }) =>
-    given.current.set(q.id, { ...given.current.get(q.id), met: true, ...v });
+    given.current.set(q.id, {
+      // What was there before you touched it in this visit, for pass().
+      prior: { a: was(q).a, imp: was(q).imp, via: deck?.via?.[q.id] },
+      ...given.current.get(q.id),
+      met: true,
+      ...v,
+    });
   // Answered before, but not here: shown to keep or change, not asked again.
   const toKeep = (q: Question) =>
     !given.current.get(q.id)?.met && was(q).a != null && !metIn(deck, q.id, role, place);
@@ -336,9 +345,22 @@ export default function PlayFlow({
   };
 
   // Pass (or skip): nothing you've said here is kept, and your partner isn't
-  // told. An answer that isn't open yet is taken out again. One that is open
-  // stays as it opened, and a change you'd made to it is dropped.
+  // told. An answer given here is taken out again; if it had already opened, it
+  // stays as it opened and a change you'd made to it is dropped. Skipping an
+  // open question you answered in the other place (your path, say) leaves it
+  // there, as it was before this visit. Passing on something to share doesn't:
+  // you've said you'd rather not, so it goes from both.
   const pass = () => {
+    const p = given.current.get(q.id)?.prior ?? { a: earlier, imp: was(q).imp, via: before };
+    const elsewhere: Place = place === "path" ? "talk" : "path";
+    if (!q.disclosure && !share && p.a != null && (p.via === elsewhere || p.via === "both")) {
+      const { a, imp } = p;
+      if (before !== elsewhere || a !== earlier || imp !== was(q).imp) {
+        saves.run(() => leaveAnswer(code, q.id, a, imp, elsewhere), q.id);
+        remember(q, { a, imp });
+      }
+      return advance(idx);
+    }
     const isOpen = deck?.answers?.[q.id]?.[role] != null && deck.answers[q.id]?.[other(role)] != null;
     const a = isOpen ? (deck!.answers![q.id]![role] as AnswerValue) : null;
     const imp = isOpen ? (deck?.importance?.[q.id]?.[role] ?? null) : null;

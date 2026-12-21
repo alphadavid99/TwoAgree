@@ -58,7 +58,7 @@
           }
         },
         "stage": {
-          ".write": "auth != null && root.child('sessions/'+$code+'/uids/'+auth.uid).exists() && (!data.exists() || !root.child('sessions/'+$code+'/pathDone').exists())",
+          ".write": "auth != null && root.child('sessions/'+$code+'/uids/'+auth.uid).exists() && !data.exists()",
           ".validate": "newData.val() === 'friends' || newData.val() === 'relationship' || newData.val() === 'engaged' || newData.val() === 'married' || newData.val() === 'dating' || newData.val() === 'blended'"
         },
         "children": {

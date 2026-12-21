@@ -390,14 +390,21 @@ describe("the path: laid by the server, opened step by step", () => {
 });
 
 describe("where the two of you are, and what's asked again", () => {
-  it("a stage can be put right until a path step is finished; only a member can; children is a yes or no", async () => {
+  it("a stage is written once, then only the server puts it right, until a step is finished; only a member can; children is a yes or no", async () => {
     await assertFails(set(ref(asUser(OUTSIDER), `sessions/${CODE}/stage`), "engaged"));
     await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "separated"));
     await assertSucceeds(set(ref(asUser(GUEST), `sessions/${CODE}/stage`), "engaged"));
-    await assertSucceeds(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "married"));
+    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "married"));
+    const right = (uid: string, to: string) =>
+      generatePath.run({ auth: { uid }, data: { code: CODE, stage: to }, rawRequest: {} });
+    await expect(right(OUTSIDER, "married")).rejects.toThrow();
+    await expect(right(GUEST, "separated")).rejects.toThrow();
+    expect(await right(GUEST, "married")).toEqual({ status: "ready" });
+    const s = (await get(ref(asUser(GUEST), `sessions/${CODE}`))).val() as Session;
+    expect([s.stage, s.path?.stage]).toEqual(["married", "married"]);
     await assertFails(set(ref(asUser(OUTSIDER), `sessions/${CODE}/stage`), "friends"));
     await env.withSecurityRulesDisabled((ctx) => set(ref(ctx.database(), `sessions/${CODE}/pathDone/0/host`), true));
-    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "engaged"));
+    expect(await right(GUEST, "engaged")).toEqual({ status: "locked" });
     // The steps you've opened are yours alone.
     await assertSucceeds(update(ref(asUser(HOST), `private/${HOST}/${CODE}/pathLamps`), { 0: true }));
     await assertFails(get(ref(asUser(GUEST), `private/${HOST}/${CODE}/pathLamps`)));
@@ -584,7 +591,7 @@ describe("Talk it through: the shared note and the date you talked", () => {
     await assertFails(set(ref(asUser(HOST), `${base}/other/host`), true));
   });
 
-  it("your export includes your note and not your partner's; delete removes yours and keeps theirs", async () => {
+  it("your export includes your note and not your partner's; delete removes yours and moves theirs to their own space", async () => {
     const { getAuth } = await import("../../functions/node_modules/firebase-admin/lib/auth/index.js");
     await getAuth().createUser({ uid: GUEST }).catch(() => {});
     await assertSucceeds(tick(HOST, "host", "Sarah's idea"));
@@ -601,11 +608,14 @@ describe("Talk it through: the shared note and the date you talked", () => {
 
     await deleteMyAccount.run({ auth: { uid: GUEST }, data: null, rawRequest: {} });
     await env.withSecurityRulesDisabled(async (ctx) => {
-      const node = (await get(ref(ctx.database(), base))).val();
-      expect(node.note).toEqual({ host: "Sarah's idea" });
-      expect(node.talked).toEqual({ host: true });
-      expect(Object.keys(node.at)).toEqual(["host"]);
-      expect(node.pinned).toBeUndefined();
+      expect((await get(ref(ctx.database(), base))).val()).toBeNull();
+      // Out of sight of whoever joins next, still Sarah's to download.
+      const [kept] = Object.values((await get(ref(ctx.database(), `private/${HOST}/${CODE}/before`))).val()) as Record<string, { talks: Record<string, { note: string; talked: boolean }> }>[];
+      expect(kept[storeOf(QID)].talks[QID]).toMatchObject({ note: "Sarah's idea", talked: true });
+    });
+    const hers = await exportMyData.run({ auth: { uid: HOST }, data: null, rawRequest: {} });
+    expect(JSON.stringify(hers)).toContain("Sarah's idea");
+    await env.withSecurityRulesDisabled(async () => {
     });
   });
 });

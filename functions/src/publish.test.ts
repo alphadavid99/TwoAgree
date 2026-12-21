@@ -149,14 +149,25 @@ describe("when one of you deletes their account", () => {
     const store = storeOf(q);
     const at = `sessions/ABCD/decks/${store}`;
     const shared = {
-      [store]: { answers: { [q]: { host: 2, guest: 4 } }, importance: { [q]: { host: 5 } }, changed: { [q]: { host: true } }, published: { 0: true } },
+      [store]: { answers: { [q]: { host: 2, guest: 4 } }, importance: { [q]: { host: 5 } }, changed: { [q]: { host: true } }, guesses: { [q]: { host: 0, guest: 1 } }, talks: { [q]: { note: { host: "n" } } }, published: { 0: true } },
     } as never;
-    const own = { decks: { [store]: { answers: { [q]: 3 } } } } as never;
-    const u = closeForOneUpdates("ABCD", "host", "u1", shared, own);
-    // Their newer private answer wins; the rating only the session had moves back.
+    const own = { decks: { [store]: { answers: { [q]: 3 }, guesses: { [q]: 1 } }, other: { guesses: { x: 1 } } } } as never;
+    const u = closeForOneUpdates("ABCD", "host", "u1", shared, own, 9);
+    // Their newer private answer wins, and it has no rating: neither comes back.
     expect(u[`private/u1/ABCD/decks/${store}/answers/${q}`]).toBeUndefined();
-    expect(u[`private/u1/ABCD/decks/${store}/importance/${q}`]).toBe(5);
-    for (const k of [`answers/${q}/host`, `importance/${q}/host`, `changed/${q}/host`, "published", "publishedAt", "pick"])
+    expect(u[`private/u1/ABCD/decks/${store}/importance/${q}`]).toBeUndefined();
+    // Without one, what was open moves back, except the guess at the leaver's answer.
+    const back = closeForOneUpdates("ABCD", "host", "u1", shared, null, 9);
+    expect(back[`private/u1/ABCD/decks/${store}/answers/${q}`]).toBe(2);
+    expect(back[`private/u1/ABCD/decks/${store}/importance/${q}`]).toBe(5);
+    expect(back).not.toHaveProperty([`private/u1/ABCD/decks/${store}/guesses/${q}`]);
+    for (const slug of [store, "other"]) expect(u[`private/u1/ABCD/decks/${slug}/guesses`]).toBeNull();
+    // Kept for them, out of the session and out of any later reveal.
+    expect(u[`private/u1/ABCD/before/9/${store}/guesses/${q}`]).toBe(0);
+    expect(u["private/u1/ABCD/before/9/other/guesses/x"]).toBe(1);
+    expect(u[`private/u1/ABCD/before/9/${store}/talks/${q}/note`]).toBe("n");
+    expect(u["sessions/ABCD/invites"]).toBeNull();
+    for (const k of [`guesses/${q}/host`, `talks/${q}/note/host`, `answers/${q}/host`, `importance/${q}/host`, `changed/${q}/host`, "published", "publishedAt", "pick"])
       expect(u[`${at}/${k}`]).toBeNull();
     expect(u["sessions/ABCD/pathPublished"]).toBeNull();
     expect(Object.keys(u).some((k) => k.endsWith("/guest"))).toBe(false);

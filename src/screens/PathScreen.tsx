@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import type { User } from "firebase/auth";
 import { get, ref } from "firebase/database";
 import { db } from "../firebase";
@@ -131,10 +131,22 @@ export function PathFlow({
   onExit: () => void;
 }) {
   const t = useT();
+  // The person who joined has just put the stage right, so this step is no
+  // longer on your path: back to the Path, which lays the right one. Every
+  // answer you gave stays with its question.
+  const ready = pathReady(session);
+  const exit = useRef(onExit);
+  exit.current = onExit;
+  useEffect(() => {
+    if (!ready) exit.current();
+  }, [ready]);
+  if (!ready) return null;
   const found = orderedSteps(session).find((s) => s.index === index);
   if (found) {
     return (
       <PathStep
+        // A path laid again starts its step again.
+        key={session.path?.generatedAt}
         code={code}
         role={role}
         session={session}

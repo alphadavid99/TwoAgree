@@ -15,7 +15,7 @@ import { initializeApp } from "firebase-admin/app";
 import { getDatabase } from "firebase-admin/database";
 import { getAuth } from "firebase-admin/auth";
 import { randomUUID } from "node:crypto";
-import { needsPath, withPath, pathStage } from "./layPath.js";
+import { needsPath, withStage, withPath, pathStage } from "./layPath.js";
 import { redactSessionForSubject, withUnpublished, type RawSession } from "./redact.js";
 import { shouldNotify, revealReadyEmail, type Role as NotifyRole } from "./notify.js";
 import {
@@ -205,6 +205,7 @@ export const deleteMyAccount = onCall(async (request) => {
           stayUid,
           s.decks as SharedDecks | undefined,
           (await db.ref(`private/${stayUid}/${code}`).once("value")).val() as PrivateSpace | null,
+          Date.now(),
         )
       : {};
     await db.ref().update({ ...updates, ...closed });
@@ -325,7 +326,26 @@ export const generatePath = onCall(async (request) => {
   if (!s.uids?.[uid]) {
     throw new HttpsError("permission-denied", "You are not in this session.");
   }
-  const stage = pathStage(s.stage);
+
+  // The person who joined puts the stage right (StageCheck). It's on this
+  // callable because CI can't make a new one public (docs/DEPLOY.md), and it's
+  // here, not a client write, so the stage and the parts it changes move as one.
+  const asked = (request.data as { stage?: unknown } | null)?.stage;
+  let stage = pathStage(s.stage);
+  if (asked !== undefined) {
+    const to = asked === "dating" || asked === "blended" ? null : pathStage(asked);
+    if (!to) throw new HttpsError("invalid-argument", "That isn't a stage.");
+    let locked = false;
+    await db.ref(`sessions/${code}`).transaction((cur: SessionNode | null) => {
+      if (!cur) return cur;
+      const next = withStage(cur, to);
+      locked = !next;
+      return next;
+    });
+    if (locked) return { status: "locked" as const };
+    stage = to;
+    logger.info("stage put right", { code, uid, stage });
+  }
   if (!stage) return { status: "waiting" as const, reason: "stage-missing" as const };
   if (stage === "friends") return { status: "waiting" as const, reason: "no-path" as const };
 

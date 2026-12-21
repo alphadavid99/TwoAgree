@@ -54,7 +54,7 @@ export async function createSession(
   throw new Error("Couldn’t start a session: please try again.");
 }
 
-/** Set the stage, or put it right before either of you has finished a step. */
+/** Set the stage, once. Putting it right afterwards is the server's (lib/functions.ts generatePath). */
 export const writeStage = (code: string, stage: Stage): Promise<void> =>
   set(ref(db, `sessions/${code}/stage`), stage);
 
@@ -156,6 +156,16 @@ export function withdrawAnswer(code: string, qid: string): Promise<void> {
     [mineAt(code, "answers", qid)]: null,
     [mineAt(code, "importance", qid)]: null,
     [mineAt(code, "via", qid)]: null,
+  });
+}
+
+/** Pass on a question here that you'd answered in the other place: your answer
+ *  stays there, as you gave it, and won't open from here. */
+export function leaveAnswer(code: string, qid: string, value: AnswerValue, imp: number | null, at: Place): Promise<void> {
+  return update(ref(db), {
+    [mineAt(code, "answers", qid)]: value,
+    [mineAt(code, "importance", qid)]: imp,
+    [mineAt(code, "via", qid)]: at,
   });
 }
 

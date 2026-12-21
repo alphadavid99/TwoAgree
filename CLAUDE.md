@@ -81,7 +81,7 @@ users/{uid}
 
 sessions/{CODE}
   created
-  stage                       # friends | relationship | engaged | married, set once
+  stage                       # friends | relationship | engaged | married (see §9)
   children                    # optional yes/no; decides whether NEW-119 is asked
   members/
     host/  { name, uid }      # name auto-filled from users/{uid} at create time
@@ -94,7 +94,7 @@ sessions/{CODE}
     guesses/{qid}/{host|guest}
   decks/{topic}/
     done/{level}/{host|guest}
-  path/steps/{i}               # laid by the server; pathDone, pathPublished, pathLamps by step
+  path/steps/{i}               # laid by the server; pathDone, pathPublished by step
 ```
 
 The additive graft: a signed-in user has ONE persistent `users/{uid}` profile; `createSession`/`joinSession` write `uid` into the member slot and copy `name`/`photo` from the profile so all downstream host/guest code is untouched. Add the `uids` set so rules can gate membership.
@@ -151,8 +151,10 @@ Dave is not a lawyer; flag legal specifics for him to confirm, don't invent them
 - **IDs and choices never move.** Answers are stored by question ID and choice position, under `store` (the deck an older question was in), so a question can change topic or wording and keep its answers. Read them through `src/lib/questions.ts` (`storeOf`, `questionOf`) and `mergePrivate`, never by topic slug.
 - **Each question is asked in the couple's stage's words** (`stageWording`: same choices, same order). Library functions take an `Aud` (`src/lib/aud.ts`); screens get it from `useAud()`. Topics and parts with nothing to ask at a stage don't show.
 - **Agree counts only `agreementMatters` questions**, and shows no percentage below 3 of them (`MIN_BASIS`). On the rest, a different answer is only "Different". Disclosures are never scored or guessed.
+- **The stage** is chosen by the one who starts and confirmed by the one who joins (`StageCheck`). The server puts it right (`generatePath({ stage })`) until either has finished a path step.
 - **The path** is fixed per stage: 12 steps in a relationship, 14 engaged, 15 married, seven questions each, then one open bonus question that is never scored. Friends have none. The server lays it (`functions/src/layPath.ts`).
 - **A question is asked once.** Answered on the path, it comes up in Conversations as "keep or change", and the other way round.
+- **`showIf` questions** (only NEW-119, for couples who have children) sit in a part of their own, so they can be reached whenever the answer changes.
 - **Passing is private.** Anything to share can be passed; nothing shared may say who passed.
 - **Life right now** (`checkIn`) can be answered again 90 days after it opened. The app offers it on that topic's page and never reminds.
 - **Build:** `npm run build:questions` then `npm run build:path`. Both validate, name the question they stop on, and write the app's and the functions' generated files (never hand-edit those). `prebuild`/`pretest` run `--check`.

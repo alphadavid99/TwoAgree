@@ -8,6 +8,7 @@
  * Pure, so it can be tested without the admin SDK.
  */
 import { PATHS, SHARE_STEPS, type PathStage } from "./path.generated.js";
+import { BANK, LEVELS } from "./questionBank.generated.js";
 
 export const PATH_VERSION = 2;
 
@@ -77,4 +78,37 @@ export function withPath<S extends PathNodes>(session: S, stage: PathStage, now:
   }
   out.path = { generatedAt: now, ...layPath(stage) };
   return out as S;
+}
+
+type DeckFlags = { done?: Record<string, unknown>; published?: Record<string, unknown> };
+
+/** Does this part ask something at `to` that it didn't at `from`? */
+const grows = (slug: string, level: string, from: string, to: string): boolean =>
+  (LEVELS[slug]?.[Number(level)] ?? []).some((qid) => {
+    const at = BANK[qid]?.stages;
+    return !!at && at.includes(to) && !at.includes(from);
+  });
+
+/**
+ * The session with its stage put right: the person who joins confirms what
+ * their partner chose, or changes it. Undefined once either of you has
+ * finished a step of the path, because its steps are the stage's. A part one
+ * of you had finished that has more questions at the new stage is open to them
+ * again, or the new ones would never be asked; the answers they gave are kept.
+ */
+export function withStage<S extends { stage?: unknown; decks?: Record<string, DeckFlags>; pathDone?: unknown }>(
+  session: S,
+  stage: PathStage | "friends",
+): S | undefined {
+  const from = pathStage(session.stage);
+  if (from === stage) return session;
+  if (session.pathDone != null) return undefined;
+  const decks = Object.fromEntries(
+    Object.entries(session.decks ?? {}).map(([slug, deck]) => {
+      if (!from || !deck?.done) return [slug, deck];
+      const done = Object.entries(deck.done).filter(([l]) => !!deck.published?.[l] || !grows(slug, l, from, stage));
+      return [slug, { ...deck, done: Object.fromEntries(done) }];
+    }),
+  );
+  return { ...session, stage, ...(session.decks ? { decks } : {}) };
 }

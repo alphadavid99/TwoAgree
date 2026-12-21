@@ -33,6 +33,7 @@ const writes = vi.hoisted(() => ({
   writeAnswer: vi.fn(),
   keepAnswer: vi.fn(),
   withdrawAnswer: vi.fn(),
+  leaveAnswer: vi.fn(),
   writeGuess: vi.fn(),
   writeImportance: vi.fn(),
   clearImportance: vi.fn(),
@@ -316,22 +317,15 @@ describe("passing takes back what you wrote", () => {
   const q = qs[n];
   const before = qs.slice(0, n);
   // Everything before it is done, so the part opens on it.
-  const deck = (a: DeckData): DeckData => ({
+  const deck = (a: DeckData, via?: "talk" | "path" | "both"): DeckData => ({
     answers: { ...Object.fromEntries(before.map((x) => [x.id, { host: 1 }])), ...a.answers },
     guesses: Object.fromEntries(before.map((x) => [x.id, { host: 1 }])),
     mine: a.mine,
-    via: { ...Object.fromEntries(before.map((x) => [x.id, "talk" as const])), [q.id]: "path" },
+    via: { ...Object.fromEntries(before.map((x) => [x.id, "talk" as const])), ...(via && { [q.id]: via }) },
   });
   const skip = () => userEvent.click(screen.getByRole("button", { name: "Skip" }));
 
-  it("Skip on an answer from your path that isn't open yet", async () => {
-    play(at, undefined, deck({ answers: { [q.id]: { host: "from my path" } } }));
-    expect(screen.getByText("from my path")).toBeTruthy();
-    await skip();
-    expect(writes.withdrawAnswer).toHaveBeenCalledWith("ABCD", q.id);
-  });
-
-  it("text you wrote, went back to and cleared", async () => {
+  it("text you wrote here, went back to and cleared", async () => {
     play(at, undefined, deck({}));
     await userEvent.type(screen.getByRole("textbox"), "too much");
     await userEvent.click(screen.getByRole("button", { name: /Next/ }));
@@ -339,9 +333,39 @@ describe("passing takes back what you wrote", () => {
     await userEvent.clear(screen.getByRole("textbox"));
     await skip();
     expect(writes.withdrawAnswer).toHaveBeenCalledWith("ABCD", q.id);
+    expect(writes.leaveAnswer).not.toHaveBeenCalled();
   });
 
-  it("a change to an answer that is already open is dropped; the open one stays", async () => {
+  it("but leaves what you said in your path where it was", async () => {
+    play(at, undefined, deck({ answers: { [q.id]: { host: "from my path" } } }, "path"));
+    expect(screen.getByText("from my path")).toBeTruthy();
+    await skip();
+    expect(writes.withdrawAnswer).not.toHaveBeenCalled();
+    expect(writes.leaveAnswer).not.toHaveBeenCalled(); // nothing to undo
+    expect(screen.queryByText("from my path")).toBeNull(); // moved on
+  });
+
+  it("puts your path's answer back when you'd changed it here and then skip", async () => {
+    play(at, undefined, deck({ answers: { [q.id]: { host: "from my path" } } }, "path"));
+    await userEvent.click(screen.getByRole("button", { name: "Change it" }));
+    await userEvent.clear(screen.getByRole("textbox"));
+    await userEvent.type(screen.getByRole("textbox"), "too much");
+    await userEvent.click(screen.getByRole("button", { name: /Next/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Back to the previous question" }));
+    await skip();
+    expect(writes.leaveAnswer).toHaveBeenCalledWith("ABCD", q.id, "from my path", null, "path");
+  });
+
+  it("an answer kept in both places goes back to being your path's alone", async () => {
+    const i = { ...deck({ answers: { [q.id]: { host: "kept" } } }, "both") };
+    // Left on the next question; Back steps into this one.
+    play(at, undefined, i);
+    await userEvent.click(screen.getByRole("button", { name: "Back to the previous question" }));
+    await skip();
+    expect(writes.leaveAnswer).toHaveBeenCalledWith("ABCD", q.id, "kept", null, "path");
+  });
+
+  it("a change made here to an answer that is already open is dropped; the open one stays", async () => {
     const open = { answers: { [q.id]: { host: "old", guest: "theirs" } } };
     play(at, undefined, deck({ ...open, mine: { [q.id]: "new, not shared" } }));
     await skip();

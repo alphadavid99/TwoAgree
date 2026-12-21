@@ -5,26 +5,34 @@
 // Invite · Where would you like to start? = 16 screens. The person invited:
 // Invitation · Name · Consent · 5 + 5 · First reveal · Account · Start = 16.
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Onboarding from "./Onboarding";
 import { STAGE_KEYS } from "../lib/aud";
 import { lvlQs } from "../lib/leveling";
 import { ONB_STAGES, STARTER_QIDS } from "../lib/onboarding";
 
+const generatePath = vi.hoisted(() => vi.fn(async (_: object) => ({ data: { status: "ready" } })));
 vi.mock("../firebase", () => ({ app: {}, auth: { currentUser: null }, db: {}, googleProvider: {} }));
 vi.mock("../lib/functions", () => ({
   createInvite: vi.fn(),
-  joinByCode: vi.fn(),
+  joinByCode: vi.fn(async () => ({ data: { code: "ABCD" } })),
+  generatePath,
   redeemInvite: vi.fn(),
   publishPart: vi.fn(),
 }));
-const set = vi.hoisted(() => vi.fn(async () => {}));
-vi.mock("firebase/database", async (real) => ({ ...(await real<object>()), ref: (_db: unknown, at: string) => at, set }));
+const live = vi.hoisted(() => ({ session: null as object | null }));
+vi.mock("firebase/database", async (real) => ({
+  ...(await real<object>()),
+  ref: (_db: unknown, at: string) => at,
+  get: async () => ({ val: () => live.session }),
+}));
+import StartScreen from "./StartScreen";
+import { getActiveCode } from "../lib/local";
 import { StageCheck } from "../components/StageCheck";
 afterEach(() => {
   cleanup();
-  set.mockClear();
+  generatePath.mockClear();
 });
 
 describe("onboarding, the person who starts", () => {
@@ -69,27 +77,61 @@ describe("onboarding, the person who starts", () => {
 });
 
 describe("the person who joins confirms the stage", () => {
-  const check = (stage: "married" | null, onDone = vi.fn()) => {
-    render(<StageCheck code="ABCD" stage={stage} inviter="Sarah" onDone={onDone} />);
+  const check = async (session: object | null, onDone = vi.fn()) => {
+    live.session = session && { members: { host: { name: "Sarah Jones", uid: "u1" } }, ...session };
+    render(<StageCheck code="ABCD" onDone={onDone} />);
+    await act(async () => {});
     return onDone;
   };
   it("says what the inviter chose, and Yes changes nothing", async () => {
-    const onDone = check("married");
+    const onDone = await check({ stage: "married" });
     expect(screen.getByText("Sarah chose")).toBeTruthy();
     await userEvent.click(screen.getByRole("button", { name: "Yes, that’s right" }));
     expect(onDone).toHaveBeenCalledWith("married");
-    expect(set).not.toHaveBeenCalled();
+    expect(generatePath).not.toHaveBeenCalled();
   });
-  it("Change it saves the right one", async () => {
-    const onDone = check("married");
+  it("Change it asks the server to put it right", async () => {
+    const onDone = await check({ stage: "married" });
     await userEvent.click(screen.getByRole("button", { name: "Change it" }));
     await userEvent.click(screen.getByRole("button", { name: "Engaged" }));
     await userEvent.click(screen.getByRole("button", { name: "Continue" }));
-    expect(set).toHaveBeenCalledWith("sessions/ABCD/stage", "engaged");
+    expect(generatePath).toHaveBeenCalledWith({ code: "ABCD", stage: "engaged" });
     expect(onDone).toHaveBeenCalledWith("engaged");
   });
-  it("asks outright when the session has no stage", () => {
-    check(null);
+  it("asks outright when the session has no stage", async () => {
+    await check({});
     expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(4);
+  });
+  it("never traps you once a step of the path is finished", async () => {
+    const onDone = await check({ stage: "married", pathDone: { 0: { host: true } } });
+    expect(screen.queryByRole("button", { name: "Change it" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(onDone).toHaveBeenCalledWith("married");
+  });
+  it("nor when a step is finished while you're choosing", async () => {
+    const onDone = await check({ stage: "married" });
+    generatePath.mockResolvedValueOnce({ data: { status: "locked" } });
+    await userEvent.click(screen.getByRole("button", { name: "Change it" }));
+    await userEvent.click(screen.getByRole("button", { name: "Engaged" }));
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(onDone).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(onDone).toHaveBeenCalledWith("married");
+  });
+  it("goes on when the session can't be read", async () => {
+    expect(await check(null)).toHaveBeenCalledWith(null);
+  });
+});
+
+describe("joining from a signed-in account", () => {
+  it("keeps the seat at once, then asks about the stage", async () => {
+    live.session = { stage: "engaged", members: { host: { name: "Sarah", uid: "u1" } } };
+    const onEnter = vi.fn();
+    render(<StartScreen uid="u2" name="Judah" onEnter={onEnter} />);
+    await userEvent.click(screen.getByRole("button", { name: "I have a code" }));
+    await userEvent.type(screen.getByLabelText("Partner’s code"), "ABCD");
+    await userEvent.click(screen.getByRole("button", { name: /Join/ }));
+    expect(getActiveCode("u2")).toBe("ABCD");
+    expect(onEnter).toHaveBeenCalledWith("ABCD", true);
   });
 });

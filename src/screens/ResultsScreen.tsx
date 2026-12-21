@@ -130,8 +130,9 @@ export default function ResultsScreen({
 
   const words = overallPct != null ? revealWords(overallPct, null, `${code ?? ""}|together`) : null;
   // A topic your path has only touched isn't a conversation you've had.
-  const had = rows.filter((r) => r.lvls > 0).length;
+  // One you're answering again (Life right now) still is, though it's closed.
   const stepsOpen = Object.values(session.pathPublished ?? {}).filter(Boolean).length;
+  const had = rows.filter((r) => r.lvls > 0).length || (stepsOpen ? 0 : rows.length);
   const partsOpened = rows.reduce((n, r) => n + r.lvls, 0);
   const myPhoto = session.members?.[role]?.photo;
   const partnerPhoto = session.members?.[other(role)]?.photo;

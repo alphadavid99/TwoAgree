@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { layPath, needsPath, pathStage, withPath } from "./layPath.js";
-import { BANK } from "./questionBank.generated.js";
+import { layPath, needsPath, pathStage, withPath, withStage } from "./layPath.js";
+import { BANK, LEVELS } from "./questionBank.generated.js";
 
 describe("the path for each stage", () => {
   it("has the agreed steps, in order", () => {
@@ -59,5 +59,30 @@ describe("putting the stage right", () => {
   });
   it("never moves a path you've finished a step of", () => {
     expect(withPath({ ...laid, pathDone: { 0: { host: true } } }, "engaged", 2)).toBeUndefined();
+  });
+
+  it("asks what a finished part gains, and leaves the rest finished", () => {
+    const gains = (from: string, to: string) => (ids: string[]) =>
+      ids.some((q) => BANK[q].stages?.includes(to) && !BANK[q].stages!.includes(from));
+    const parts = Object.entries(LEVELS).flatMap(([slug, ls]) => ls.map((ids, l) => ({ slug, l, ids })));
+    const more = parts.find((p) => gains("friends", "relationship")(p.ids))!;
+    const same = parts.find((p) => p.slug !== more.slug && !gains("friends", "relationship")(p.ids))!;
+    const host = { host: true };
+    const s = {
+      stage: "friends",
+      decks: { [more.slug]: { answers: { x: 1 }, done: { [more.l]: host } }, [same.slug]: { done: { [same.l]: host } } },
+    };
+    const next = withStage(s as never, "relationship") as unknown as typeof s;
+    expect(next.stage).toBe("relationship");
+    expect(next.decks[more.slug]).toEqual({ answers: { x: 1 }, done: {} });
+    expect(next.decks[same.slug].done).toEqual({ [same.l]: host });
+    // One you've both opened stays open.
+    const open = { ...s, decks: { [more.slug]: { done: { [more.l]: host }, published: { [more.l]: true } } } };
+    expect((withStage(open as never, "relationship") as unknown as typeof s).decks[more.slug].done).toEqual({ [more.l]: host });
+  });
+  it("stands once either of you has finished a step", () => {
+    const s = { stage: "married", pathDone: { 0: { host: true } } };
+    expect(withStage(s, "engaged")).toBeUndefined();
+    expect(withStage(s, "married")).toBe(s);
   });
 });

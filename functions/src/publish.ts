@@ -30,7 +30,10 @@ export interface PrivateSpace {
 export type Place = "talk" | "path";
 
 /** sessions/{code}/decks as read before publishing. */
-export type SharedDecks = Record<string, Partial<Record<Kind | "changed", Record<string, Partial<Record<Role, unknown>>>>>>;
+export type SharedDecks = Record<
+  string,
+  Partial<Record<Kind | "changed", Record<string, Partial<Record<Role, unknown>>>>> & { talks?: Record<string, Record<string, Partial<Record<Role, unknown>> | undefined>> }
+>;
 
 /** One question's place: the deck its answers are kept under, and its id. */
 export interface Slot {
@@ -125,6 +128,9 @@ export function publishUpdates(
  * opened, so a new partner in this session starts with nothing open. The one
  * who stays keeps all their own answers, moved back to their private space
  * (where theirs already are, the newest copy wins), and their "done" flags.
+ * What was between the two of you (their guesses, their side of the talk list
+ * with its notes) is kept for them too, in their private space under `before`
+ * and in their export, but out of the session: it isn't about a new partner.
  */
 export function closeForOneUpdates(
   code: string,
@@ -132,23 +138,40 @@ export function closeForOneUpdates(
   uid: string,
   shared: SharedDecks | undefined,
   own: PrivateSpace | null,
+  now: number,
 ): Record<string, unknown> {
   const updates: Record<string, unknown> = {};
+  const mine = `private/${uid}/${code}`;
+  const before = `${mine}/before/${now}`;
   for (const [store, deck] of Object.entries(shared ?? {})) {
     const base = `sessions/${code}/decks/${store}`;
+    const kept = own?.decks?.[store];
     for (const kind of KINDS)
       for (const [qid, byRole] of Object.entries(deck?.[kind] ?? {})) {
         const v = byRole?.[stays];
         if (v === undefined || v === null) continue;
-        if (own?.decks?.[store]?.[kind]?.[qid] == null && typeof v !== "object")
-          updates[`private/${uid}/${code}/decks/${store}/${kind}/${qid}`] = v;
         updates[`${base}/${kind}/${qid}/${stays}`] = null;
+        if (kind === "guesses") updates[`${before}/${store}/guesses/${qid}`] = v;
+        // An answer they changed since already has its own rating, or none.
+        else if (kept?.[kind]?.[qid] == null && kept?.answers?.[qid] == null && typeof v !== "object")
+          updates[`${mine}/decks/${store}/${kind}/${qid}`] = v;
       }
     for (const qid of Object.keys(deck?.changed ?? {})) updates[`${base}/changed/${qid}/${stays}`] = null;
+    for (const [qid, talk] of Object.entries(deck?.talks ?? {}))
+      for (const leaf of ["pinned", "talked", "at", "note"]) {
+        const v = talk?.[leaf]?.[stays];
+        if (v === undefined || v === null) continue;
+        updates[`${before}/${store}/talks/${qid}/${leaf}`] = v;
+        updates[`${base}/talks/${qid}/${leaf}/${stays}`] = null;
+      }
     for (const leaf of ["published", "publishedAt", "pick"]) updates[`${base}/${leaf}`] = null;
   }
-  for (const node of ["pathPublished", "pathPick", "pathLamps"]) updates[`sessions/${code}/${node}`] = null;
-  updates[`private/${uid}/${code}/pathLamps`] = null;
+  for (const [store, kept] of Object.entries(own?.decks ?? {})) {
+    for (const [qid, v] of Object.entries(kept?.guesses ?? {})) updates[`${before}/${store}/guesses/${qid}`] ??= v;
+    updates[`${mine}/decks/${store}/guesses`] = null;
+  }
+  for (const node of ["pathPublished", "pathPick", "pathLamps", "invites"]) updates[`sessions/${code}/${node}`] = null;
+  updates[`${mine}/pathLamps`] = null;
   return updates;
 }
 

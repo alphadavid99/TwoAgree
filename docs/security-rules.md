@@ -63,15 +63,20 @@ This replaces the per-answer read gate that used to be staged here.
 - **Export and delete** include and purge the private space. When one of you
   deletes their account, everything the two of you had opened is closed: the one
   who stays keeps their own answers, back in their private space, and a new
-  partner in the session starts with nothing open.
+  partner in the session starts with nothing open. Their guesses and talk notes
+  from before are kept for them too (`private/{uid}/{code}/before`, in their
+  export), out of the session.
 - **Talk it through** (item 13): `decks/{slug}/talks/{qid}/{pinned|talked|at|note}/{role}`.
   Each partner writes only their own role. `at` is a timestamp no later than
   now; `note` ("One thing we'll try") is a 1–280 character string, readable by
   both members, never by an outsider. Export returns only your own; delete
-  removes yours and keeps your partner's. Emulator-tested.
-- **`stage` and `children`** (Dec 2026): either member can set the stage, and
-  put it right until one of you has finished a step of the path (`pathDone`).
-  The person joining is asked to confirm it. `children` is
+  removes yours and moves your partner's to their private space (`before`).
+  Emulator-tested.
+- **`stage` and `children`** (Dec 2026): either member can set the stage,
+  once. The person joining is asked to confirm it, and putting it right goes
+  through the server (`generatePath({ stage })`) until one of you has finished a
+  step of the path (`pathDone`). A finished part that has more questions at the
+  new stage opens to whoever finished it again. `children` is
   a yes or no either member can set.
 - **The path** is laid by `generatePath` and can't be written by a client. Which
   steps you've opened (`private/{uid}/{code}/pathLamps`) is yours alone, so each

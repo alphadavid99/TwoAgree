@@ -95,7 +95,7 @@ export default function PartPicker({
               ? t(`You’ve finished · ${theirs}`, `Vous avez terminé · ${theirs}`)
               : mine > 0 || themDone || theyStarted
                 ? t(`You: ${mine} of ${total} · ${theirs}`, `Vous : ${mine} sur ${total} · ${theirs}`)
-                : t(`${total} questions`, `${total} questions`);
+                : t(`${total} question${total === 1 ? "" : "s"}`, `${total} question${total === 1 ? "" : "s"}`);
           return (
             <button
               key={i}

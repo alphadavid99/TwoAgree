@@ -3,10 +3,10 @@ import { Avatar } from "./Avatar";
 import { TalkGuide } from "../screens/TalkGuide";
 import { deckName, localizeQuestion } from "../lib/questions.fr";
 import { asTheirs, type namesFor } from "../lib/who";
-import { answerText } from "../lib/discoveries";
+import { answerWords } from "../lib/answerWords";
 import { writeTalked, writeTalkPin } from "../lib/session";
 import type { NextTalk, TalkedTalk } from "../lib/talkNext";
-import type { Role } from "../lib/scoring";
+import { isNotYet, type Role } from "../lib/scoring";
 import type { useLang } from "../lib/i18n";
 
 type T = (en: string, fr: string) => string;
@@ -19,6 +19,9 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
 // What the label says about where you landed on this one.
 function landed(s: NextTalk, t: T): { text: string; tone: string } {
+  // Something you shared, or a "Not yet", has nothing to compare.
+  if (s.q.disclosure || isNotYet(s.r.me) || isNotYet(s.r.th))
+    return { text: t("On your list", "Sur votre liste"), tone: "agreed" };
   // Different on something it doesn't matter to agree on is only different.
   if (!s.q.matters && s.r.verdict !== "Shared")
     return s.r.score === 1
@@ -68,7 +71,7 @@ export function TalkCard({
   const [notYet, setNotYet] = useState(false);
   const [cheer, setCheer] = useState(false);
   const q = localizeQuestion(s.q, lang, names);
-  const say = (v: unknown, as = q) => (v == null ? "—" : cap(answerText(as, v as never)));
+  const say = (v: unknown, as = q) => (v == null ? "—" : cap(answerWords(as, v as never, t)));
   const verdict = landed(s, t);
   const tick = async (note = "") => {
     if (!code) return;

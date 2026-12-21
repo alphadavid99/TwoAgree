@@ -48,7 +48,7 @@ const PATH_SESSION = (walked: number) =>
       uids: { u1: true, u2: true },
       ...walkedPath(walked),
     } as unknown as Session,
-    null,
+    { pathLamps: walkedPath(walked).pathLamps },
     "host",
   )!;
 

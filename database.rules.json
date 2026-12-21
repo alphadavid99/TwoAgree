@@ -28,6 +28,12 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         "$code": {
+          "pathLamps": {
+            "$step": {
+              ".write": "auth != null && auth.uid === $uid && root.child('sessions/'+$code+'/uids/'+auth.uid).exists()",
+              ".validate": "newData.isBoolean()"
+            }
+          },
           "decks": {
             "$slug": {
               "$kind": {
@@ -52,7 +58,7 @@
           }
         },
         "stage": {
-          ".write": "auth != null && root.child('sessions/'+$code+'/uids/'+auth.uid).exists() && !data.exists()",
+          ".write": "auth != null && root.child('sessions/'+$code+'/uids/'+auth.uid).exists() && (!data.exists() || !root.child('sessions/'+$code+'/pathDone').exists())",
           ".validate": "newData.val() === 'friends' || newData.val() === 'relationship' || newData.val() === 'engaged' || newData.val() === 'married' || newData.val() === 'dating' || newData.val() === 'blended'"
         },
         "children": {

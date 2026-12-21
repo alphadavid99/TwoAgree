@@ -19,7 +19,13 @@ vi.mock("../lib/functions", () => ({
   redeemInvite: vi.fn(),
   publishPart: vi.fn(),
 }));
-afterEach(cleanup);
+const set = vi.hoisted(() => vi.fn(async () => {}));
+vi.mock("firebase/database", async (real) => ({ ...(await real<object>()), ref: (_db: unknown, at: string) => at, set }));
+import { StageCheck } from "../components/StageCheck";
+afterEach(() => {
+  cleanup();
+  set.mockClear();
+});
 
 describe("onboarding, the person who starts", () => {
   it("asks names and stage on one screen, then goes straight to consent", async () => {
@@ -59,5 +65,31 @@ describe("onboarding, the person who starts", () => {
       expect(qs.map((q) => q.id)).toEqual(STARTER_QIDS);
       expect(qs.every((q) => q.guessable && q.type !== "open")).toBe(true);
     }
+  });
+});
+
+describe("the person who joins confirms the stage", () => {
+  const check = (stage: "married" | null, onDone = vi.fn()) => {
+    render(<StageCheck code="ABCD" stage={stage} inviter="Sarah" onDone={onDone} />);
+    return onDone;
+  };
+  it("says what the inviter chose, and Yes changes nothing", async () => {
+    const onDone = check("married");
+    expect(screen.getByText("Sarah chose")).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Yes, that’s right" }));
+    expect(onDone).toHaveBeenCalledWith("married");
+    expect(set).not.toHaveBeenCalled();
+  });
+  it("Change it saves the right one", async () => {
+    const onDone = check("married");
+    await userEvent.click(screen.getByRole("button", { name: "Change it" }));
+    await userEvent.click(screen.getByRole("button", { name: "Engaged" }));
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(set).toHaveBeenCalledWith("sessions/ABCD/stage", "engaged");
+    expect(onDone).toHaveBeenCalledWith("engaged");
+  });
+  it("asks outright when the session has no stage", () => {
+    check(null);
+    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(4);
   });
 });

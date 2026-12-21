@@ -24,6 +24,8 @@ export interface RawDeck {
   answers?: Record<string, RoleKeyed>;
   guesses?: Record<string, RoleKeyed>;
   importance?: Record<string, RoleKeyed>;
+  changed?: Record<string, RoleKeyed>;
+  started?: Record<string, RoleKeyed>;
   done?: Record<string, RoleKeyed>;
   talks?: Record<string, { pinned?: RoleKeyed; talked?: RoleKeyed; note?: RoleKeyed; at?: RoleKeyed }>;
 }
@@ -36,6 +38,8 @@ export interface RawSession {
   uids?: Record<string, boolean>;
   decks?: Record<string, RawDeck>;
   path?: unknown;
+  pathDone?: Record<string, RoleKeyed>;
+  pathBefore?: Record<string, { pathDone?: Record<string, RoleKeyed> }>;
   pathLamps?: Record<string, boolean>;
 }
 
@@ -64,11 +68,19 @@ export interface RedactedSession {
       answers?: Record<string, unknown>;
       guesses?: Record<string, unknown>;
       importance?: Record<string, unknown>;
+      /** Where you answered each question: your path, a conversation, or both. */
+      via?: Record<string, unknown>;
+      /** Answers you changed after they had opened. */
+      changed?: Record<string, unknown>;
+      started?: Record<string, unknown>;
       done?: Record<string, unknown>;
       talks?: Record<string, Talk>;
     }
   >;
-  /** Shared couple state, not personal data of either partner alone. */
+  /** The path steps you've finished, and those of an earlier path. */
+  pathDone?: Record<string, unknown>;
+  pathDoneBefore?: Record<string, Record<string, unknown>>;
+  /** The steps you've opened. */
   pathLamps?: Record<string, boolean>;
   note: string;
 }
@@ -107,6 +119,10 @@ export function redactSessionForSubject(s: RawSession, uid: string): RedactedSes
       if (g) entry.guesses = g;
       if (i) entry.importance = i;
       if (d) entry.done = d;
+      const c = mine(deck.changed, role);
+      const st = mine(deck.started, role);
+      if (c) entry.changed = c;
+      if (st) entry.started = st;
 
       // Talks are flags, a date and a note per question per partner; keep
       // only this person's.
@@ -127,6 +143,13 @@ export function redactSessionForSubject(s: RawSession, uid: string): RedactedSes
 
   const otherRole: Role = role === "host" ? "guest" : "host";
   const partnerName = role ? s.members?.[otherRole]?.name : undefined;
+  const pathDone = role ? mine(s.pathDone, role) : undefined;
+  const before: Record<string, Record<string, unknown>> = {};
+  if (role)
+    for (const [when, b] of Object.entries(s.pathBefore ?? {})) {
+      const m = mine(b?.pathDone, role);
+      if (m) before[when] = m;
+    }
 
   return {
     created: s.created,
@@ -138,6 +161,8 @@ export function redactSessionForSubject(s: RawSession, uid: string): RedactedSes
     // The path STRUCTURE is derived from both intakes, so it is not returned;
     // the caller's own intake travels separately in the export. Lamps are a
     // shared milestone with no personal content.
+    ...(pathDone ? { pathDone } : {}),
+    ...(Object.keys(before).length ? { pathDoneBefore: before } : {}),
     ...(s.pathLamps ? { pathLamps: s.pathLamps } : {}),
     note: NOTE,
   };
@@ -150,16 +175,19 @@ export function redactSessionForSubject(s: RawSession, uid: string): RedactedSes
  */
 export function withUnpublished(
   r: RedactedSession,
-  space: { decks?: Record<string, Record<string, Record<string, unknown> | undefined>> } | null,
+  space: {
+    decks?: Record<string, Record<string, Record<string, unknown> | undefined>>;
+    pathLamps?: Record<string, boolean>;
+  } | null,
 ): RedactedSession {
   const decks = { ...r.decks };
   for (const [slug, kinds] of Object.entries(space?.decks ?? {})) {
     const entry = { ...(decks[slug] ?? {}) };
-    for (const kind of ["answers", "guesses", "importance"] as const) {
+    for (const kind of ["answers", "guesses", "importance", "via"] as const) {
       const own = kinds?.[kind];
       if (own && Object.keys(own).length) entry[kind] = { ...(entry[kind] ?? {}), ...own };
     }
     if (Object.keys(entry).length) decks[slug] = entry;
   }
-  return { ...r, decks };
+  return { ...r, decks, ...(space?.pathLamps ? { pathLamps: space.pathLamps } : {}) };
 }

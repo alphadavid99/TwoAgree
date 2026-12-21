@@ -23,8 +23,11 @@ export type Kind = (typeof KINDS)[number];
 
 /** private/{uid}/{code} — one person's unpublished entries for one session. */
 export interface PrivateSpace {
-  decks?: Record<string, Partial<Record<Kind, Record<string, unknown>>>>;
+  decks?: Record<string, Partial<Record<Kind | "via", Record<string, unknown>>>>;
 }
+
+/** Where a question is met: a part of a conversation, or a step of the path. */
+export type Place = "talk" | "path";
 
 /** sessions/{code}/decks as read before publishing. */
 export type SharedDecks = Record<string, Partial<Record<Kind | "changed", Record<string, Partial<Record<Role, unknown>>>>>>;
@@ -63,8 +66,11 @@ export const AGAIN_AFTER_MS = 90 * 24 * 60 * 60 * 1000;
  * null or {} leaf, CLAUDE.md §6), and only for the slots named, so a private
  * space holding answers to other parts keeps them.
  *
- *  - A question opens only if you BOTH answered it. If one of you passed, the
- *    other's answer stays private, and nothing in the session says who passed.
+ *  - A question opens only if you BOTH answered it here. If one of you passed,
+ *    the other's answer stays private, and nothing in the session says who
+ *    passed. An answer given only in the other place (`via`) waits for that
+ *    place: finishing a conversation never opens what you wrote in a step you
+ *    haven't finished, or one you passed on in the conversation itself.
  *  - A question can already be open: you answered it in your path, and it came
  *    up again in a conversation (or the other way round). Finishing the second
  *    part is what opens a changed answer, and `changed/{qid}/{role}` records
@@ -74,30 +80,75 @@ export function publishUpdates(
   code: string,
   slots: Slot[],
   spaces: Partial<Record<Role, PrivateSpace | null>>,
-  shared?: SharedDecks,
+  shared: SharedDecks | undefined,
+  place: Place,
 ): Record<string, unknown> {
   const updates: Record<string, unknown> = {};
-  const own = (role: Role, { store, qid }: Slot, kind: Kind) => {
-    const v = spaces[role]?.decks?.[store]?.[kind]?.[qid];
-    return v === undefined || v === null || typeof v === "object" ? undefined : v;
-  };
-  const open = (role: Role, { store, qid }: Slot, kind: Kind) => shared?.[store]?.[kind]?.[qid]?.[role] ?? undefined;
-  for (const slot of slots) {
-    const answered = (role: Role) => own(role, slot, "answers") ?? open(role, slot, "answers");
-    if (answered("host") === undefined || answered("guest") === undefined) continue;
-    const base = `sessions/${code}/decks/${slot.store}`;
-    for (const role of ["host", "guest"] as Role[]) {
+  const roles: Role[] = ["host", "guest"];
+  for (const { store, qid } of slots) {
+    const via = (role: Role) => spaces[role]?.decks?.[store]?.via?.[qid];
+    const metHere = (role: Role) => via(role) === place || via(role) === "both";
+    const own = (role: Role, kind: Kind) => {
+      // No `via` at all: an answer from before it was kept, so it counts.
+      if (via(role) != null && !metHere(role)) return undefined;
+      const v = spaces[role]?.decks?.[store]?.[kind]?.[qid];
+      return v === undefined || v === null || typeof v === "object" ? undefined : v;
+    };
+    const open = (role: Role, kind: Kind) => shared?.[store]?.[kind]?.[qid]?.[role] ?? undefined;
+    const bothOpen = roles.every((r) => open(r, "answers") !== undefined);
+    // An answer an older version shared on its own stands only if its owner
+    // kept it here; passing takes it out of the running.
+    const answered = (role: Role) =>
+      own(role, "answers") ?? (bothOpen || metHere(role) ? open(role, "answers") : undefined);
+    if (!roles.every((r) => answered(r) !== undefined)) continue;
+    const base = `sessions/${code}/decks/${store}`;
+    for (const role of roles) {
       for (const kind of KINDS) {
-        const v = own(role, slot, kind);
-        const was = open(role, slot, kind);
+        const v = own(role, kind);
+        const was = open(role, kind);
+        // You answered again and took your rating off: it goes here too.
+        if (kind === "importance" && v === undefined && was !== undefined && own(role, "answers") !== undefined)
+          updates[`${base}/${kind}/${qid}/${role}`] = null;
         if (v === undefined || v === was) continue;
         // A guess is about an answer you hadn't seen. Once made it stands.
         if (kind === "guesses" && was !== undefined) continue;
-        updates[`${base}/${kind}/${slot.qid}/${role}`] = v;
-        if (kind === "answers" && was !== undefined) updates[`${base}/changed/${slot.qid}/${role}`] = true;
+        updates[`${base}/${kind}/${qid}/${role}`] = v;
+        if (kind === "answers" && was !== undefined) updates[`${base}/changed/${qid}/${role}`] = true;
       }
     }
   }
+  return updates;
+}
+
+/**
+ * When one of you deletes their account: closes everything the two of you had
+ * opened, so a new partner in this session starts with nothing open. The one
+ * who stays keeps all their own answers, moved back to their private space
+ * (where theirs already are, the newest copy wins), and their "done" flags.
+ */
+export function closeForOneUpdates(
+  code: string,
+  stays: Role,
+  uid: string,
+  shared: SharedDecks | undefined,
+  own: PrivateSpace | null,
+): Record<string, unknown> {
+  const updates: Record<string, unknown> = {};
+  for (const [store, deck] of Object.entries(shared ?? {})) {
+    const base = `sessions/${code}/decks/${store}`;
+    for (const kind of KINDS)
+      for (const [qid, byRole] of Object.entries(deck?.[kind] ?? {})) {
+        const v = byRole?.[stays];
+        if (v === undefined || v === null) continue;
+        if (own?.decks?.[store]?.[kind]?.[qid] == null && typeof v !== "object")
+          updates[`private/${uid}/${code}/decks/${store}/${kind}/${qid}`] = v;
+        updates[`${base}/${kind}/${qid}/${stays}`] = null;
+      }
+    for (const qid of Object.keys(deck?.changed ?? {})) updates[`${base}/changed/${qid}/${stays}`] = null;
+    for (const leaf of ["published", "publishedAt", "pick"]) updates[`${base}/${leaf}`] = null;
+  }
+  for (const node of ["pathPublished", "pathPick", "pathLamps"]) updates[`sessions/${code}/${node}`] = null;
+  updates[`private/${uid}/${code}/pathLamps`] = null;
   return updates;
 }
 

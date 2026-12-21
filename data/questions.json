@@ -15372,7 +15372,7 @@
     "kinds": [
       "know"
     ],
-    "agreementMatters": true,
+    "agreementMatters": false,
     "guessable": true,
     "stages": [
       "relationship",
@@ -15386,7 +15386,7 @@
       }
     },
     "research": "Finding 16: low mood, how someone copes, and alcohol all shape a marriage.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "Kept as it is. Not counted towards Agree: it is in the married Things to share, where nothing is scored.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
   },

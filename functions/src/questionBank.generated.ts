@@ -2577,8 +2577,7 @@ export const LEVELS: Record<string, string[][]> = {
       "FAM-023",
       "FAM-024",
       "FAM-025",
-      "FAM-026",
-      "NEW-119"
+      "FAM-026"
     ],
     [
       "PAR-008",
@@ -2623,6 +2622,9 @@ export const LEVELS: Record<string, string[][]> = {
       "PAR-025",
       "PAR-027",
       "PAR-028"
+    ],
+    [
+      "NEW-119"
     ]
   ],
   "feelings-stress": [

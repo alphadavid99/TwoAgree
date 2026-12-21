@@ -7,11 +7,11 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { lvlQs, topicsFor } from "../lib/leveling";
+import { levelList, lvlQs, topicsFor } from "../lib/leveling";
 import type { Aud } from "../lib/aud";
 import type { DeckData } from "../lib/scoring";
 import { optValue } from "../lib/who";
-import type { Question } from "../lib/questions";
+import { ORDER, deckOf, type Question } from "../lib/questions";
 import type { Session } from "../types";
 
 vi.mock("../firebase", () => ({ app: {}, auth: { currentUser: null }, db: {}, googleProvider: {} }));
@@ -92,6 +92,20 @@ describe("Talk about this", () => {
     expect(writes.writeTalkPin).toHaveBeenCalledWith("ABCD", qid, "host", true);
   });
 
+  it("never compares something you shared, or a Not yet", () => {
+    const shared = ORDER.flatMap((x) => levelList(x, AUD).flatMap((l) => lvlQs(x, l, AUD))).find((q) => q.disclosure && q.type !== "open")!;
+    const notYet = lvlQs(slug, 0, AUD).find((q) => q.type === "mc")!;
+    for (const [q, a] of [[shared, 1], [notYet, "__not_yet__"]] as const) {
+      cleanup();
+      show({
+        ...session(undefined),
+        decks: { [deckOf(q.id)!]: { answers: { [q.id]: { host: a, guest: 1 } }, talks: { [q.id]: { pinned: { host: true } } } } },
+      });
+      expect(document.querySelector(".kbadge")!.textContent).toBe("On your list");
+      if (a !== 1) expect(screen.getByText("Not yet")).toBeTruthy();
+    }
+  });
+
   it("shows one honey button at most", () => {
     const { container } = show(session({}));
     expect(container.querySelectorAll(".btn.pill, .btn.honey").length).toBeLessThanOrEqual(1);
@@ -106,6 +120,14 @@ describe("Together", () => {
     expect(screen.getByRole("button", { name: "Share your card" })).toBeTruthy();
     // Talk about next and the conversation tiles live elsewhere now.
     expect(screen.queryByText("Talk about next")).toBeNull();
+  });
+
+  it("counts path steps, not conversations, when only your path has opened", () => {
+    const s = session(undefined);
+    const only = { [mc.id]: s.decks![slug].answers![mc.id] };
+    render(<ResultsScreen session={{ ...s, decks: { [slug]: { answers: only } }, pathPublished: { 0: true } }} role="host" />);
+    expect(document.querySelector(".bignum")!.textContent).toBe("1");
+    expect(screen.getByText("step of your path so far")).toBeTruthy();
   });
 
   it("Past conversations lists only what you've both opened, and opens a part to review", async () => {

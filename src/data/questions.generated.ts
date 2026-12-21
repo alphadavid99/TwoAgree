@@ -6304,8 +6304,7 @@ export const DECKS: Record<string, Deck> = {
           "FAM-023",
           "FAM-024",
           "FAM-025",
-          "FAM-026",
-          "NEW-119"
+          "FAM-026"
         ]
       },
       {
@@ -6365,6 +6364,12 @@ export const DECKS: Record<string, Deck> = {
           "PAR-025",
           "PAR-027",
           "PAR-028"
+        ]
+      },
+      {
+        "name": "Children you already have",
+        "qids": [
+          "NEW-119"
         ]
       }
     ],
@@ -6598,26 +6603,6 @@ export const DECKS: Record<string, Deck> = {
           "Their views should be considered",
           "They should have meaningful input",
           "They should be closely involved in major decisions"
-        ]
-      },
-      {
-        "id": "NEW-119",
-        "q": "If one of us already has children, what part should the other play in their lives?",
-        "type": "mc",
-        "depth": 4,
-        "guessable": true,
-        "matters": true,
-        "showIf": "hasChildren",
-        "stages": [
-          "relationship",
-          "engaged",
-          "married"
-        ],
-        "opts": [
-          "A full parent to them",
-          "A trusted adult, but not a parent",
-          "Whatever the children are ready for",
-          "I am not sure"
         ]
       },
       {
@@ -7277,6 +7262,26 @@ export const DECKS: Record<string, Deck> = {
           "Love and support them, but keep affirming their biological sex",
           "Try to help them change their mind",
           "I'm not sure"
+        ]
+      },
+      {
+        "id": "NEW-119",
+        "q": "If one of us already has children, what part should the other play in their lives?",
+        "type": "mc",
+        "depth": 4,
+        "guessable": true,
+        "matters": true,
+        "showIf": "hasChildren",
+        "stages": [
+          "relationship",
+          "engaged",
+          "married"
+        ],
+        "opts": [
+          "A full parent to them",
+          "A trusted adult, but not a parent",
+          "Whatever the children are ready for",
+          "I am not sure"
         ]
       }
     ]
@@ -8351,7 +8356,6 @@ export const DECKS: Record<string, Deck> = {
         "depth": 3,
         "store": "past-baggage",
         "guessable": true,
-        "matters": true,
         "stages": [
           "relationship",
           "engaged",

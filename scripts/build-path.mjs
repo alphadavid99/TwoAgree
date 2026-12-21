@@ -91,6 +91,8 @@ for (const stage of STAGES) {
     if (bonus.length !== 1) errors.push(`${at}: needs exactly one bonus question, has ${bonus.length}`);
     else if (bonus[0].type !== "open") errors.push(`${bonus[0].id}: a bonus question must be open`);
     if (mine.length !== PER_STEP + 1) errors.push(`${at}: has ${mine.length} questions, needs ${PER_STEP} and a bonus`);
+    if (meta.mechanic === "noguess")
+      for (const q of mine) if (q.agreementMatters) errors.push(`${q.id}: in ${at}, where nothing is scored, but agreementMatters is true`);
     return { key, qids, bonus: bonus[0]?.id ?? "" };
   });
 }

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { get, ref } from "firebase/database";
+import { db } from "../firebase";
 import { createSession } from "../lib/session";
 import { joinByCode, redeemInvite } from "../lib/functions";
 import { parseCodeInput } from "../lib/invite";
@@ -8,7 +10,10 @@ import { flagField } from "../lib/motion";
 import { useT } from "../lib/i18n";
 import { ONB_STAGES } from "../lib/onboarding";
 import { ChildrenAsk } from "../components/ChildrenAsk";
-import type { Stage } from "../types";
+import { StageCheck } from "../components/StageCheck";
+import { toStage } from "../lib/aud";
+import { firstName } from "../lib/who";
+import type { Session, Stage } from "../types";
 
 // Create a new session or join a partner's by code. The signed-in user's
 // profile name rides into the member slot (the account graft).
@@ -34,6 +39,17 @@ export default function StartScreen({
     onEnter(c);
   };
 
+  // You've joined: see where your partner said the two of you are, and put it
+  // right if it's wrong, before any question.
+  const [joined, setJoined] = useState<{ code: string; stage: Stage | null; inviter: string } | null>(null);
+  const seated = async (c: string) => {
+    const val = await get(ref(db, `sessions/${c}`))
+      .then((s) => s.val() as Session | null)
+      .catch(() => null);
+    if (!val) return enter(c);
+    setJoined({ code: c, stage: toStage(val.stage) ?? null, inviter: val.members?.host?.name ? firstName(val.members.host.name) : "" });
+  };
+
   const create = async () => {
     setErr("");
     setBusy(true);
@@ -54,7 +70,7 @@ export default function StartScreen({
       setBusy(true);
       try {
         const res = await redeemInvite({ token: parsed.token });
-        enter(res.data.code);
+        await seated(res.data.code);
       } catch (e) {
         setErr(prettyError(e));
         setBusy(false);
@@ -75,13 +91,21 @@ export default function StartScreen({
     setBusy(true);
     try {
       const res = await joinByCode({ code: c });
-      enter(res.data.code);
+      await seated(res.data.code);
     } catch (e) {
       setErr(prettyError(e));
       setBusy(false);
       flagField(document.getElementById("code"));
     }
   };
+
+  if (joined) {
+    return (
+      <section className="screen-enter">
+        <StageCheck {...joined} onDone={() => enter(joined.code)} />
+      </section>
+    );
+  }
 
   return (
     <section className="screen-enter">

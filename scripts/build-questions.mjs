@@ -232,13 +232,22 @@ for (const q of live) {
   if (!partOf.has(q.id)) errors.push(`${q.id}: in no part — add it to a part of "${q.deck}" in data/decks.json`);
 }
 
+// A question only some couples are asked (showIf) sits in a part of its own, so
+// it can still be reached by a couple who say so after finishing the others.
+const byLive = new Map(live.map((q) => [q.id, q]));
+const onlyIf = (p) => p.qids?.length > 0 && p.qids.every((id) => byLive.get(id)?.showIf);
+for (const d of decks)
+  for (const p of d.parts ?? [])
+    if (!onlyIf(p) && (p.qids ?? []).some((id) => byLive.get(id)?.showIf))
+      errors.push(`topic "${d.slug}" part "${p.name}": a question with showIf needs a part of its own`);
+
 // Reworded for some stages, the parts keep their size: a part a stage can see
 // at all shows at least three of its questions there.
 for (const d of decks)
   for (const p of d.parts ?? [])
     for (const st of STAGES) {
       const n = (p.qids ?? []).filter((id) => live.find((q) => q.id === id)?.stages?.includes(st)).length;
-      if (n > 0 && n < 3) errors.push(`topic "${d.slug}" part "${p.name}": only ${n} question(s) for ${st}; a part needs none or at least 3`);
+      if (n > 0 && n < 3 && !onlyIf(p)) errors.push(`topic "${d.slug}" part "${p.name}": only ${n} question(s) for ${st}; a part needs none or at least 3`);
     }
 
 if (errors.length) {

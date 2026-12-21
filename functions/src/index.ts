@@ -15,19 +15,21 @@ import { initializeApp } from "firebase-admin/app";
 import { getDatabase } from "firebase-admin/database";
 import { getAuth } from "firebase-admin/auth";
 import { randomUUID } from "node:crypto";
-import { withPath, pathStage, PATH_VERSION } from "./layPath.js";
+import { needsPath, withPath, pathStage } from "./layPath.js";
 import { redactSessionForSubject, withUnpublished, type RawSession } from "./redact.js";
 import { shouldNotify, revealReadyEmail, type Role as NotifyRole } from "./notify.js";
 import {
   levelSlots,
   stepSlots,
   publishUpdates,
+  closeForOneUpdates,
   reopenUpdates,
   isCheckIn,
   AGAIN_AFTER_MS,
   type PrivateSpace,
   type SharedDecks,
   type Slot,
+  type Place,
   type Pick,
   choosePick,
 } from "./publish.js";
@@ -193,7 +195,19 @@ export const deleteMyAccount = onCall(async (request) => {
         for (const step of Object.keys(before?.pathDone ?? {}))
           updates[`sessions/${code}/pathBefore/${when}/pathDone/${step}/${role}`] = null;
     }
-    await db.ref().update(updates);
+    // Your partner keeps their own answers, but nothing stays open: whoever
+    // they do this with next hasn't answered yet.
+    const stayUid = role ? s.members?.[otherRole]?.uid : undefined;
+    const closed = stayUid
+      ? closeForOneUpdates(
+          code,
+          otherRole,
+          stayUid,
+          s.decks as SharedDecks | undefined,
+          (await db.ref(`private/${stayUid}/${code}`).once("value")).val() as PrivateSpace | null,
+        )
+      : {};
+    await db.ref().update({ ...updates, ...closed });
     sessionsUpdated++;
   }
 
@@ -311,10 +325,11 @@ export const generatePath = onCall(async (request) => {
   if (!s.uids?.[uid]) {
     throw new HttpsError("permission-denied", "You are not in this session.");
   }
-  if (s.path?.version === PATH_VERSION) return { status: "ready" as const };
   const stage = pathStage(s.stage);
   if (!stage) return { status: "waiting" as const, reason: "stage-missing" as const };
   if (stage === "friends") return { status: "waiting" as const, reason: "no-path" as const };
+
+  if (!needsPath(s, stage)) return { status: "ready" as const };
 
   // One transaction, so if both of you land here at once it is laid once.
   const now = Date.now();
@@ -347,6 +362,7 @@ async function publishSlots(
   marker: string,
   pick: { path: string; existing?: Pick },
   already: boolean,
+  place: Place,
   stamp?: string,
 ): Promise<PublishResult> {
   // Opened once, by whichever phone asks first. After that nothing you change
@@ -368,6 +384,7 @@ async function publishSlots(
       guest: guestSnap.val() as PrivateSpace | null,
     },
     s.decks as SharedDecks | undefined,
+    place,
   );
   // The marker lands in the same atomic update as the answers it vouches for.
   updates[marker] = true;
@@ -401,7 +418,7 @@ export async function publishLevel(
   return publishSlots(code, s, slots, `sessions/${code}/decks/${slug}/published/${level}`, {
     path: `sessions/${code}/decks/${slug}/pick/${level}`,
     existing: s.decks?.[slug]?.pick?.[level],
-  }, s.decks?.[slug]?.published?.[level] === true, `sessions/${code}/decks/${slug}/publishedAt/${level}`);
+  }, s.decks?.[slug]?.published?.[level] === true, "talk", `sessions/${code}/decks/${slug}/publishedAt/${level}`);
 }
 
 /** Publish Path step `index`, if both partners have marked it done. */
@@ -415,7 +432,7 @@ async function publishStep(code: string, index: number, s: SessionNode): Promise
   return publishSlots(code, s, stepSlots(step), `sessions/${code}/pathPublished/${index}`, {
     path: `sessions/${code}/pathPick/${index}`,
     existing: s.pathPick?.[String(index)],
-  }, s.pathPublished?.[String(index)] === true);
+  }, s.pathPublished?.[String(index)] === true, "path");
 }
 
 /** Close a check-in part both of you finished at least three months ago, so

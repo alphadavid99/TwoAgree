@@ -50,7 +50,8 @@ This replaces the per-answer read gate that used to be staged here.
   (and the reveal-email trigger, once that's deployed) copies exactly that
   part's entries for both partners into the shared session and stamps it
   published, in one atomic update. A question opens only if you both answered
-  it, so nothing shared says who passed. A part opens once: asking again
+  it there, so nothing shared says who passed. An answer given only in the
+  other place (`via`) waits for that place to be finished. A part opens once: asking again
   changes nothing. A question can come up a second time (in your path, then in
   a conversation); if one of you changes their answer there, finishing that
   second part is what opens the new one, and `changed/{qid}/{role}` marks it.
@@ -59,16 +60,22 @@ This replaces the per-answer read gate that used to be staged here.
   early. Path steps use `pathDone/{step}/{role}` and `pathPublished/{step}`.
 - **Partner status** ("Judah hasn't started this part yet") reads only the
   shared `started` and `done` flags.
-- **Export and delete** include and purge the private space.
+- **Export and delete** include and purge the private space. When one of you
+  deletes their account, everything the two of you had opened is closed: the one
+  who stays keeps their own answers, back in their private space, and a new
+  partner in the session starts with nothing open.
 - **Talk it through** (item 13): `decks/{slug}/talks/{qid}/{pinned|talked|at|note}/{role}`.
   Each partner writes only their own role. `at` is a timestamp no later than
   now; `note` ("One thing we'll try") is a 1–280 character string, readable by
   both members, never by an outsider. Export returns only your own; delete
   removes yours and keeps your partner's. Emulator-tested.
-- **`stage` and `children`** (Dec 2026): either member can set the stage once,
-  when it has never been set; nobody can change it from a client. `children` is
+- **`stage` and `children`** (Dec 2026): either member can set the stage, and
+  put it right until one of you has finished a step of the path (`pathDone`).
+  The person joining is asked to confirm it. `children` is
   a yes or no either member can set.
-- **The path** is laid by `generatePath` and can't be written by a client. A
+- **The path** is laid by `generatePath` and can't be written by a client. Which
+  steps you've opened (`private/{uid}/{code}/pathLamps`) is yours alone, so each
+  of you gets the reveal for yourself. A
   couple on an older path move to the new steps; where they'd got to is kept
   under `pathBefore`, and every answer stays with its question.
 - **Life right now** (check-in parts) can be answered again 90 days after it
@@ -80,6 +87,8 @@ This replaces the per-answer read gate that used to be staged here.
 1. `firebase deploy --only functions` (adds `publishPart`).
 2. `firebase deploy --only database` (the new rules).
 3. Deploy Hosting (the client that writes to the private space).
+
+CI does this in the same order, and holds the site back if the rules fail.
 Between 2 and 3, a client still on the old build cannot save answers (the old
 write path is closed), so do 2 and 3 back to back.
 

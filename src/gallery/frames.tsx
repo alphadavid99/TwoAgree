@@ -3,6 +3,8 @@
 // SessionApp, Onboarding…) against a fixture database, then script the same
 // taps a person would make to reach the state — so what's reviewed is what
 // ships, not a redrawn imitation.
+import { StageCheck } from '../components/StageCheck'
+import { Wordmark } from '../brand/Wordmark'
 import { Flux } from '../components/Flux'
 import type { ReactNode } from 'react'
 import App from '../App'
@@ -348,6 +350,14 @@ export const FRAMES: FrameDef[] = [
 
   // ============ 3 · Joining by invite ============
   onboarding(true, { id: 'join-arrive', title: 'You’ve been invited' }),
+  {
+    id: 'join-stage', flow: 'join', title: 'Is this where you are? (stage)', note: 'Sarah set it; Judah says it’s right, or changes it.',
+    render: () => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code="ABCD" stage="engaged" inviter="Sarah" onDone={() => {}} /></section>),
+  },
+  {
+    id: 'join-stage-change', flow: 'join', title: 'Is this where you are? Changing it', steps: [{ click: 'Change it' }, { click: 'Married' }],
+    render: () => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code="ABCD" stage="engaged" inviter="Sarah" onDone={() => {}} /></section>),
+  },
   onboarding(true, { id: 'join-about', title: 'What is TwoAgree?', note: 'Opened from the invitation; Back returns to it.', steps: [{ click: /What is TwoAgree/ }] }),
   onboarding(true, { id: 'join-name', title: 'Your name', steps: [{ click: /^Join Sarah/ }] }),
   onboarding(true, { id: 'join-consent', title: 'Consent', steps: [{ click: /^Join Sarah/ }, { type: '#nm', value: 'Judah' }, { click: /^Continue/ }] }),

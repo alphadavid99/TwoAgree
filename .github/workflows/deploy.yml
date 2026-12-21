@@ -19,7 +19,9 @@ name: Deploy to Firebase Hosting
 # IAM binding CI isn't allowed to grant). That turned infrastructure hiccups
 # into "the site silently stayed on the previous build while the PR check sat
 # green", which cost three release attempts on 26 Jul.
-# So Hosting and the rules now deploy even if Functions failed. The job still
+# So the rules and Hosting now deploy even if Functions failed. The rules go
+# before Hosting, and Hosting waits for them to succeed: the new site writes
+# things the old rules refuse. The job still
 # goes RED, and the summary says plainly what shipped and what didn't. A
 # front-end that genuinely needs a brand-new function ships behind a flag —
 # that's the existing pattern (VITE_PATH_ENABLED), and it's the right one.
@@ -96,23 +98,6 @@ jobs:
             --non-interactive
           rm -f "$RUNNER_TEMP/sa.json"
 
-      # `!cancelled()` rather than `success()`: the site must still ship when the
-      # Functions step failed for an infrastructure reason. A failed Functions
-      # deploy leaves the PREVIOUS generation of functions running, so the app
-      # lands on a working backend, just not a newer one.
-      - name: Deploy to Firebase Hosting (live)
-        id: hosting
-        # Requires the BUILD to have succeeded — `!cancelled()` alone would
-        # happily publish a stale or half-written dist. It deliberately does not
-        # require the Functions step.
-        if: ${{ !cancelled() && steps.gate.outputs.ready == 'true' && steps.build.outcome == 'success' }}
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: twoagreeapp
-          channelId: live
-
       # Deploy the Realtime Database security rules from database.rules.json.
       # The Hosting action above never touches rules, so without this the
       # committed rules (e.g. the consents/{uid} node onboarding writes to)
@@ -134,6 +119,25 @@ jobs:
             --project twoagreeapp \
             --non-interactive
           rm -f "$RUNNER_TEMP/sa.json"
+
+      # `!cancelled()` rather than `success()`: the site must still ship when the
+      # Functions step failed for an infrastructure reason. A failed Functions
+      # deploy leaves the PREVIOUS generation of functions running, so the app
+      # lands on a working backend, just not a newer one.
+      - name: Deploy to Firebase Hosting (live)
+        id: hosting
+        # Requires the BUILD to have succeeded — `!cancelled()` alone would
+        # happily publish a stale or half-written dist. It deliberately does not
+        # require the Functions step. It does require the rules: a new site on old
+        # rules can have every answer it saves refused, while the old site keeps
+        # working on the new rules.
+        if: ${{ !cancelled() && steps.gate.outputs.ready == 'true' && steps.build.outcome == 'success' && steps.rules.outcome == 'success' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: twoagreeapp
+          channelId: live
 
       # Every callable must be callable from the app. A NEW function that CI
       # deploys can't be made public by the deploy account ("Unable to set the

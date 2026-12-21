@@ -283,7 +283,9 @@ export default function DecksScreen({
               {selRing === "turn"
                 ? ringWord.turn
                 : n > 1
-                  ? t(`${openedCount} of ${n} parts opened`, `${openedCount} parties ouvertes sur ${n}`)
+                  ? past && !openedCount
+                    ? t("Opened on your path", "Ouvert sur votre chemin")
+                    : t(`${openedCount} of ${n} parts opened`, `${openedCount} parties ouvertes sur ${n}`)
                   : t(...deckDepthWord(ds, aud))}
             </span>
           </div>

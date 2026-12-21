@@ -184,7 +184,7 @@ function SessionScreens({
       jointQuestions(lvlQs(slug, level, aud), d ?? {}).length > 0;
     if (!ready) return;
     if (lockedOnEntry.current && !openReveal) return; // still on the threshold
-    const key = revealKey(slug, level);
+    const key = revealKey(slug, level, d);
     markRevealSeen(user.uid, code, key);
     setSeen((prev) => (prev.includes(key) ? prev : [...prev, key]));
   }, [flow, slug, level, openReveal, session, role, aud, user.uid, code]);
@@ -290,7 +290,7 @@ function SessionScreens({
 
   const pending = readyReveals(session.decks, role, aud).filter(
     (r) =>
-      !seen.includes(revealKey(r.slug, r.level)) &&
+      !seen.includes(revealKey(r.slug, r.level, session.decks?.[r.slug])) &&
       jointQuestions(lvlQs(r.slug, r.level, aud), session.decks?.[r.slug] ?? {}).length > 0,
   );
 
@@ -356,6 +356,8 @@ function SessionScreens({
   const partnerFirst = firstName(partnerName);
   // Friends have conversations only.
   const pathOn = PATH_ENABLED && hasPath(session);
+  // "Friends", chosen on the Path tab, takes that tab away.
+  const shown: Tab = tab === "path" && !pathOn ? "decks" : tab;
   const partLabel = (s: string, lvl: number) =>
     nLevels(s, aud) > 1 ? `${deckName(s, lang)} · ${partName(s, lvl)}` : deckName(s, lang);
 
@@ -824,8 +826,8 @@ function SessionScreens({
             bell={<ForYouBell {...fyProps} fresh={fyFresh} onSeen={markFySeen} />}
           />
           {/* keyed per tab so each pane rises in on switch */}
-          <div key={tab} className="pane-in">
-            {tab === "home" && (
+          <div key={shown} className="pane-in">
+            {shown === "home" && (
               <HomeScreen
                 code={code}
                 session={session}
@@ -839,7 +841,7 @@ function SessionScreens({
                 onPath={pathOn ? () => setTab("path") : undefined}
               />
             )}
-            {tab === "decks" && (
+            {shown === "decks" && (
               <DecksScreen
                 actSlot={actSlot}
                 onPart={openPart}
@@ -852,7 +854,7 @@ function SessionScreens({
                 forYouFresh={fyFresh}
               />
             )}
-            {pathOn && tab === "path" && (
+            {shown === "path" && (
               <PathScreen
                 code={code}
                 session={session}
@@ -863,7 +865,7 @@ function SessionScreens({
                 onOpenStep={setPathStep}
               />
             )}
-            {tab === "results" && (
+            {shown === "results" && (
               <ResultsScreen
                 onPart={openPart}
                 session={session}
@@ -872,7 +874,7 @@ function SessionScreens({
                 onOpen={openReview}
               />
             )}
-            {tab === "profile" && (
+            {shown === "profile" && (
               <ProfileScreen
                 user={user}
                 onLeave={onLeave}
@@ -887,7 +889,7 @@ function SessionScreens({
         {/* Floating pill nav — the honey pill slides to whichever tab you pick. */}
         <PillNav
           items={TABS.filter((x) => x.key !== "path" || pathOn).map(({ key, en, fr, Icon }) => ({ key, label: t(en, fr), Icon }))}
-          active={tab}
+          active={shown}
           onSelect={(k) => setTab(k as Tab)}
         />
       </>

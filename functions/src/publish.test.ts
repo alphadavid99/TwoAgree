@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { levelSlots, stepSlots, publishUpdates, reopenUpdates, isCheckIn } from "./publish.js";
+import { levelSlots, stepSlots, publishUpdates, reopenUpdates, isCheckIn, closeForOneUpdates } from "./publish.js";
 import { BANK, LEVELS } from "./questionBank.generated.js";
 
 const slug = "everyday-life";
@@ -43,7 +43,7 @@ describe("publishUpdates", () => {
     const u = publishUpdates("ABCD", slots, {
       host: priv({ [store]: { answers: { [q]: 2 }, guesses: { [q]: 1 }, importance: { [q]: 5 } } }),
       guest: priv({ [store]: { answers: { [q]: "__not_yet__" } } }),
-    });
+    }, undefined, "talk");
     expect(u).toEqual({
       [`${at}/answers/${q}/host`]: 2,
       [`${at}/guesses/${q}/host`]: 1,
@@ -57,7 +57,7 @@ describe("publishUpdates", () => {
     const u = publishUpdates("ABCD", slots, {
       host: priv({ [storeOf(o)]: { answers: { [o]: 3 } } }),
       guest: priv({ [storeOf(o)]: { answers: { [o]: 4 } } }),
-    });
+    }, undefined, "talk");
     expect(u).toEqual({});
   });
 
@@ -65,7 +65,7 @@ describe("publishUpdates", () => {
     const u = publishUpdates("ABCD", slots, {
       host: priv({ [store]: { answers: { [q]: 3 }, guesses: { [q]: 1 } } }),
       guest: priv({}),
-    });
+    }, undefined, "talk");
     expect(u).toEqual({});
   });
 
@@ -73,7 +73,7 @@ describe("publishUpdates", () => {
     const u = publishUpdates("ABCD", slots, {
       host: null,
       guest: priv({ [store]: { answers: { [q]: { nested: 1 } }, guesses: { [q]: null } } }),
-    });
+    }, undefined, "talk");
     expect(u).toEqual({});
   });
 
@@ -83,16 +83,83 @@ describe("publishUpdates", () => {
       const u = publishUpdates("ABCD", slots, {
         host: priv({ [store]: { answers: { [q]: 2 }, guesses: { [q]: 1 } } }),
         guest: priv({ [store]: { answers: { [q]: 4 } } }),
-      }, shared);
+      }, shared, "talk");
       expect(u).toEqual({});
-    });
+    }, undefined, "talk");
     it("opens a changed answer and marks it changed", () => {
       const u = publishUpdates("ABCD", slots, {
         host: priv({ [store]: { answers: { [q]: 5 } } }),
         guest: priv({ [store]: { answers: { [q]: 4 } } }),
-      }, shared);
+      }, shared, "talk");
       expect(u).toEqual({ [`${at}/answers/${q}/host`]: 5, [`${at}/changed/${q}/host`]: true });
+    }, undefined, "talk");
+    it("takes back a rating you took off when you answered again", () => {
+      const rated = { [store]: { ...shared[store], importance: { [q]: { host: 5, guest: 3 } } } };
+      const u = publishUpdates("ABCD", slots, {
+        host: priv({ [store]: { answers: { [q]: 5 }, via: { [q]: "both" } } }),
+        // Passed the second time: nothing here is theirs, so nothing changes.
+        guest: priv({}),
+      }, rated, "talk");
+      expect(u).toEqual({
+        [`${at}/answers/${q}/host`]: 5,
+        [`${at}/changed/${q}/host`]: true,
+        [`${at}/importance/${q}/host`]: null,
+      });
     });
+  });
+
+  describe("an answer given somewhere else", () => {
+    const here = { answers: { [q]: 4 }, via: { [q]: "talk" } };
+    it("waits for the place it was given in", () => {
+      // The host passed on it in this conversation, then answered it in a step
+      // of their path that isn't finished.
+      const spaces = { host: priv({ [store]: { answers: { [q]: 2 }, via: { [q]: "path" } } }), guest: priv({ [store]: here }) };
+      expect(publishUpdates("ABCD", slots, spaces, undefined, "talk")).toEqual({});
+      expect(publishUpdates("ABCD", slots, spaces, undefined, "path")).toEqual({});
+    });
+    it("opens where both of you met it", () => {
+      const spaces = { host: priv({ [store]: { answers: { [q]: 2 }, via: { [q]: "both" } } }), guest: priv({ [store]: here }) };
+      expect(publishUpdates("ABCD", slots, spaces, undefined, "talk")).toEqual({
+        [`${at}/answers/${q}/host`]: 2,
+        [`${at}/answers/${q}/guest`]: 4,
+      });
+      expect(publishUpdates("ABCD", slots, spaces, undefined, "path")).toEqual({});
+    });
+    it("holds back a change made there, leaving what's open alone", () => {
+      const spaces = { host: priv({ [store]: { answers: { [q]: 1 }, via: { [q]: "path" } } }), guest: priv({ [store]: here }) };
+      const shared = { [store]: { answers: { [q]: { host: 2, guest: 4 } } } };
+      expect(publishUpdates("ABCD", slots, spaces, shared, "talk")).toEqual({});
+    });
+  });
+
+  it("an answer an older version shared on its own stands only if it was kept", () => {
+    const shared = { [store]: { answers: { [q]: { host: 2 } } } };
+    const guest = priv({ [store]: { answers: { [q]: 4 }, via: { [q]: "path" } } });
+    expect(publishUpdates("ABCD", slots, { host: priv({}), guest }, shared, "path")).toEqual({});
+    const kept = priv({ [store]: { via: { [q]: "path" } } });
+    expect(publishUpdates("ABCD", slots, { host: kept, guest }, shared, "path")).toEqual({
+      [`${at}/answers/${q}/guest`]: 4,
+    });
+  });
+});
+
+describe("when one of you deletes their account", () => {
+  it("closes everything for the one who stays, and keeps their answers", () => {
+    const q = l0[0];
+    const store = storeOf(q);
+    const at = `sessions/ABCD/decks/${store}`;
+    const shared = {
+      [store]: { answers: { [q]: { host: 2, guest: 4 } }, importance: { [q]: { host: 5 } }, changed: { [q]: { host: true } }, published: { 0: true } },
+    } as never;
+    const own = { decks: { [store]: { answers: { [q]: 3 } } } } as never;
+    const u = closeForOneUpdates("ABCD", "host", "u1", shared, own);
+    // Their newer private answer wins; the rating only the session had moves back.
+    expect(u[`private/u1/ABCD/decks/${store}/answers/${q}`]).toBeUndefined();
+    expect(u[`private/u1/ABCD/decks/${store}/importance/${q}`]).toBe(5);
+    for (const k of [`answers/${q}/host`, `importance/${q}/host`, `changed/${q}/host`, "published", "publishedAt", "pick"])
+      expect(u[`${at}/${k}`]).toBeNull();
+    expect(u["sessions/ABCD/pathPublished"]).toBeNull();
+    expect(Object.keys(u).some((k) => k.endsWith("/guest"))).toBe(false);
   });
 });
 

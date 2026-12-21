@@ -147,7 +147,10 @@ describe("pathReady", () => {
   const steps = { 0: { key: "conflict", mechanic: "guess" as const, qids: [a1.id, a2.id] } };
 
   it("is only true of a path in the current shape", () => {
-    expect(pathReady({ path: pathOf("married") })).toBe(true);
+    expect(pathReady({ stage: "married", path: pathOf("married") })).toBe(true);
+    // Laid for another stage: waits for the right one, unless you've begun it.
+    expect(pathReady({ stage: "engaged", path: pathOf("married") })).toBe(false);
+    expect(pathReady({ stage: "engaged", path: pathOf("married"), pathDone: { 0: { host: true } } })).toBe(true);
     // An old path has steps, but they are replaced before anyone walks them.
     expect(pathReady({ path: { generatedAt: 1, version: 1, steps } })).toBe(false);
     expect(pathReady({ path: { generatedAt: 1, steps } })).toBe(false);

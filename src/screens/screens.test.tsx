@@ -479,6 +479,14 @@ describe("SessionApp", () => {
     expect(screen.queryByRole("heading", { name: ASK })).toBeNull();
   });
 
+  it("saying “Friends” on the Path tab leads to conversations, not a blank screen", async () => {
+    const view = render(app(at()));
+    await userEvent.click(tab("Path")!);
+    view.rerender(app(at("friends")));
+    expect(screen.getByRole("heading", { name: "Conversations" })).toBeTruthy();
+    expect(tab("Path")).toBeNull();
+  });
+
   it("offers a check-in part again on the Talk tab", async () => {
     const part = partWhere((qs) => qs.every((q) => q.checkIn));
     const deck = { ...revealed(part.slug, [part.level]), publishedAt: { [part.level]: Date.now() - 91 * 24 * 60 * 60 * 1000 } };

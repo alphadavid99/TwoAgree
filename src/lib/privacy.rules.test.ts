@@ -390,11 +390,19 @@ describe("the path: laid by the server, opened step by step", () => {
 });
 
 describe("where the two of you are, and what's asked again", () => {
-  it("a stage is chosen once; only a member can; children is a yes or no", async () => {
+  it("a stage can be put right until a path step is finished; only a member can; children is a yes or no", async () => {
     await assertFails(set(ref(asUser(OUTSIDER), `sessions/${CODE}/stage`), "engaged"));
     await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "separated"));
     await assertSucceeds(set(ref(asUser(GUEST), `sessions/${CODE}/stage`), "engaged"));
-    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "married"));
+    await assertSucceeds(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "married"));
+    await assertFails(set(ref(asUser(OUTSIDER), `sessions/${CODE}/stage`), "friends"));
+    await env.withSecurityRulesDisabled((ctx) => set(ref(ctx.database(), `sessions/${CODE}/pathDone/0/host`), true));
+    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "engaged"));
+    // The steps you've opened are yours alone.
+    await assertSucceeds(update(ref(asUser(HOST), `private/${HOST}/${CODE}/pathLamps`), { 0: true }));
+    await assertFails(get(ref(asUser(GUEST), `private/${HOST}/${CODE}/pathLamps`)));
+    await assertFails(update(ref(asUser(GUEST), `private/${HOST}/${CODE}/pathLamps`), { 0: true }));
+    await assertFails(update(ref(asUser(HOST), `private/${HOST}/${CODE}/pathLamps`), { 0: "yes" }));
     await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/children`), "two"));
     await assertFails(set(ref(asUser(OUTSIDER), `sessions/${CODE}/children`), true));
     await assertSucceeds(set(ref(asUser(HOST), `sessions/${CODE}/children`), true));
@@ -663,9 +671,12 @@ describe("the You screen's Download and Delete do exactly what they say (item 15
         expect(deck.answers?.[q.id]?.guest).toBeUndefined();
         expect(deck.guesses?.[q.id]?.guest).toBeUndefined();
         expect(deck.importance?.[q.id]?.guest).toBeUndefined();
-        // "Your partner keeps their own answers."
-        expect(deck.answers?.[q.id]?.host).toBeDefined();
+        // "Your partner keeps their own answers.": theirs alone again, so a new
+        // partner here can't see them before they've answered too.
+        expect(deck.answers?.[q.id]?.host).toBeUndefined();
+        expect((await get(ref(db, `private/${HOST}/${CODE}/decks/${storeOf(q.id)}/answers/${q.id}`))).val()).not.toBeNull();
       }
+      expect((await get(ref(db, `sessions/${CODE}/decks/${SLUG}/published`))).val()).toBeNull();
       // "A session with no one else in it is removed entirely."
       expect((await get(ref(db, "sessions/SOLO"))).val()).toBeNull();
       // "What we keep: your consent record."

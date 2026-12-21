@@ -100,6 +100,9 @@ describe("readyReveals", () => {
 
   it("keys a reveal stably so 'already seen' survives a reload", () => {
     expect(revealKey("everyday-life", 2)).toBe("everyday-life#2");
+    // Answered again and opened again: a new reveal to see.
+    expect(revealKey("right-now", 0, { publishedAt: { 0: 5 } })).toBe("right-now#0@5");
+    expect(revealKey("right-now", 1, { publishedAt: { 0: 5 } })).toBe("right-now#1");
   });
 });
 

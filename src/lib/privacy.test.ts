@@ -32,6 +32,19 @@ describe("mergePrivate", () => {
     expect(levelComplete(m.decks![SLUG], 0, "guest")).toBe(true);
   });
 
+  it("keeps the steps you've opened to you: your partner's opening isn't yours", () => {
+    expect(mergePrivate(base({}, { pathLamps: { 0: true } }), null, "guest")!.pathLamps).toBeUndefined();
+    expect(mergePrivate(base({}), { pathLamps: { 0: true } }, "host")!.pathLamps).toEqual({ 0: true });
+  });
+
+  it("a rating you took off when you answered again reads as none", () => {
+    const shared = base({ [SLUG]: { answers: { [q0]: { host: 2, guest: 3 } }, importance: { [q0]: { host: 5 } } } });
+    const own = (o: object) => mergePrivate(shared, { decks: { [SLUG]: { answers: { [q0]: 1 }, ...o } } }, "host")!.decks![SLUG];
+    expect(own({}).mineImportance).toEqual({ [q0]: 0 });
+    expect(own({ importance: { [q0]: 1 } }).mineImportance).toEqual({ [q0]: 1 });
+    expect(own({ importance: { [q0]: 5 } }).mineImportance).toBeUndefined();
+  });
+
   it("treats a part both finished but not yet published as not open", () => {
     const shared = base({ [SLUG]: { done: { 0: { host: true, guest: true } } } });
     const m = mergePrivate(shared, null, "host")!;

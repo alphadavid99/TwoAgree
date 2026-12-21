@@ -102,6 +102,11 @@ describe("levelsOf partitions a topic in order", () => {
 
   it("every part holds 5 to 9 questions, and never fewer than 3 for a couple who sees it", () => {
     for (const { slug, l, qids } of PARTS) {
+      // NEW-119 is alone, so it can be reached whenever a couple say they have children.
+      if (qids.includes("NEW-119")) {
+        expect(qids).toHaveLength(1);
+        continue;
+      }
       expect(qids.length >= 5 && qids.length <= 9, `${slug} part ${l + 1} has ${qids.length}`).toBe(true);
       for (const a of AUDS) {
         const n = lvlQs(slug, l, a).length;

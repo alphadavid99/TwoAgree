@@ -54,7 +54,7 @@ export async function createSession(
   throw new Error("Couldn’t start a session: please try again.");
 }
 
-/** For a session from before the stage was asked: set it, once. */
+/** Set the stage, or put it right before either of you has finished a step. */
 export const writeStage = (code: string, stage: Stage): Promise<void> =>
   set(ref(db, `sessions/${code}/stage`), stage);
 
@@ -306,8 +306,9 @@ export function writeIntake(
   });
 }
 
-// Light a step's lamp — a shared couple milestone, writable by either member.
+// Light a step's lamp on your own map: you've opened it. Your partner's lights
+// when they open it.
 export function lightLamp(code: string, stepIndex: number): Promise<void> {
   track("lamp lit", { step: stepIndex + 1 });
-  return update(ref(db, `sessions/${code}/pathLamps`), { [stepIndex]: true });
+  return update(ref(db, `private/${myUid()}/${code}/pathLamps`), { [stepIndex]: true });
 }

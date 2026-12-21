@@ -30,6 +30,9 @@ export interface PrivateSpace {
     string,
     Partial<Record<PrivateKind, Record<string, number | string>>> & { via?: Record<string, Via> }
   >;
+  /** The path steps you've opened. Yours alone: your partner opens each one
+   *  for themselves. */
+  pathLamps?: Record<string, boolean>;
 }
 
 export type Unpublished = { slug: string; level: number } | { step: number };
@@ -81,6 +84,12 @@ export function mergePrivate(
         else if (kind === "answers" && was[role] !== v) topic(slug).mine![qid] = v as AnswerValue;
         else if (kind === "importance" && was[role] !== v) (topic(slug).mineImportance ??= {})[qid] = v as number;
       }
+    // Answered again with the rating taken off: 0, over the one that's open.
+    for (const qid of Object.keys(own?.answers ?? {})) {
+      const slug = deckOf(qid);
+      if (!slug || own?.importance?.[qid] != null) continue;
+      if (decks[slug]?.importance?.[qid]?.[role] != null) (topic(slug).mineImportance ??= {})[qid] = 0;
+    }
     for (const [qid, v] of Object.entries(own?.via ?? {})) {
       const slug = deckOf(qid);
       if (slug) topic(slug).via![qid] = v;
@@ -103,7 +112,7 @@ export function mergePrivate(
     if (copy) decks[slug] = { ...d, done: copy };
   }
 
-  return { ...shared, decks };
+  return { ...shared, decks, pathLamps: mine?.pathLamps };
 }
 
 /** Parts and path steps both of you have finished that aren't open yet. */

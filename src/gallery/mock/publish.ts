@@ -11,7 +11,16 @@ const both = (f: Tree | undefined) => f?.host === true && f?.guest === true
 
 /** Fixtures model parts that are already open: stamp them as the server would. */
 export function stampPublished(tree: Tree): Tree {
-  for (const s of Object.values((tree.sessions ?? {}) as Tree)) {
+  for (const [code, s] of Object.entries((tree.sessions ?? {}) as Tree)) {
+    // A lit lamp is each person's own (lib/privacy.ts): both have opened these.
+    if (s?.pathLamps) {
+      for (const m of Object.values((s.members ?? {}) as Tree)) {
+        if (!m?.uid) continue
+        const mine = ((tree.private ??= {})[m.uid] ??= {})
+        mine[code] = { ...mine[code], pathLamps: { ...s.pathLamps } }
+      }
+      delete s.pathLamps
+    }
     for (const d of Object.values((s?.decks ?? {}) as Tree)) {
       for (const [lvl, f] of Object.entries((d?.done ?? {}) as Tree)) {
         if (both(f)) d.published = { ...(d.published ?? {}), [lvl]: true }

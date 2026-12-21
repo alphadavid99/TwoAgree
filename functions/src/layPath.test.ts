@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { layPath, pathStage, withPath } from "./layPath.js";
+import { layPath, needsPath, pathStage, withPath } from "./layPath.js";
 import { BANK } from "./questionBank.generated.js";
 
 describe("the path for each stage", () => {
@@ -45,5 +45,19 @@ describe("withPath", () => {
   });
   it("leaves a path of this shape alone", () => {
     expect(withPath({ path: { version: 2 } }, "married", 9)).toBeUndefined();
+  });
+});
+
+describe("putting the stage right", () => {
+  const laid = withPath({}, "married", 1)!;
+  it("lays the right path while nobody has finished a step", () => {
+    expect(needsPath(laid, "married")).toBe(false);
+    const s = withPath(laid, "engaged", 2)!;
+    expect((s.path as { stage: string }).stage).toBe("engaged");
+    expect(Object.keys((s.path as { steps: object }).steps)).toHaveLength(14);
+    expect(s.pathBefore).toBeUndefined();
+  });
+  it("never moves a path you've finished a step of", () => {
+    expect(withPath({ ...laid, pathDone: { 0: { host: true } } }, "engaged", 2)).toBeUndefined();
   });
 });

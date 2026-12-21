@@ -140,7 +140,8 @@ export default function PlayFlow({
     const v = given.current.get(q.id) ?? {};
     return {
       a: v.a !== undefined ? v.a : myAnswer(deck, q.id, role),
-      imp: v.imp !== undefined ? v.imp : (deck?.mineImportance?.[q.id] ?? deck?.importance?.[q.id]?.[role] ?? null),
+      // 0 is a rating you took off again (lib/privacy.ts).
+      imp: v.imp !== undefined ? v.imp : (deck?.mineImportance?.[q.id] ?? deck?.importance?.[q.id]?.[role] ?? null) || null,
       g: v.g ?? deck?.guesses?.[q.id]?.[role] ?? null,
     };
   };
@@ -199,6 +200,16 @@ export default function PlayFlow({
     setPendGuess(asPick(q, w.g));
   };
 
+  // Closed while the last answers were still saving (offline, say): the part is
+  // still marked done, but you're somewhere else now, so nothing moves you.
+  const here = useRef(true);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+    };
+  }, []);
+
   const finish = async () => {
     setFinishing(true);
     // Every answer must be in before the part is marked done: finishing is
@@ -209,7 +220,7 @@ export default function PlayFlow({
     }
     try {
       await onComplete();
-      onFinish();
+      if (here.current) onFinish();
     } catch {
       setFinishing(false);
       saves.run(onComplete, "done");
@@ -324,12 +335,16 @@ export default function PlayFlow({
     advance(idx);
   };
 
-  // Pass: nothing is kept, and your partner isn't told. An answer you'd given
-  // and not opened yet is taken out again.
+  // Pass (or skip): nothing you've said here is kept, and your partner isn't
+  // told. An answer that isn't open yet is taken out again. One that is open
+  // stays as it opened, and a change you'd made to it is dropped.
   const pass = () => {
-    if (earlier != null && deck?.answers?.[q.id]?.[other(role)] == null) {
+    const isOpen = deck?.answers?.[q.id]?.[role] != null && deck.answers[q.id]?.[other(role)] != null;
+    const a = isOpen ? (deck!.answers![q.id]![role] as AnswerValue) : null;
+    const imp = isOpen ? (deck?.importance?.[q.id]?.[role] ?? null) : null;
+    if (earlier != null && (earlier !== a || was(q).imp !== imp)) {
       saves.run(() => withdrawAnswer(code, q.id), q.id);
-      remember(q, { a: null });
+      remember(q, { a, imp });
     }
     advance(idx);
   };
@@ -418,7 +433,7 @@ export default function PlayFlow({
     share || q.disclosure
       ? skipBtn(t("Pass", "Passer"), pass)
       : q.type === "open" && !q.notYet
-        ? skipBtn(t("Skip", "Passer"), () => advance(idx))
+        ? skipBtn(t("Skip", "Passer"), pass)
         : undefined;
 
   if (phase === "keep" && earlier != null) {

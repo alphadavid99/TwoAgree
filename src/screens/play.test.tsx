@@ -13,6 +13,7 @@ import { DEFAULT_AUD } from "../lib/aud";
 import { DECKS, ORDER, deckOf, questionOf, type Question } from "../lib/questions";
 import { PER_STEP } from "../lib/path";
 import type { DeckData } from "../lib/scoring";
+import { mergePrivate, type PrivateSpace } from "../lib/privacy";
 import { answerWords } from "../lib/answerWords";
 import { asTheirs, withNames, type Names } from "../lib/who";
 import { pathOf, sessionOf } from "../gallery/fixtures";
@@ -306,6 +307,74 @@ describe("a question already answered on the path", () => {
   });
 });
 
+describe("passing takes back what you wrote", () => {
+  const skippable = (q: Question, i: number, qs: Question[]) =>
+    q.type === "open" && !q.disclosure && !q.notYet && i + 1 < qs.length;
+  const at = part((qs) => qs.some(skippable));
+  const qs = partQs(at);
+  const n = qs.findIndex(skippable);
+  const q = qs[n];
+  const before = qs.slice(0, n);
+  // Everything before it is done, so the part opens on it.
+  const deck = (a: DeckData): DeckData => ({
+    answers: { ...Object.fromEntries(before.map((x) => [x.id, { host: 1 }])), ...a.answers },
+    guesses: Object.fromEntries(before.map((x) => [x.id, { host: 1 }])),
+    mine: a.mine,
+    via: { ...Object.fromEntries(before.map((x) => [x.id, "talk" as const])), [q.id]: "path" },
+  });
+  const skip = () => userEvent.click(screen.getByRole("button", { name: "Skip" }));
+
+  it("Skip on an answer from your path that isn't open yet", async () => {
+    play(at, undefined, deck({ answers: { [q.id]: { host: "from my path" } } }));
+    expect(screen.getByText("from my path")).toBeTruthy();
+    await skip();
+    expect(writes.withdrawAnswer).toHaveBeenCalledWith("ABCD", q.id);
+  });
+
+  it("text you wrote, went back to and cleared", async () => {
+    play(at, undefined, deck({}));
+    await userEvent.type(screen.getByRole("textbox"), "too much");
+    await userEvent.click(screen.getByRole("button", { name: /Next/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Back to the previous question" }));
+    await userEvent.clear(screen.getByRole("textbox"));
+    await skip();
+    expect(writes.withdrawAnswer).toHaveBeenCalledWith("ABCD", q.id);
+  });
+
+  it("a change to an answer that is already open is dropped; the open one stays", async () => {
+    const open = { answers: { [q.id]: { host: "old", guest: "theirs" } } };
+    play(at, undefined, deck({ ...open, mine: { [q.id]: "new, not shared" } }));
+    await skip();
+    expect(writes.withdrawAnswer).toHaveBeenCalledTimes(1);
+    cleanup();
+    writes.withdrawAnswer.mockClear();
+    play(at, undefined, deck(open));
+    await skip();
+    expect(writes.withdrawAnswer).not.toHaveBeenCalled();
+  });
+});
+
+describe("closing while the last answers are saving", () => {
+  it("marks the part done later, but doesn't move you", async () => {
+    let land!: () => void;
+    writes.writeAnswer.mockReturnValue(new Promise<void>((r) => (land = r)));
+    const at = part((qs) => qs.length > 1);
+    const qs = partQs(at);
+    const done = qs.slice(0, -1);
+    const onFinish = vi.fn();
+    play(at, onFinish, {
+      answers: Object.fromEntries(done.map((x) => [x.id, { host: 1 }])),
+      guesses: Object.fromEntries(done.map((x) => [x.id, { host: 1 }])),
+      via: Object.fromEntries(done.map((x) => [x.id, "talk" as const])),
+    });
+    await answer(qs[qs.length - 1]);
+    cleanup();
+    await act(async () => land());
+    expect(writes.markLevelDone).toHaveBeenCalledTimes(1);
+    expect(onFinish).not.toHaveBeenCalled();
+  });
+});
+
 describe("a path step", () => {
   const session = (key: (i: number) => boolean = (i) => i === 0) => {
     const path = pathOf();
@@ -335,6 +404,28 @@ describe("a path step", () => {
     expect(writes.writeAnswer.mock.calls.map((c) => [c[1], c[4]])).toEqual(qs.slice(0, PER_STEP).map((q) => [q.id, "path"]));
     expect(writes.markStepDone).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("heading", { name: "You’ve finished this step." })).toBeTruthy();
+  });
+
+  it("gives each of you the reveal, whoever opens it first", async () => {
+    const x = session();
+    const qs = x.step.qids.map((id) => questionOf(id, DEFAULT_AUD)!);
+    const answers = Object.fromEntries(qs.map((q) => [q.id, { host: q.type === "open" ? "a" : 1, guest: q.type === "open" ? "b" : 1 }]));
+    const both = {
+      ...x.session,
+      pathDone: { 0: { host: true, guest: true } },
+      pathPublished: { 0: true },
+      // Judah has opened it already: his lamp is lit in the shared session.
+      pathLamps: { 0: true },
+      decks: { [deckOf(qs[0].id)!]: { answers } },
+    };
+    const seen = (mine: PrivateSpace | null) => {
+      cleanup();
+      render(<PathStep code="ABCD" role="host" {...x} session={mergePrivate(both, mine, "host")!} myName="Sarah" partnerName="Judah" onExit={() => {}} />);
+      return !!document.querySelector(".rc-ground");
+    };
+    const fresh = seen(null);
+    const again = seen({ pathLamps: { 0: true } });
+    expect([fresh, again]).toEqual([true, false]);
   });
 
   it("Things to share: every question can be passed, and none has a guess", async () => {

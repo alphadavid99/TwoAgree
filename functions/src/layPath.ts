@@ -50,6 +50,13 @@ const PATH_NODES = ["path", "pathDone", "pathLamps", "pathPublished", "pathPick"
 
 type PathNodes = Partial<Record<(typeof PATH_NODES)[number], unknown>> & { pathBefore?: Record<string, unknown> };
 
+/** Is there a path to lay: none yet, an older one, or one for another stage
+ *  that neither of you has finished a step of (the stage was put right)? */
+export function needsPath(session: PathNodes, stage: PathStage): boolean {
+  const p = session.path as { version?: number; stage?: string } | null | undefined;
+  return p?.version !== PATH_VERSION || (p.stage != null && p.stage !== stage && session.pathDone == null);
+}
+
 /**
  * The session with a new path laid, for one transaction over it (both of you
  * can ask at the same moment). A couple on an older path move to the new
@@ -58,9 +65,9 @@ type PathNodes = Partial<Record<(typeof PATH_NODES)[number], unknown>> & { pathB
  * and asks them to keep or change it. Undefined when there's nothing to do.
  */
 export function withPath<S extends PathNodes>(session: S, stage: PathStage, now: number): S | undefined {
-  if ((session.path as { version?: number } | null | undefined)?.version === PATH_VERSION) return undefined;
+  if (!needsPath(session, stage)) return undefined;
   const out: PathNodes = { ...session };
-  if (session.path) {
+  if (session.path && (session.path as { version?: number }).version !== PATH_VERSION) {
     const before: Record<string, unknown> = {};
     for (const node of PATH_NODES) {
       if (session[node] != null) before[node] = session[node];

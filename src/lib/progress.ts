@@ -57,7 +57,12 @@ export function readyReveals(
 }
 
 // A stable key for "this couple has opened that reveal" (stored per device).
-export const revealKey = (slug: string, level: number) => `${slug}#${level}`;
+// A part that has been answered again is a new reveal, so its opening date is
+// in the key; one opened before the date was kept has none.
+export const revealKey = (slug: string, level: number, deck?: DeckData) => {
+  const at = deck?.publishedAt?.[level];
+  return at ? `${slug}#${level}@${at}` : `${slug}#${level}`;
+};
 
 /**
  * Have you been through this question here? A question can be met twice, in

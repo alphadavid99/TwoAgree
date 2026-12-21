@@ -22,11 +22,12 @@ import {
 import { redeemInvite, joinByCode, createInvite } from "../lib/functions";
 import { inviteLink, type Invite } from "../lib/invite";
 import { useScrollMemory } from "../lib/scroll";
-import { forGuess, optValue, withNames } from "../lib/who";
+import { firstName, forGuess, optValue, withNames } from "../lib/who";
 import { toStage } from "../lib/aud";
 import { lvlQs } from "../lib/leveling";
 import { mergePrivate } from "../lib/privacy";
 import { AudContext } from "../lib/audContext";
+import { StageCheck } from "../components/StageCheck";
 import { ChildrenAsk } from "../components/ChildrenAsk";
 import {
   getOnbCheckpoint,
@@ -86,6 +87,7 @@ type BStep =
   | "about"
   | "name"
   | "consent"
+  | "stage"
   | "questions"
   | "reveal"
   | "account"
@@ -257,11 +259,11 @@ export default function Onboarding({
         /* count is a nicety */
       }
       setActiveCode(user.uid, c);
-      checkpoint("b", "questions", { code: c, role: "guest" });
+      checkpoint("b", "stage", { code: c, role: "guest" });
       // The token is single-use and now spent — drop it from the URL so a
       // reload can't re-enter the flow and fail on "already used".
       window.history.replaceState({}, "", window.location.pathname);
-      setStepB("questions");
+      setStepB("stage");
     } catch (e) {
       setErr(prettyError(e));
     } finally {
@@ -377,8 +379,22 @@ export default function Onboarding({
     }
     if (stepB === "consent") {
       return shell(
-        <ConsentBody partner={partner} busy={busy} onStart={startFlowB} t={t} />,
+        <ConsentBody partner={partner} stage={null} busy={busy} onStart={startFlowB} t={t} />,
         () => setStepB("name"),
+      );
+    }
+    if (stepB === "stage") {
+      return shell(
+        <StageCheck
+          code={code}
+          stage={stage}
+          inviter={firstName(initiatorName)}
+          onDone={(s) => {
+            setStage(s);
+            setStepB("questions");
+            checkpoint("b", "questions", { stage: s });
+          }}
+        />,
       );
     }
     // questions → reveal → account → path (§ invitee, journey together)
@@ -522,7 +538,7 @@ export default function Onboarding({
 
   if (stepA === "consent") {
     return shell(
-      <ConsentBody partner={partner} busy={busy} onStart={startFlowA} t={t} />,
+      <ConsentBody partner={partner} stage={stage} busy={busy} onStart={startFlowA} t={t} />,
       () => setStepA("names"),
     );
   }
@@ -583,15 +599,20 @@ export default function Onboarding({
 // ---- Article 9 consent — two ticks, never one (spec v2 §2) ----------------
 function ConsentBody({
   partner,
+  stage,
   busy,
   onStart,
   t,
 }: {
   partner: string;
+  /** Not known yet for someone who has been invited. */
+  stage: OnbStage | null;
   busy: boolean;
   onStart: () => void;
   t: T;
 }) {
+  // Whether to marry is only the question before you have.
+  const deciding = stage === "relationship" || stage === "engaged";
   const [terms, setTerms] = useState(false);
   const [faith, setFaith] = useState(false);
   return (
@@ -601,14 +622,22 @@ function ConsentBody({
       </h1>
       <p className="sub center" style={{ margin: "8px 24px 4px" }}>
         {t(
-          "Because TwoAgree is about faith and marriage, we need your clear okay before we keep anything you write.",
-          "Comme TwoAgree touche à la foi et au mariage, nous avons besoin de votre accord clair avant de conserver ce que vous écrivez.",
+          stage === "friends" || !stage
+            ? "Because TwoAgree asks about faith and relationships, we need your clear okay before we keep anything you write."
+            : "Because TwoAgree is about faith and marriage, we need your clear okay before we keep anything you write.",
+          stage === "friends" || !stage
+            ? "Comme TwoAgree parle de foi et de relations, nous avons besoin de votre accord clair avant de conserver ce que vous écrivez."
+            : "Comme TwoAgree touche à la foi et au mariage, nous avons besoin de votre accord clair avant de conserver ce que vous écrivez.",
         )}
       </p>
       <p className="sub serif center" style={{ fontStyle: "italic", margin: "10px 24px 14px", color: "var(--berry)" }}>
         {t(
-          "This won't tell you whether to get married. It'll tell you what you haven't talked about.",
-          "Ceci ne vous dira pas s'il faut vous marier. Cela vous dira ce dont vous n'avez pas parlé.",
+          deciding
+            ? "This won't tell you whether to get married. It'll tell you what you haven't talked about."
+            : "It'll tell you what you haven't talked about.",
+          deciding
+            ? "Ceci ne vous dira pas s'il faut vous marier. Cela vous dira ce dont vous n'avez pas parlé."
+            : "Cela vous dira ce dont vous n'avez pas parlé.",
         )}
       </p>
       <label className="consent">

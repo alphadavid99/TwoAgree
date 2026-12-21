@@ -129,6 +129,9 @@ export default function ResultsScreen({
   }
 
   const words = overallPct != null ? revealWords(overallPct, null, `${code ?? ""}|together`) : null;
+  // A topic your path has only touched isn't a conversation you've had.
+  const had = rows.filter((r) => r.lvls > 0).length;
+  const stepsOpen = Object.values(session.pathPublished ?? {}).filter(Boolean).length;
   const partsOpened = rows.reduce((n, r) => n + r.lvls, 0);
   const myPhoto = session.members?.[role]?.photo;
   const partnerPhoto = session.members?.[other(role)]?.photo;
@@ -194,13 +197,15 @@ export default function ResultsScreen({
                   : t(`You and ${firstOf(partnerName)} have opened`, `${firstOf(partnerName)} et vous avez ouvert`)}
               </span>
               <span className="bignum">
-                {overallPct ?? rows.length}
+                {overallPct ?? (had || stepsOpen)}
                 {overallPct != null && <span className="bignum-pc">%</span>}
               </span>
             </span>
             {overallPct == null && (
               <span className="revcard-line">
-                {t(rows.length === 1 ? "conversation so far" : "conversations so far", rows.length === 1 ? "conversation pour l’instant" : "conversations pour l’instant")}
+                {had
+                  ? t(had === 1 ? "conversation so far" : "conversations so far", had === 1 ? "conversation pour l’instant" : "conversations pour l’instant")
+                  : t(stepsOpen === 1 ? "step of your path so far" : "steps of your path so far", stepsOpen === 1 ? "étape de votre chemin pour l’instant" : "étapes de votre chemin pour l’instant")}
               </span>
             )}
             {words && <span className="revcard-line">{words.line}</span>}
@@ -246,8 +251,8 @@ export default function ResultsScreen({
                 </div>
               )}
               <div>
-                <dt>{t(rows.length === 1 ? "Conversation" : "Conversations", rows.length === 1 ? "Conversation" : "Conversations")}</dt>
-                <dd>{rows.length}</dd>
+                <dt>{had === 1 ? "Conversation" : "Conversations"}</dt>
+                <dd>{had}</dd>
               </div>
               <div>
                 <dt>{t(partsOpened === 1 ? "Part opened" : "Parts opened", partsOpened === 1 ? "Partie ouverte" : "Parties ouvertes")}</dt>

@@ -25,7 +25,11 @@ export const PER_STEP = 7;
 export const hasPath = (session: Session | null | undefined): boolean => audOf(session).stage !== "friends";
 
 export const pathReady = (session: Session | null): boolean =>
-  session?.path?.version === PATH_VERSION && Object.keys(session.path.steps ?? {}).length > 0;
+  session?.path?.version === PATH_VERSION &&
+  Object.keys(session.path.steps ?? {}).length > 0 &&
+  // The stage was put right before either of you had finished a step: the
+  // server lays the right one (functions/src/layPath.ts needsPath).
+  (session.path.stage === undefined || session.path.stage === audOf(session).stage || !!session.pathDone);
 
 // Step display metadata (name, glyph, verse, what it's about), keyed by key.
 export const stepMeta = (key: string): PathStepMeta | undefined => PATH_STEPS.find((s) => s.key === key);
@@ -51,7 +55,7 @@ export function stepDeckData(session: Session, step: PathStepData): DeckData {
   for (const qid of step.qids) {
     const d = session.decks?.[deckOf(qid) ?? ""];
     if (!d) continue;
-    for (const kind of ["answers", "guesses", "importance", "changed", "talks", "mine", "via"] as const) {
+    for (const kind of ["answers", "guesses", "importance", "changed", "talks", "mine", "mineImportance", "via"] as const) {
       const v = d[kind]?.[qid];
       if (v != null) (((out as Record<string, Record<string, unknown>>)[kind] ??= {})[qid] = v);
     }
@@ -68,6 +72,9 @@ export const stepDoneBy = (session: Session, index: number, role: Role): boolean
 export const stepRevealable = (session: Session, index: number): boolean =>
   session.pathPublished?.[String(index)] === true;
 
+// You've opened it, so its lamp is lit on your map. Each of you opens a step
+// for yourself: your partner seeing it first doesn't take the moment from you
+// (it comes from your private space, lib/privacy.ts mergePrivate).
 export const lampLit = (session: Session, index: number): boolean =>
   session.pathLamps?.[String(index)] === true;
 
@@ -84,7 +91,7 @@ export function orderedSteps(session: Session): { index: number; data: PathStepD
 /** The keys along the path, the Lookout last: what the map draws. */
 export const pathKeys = (session: Session): string[] => [...orderedSteps(session).map((s) => s.data.key), LOOKOUT];
 
-// The first step you haven't both finished — the couple's current position.
+// The first step you haven't opened yet: where you are.
 // The step count (all done → at the Lookout) when the whole path is behind them.
 export function currentIndex(session: Session): number {
   const steps = orderedSteps(session);

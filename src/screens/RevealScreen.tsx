@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Mark } from "../brand/Mark";
-import { lvlQs, nLevels } from "../lib/leveling";
+import { lvlQs, nLevels, partNo } from "../lib/leveling";
+import { useAud } from "../lib/audContext";
 import {
   overall,
   knowScore,
   agreeBasis,
+  agreeQuestions,
+  MIN_BASIS,
   isNotYet,
   other,
   scoreQ,
@@ -30,7 +33,7 @@ import { ScoreRings } from "../components/ScoreRings";
 import { scaleText, scaleWord } from "../lib/answerWords";
 import { partName } from "../lib/leveling";
 import { answerText } from "../lib/discoveries";
-import { deckOf } from "../lib/path";
+import { deckOf } from "../lib/questions";
 import { writeTalkPin } from "../lib/session";
 import { deckName, localizeQuestion } from "../lib/questions.fr";
 import { asTheirs, optText, withNames } from "../lib/who";
@@ -78,7 +81,13 @@ export default function RevealScreen({
   title,
   pick,
   shareKey,
+  unscored = false,
+  counts: countsOnly = false,
 }: {
+  /** Things to share: what you each said, with no score and no verdicts. */
+  unscored?: boolean;
+  /** The whole path: counts, never one percentage over the lot. */
+  counts?: boolean;
   /** The line and verse the server picked when this part opened (lib/reveal.ts). */
   pick?: Pick;
   /** For a Path step: its key, so a shared card names it safely. */
@@ -113,7 +122,8 @@ export default function RevealScreen({
   const t = useT();
   const lang = useLang();
   const fadePills = useEdgeFade<HTMLDivElement>();
-  const qs = questions ?? lvlQs(slug, level);
+  const aud = useAud();
+  const qs = questions ?? lvlQs(slug, level, aud);
   const data = deck ?? {};
   const pct = overall(qs, data, role);
   const basis = agreeBasis(qs, data);
@@ -124,6 +134,9 @@ export default function RevealScreen({
     me: role,
   };
   const know = knowScore(qs, data, role);
+  // Only questions where agreement matters count, or read as a difference.
+  // On the rest, a different answer is just something to know.
+  const counted = new Set(unscored ? [] : agreeQuestions(qs, data).map((q) => q.id));
   const jointRaw = jointQuestions(qs, data);
   // Both answered, at least one with "Not yet": shown, never scored.
   const notYet = qs.filter((q) => {
@@ -137,18 +150,12 @@ export default function RevealScreen({
     Agreed: 3,
     Shared: 4,
   };
-  const joint = talkFirst
-    ? [...jointRaw].sort(
-        (a, b) =>
-          VERDICT_ORDER[scoreQ(a, data, role).verdict] -
-          VERDICT_ORDER[scoreQ(b, data, role).verdict],
-      )
-    : jointRaw;
+  const rank = (q: Question) => (counted.has(q.id) ? VERDICT_ORDER[scoreQ(q, data, role).verdict] : 5);
+  const joint = talkFirst ? [...jointRaw].sort((a, b) => rank(a) - rank(b)) : jointRaw;
   // A custom question list (review or Path) is single-part, so never touch the
   // deck-leveling helpers with a slug that may not be a real deck.
-  const multi = questions ? false : nLevels(slug) > 1;
-  // Reflection-only decks have nothing to score — show the answers, not a 0% ring.
-  const hasScore = joint.some((q) => q.type !== "open");
+  const multi = questions ? false : nLevels(slug, aud) > 1;
+  const hasScore = counted.size > 0 || know.made > 0;
   // Filters open on All (item 13).
   const [filter, setFilter] = useState<Filter>("all");
 
@@ -158,13 +165,17 @@ export default function RevealScreen({
   // screen (confetti >75%, denser >90%) with the know-each-other capsule —
   // and only a deliberate "See your answers" step opens the breakdown.
   // Reopening from Results/Decks goes straight to the breakdown.
-  const ceremony = !review && hasScore;
+  // What the ceremony counts: how far you agree, or, on a part with too few
+  // questions to say, how well you guessed each other.
+  const byAgree = pct != null && basis >= MIN_BASIS;
+  const big = unscored ? null : byAgree ? pct : know.pct != null && know.made >= MIN_BASIS ? know.pct : null;
+  const ceremony = !review && big != null;
   const [phase, setPhase] = useState<"ceremony" | "answers">(
     ceremony ? "ceremony" : "answers",
   );
-  const tier = celebrationTier(pct);
+  const tier = celebrationTier(pct ?? 0);
   // The same line and verse for both of you (picked when the part opened).
-  const words = revealWords(pct, pick, `${code ?? ""}|${slug}|${level}`);
+  const words = revealWords(pct ?? 0, pick, `${code ?? ""}|${slug}|${level}`);
   const [sharing, setSharing] = useState(false);
 
   const where =
@@ -172,20 +183,25 @@ export default function RevealScreen({
     (review
       ? t(" · Review", " · Récap")
       : multi
-        ? t(` · Part ${level + 1} of ${nLevels(slug)}`, ` · Partie ${level + 1} sur ${nLevels(slug)}`)
+        ? t(` · Part ${partNo(slug, level, aud)} of ${nLevels(slug, aud)}`, ` · Partie ${partNo(slug, level, aud)} sur ${nLevels(slug, aud)}`)
         : "");
 
-  if (phase === "ceremony") {
-    // The same verdict words the answers screen uses; "Not yet" is shown, unscored.
+  if (phase === "ceremony" && big != null) {
+    // The same verdict words the answers screen uses.
     const agreedKind = (v: Verdict) => v === "Agreed" || v === "Complementary" || v === "Shared";
-    const scoredQs = joint.filter((q) => q.type !== "open");
-    const rows: CeremonyRow[] = [
-      ...scoredQs.map((q) => {
-        const v = scoreQ(q, data, role).verdict;
-        return { id: q.id, text: withNames(localizeQuestion(q, lang), names).q, label: t(v, VERDICT_FR[v]), agreed: agreedKind(v) };
-      }),
-      ...notYet.map((q) => ({ id: q.id, text: withNames(localizeQuestion(q, lang), names).q, label: t("Not yet", "Pas encore"), agreed: false })),
-    ];
+    const say = (q: Question) => withNames(localizeQuestion(q, lang), names).q;
+    const scoredQs = joint.filter((q) => counted.has(q.id));
+    const rows: CeremonyRow[] = byAgree
+      ? scoredQs.map((q) => {
+          const v = scoreQ(q, data, role).verdict;
+          return { id: q.id, text: say(q), label: t(v, VERDICT_FR[v]), agreed: agreedKind(v) };
+        })
+      : joint.flatMap((q) => {
+          const r = scoreQ(q, data, role);
+          if (!r.guessed && !r.theyGuessed) return [];
+          const right = (!r.guessed || r.guessRight) && (!r.theyGuessed || r.theyGuessRight);
+          return [{ id: q.id, text: say(q), label: right ? t("Guessed right", "Bien deviné") : t("A surprise", "Une surprise"), agreed: !!right }];
+        });
     const nAgreed = scoredQs.filter((q) => agreedKind(scoreQ(q, data, role).verdict)).length;
     const topic = title ?? (multi ? partName(slug, level) : deckName(slug, lang));
     return (
@@ -195,25 +211,30 @@ export default function RevealScreen({
           topic={topic}
           me={{ name: myName, photo: myPhoto, tone: toneFor(role) }}
           them={{ name: partnerName, photo: partnerPhoto, tone: toneFor(other(role)) }}
-          pct={pct}
+          pct={big}
+          by={byAgree ? "agree" : "known"}
           rows={rows}
           agreed={nAgreed}
           toTalk={scoredQs.length - nAgreed}
           guesses={know.made ? { right: know.right, made: know.made } : null}
-          finish={defaultFinish(pct)}
-          status={`${t(`You agreed ${pct} percent.`, `Vous êtes d’accord à ${pct} pour cent.`)} ${words.line}`}
+          finish={defaultFinish(big)}
+          status={
+            byAgree
+              ? `${t(`You agreed ${pct} percent.`, `Vous êtes d’accord à ${pct} pour cent.`)} ${words.line}`
+              : t(`You guessed ${know.right} of ${know.made} right.`, `Vous avez deviné juste ${know.right} fois sur ${know.made}.`)
+          }
           onExit={onDone}
           onSeeAnswers={() => setPhase("answers")}
-          onShare={() => setSharing(true)}
+          onShare={byAgree ? () => setSharing(true) : undefined}
         />
-        {sharing && (
+        {sharing && pct != null && (
           <ScoreShare
             fields={{
               pct,
               basis,
               line: words.line,
               tier,
-              topic: shareTopic(title ? (shareKey ?? slug) : slug, lang, title ? undefined : level),
+              topic: shareTopic(title ? (shareKey ?? slug) : slug, lang, title ? undefined : level, aud, !!title),
             }}
             names={`${myName.trim().split(/\s+/)[0]} & ${partnerName.trim().split(/\s+/)[0]}`}
             finishes={shareFinishes(pct)}
@@ -230,15 +251,16 @@ export default function RevealScreen({
   // and Worth a chat); "To talk" is what either of you has put on the list.
   const scored = joint.map((q) => ({ q, r: scoreQ(q, data, role), talk: code ? talkStateOf(deckOf(q.id) ?? slug, q, data, role) : undefined }));
   const onList = (x: { talk?: TalkState }) => !!x.talk && (x.talk.pinnedByMe || x.talk.pinnedByThem) && !x.talk.closed;
-  const isAgreed = (x: { r: ScoreResult }) => x.r.verdict === "Agreed" || x.r.verdict === "Complementary" || x.r.verdict === "Shared";
+  const isAgreed = (x: { q: Question; r: ScoreResult }) => counted.has(x.q.id) && (x.r.verdict === "Agreed" || x.r.verdict === "Complementary");
+  const isDifferent = (x: { q: Question; r: ScoreResult }) => counted.has(x.q.id) && !isAgreed(x);
   const counts = {
     all: scored.length + notYet.length,
-    different: scored.filter((x) => !isAgreed(x)).length,
+    different: scored.filter(isDifferent).length,
     agreed: scored.filter(isAgreed).length,
     talk: scored.filter(onList).length,
   };
   const shown = scored.filter((x) =>
-    filter === "all" ? true : filter === "different" ? !isAgreed(x) : filter === "agreed" ? isAgreed(x) : onList(x),
+    filter === "all" ? true : filter === "different" ? isDifferent(x) : filter === "agreed" ? isAgreed(x) : onList(x),
   );
   const partLabel = [title ?? deckName(slug, lang), !review && multi ? partName(slug, level) : ""]
     .filter(Boolean)
@@ -249,7 +271,7 @@ export default function RevealScreen({
     ["agreed", "Agreed", "D’accord"],
     ["talk", "To talk", "À aborder"],
   ];
-  const filters = hasScore ? (
+  const filters = counted.size ? (
     <div ref={fadePills} className="fpills" role="group" aria-label={t("Show", "Afficher")}>
       {FILTERS.map(([k, en, fr]) => (
         <button key={k} type="button" className="fpill" aria-pressed={filter === k} onClick={() => setFilter(k)}>
@@ -267,11 +289,11 @@ export default function RevealScreen({
         {partLabel}
       </div>
       <h1 className="h1 center" style={{ margin: "4px 0 0" }}>
-        {hasScore ? t("Your answers, side by side", "Vos réponses, face à face") : t("What you each said", "Ce que chacun a dit")}
+        {hasScore && !unscored ? t("Your answers, side by side", "Vos réponses, face à face") : t("What you each said", "Ce que chacun a dit")}
       </h1>
       {/* Fresh from the ceremony: the range's line and verse, the first-reveal
           line, and the reminder that used to sit on the reveal itself. */}
-      {ceremony && (
+      {ceremony && byAgree && (
         <div className="rc-words">
           <p className="rc-words-line">{words.line}</p>
           <p className="rc-words-verse">
@@ -291,30 +313,29 @@ export default function RevealScreen({
               `Sur ${basis} question${basis === 1 ? "" : "s"} auxquelles vous avez tous deux répondu`,
             )}
           </p>
-          {pct < 100 && (
+          {pct != null && pct < 100 && (
             <p className="rc-words-note">
               {t("Not a verdict: a place to start talking.", "Pas un verdict, un point de départ pour discuter.")}
             </p>
           )}
         </div>
       )}
-      {hasScore && (
+      {countsOnly ? (
+        filters
+      ) : hasScore && !unscored ? (
         <ScoreRings
-          agree={pct}
+          agree={byAgree ? pct : null}
           basis={basis}
           known={know.pct}
           right={know.right}
           made={know.made}
           sticky={filters}
         />
-      )}
+      ) : null}
 
       <div className="qbreak" style={{ marginTop: 12 }}>
         {shown.map(({ q, r, talk }, i) => {
           const lq = withNames(localizeQuestion(q, lang), names);
-          // Talks live on the question's real deck — for the Path, that isn't
-          // the slug this screen was opened with.
-          const talkSlug = deckOf(q.id) ?? slug;
           return (
             <QCard
               key={q.id}
@@ -324,9 +345,10 @@ export default function RevealScreen({
               myName={myName}
               partnerName={partnerName}
               role={role}
+              kind={unscored || q.disclosure ? "share" : counted.has(q.id) ? "agree" : "know"}
               delay={Math.min(i * 50, 500)}
               talk={talk}
-              onPin={code ? (on) => void writeTalkPin(code, talkSlug, q.id, role, on) : undefined}
+              onPin={code ? (on) => void writeTalkPin(code, q.id, role, on) : undefined}
             />
           );
         })}
@@ -346,7 +368,7 @@ export default function RevealScreen({
                 partnerName={partnerName}
                 t={t}
                 talk={code ? talkStateOf(talkSlug, q, data, role) : undefined}
-                onPin={code ? (on) => void writeTalkPin(code, talkSlug, q.id, role, on) : undefined}
+                onPin={code ? (on) => void writeTalkPin(code, q.id, role, on) : undefined}
               />
             );
           })}
@@ -354,7 +376,10 @@ export default function RevealScreen({
           <div className="qc" style={{ borderLeftColor: "var(--sub)" }}>
             <div className="helper">
               {filter === "all"
-                ? t("Open reflections here: compare them together.", "Des réflexions libres ici, comparez-les ensemble.")
+                ? t(
+                    "Nothing opened here. You can still talk about any of it.",
+                    "Rien ne s’est ouvert ici. Vous pouvez quand même en parler.",
+                  )
                 : t("Nothing here yet.", "Rien ici pour l’instant.")}
             </div>
           </div>
@@ -374,6 +399,8 @@ const firstOf = (n: string) => n.trim().split(/\s+/)[0] || n;
 // reason, never as a banner. Null when nothing stands out.
 function closerLook(r: ScoreResult, partnerName: string, t: (en: string, fr: string) => string): string | null {
   const agreed = r.verdict === "Agreed" || r.verdict === "Complementary";
+  if (r.flags.includes("risk"))
+    return t("you both chose this, and it is worth talking about", "vous l’avez choisi tous les deux, et cela mérite d’en parler");
   if (!agreed && (r.impMe ?? 0) >= 4 && (r.impTh ?? 0) >= 4)
     return t("you both said this matters a lot", "vous avez tous deux dit que cela compte beaucoup");
   if (r.flags.includes("unevenStakes")) {
@@ -410,10 +437,14 @@ function QCard({
   myName,
   partnerName,
   role,
+  kind,
   delay,
   talk,
   onPin,
 }: {
+  /** "agree": agreement matters and counts. "know": the same or different is
+   *  just something to know. "share": what you each said, nothing more. */
+  kind: "agree" | "know" | "share";
   q: Question;
   r: ScoreResult;
   t: (en: string, fr: string) => string;
@@ -428,16 +459,19 @@ function QCard({
 }) {
   const me = { name: myName, tone: toneFor(role) };
   const them = { name: partnerName, tone: toneFor(other(role)) };
-  const look = q.type === "open" ? null : closerLook(r, partnerName, t);
+  const look = q.type === "open" || kind !== "agree" ? null : closerLook(r, partnerName, t);
   const pName = firstOf(partnerName);
   return (
     <div className="qc row-rise" style={{ animationDelay: `${delay}ms` }}>
       <div className="qc-head">
         <div className="qc-q">{q.q}</div>
-        {q.type !== "open" && (
+        {q.type !== "open" && kind === "agree" && (
           <span className={`kbadge ${VERDICT_BADGE[r.verdict]}`}>
             {t(r.verdict, VERDICT_FR[r.verdict])}
           </span>
+        )}
+        {q.type !== "open" && kind === "know" && (
+          <span className="kbadge shared">{r.score === 1 ? t("The same", "Pareil") : t("Different", "Différent")}</span>
         )}
       </div>
 
@@ -465,7 +499,7 @@ function QCard({
         </div>
       )}
 
-      {r.verdict === "Complementary" && (
+      {r.verdict === "Complementary" && kind === "agree" && (
         <div className="qc-note comp">
           {t("Different, and that works well together.", "Différent, et cela se complète bien.")}
         </div>
@@ -473,9 +507,9 @@ function QCard({
 
       {/* 110 questions carry a verse anchor: on a difference, shared ground
           to start from. */}
-      {q.ref && r.verdict === "Worth a chat" && <div className="qc-ref">{q.ref}</div>}
+      {q.ref && kind === "agree" && r.verdict === "Worth a chat" && <div className="qc-ref">{q.ref}</div>}
 
-      {(r.guessed || r.theyGuessed) && (
+      {kind !== "share" && (r.guessed || r.theyGuessed) && (
         <div className="guessrow">
           {r.guessRight && r.theyGuessRight ? (
             <span className="gtag gok">✓ {t("You both guessed right", "Vous avez tous deux deviné juste")}</span>

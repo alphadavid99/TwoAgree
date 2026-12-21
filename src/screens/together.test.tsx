@@ -7,9 +7,11 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { lvlQs, nLevels } from "../lib/leveling";
-import { ORDER } from "../lib/questions";
+import { lvlQs, topicsFor } from "../lib/leveling";
+import type { Aud } from "../lib/aud";
 import type { DeckData } from "../lib/scoring";
+import { optValue } from "../lib/who";
+import type { Question } from "../lib/questions";
 import type { Session } from "../types";
 
 vi.mock("../firebase", () => ({ app: {}, auth: { currentUser: null }, db: {}, googleProvider: {} }));
@@ -27,12 +29,15 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-const slug = ORDER.find((s) => nLevels(s) >= 1 && lvlQs(s, 0).some((q) => q.type === "mc"))!;
-const mc = lvlQs(slug, 0).find((q) => q.type === "mc")!;
+const AUD: Aud = { stage: "relationship" };
+// A pick-one question it matters to agree on: only those are suggested.
+const counts = (q: Question) => q.type === "mc" && !!q.matters && !q.who;
+const slug = topicsFor(AUD).find((s) => lvlQs(s, 0, AUD).some(counts))!;
+const mc = lvlQs(slug, 0, AUD).find(counts)!;
 function session(talks: DeckData["talks"]): Session {
   const d: DeckData = { answers: {}, done: { 0: { host: true, guest: true } }, talks };
-  for (const q of lvlQs(slug, 0))
-    d.answers![q.id] = q.type === "scale" ? { host: 2, guest: 4 } : q.type === "rank" ? { host: "0,1", guest: "1,0" } : q.type === "open" ? { host: "a", guest: "b" } : { host: 0, guest: 1 };
+  for (const q of lvlQs(slug, 0, AUD))
+    d.answers![q.id] = q.type === "scale" ? { host: 2, guest: 4 } : q.type === "rank" ? { host: "0,1", guest: "1,0" } : q.type === "open" ? { host: "a", guest: "b" } : { host: optValue(q, 0), guest: optValue(q, 1) };
   return {
     created: 0,
     members: { host: { name: "Sarah", uid: "u1" }, guest: { name: "Judah", uid: "u2" } },
@@ -41,7 +46,7 @@ function session(talks: DeckData["talks"]): Session {
 }
 const t = (en: string) => en;
 const show = (s: Session) => {
-  const next = talkNext(s.decks, "host").next[0];
+  const next = talkNext(s.decks, "host", AUD).next[0];
   return render(
     <TalkCard
       s={next}
@@ -67,7 +72,7 @@ describe("Talk about this", () => {
   it("“Yes, we have” saves your tick", async () => {
     show(session({ [mc.id]: { pinned: { guest: true }, talked: { guest: true } } }));
     await userEvent.click(screen.getByRole("button", { name: "Yes, we have" }));
-    expect(writes.writeTalked).toHaveBeenCalledWith("ABCD", slug, mc.id, "host", true, "");
+    expect(writes.writeTalked).toHaveBeenCalledWith("ABCD", mc.id, "host", true, "");
   });
 
   it("after you tick, says it moves once your partner ticks too", () => {
@@ -80,9 +85,11 @@ describe("Talk about this", () => {
     await userEvent.click(screen.getByRole("button", { name: "Talk it through" }));
     await userEvent.type(screen.getByRole("textbox"), "Try a joint account");
     await userEvent.click(screen.getByRole("button", { name: "We talked about this" }));
-    const [[code, s, qid, role, on, note]] = writes.writeTalked.mock.calls as unknown as [string, string, string, string, boolean, string][];
-    expect([code, s, role, on, note]).toEqual(["ABCD", slug, "host", true, "Try a joint account"]);
-    expect(writes.writeTalkPin).toHaveBeenCalledWith("ABCD", slug, qid, "host", true);
+    const [[code, qid, role, on, note]] = writes.writeTalked.mock.calls as unknown as [string, string, string, boolean, string][];
+    expect([code, role, on, note]).toEqual(["ABCD", "host", true, "Try a joint account"]);
+    // Only a question it matters to agree on is ever suggested.
+    expect(lvlQs(slug, 0, AUD).find((q) => q.id === qid)?.matters).toBe(true);
+    expect(writes.writeTalkPin).toHaveBeenCalledWith("ABCD", qid, "host", true);
   });
 
   it("shows one honey button at most", () => {

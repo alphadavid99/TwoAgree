@@ -11,29 +11,25 @@
 import { withNames, type Names } from "./who";
 import { DECKS, type Question } from "./questions";
 import type { Lang } from "./i18n";
+import type { Worded } from "./aud";
 
 export const DECK_NAMES_FR: Record<string, string> = {
-  "in-the-home": "À la maison",
-  "finances-money": "Finances & argent",
-  "faith-worship-practice": "Foi & pratique du culte",
-  "roles-responsibilities": "Rôles & responsabilités",
-  "theology-beliefs": "Théologie & croyances",
-  "dreams-future": "Rêves & avenir",
-  "family-children": "Famille & enfants",
-  "parenting-style": "Style d’éducation",
-  "intimacy-physical": "Intimité & physique",
-  "conflict-communication": "Conflit & communication",
-  "in-laws-extended-family": "Belle-famille & proches",
-  "fun-icebreakers": "Détente & brise-glace",
-  "deal-breakers": "Points rédhibitoires",
-  "health-lifestyle": "Santé & mode de vie",
-  "past-baggage": "Passé & bagages",
-  "career-ambition": "Carrière & ambition",
-  "character-self-awareness": "Caractère & connaissance de soi",
-  "us-compatibility": "Nous & compatibilité",
-  "values-convictions": "Valeurs & convictions",
-  "faithfulness-loyalty": "Fidélité & loyauté",
-  "where-we-are-now": "Où nous en sommes",
+  fun: "Détente",
+  "everyday-life": "La vie quotidienne",
+  character: "Caractère",
+  family: "Famille et enfance",
+  faith: "Foi",
+  beliefs: "Croyances",
+  "work-money": "Travail et argent",
+  "marriage-roles": "Mariage et rôles",
+  children: "Enfants",
+  "feelings-stress": "Émotions et stress",
+  us: "Nous",
+  "love-sex": "Amour et sexualité",
+  hopes: "Espoirs",
+  "big-issues": "Grandes questions",
+  "getting-married": "Se marier",
+  "right-now": "Notre vie en ce moment",
 };
 
 /** Per-question French fields. Only the user-facing text is translated. */
@@ -171,7 +167,10 @@ export function deckName(slug: string, lang: Lang): string {
 /** A question with its user-facing text swapped to the active language, and
  *  — given the two names — "which of you" options filled in (lib/who.ts). */
 export function localizeQuestion(q: Question, lang: Lang, names?: Names): Question {
-  const f = lang === "fr" ? Q_FR[q.id] : undefined;
+  // A question a stage words its own way, or whose choices have changed since
+  // it was translated, stays in English.
+  const fr = lang === "fr" && !(q as Worded).worded ? Q_FR[q.id] : undefined;
+  const f = fr?.opts && fr.opts.length !== q.opts?.length ? undefined : fr;
   const out = f
     ? { ...q, q: f.q, qGuess: f.qGuess ?? q.qGuess, opts: f.opts ?? q.opts, lo: f.lo ?? q.lo, hi: f.hi ?? q.hi }
     : q;

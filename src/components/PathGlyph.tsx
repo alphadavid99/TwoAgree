@@ -3,34 +3,50 @@
 // via `style` (currentColor), not the `color` prop, because CSS var() resolves
 // in style but not in the SVG stroke attribute Lucide's `color` prop writes.
 import {
+  HeartHandshake,
+  MessagesSquare,
   Signpost,
-  Split,
-  Wallet,
-  UtensilsCrossed,
-  Flower2,
-  Mountain,
   Church,
+  BookOpen,
+  Users,
+  Wallet,
+  ClipboardList,
+  House,
+  Baby,
+  Sprout,
+  Mountain,
+  Handshake,
+  Flower2,
+  Flame,
+  CalendarCheck,
   Sunrise,
-  MountainSnow,
   Telescope,
-  Lamp,
   type LucideIcon,
 } from "lucide-react";
 import { iconLine } from "../lib/iconLine";
 
 const GLYPHS: Record<string, LucideIcon> = {
-  "g-trailhead": Signpost,
-  "g-fork": Split,
-  "g-storehouse": Wallet,
-  "g-table": UtensilsCrossed,
-  "g-garden": Flower2,
-  "g-valley": Mountain,
-  "g-hilltop": Church,
-  "g-horizon": Sunrise,
-  "g-summit": MountainSnow,
+  "g-us": HeartHandshake,
+  "g-conflict": MessagesSquare,
+  "g-going": Signpost,
+  "g-faith": Church,
+  "g-beliefs": BookOpen,
+  "g-family": Users,
+  "g-money": Wallet,
+  "g-roles": ClipboardList,
+  "g-home": House,
+  "g-children": Baby,
+  "g-raising": Sprout,
+  "g-big-issues": Mountain,
+  "g-trust": Handshake,
+  "g-sex": Flower2,
+  "g-sharing": Flame,
+  "g-ready": CalendarCheck,
+  "g-future": Sunrise,
   "g-lookout": Telescope,
-  "g-lamp": Lamp,
 };
+
+export const GLYPH_IDS = Object.keys(GLYPHS);
 
 export function PathGlyph({
   id,

@@ -7,8 +7,11 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { lvlQs } from "../lib/leveling";
-import { overall, type DeckData } from "../lib/scoring";
+import { lvlQs, topicsFor } from "../lib/leveling";
+import { DEFAULT_AUD } from "../lib/aud";
+import type { Question } from "../lib/questions";
+import { agreeBasis, knowScore, MIN_BASIS, overall, type DeckData } from "../lib/scoring";
+import { optValue } from "../lib/who";
 
 vi.mock("../firebase", () => ({ app: {}, auth: { currentUser: null }, db: {}, googleProvider: {} }));
 vi.mock("../lib/functions", () => ({ publishPart: vi.fn() }));
@@ -29,28 +32,29 @@ afterEach(() => {
   drawn.length = 0;
 });
 
-const SLUG = "in-the-home";
+// A part with plenty that counts towards Agree, and something that doesn't.
+const countable = (q: Question) => !!q.matters && (q.type === "scale" || q.type === "mc");
+const SLUG = topicsFor(DEFAULT_AUD).find((s) => {
+  const qs = lvlQs(s, 0, DEFAULT_AUD);
+  return qs.filter(countable).length >= 5 && qs.some((q) => !q.matters && q.type !== "open");
+})!;
+const QS = lvlQs(SLUG, 0, DEFAULT_AUD);
 
-// Both answer everything; `differ` questions get different answers.
+// The same answer from both, or two as far apart as they go.
+function pairFor(q: Question, apart: boolean) {
+  if (q.type === "open") return { host: "x", guest: "y" };
+  if (q.type === "scale") return { host: 1, guest: apart ? 5 : 1 };
+  if (q.type === "mc") return { host: optValue(q, 0), guest: optValue(q, apart ? 1 : 0) };
+  const order = q.opts!.map((_, i) => i);
+  return { host: order.join(","), guest: (apart ? [...order].reverse() : order).join(",") };
+}
+
+// Both answer everything. `differ` of the questions that count get different
+// answers; the ones that don't count always do, which must change nothing.
 function deckWith(differ: number): DeckData {
   const deck: DeckData = { answers: {}, done: { 0: { host: true, guest: true } } };
   let left = differ;
-  for (const q of lvlQs(SLUG, 0)) {
-    if (q.type === "scale") {
-      const apart = left > 0;
-      if (apart) left--;
-      deck.answers![q.id] = { host: 1, guest: apart ? 5 : 1 };
-    } else if (q.type === "rank") {
-      const v = q.opts!.map((_, i) => i).join(",");
-      deck.answers![q.id] = { host: v, guest: v };
-    } else if (q.type === "open") {
-      deck.answers![q.id] = { host: "x", guest: "y" };
-    } else {
-      const apart = left > 0;
-      if (apart) left--;
-      deck.answers![q.id] = { host: 0, guest: apart ? 1 : 0 };
-    }
-  }
+  for (const q of QS) deck.answers![q.id] = pairFor(q, !q.matters || (countable(q) && left-- > 0));
   return deck;
 }
 
@@ -75,7 +79,7 @@ describe("the reveal ceremony", () => {
 
   it("shows the real score, the counts and both names, with the count on the answers screen", async () => {
     const deck = deckWith(2);
-    const pct = overall(lvlQs(SLUG, 0), deck, "host");
+    const pct = overall(QS, deck, "host");
     expect(pct).toBeLessThan(100);
     open(deck);
     await skipToCard();
@@ -84,10 +88,12 @@ describe("the reveal ceremony", () => {
     expect(card.textContent).toContain("Sarah & Judah");
     expect(card.textContent).toMatch(/agreed on /);
     expect(card.textContent).not.toMatch(/Based on/);
-    expect(card.textContent).toMatch(/\d+ agreed · 2 to talk about/);
+    const basis = agreeBasis(QS, deck);
+    expect(basis).toBeLessThan(QS.length); // the rest are only to get to know each other
+    expect(card.textContent).toContain(`${basis - 2} agreed · 2 to talk about`);
     expect(card.className).toContain("milk");
     await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
-    expect(screen.getByText(/Based on \d+ questions? you both answered/)).toBeTruthy();
+    expect(screen.getByText(`Based on ${basis} questions you both answered`)).toBeTruthy();
   });
 
   it("keeps 'Not a verdict' off the card and puts it on the answers screen", async () => {
@@ -100,12 +106,12 @@ describe("the reveal ceremony", () => {
 
   it("gives 100% the gold-line card; the choice of three changes only the shared image", async () => {
     const deck = deckWith(0);
-    expect(overall(lvlQs(SLUG, 0), deck, "host")).toBe(100);
+    expect(overall(QS, deck, "host")).toBe(100);
     open(deck);
     await skipToCard();
     const card = document.querySelector(".rc-card") as HTMLElement;
     expect(card.className).toContain("goldline");
-    expect(card.textContent).toMatch(/All \d+ agreed/);
+    expect(card.textContent).toContain(`All ${agreeBasis(QS, deck)} agreed`);
     await userEvent.click(screen.getByRole("button", { name: /Share your score/ }));
     expect(screen.getByRole("button", { name: /Gold line/ }).getAttribute("aria-pressed")).toBe("true");
     expect(drawn.at(-1)).toBe("goldline");
@@ -131,5 +137,57 @@ describe("the reveal ceremony", () => {
     await skipToCard();
     await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
     expect(screen.queryByText(/Not a verdict/)).toBeNull();
+  });
+});
+
+describe("a part with too few questions to say how far you agree", () => {
+  // `n` counted questions, all agreed (a tempting 100%), and three guesses made
+  // on questions that don't count, two of them right.
+  const bank = topicsFor(DEFAULT_AUD).flatMap((s) => lvlQs(s, 0, DEFAULT_AUD));
+  const guessy = bank.filter((q) => !q.matters && q.guessable && q.type === "scale").slice(0, 3);
+  const counting = bank.filter(countable);
+  const show = (n: number, guesses: boolean) => {
+    const qs = [...counting.slice(0, n), ...guessy];
+    const deck: DeckData = {
+      answers: Object.fromEntries(qs.map((q) => [q.id, pairFor(q, false)])),
+      guesses: guesses ? Object.fromEntries(guessy.map((q, i) => [q.id, { host: i ? 1 : 5 }])) : {},
+    };
+    render(
+      <RevealScreen slug={SLUG} level={0} role="host" deck={deck} questions={qs} title="A few" myName="Sarah"
+        partnerName="Judah" code="ABCD" onDone={() => {}} />,
+    );
+    return { qs, deck };
+  };
+
+  it("counts the guesses instead, with no Agree score to show or share", async () => {
+    const { qs, deck } = show(MIN_BASIS - 1, true);
+    expect(overall(qs, deck, "host")).toBe(100);
+    await skipToCard();
+    const card = document.querySelector(".rc-card") as HTMLElement;
+    expect(card.querySelector(".rc-num")!.textContent).toBe(`${knowScore(qs, deck, "host").pct}%`);
+    expect(card.textContent).toContain("guessed right");
+    expect(card.textContent).not.toMatch(/agreed/);
+    expect(screen.queryByRole("button", { name: /Share your score/ })).toBeNull();
+  });
+
+  it("scores it once there are enough", async () => {
+    show(MIN_BASIS, true);
+    await skipToCard();
+    expect(document.querySelector(".rc-card")!.textContent).toContain("agreed on A few");
+  });
+
+  it("has no ceremony when there are too few guesses as well", () => {
+    show(MIN_BASIS - 1, false);
+    expect(document.querySelector(".rc")).toBeNull();
+    expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();
+  });
+
+  it("shows no Agree percentage on the answers screen either", async () => {
+    const { qs } = show(MIN_BASIS - 1, true);
+    await skipToCard();
+    await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
+    expect(document.querySelectorAll(".qc")).toHaveLength(qs.length);
+    const agree = [...document.querySelectorAll(".sring")].find((r) => r.querySelector(".sring-name")?.textContent === "Agree");
+    expect(agree?.textContent ?? "").not.toMatch(/%/);
   });
 });

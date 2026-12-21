@@ -8,9 +8,9 @@ import { auth, db } from "../firebase";
 import type { Role, AnswerValue } from "./scoring";
 import type { Stage } from "../types";
 import { track } from "./observability";
-import { DECKS } from "./questions";
-import { levelsOf } from "./leveling";
-import type { PrivateKind } from "./privacy";
+import { DECKS, deckOf, storeOf } from "./questions";
+import type { PrivateKind, Via } from "./privacy";
+import type { Place } from "./progress";
 import { publishPart } from "./functions";
 
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -30,6 +30,8 @@ export async function createSession(
   uid: string,
   name: string,
   stage?: Stage,
+  /** Either of you already has children: only when they chose to say. */
+  children?: boolean,
 ): Promise<string> {
   for (let tries = 0; tries < 6; tries++) {
     const code = randCode();
@@ -38,6 +40,7 @@ export async function createSession(
         created: Date.now(),
         // Only write stage when chosen — never a nullish leaf (RTDB gotcha §6).
         ...(stage ? { stage } : {}),
+        ...(children != null ? { children } : {}),
         "members/host/name": name,
         "members/host/uid": uid,
         [`uids/${uid}`]: true,
@@ -50,6 +53,14 @@ export async function createSession(
   }
   throw new Error("Couldn’t start a session: please try again.");
 }
+
+/** For a session from before the stage was asked: set it, once. */
+export const writeStage = (code: string, stage: Stage): Promise<void> =>
+  set(ref(db, `sessions/${code}/stage`), stage);
+
+/** Whether either of you already has children. */
+export const writeChildren = (code: string, children: boolean): Promise<void> =>
+  set(ref(db, `sessions/${code}/children`), children);
 
 // Guest join is server-side now (joinByCode / redeemInvite callables) so the
 // sessions write rule can stay locked to members. See src/lib/functions.ts.
@@ -94,16 +105,10 @@ export function writeMeetAt(code: string, whenMs: number): Promise<void> {
 // src/lib/privacy.ts). The "started" flag is shared so partner status
 // ("Judah hasn't started this part yet") keeps working without any answers.
 
-// qid → the part it belongs to, per deck (the Path's at-table deck has none).
-const LEVEL_OF: Record<string, Record<string, number>> = {};
-function levelOfQid(slug: string, qid: string): number | null {
-  if (!DECKS[slug]) return null;
-  if (!LEVEL_OF[slug]) {
-    LEVEL_OF[slug] = {};
-    levelsOf(slug).forEach((qs, l) => qs.forEach((q) => (LEVEL_OF[slug][q.id] = l)));
-  }
-  return LEVEL_OF[slug][qid] ?? null;
-}
+// qid → its topic's part.
+const PART_OF: Record<string, number> = {};
+for (const slug of Object.keys(DECKS))
+  DECKS[slug].parts.forEach((p, l) => p.qids.forEach((id) => (PART_OF[id] = l)));
 
 function myUid(): string {
   const uid = auth.currentUser?.uid;
@@ -111,52 +116,62 @@ function myUid(): string {
   return uid;
 }
 
-function writePrivate(
-  code: string,
-  slug: string,
-  kind: PrivateKind,
-  qid: string,
-  role: Role,
-  value: AnswerValue,
-): Promise<void> {
-  const patch: Record<string, AnswerValue | boolean> = {
-    [`private/${myUid()}/${code}/decks/${slug}/${kind}/${qid}`]: value,
+// Where a question's answers are kept: its own deck in the database, which for
+// a question older than the topics isn't its topic (lib/questions.ts).
+function storeFor(qid: string): string {
+  const store = storeOf(qid);
+  if (!store) throw new Error(`Unknown question ${qid}`);
+  return store;
+}
+
+const mineAt = (code: string, kind: PrivateKind | "via", qid: string) =>
+  `private/${myUid()}/${code}/decks/${storeFor(qid)}/${kind}/${qid}`;
+
+/** You've now met this question here: in your path, or in a conversation. */
+function met(code: string, qid: string, role: Role, place: Place, before?: Via): Record<string, string | boolean> {
+  const via: Via = before && before !== place ? "both" : place;
+  return {
+    [mineAt(code, "via", qid)]: via,
+    // Shared, and only for conversations: that you've begun this part.
+    ...(place === "talk" ? { [`sessions/${code}/decks/${deckOf(qid)}/started/${PART_OF[qid]}/${role}`]: true } : {}),
   };
-  const lvl = kind === "answers" ? levelOfQid(slug, qid) : null;
-  if (lvl != null) patch[`sessions/${code}/decks/${slug}/started/${lvl}/${role}`] = true;
-  return update(ref(db), patch);
 }
 
 export function writeAnswer(
   code: string,
-  slug: string,
   qid: string,
   role: Role,
   value: AnswerValue,
+  place: Place,
+  /** Where you'd met it before, from your merged view (DeckData.via). */
+  before?: Via,
 ): Promise<void> {
-  return writePrivate(code, slug, "answers", qid, role, value);
+  return update(ref(db), { [mineAt(code, "answers", qid)]: value, ...met(code, qid, role, place, before) });
 }
 
-export function writeGuess(
-  code: string,
-  slug: string,
-  qid: string,
-  role: Role,
-  value: AnswerValue,
-): Promise<void> {
-  return writePrivate(code, slug, "guesses", qid, role, value);
+/** Pass on a question you'd answered: your answer goes, and so does
+ *  your rating. Only ever your own space, so nobody can tell. */
+export function withdrawAnswer(code: string, qid: string): Promise<void> {
+  return update(ref(db), {
+    [mineAt(code, "answers", qid)]: null,
+    [mineAt(code, "importance", qid)]: null,
+    [mineAt(code, "via", qid)]: null,
+  });
 }
 
-// Importance rating (1..5) for the weighting layer. Asked only on tier-3 and
-// DEAL-* questions (brief §2b); mirrors the answers/guesses write shape.
-export function writeImportance(
-  code: string,
-  slug: string,
-  qid: string,
-  role: Role,
-  value: number,
-): Promise<void> {
-  return writePrivate(code, slug, "importance", qid, role, value);
+/** "Keep my answer": nothing about the answer changes, only that you've met it here too. */
+export function keepAnswer(code: string, qid: string, role: Role, place: Place, before?: Via): Promise<void> {
+  return update(ref(db), met(code, qid, role, place, before));
+}
+
+export function writeGuess(code: string, qid: string, value: AnswerValue): Promise<void> {
+  return update(ref(db), { [mineAt(code, "guesses", qid)]: value });
+}
+
+// Importance rating (1..5) for the weighting layer. Asked only on the deeper
+// questions that count towards agreement (brief §2b).
+export function writeImportance(code: string, qid: string, value: number): Promise<void> {
+  return update(ref(db), { [mineAt(code, "importance", qid)]: value });
 }
 
 // Your name in a session follows your profile (feedback: a partner who joined
@@ -174,8 +189,8 @@ export function setPhotoInSession(code: string, role: Role, photo: string | null
 
 // Take an importance rating back off, so a cleared choice is really gone
 // rather than lingering from an earlier visit.
-export function clearImportance(code: string, slug: string, qid: string): Promise<void> {
-  return update(ref(db), { [`private/${myUid()}/${code}/decks/${slug}/importance/${qid}`]: null });
+export function clearImportance(code: string, qid: string): Promise<void> {
+  return update(ref(db), { [mineAt(code, "importance", qid)]: null });
 }
 
 // Ask the server to publish a part (or Path step) both of you have finished.
@@ -194,32 +209,38 @@ export async function requestPublish(
   }
 }
 
+// Life right now describes today, so a part of it can be answered again a few
+// months after it opened. The server checks the date and closes the part for
+// you both; your answers stay, and each of you is asked to keep or change them.
+export async function askAgain(code: string, slug: string, level: number): Promise<boolean> {
+  const res = await publishPart({ code, slug, level, again: true });
+  return res.data.status === "reopened";
+}
+
 // The talk loop (UX review §6). Pinning is per-partner but the LIST is shared:
 // either of them flagging a question puts it on the couple's agenda. Closure
 // needs both — one person deciding a conversation happened isn't the same as
 // having had it. Scalar leaves only, per the RTDB gotcha in §6.
 export function writeTalkPin(
   code: string,
-  slug: string,
   qid: string,
   role: Role,
   on: boolean,
 ): Promise<void> {
-  return update(ref(db, `sessions/${code}/decks/${slug}/talks/${qid}/pinned`), {
+  return update(ref(db, `sessions/${code}/decks/${storeFor(qid)}/talks/${qid}/pinned`), {
     [role]: on,
   });
 }
 
 export function writeTalked(
   code: string,
-  slug: string,
   qid: string,
   role: Role,
   on: boolean,
   /** "One thing we'll try" (item 13): optional, shared with your partner. */
   note?: string,
 ): Promise<void> {
-  const base = `sessions/${code}/decks/${slug}/talks/${qid}`;
+  const base = `sessions/${code}/decks/${storeFor(qid)}/talks/${qid}`;
   const text = note?.trim().slice(0, NOTE_MAX);
   return update(ref(db), {
     [`${base}/talked/${role}`]: on,
@@ -244,21 +265,27 @@ export async function markLevelDone(
   { wait = true }: { wait?: boolean } = {},
 ): Promise<void> {
   track("part finished", { deck: slug, part: lvl + 1 });
-  await update(ref(db, `sessions/${code}/decks/${slug}/done/${lvl}`), {
-    [role]: true,
+  // Started as well as done, so a part someone passed all the way through
+  // looks the same as any other.
+  await update(ref(db, `sessions/${code}/decks/${slug}`), {
+    [`started/${lvl}/${role}`]: true,
+    [`done/${lvl}/${role}`]: true,
   });
   const published = requestPublish(code, { slug, level: lvl });
   if (wait) await published;
 }
 
-// The Path's equivalent: you've walked every question of step `index`.
+// The path's equivalent: you've been through every question of step `index`.
 export async function markStepDone(
   code: string,
   index: number,
   role: Role,
+  { wait = true }: { wait?: boolean } = {},
 ): Promise<void> {
+  track("path step finished", { step: index + 1 });
   await update(ref(db, `sessions/${code}/pathDone/${index}`), { [role]: true });
-  await requestPublish(code, { step: index });
+  const published = requestPublish(code, { step: index });
+  if (wait) await published;
 }
 
 // ---- The Path -------------------------------------------------------------

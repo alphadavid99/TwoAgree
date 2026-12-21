@@ -1,16 +1,17 @@
 import { describe, it, expect } from "vitest";
-import { levelSlots, stepSlots, publishUpdates, AT_TABLE_SLUG } from "./publish.js";
+import { levelSlots, stepSlots, publishUpdates, reopenUpdates, isCheckIn } from "./publish.js";
 import { BANK, LEVELS } from "./questionBank.generated.js";
 
-const slug = Object.keys(LEVELS).find((s) => LEVELS[s].length >= 2)!;
-const [l0, l1] = [LEVELS[slug][0], LEVELS[slug][1]];
+const slug = "everyday-life";
+const [l0, l1] = LEVELS[slug];
+const storeOf = (qid: string) => BANK[qid].store;
 
 describe("levelSlots", () => {
-  it("names exactly one part's questions", () => {
+  it("names exactly one part's questions, each where its answers are kept", () => {
     expect(levelSlots(slug, 0)!.map((s) => s.qid)).toEqual(l0);
-    expect(levelSlots(slug, 0)!.every((s) => s.slug === slug)).toBe(true);
+    for (const s of levelSlots(slug, 0)!) expect(s.store).toBe(storeOf(s.qid));
   });
-  it("is null for a part or deck that doesn't exist", () => {
+  it("is null for a part or topic that doesn't exist", () => {
     expect(levelSlots(slug, 99)).toBeNull();
     expect(levelSlots("no-such-deck", 0)).toBeNull();
   });
@@ -19,84 +20,94 @@ describe("levelSlots", () => {
     expect(new Set(seen).size).toBe(seen.length);
     expect(seen.length).toBe(Object.keys(BANK).length);
   });
+  it("keeps a question from before the topics under its old deck", () => {
+    expect(storeOf("HOME-006")).toBe("in-the-home");
+    expect(storeOf("NEW-111")).toBe("everyday-life");
+  });
 });
 
 describe("stepSlots", () => {
-  it("routes each bank question to its real deck, then the at-table prompt", () => {
-    const qid = l0[0];
-    const slots = stepSlots({ key: "table", qids: [qid, "NOPE-999"] });
-    expect(slots).toEqual([
-      { slug: BANK[qid].deck, qid },
-      { slug: AT_TABLE_SLUG, qid: "table" },
-    ]);
+  it("sends each question to where its answers are kept, and drops unknown ones", () => {
+    expect(stepSlots({ qids: [l0[0], "NOPE-999"] })).toEqual([{ store: storeOf(l0[0]), qid: l0[0] }]);
   });
 });
 
 describe("publishUpdates", () => {
   const priv = (decks: Record<string, unknown>) => ({ decks }) as never;
+  const q = l0[0];
+  const store = storeOf(q);
+  const at = `sessions/ABCD/decks/${store}`;
+  const slots = levelSlots(slug, 0)!;
 
   it("copies both partners' answers, guesses and importance for the part", () => {
-    const q = l0[0];
-    const u = publishUpdates("ABCD", levelSlots(slug, 0)!, {
-      host: priv({ [slug]: { answers: { [q]: 2 }, guesses: { [q]: 1 }, importance: { [q]: 5 } } }),
-      guest: priv({ [slug]: { answers: { [q]: "__not_yet__" } } }),
+    const u = publishUpdates("ABCD", slots, {
+      host: priv({ [store]: { answers: { [q]: 2 }, guesses: { [q]: 1 }, importance: { [q]: 5 } } }),
+      guest: priv({ [store]: { answers: { [q]: "__not_yet__" } } }),
     });
     expect(u).toEqual({
-      [`sessions/ABCD/decks/${slug}/answers/${q}/host`]: 2,
-      [`sessions/ABCD/decks/${slug}/guesses/${q}/host`]: 1,
-      [`sessions/ABCD/decks/${slug}/importance/${q}/host`]: 5,
-      [`sessions/ABCD/decks/${slug}/answers/${q}/guest`]: "__not_yet__",
+      [`${at}/answers/${q}/host`]: 2,
+      [`${at}/guesses/${q}/host`]: 1,
+      [`${at}/importance/${q}/host`]: 5,
+      [`${at}/answers/${q}/guest`]: "__not_yet__",
     });
   });
 
   it("never copies answers from another part", () => {
-    const other = l1[0];
-    const u = publishUpdates("ABCD", levelSlots(slug, 0)!, {
-      host: priv({ [slug]: { answers: { [other]: 3 } } }),
-      guest: priv({ [slug]: { answers: { [other]: 4 } } }),
+    const o = l1[0];
+    const u = publishUpdates("ABCD", slots, {
+      host: priv({ [storeOf(o)]: { answers: { [o]: 3 } } }),
+      guest: priv({ [storeOf(o)]: { answers: { [o]: 4 } } }),
+    });
+    expect(u).toEqual({});
+  });
+
+  it("leaves an answer private when the other one passed, and says nothing about it", () => {
+    const u = publishUpdates("ABCD", slots, {
+      host: priv({ [store]: { answers: { [q]: 3 }, guesses: { [q]: 1 } } }),
+      guest: priv({}),
     });
     expect(u).toEqual({});
   });
 
   it("skips missing spaces and never writes null or object leaves", () => {
-    const q = l0[0];
-    const u = publishUpdates("ABCD", levelSlots(slug, 0)!, {
+    const u = publishUpdates("ABCD", slots, {
       host: null,
-      guest: priv({ [slug]: { answers: { [q]: { nested: 1 } }, guesses: { [q]: null } } }),
+      guest: priv({ [store]: { answers: { [q]: { nested: 1 } }, guesses: { [q]: null } } }),
     });
     expect(u).toEqual({});
   });
-});
 
-describe("a shared answer never changes", () => {
-  it("skips entries already in the shared session", () => {
-    const q = l0[0];
-    const u = publishUpdates(
-      "ABCD",
-      levelSlots(slug, 0)!,
-      { host: { decks: { [slug]: { answers: { [q]: 4 } } } }, guest: { decks: { [slug]: { answers: { [q]: 1 } } } } },
-      { [slug]: { answers: { [q]: { host: 2 } } } },
-    );
-    expect(u).toEqual({ [`sessions/ABCD/decks/${slug}/answers/${q}/guest`]: 1 });
+  describe("a question already open from the path", () => {
+    const shared = { [store]: { answers: { [q]: { host: 2, guest: 4 } }, guesses: { [q]: { host: 4 } } } };
+    it("writes nothing when both kept their answers", () => {
+      const u = publishUpdates("ABCD", slots, {
+        host: priv({ [store]: { answers: { [q]: 2 }, guesses: { [q]: 1 } } }),
+        guest: priv({ [store]: { answers: { [q]: 4 } } }),
+      }, shared);
+      expect(u).toEqual({});
+    });
+    it("opens a changed answer and marks it changed", () => {
+      const u = publishUpdates("ABCD", slots, {
+        host: priv({ [store]: { answers: { [q]: 5 } } }),
+        guest: priv({ [store]: { answers: { [q]: 4 } } }),
+      }, shared);
+      expect(u).toEqual({ [`${at}/answers/${q}/host`]: 5, [`${at}/changed/${q}/host`]: true });
+    });
   });
 });
 
-describe("choosePick — the reveal's line and verse", () => {
-  it("never repeats the couple's previous line or verse", async () => {
-    const { choosePick } = await import("./publish.js");
-    for (let i = 0; i < 200; i++) {
-      const last = { line: i % 7, verse: i % 3 };
-      const p = choosePick(last);
-      expect(p.line).not.toBe(last.line);
-      expect(p.verse).not.toBe(last.verse);
-      expect(p.line).toBeGreaterThanOrEqual(0);
-      expect(p.line).toBeLessThan(7);
-      expect(p.verse).toBeLessThan(3);
-    }
+describe("answering a check-in part again", () => {
+  it("is only for Life right now", () => {
+    for (const [s, parts] of Object.entries(LEVELS))
+      parts.forEach((_, i) => expect(isCheckIn(s, i)).toBe(s === "right-now"));
+    expect(isCheckIn("right-now", 99)).toBe(false);
   });
-  it("is random across the whole set the first time", async () => {
-    const { choosePick } = await import("./publish.js");
-    expect(choosePick(null, () => 0)).toEqual({ line: 0, verse: 0 });
-    expect(choosePick(null, () => 0.999)).toEqual({ line: 6, verse: 2 });
+  it("closes the part, asks each of you again, and removes no answer", () => {
+    const u = reopenUpdates("ABCD", "right-now", 0, ["u1", "u2"]);
+    expect(u["sessions/ABCD/decks/right-now/done/0"]).toBeNull();
+    expect(u["sessions/ABCD/decks/right-now/published/0"]).toBeNull();
+    const first = LEVELS["right-now"][0][0];
+    expect(u[`private/u1/ABCD/decks/${storeOf(first)}/via/${first}`]).toBeNull();
+    expect(Object.keys(u).some((k) => k.includes("/answers/"))).toBe(false);
   });
 });

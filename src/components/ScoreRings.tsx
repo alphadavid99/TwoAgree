@@ -113,12 +113,12 @@ export function ScoreRings({
       <div className="sbarslim-card">
         <span className="sbarslim-item">
           <PctRing pct={agree ?? 0} size={26} color="var(--app-honey)" label="" />
-          <b>{agree ?? "—"}%</b>
+          <b>{agree == null ? "—" : `${agree}%`}</b>
           <i>{t("Agree", "D’accord")}</i>
         </span>
         <span className="sbarslim-item">
           <PctRing pct={known ?? 0} size={26} color="var(--app-mauve)" label="" />
-          <b>{known ?? "—"}%</b>
+          <b>{known == null ? "—" : `${known}%`}</b>
           <i>{t("Known", "Connus")}</i>
         </span>
       </div>
@@ -132,7 +132,9 @@ export function ScoreRings({
           className={`srings${claret ? " on-claret" : ""}`}
           style={{ "--q": Math.min(1, p * 1.4) } as CSSProperties}
         >
-          {ring(agree, agreeColour, t("Agree", "D’accord"), t(`based on ${basis} question${basis === 1 ? "" : "s"}`, `sur ${basis} question${basis === 1 ? "" : "s"}`))}
+          {ring(agree, agreeColour, t("Agree", "D’accord"), agree == null
+              ? t("too few questions to say", "trop peu de questions pour le dire")
+              : t(`based on ${basis} question${basis === 1 ? "" : "s"}`, `sur ${basis} question${basis === 1 ? "" : "s"}`))}
           {ring(
             known,
             knownColour,

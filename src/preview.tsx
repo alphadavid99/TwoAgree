@@ -8,8 +8,10 @@ import { auth, db } from "./firebase";
 import { ref, update } from "firebase/database";
 import "./brand/tokens.css"; // brand tokens first — the app loads these via main.tsx
 import "./index.css";
-import { ORDER, DECKS, type Question } from "./lib/questions";
-import { lvlQs, nLevels } from "./lib/leveling";
+import { DECKS, type Question } from "./lib/questions";
+import { levelList, lvlQs as partQs, nLevels as partCount, topicsFor } from "./lib/leveling";
+import { mergePrivate } from "./lib/privacy";
+import { pathOf, walkedPath } from "./gallery/fixtures";
 import type { DeckData, AnswerValue } from "./lib/scoring";
 import type { Session } from "./types";
 import HomeScreen from "./screens/HomeScreen";
@@ -32,6 +34,23 @@ import { PillNav } from "./components/PillNav";
 import { IconHome, IconDecks, IconResults, IconProfile } from "./components/icons";
 
 const noop = () => {};
+
+// One couple for the whole harness: in a relationship.
+const AUD = { stage: "relationship" } as const;
+const ORDER = topicsFor(AUD);
+const lvlQs = (slug: string, level: number) => partQs(slug, level, AUD);
+const nLevels = (slug: string) => partCount(slug, AUD);
+const PATH_SESSION = (walked: number) =>
+  mergePrivate(
+    {
+      stage: "relationship",
+      members: { host: { name: "Sarah", uid: "u1" }, guest: { name: "Judah", uid: "u2" } },
+      uids: { u1: true, u2: true },
+      ...walkedPath(walked),
+    } as unknown as Session,
+    null,
+    "host",
+  )!;
 
 // The harness drives REAL screens, and the ones that write (PlayScreen,
 // PathStep) are governed by the security rules: an answer is only accepted from
@@ -84,7 +103,8 @@ function answerFor(qType: string, opts: string[] | undefined, who: "host" | "gue
 // `perfect` makes the partners agree on everything (a >90% ceremony).
 function fakeDeck(slug: string, levels: number, minePartialNext = 0, perfect = false): DeckData {
   const deck: DeckData = { answers: {}, guesses: {}, done: {} };
-  for (let l = 0; l < levels; l++) {
+  const parts = levelList(slug, AUD);
+  for (const l of parts.slice(0, levels)) {
     lvlQs(slug, l).forEach((q, i) => {
       const host = answerFor(q.type, q.opts, "host", i);
       deck.answers![q.id] = {
@@ -100,8 +120,8 @@ function fakeDeck(slug: string, levels: number, minePartialNext = 0, perfect = f
     });
     deck.done![l] = { host: true, guest: true };
   }
-  if (minePartialNext > 0 && levels < nLevels(slug)) {
-    lvlQs(slug, levels)
+  if (minePartialNext > 0 && levels < parts.length) {
+    lvlQs(slug, parts[levels])
       .slice(0, minePartialNext)
       .forEach((q, i) => {
         deck.answers![q.id] = { host: answerFor(q.type, q.opts, "host", i) };
@@ -111,7 +131,7 @@ function fakeDeck(slug: string, levels: number, minePartialNext = 0, perfect = f
 }
 
 const slugA = ORDER.find((s) => nLevels(s) >= 3) ?? ORDER[0]; // featured, mid-deck
-const slugB = ORDER[1]; // fully complete
+const slugB = "marriage-roles"; // fully complete
 const slugC = ORDER[0]; // one level revealed
 
 // A deck engineered to show every flag shape: mutual blindSpot, one-sided
@@ -149,7 +169,7 @@ function flagDeck(): DeckData {
 // so the percentage is finely tunable: `hit`% of them match exactly and the
 // rest differ, giving agreed ≈ hit.
 function tunedReveal(slug: string, hit: number): { deck: DeckData; qs: Question[] } {
-  const qs = DECKS[slug].questions.filter((q) => q.type === "mc");
+  const qs = levelList(slug, AUD).flatMap((l) => lvlQs(slug, l)).filter((q) => q.type === "mc" && q.matters);
   const answers: DeckData["answers"] = {};
   qs.forEach((q, i) => {
     const last = (q.opts?.length ?? 2) - 1;
@@ -237,20 +257,7 @@ function Preview() {
             // home-path: a couple mid-journey, so Home's Path card has a
             // waypoint to point at.
             view === "home-path"
-              ? ({
-                  ...session,
-                  path: {
-                    generatedAt: 1,
-                    version: 1,
-                    questionCount: 63,
-                    steps: Object.fromEntries(
-                      ["trailhead", "fork", "storehouse", "table", "garden", "valley", "hilltop", "horizon", "summit"].map(
-                        (key, i) => [i, { key, mechanic: "guess", qids: [] }],
-                      ),
-                    ),
-                  },
-                  pathLamps: { 0: true, 1: true, 2: true },
-                } as unknown as Session)
+              ? ({ ...session, ...PATH_SESSION(3), decks: session.decks } as Session)
               : session
           }
           role="host"
@@ -334,29 +341,12 @@ function Preview() {
   if (view === "pathintro")
     return (
       <div className="tabwrap">
-        <PathIntro onBegin={noop} onBrowseDecks={noop} t={(en: string) => en} />
+        <PathIntro steps={12} onBegin={noop} onBrowseDecks={noop} t={(en: string) => en} />
         <FakeNav on="path" />
       </div>
     );
   if (view === "pathmap") {
-    const pathSession = {
-      members: { host: { name: "Sarah", uid: "u1" }, guest: { name: "Judah", uid: "u2" } },
-      uids: { u1: true, u2: true },
-      path: {
-        generatedAt: 1,
-        version: 1,
-        questionCount: 70,
-        steps: Object.fromEntries(
-          ["trailhead", "fork", "storehouse", "table", "garden", "valley", "hilltop", "horizon", "summit"].map(
-            (key, i) => [i, { key, mechanic: "guess", qids: [] }],
-          ),
-        ),
-      },
-      // The current waypoint with one partner through it — so the two-dot
-      // walked indicator has something to say.
-      decks: { "at-table": { answers: { table: { host: "…" } } } },
-      pathLamps: { 0: true, 1: true, 2: true },
-    } as unknown as Session;
+    const pathSession = PATH_SESSION(3);
     return (
       <div className="tabwrap">
         <PathMap
@@ -371,42 +361,14 @@ function Preview() {
     );
   }
   if (view === "pathlookout") {
-    // A finished journey: every lamp lit, real answers behind every waypoint so
-    // the finale's numbers are the real scoring, not a mock.
-    const KEYS = ["trailhead", "fork", "storehouse", "table", "garden", "valley", "hilltop", "horizon", "summit"];
-    const SRC = ["fun-icebreakers", "conflict-communication", "finances-money", "in-the-home", "intimacy-physical", "past-baggage", "faith-worship-practice", "dreams-future", "values-convictions"];
-    const decks: Record<string, { answers: Record<string, unknown>; guesses: Record<string, unknown> }> = {
-      "at-table": { answers: {}, guesses: {} },
-    };
-    const steps: Record<string, unknown> = {};
-    KEYS.forEach((key, i) => {
-      const slug = SRC[i];
-      const qs = (DECKS[slug]?.questions ?? []).filter((q) => q.type !== "open").slice(0, 5);
-      decks[slug] ??= { answers: {}, guesses: {} };
-      qs.forEach((q, n) => {
-        // Agreement walks down the trail (early steps close, later ones apart),
-        // so brightest/hardest are visibly different waypoints.
-        const apart = i >= 5 && n % 2 === 0;
-        const hi = q.type === "scale" ? 5 : (q.opts?.length ?? 2) - 1;
-        decks[slug].answers[q.id] = { host: q.type === "scale" ? 3 : 0, guest: apart ? hi : q.type === "scale" ? 3 : 0 };
-        if (q.guessable) decks[slug].guesses[q.id] = { host: q.type === "scale" ? 3 : 0, guest: q.type === "scale" ? 3 : 0 };
-      });
-      decks["at-table"].answers[key] = { host: "Something honest.", guest: "Mine too." };
-      steps[i] = { key, mechanic: i === 8 ? "noguess" : "guess", qids: qs.map((q) => q.id) };
-    });
-    const s = {
-      members: { host: { name: "Sarah", uid: "u1" }, guest: { name: "Judah", uid: "u2" } },
-      uids: { u1: true, u2: true },
-      decks,
-      path: { generatedAt: 1, version: 1, questionCount: 45, steps },
-      pathLamps: Object.fromEntries(KEYS.map((_, i) => [i, true])),
-    } as unknown as Session;
+    // A finished journey: every step finished together, real answers behind it.
+    const n = Object.keys(pathOf().steps!).length;
     return (
       <PathFlow
         code="ABCD"
         role="host"
-        session={s}
-        index={9}
+        session={PATH_SESSION(n)}
+        index={n}
         myName="Sarah"
         partnerName="Judah"
         onExit={noop}
@@ -414,18 +376,13 @@ function Preview() {
     );
   }
   if (view === "patharrival") {
-    const s = {
-      members: { host: { name: "Sarah", uid: "u1" }, guest: { name: "Judah", uid: "u2" } },
-      uids: { u1: true, u2: true },
-      decks: {},
-    } as unknown as Session;
     return (
       <PathStep
         code={HARNESS_CODE}
         role="host"
-        session={s}
+        session={PATH_SESSION(1)}
         index={1}
-        step={{ key: "fork", mechanic: "guess", qids: ["CONF-038", "CONF-002"] }}
+        step={pathOf().steps!["1"]}
         myName="Sarah"
         partnerName="Judah"
         onExit={noop}
@@ -518,7 +475,7 @@ function Preview() {
     "reveal-t2": 84, // ~78% — petals join
     "reveal-t3": 98, // ~94% — the grand bloom
   };
-  const tuned = view in LADDER ? tunedReveal("fun-icebreakers", LADDER[view]) : null;
+  const tuned = view in LADDER ? tunedReveal("work-money", LADDER[view]) : null;
   const deck =
     view === "reveal90"
       ? fakeDeck(slugB, 1, 0, true)

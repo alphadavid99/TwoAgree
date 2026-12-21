@@ -9,6 +9,7 @@ import { optText } from "./who";
 import { DECKS, type Question } from "./questions";
 import { revealedQs } from "./progress";
 import { scoreQ, type AnswerValue, type Role } from "./scoring";
+import type { Aud } from "./aud";
 import type { Session } from "../types";
 
 export type Discovery = {
@@ -25,12 +26,12 @@ export type Discovery = {
  * made and got wrong: a partner's wrong guess about you is their discovery to
  * read, not yours.
  */
-export function discoveries(decks: Session["decks"], role: Role): Discovery[] {
+export function discoveries(decks: Session["decks"], role: Role, aud: Aud): Discovery[] {
   const out: Discovery[] = [];
   for (const slug in decks ?? {}) {
     if (!DECKS[slug]) continue;
     const deck = decks![slug];
-    for (const q of revealedQs(slug, deck, role)) {
+    for (const q of revealedQs(slug, deck, role, aud)) {
       if (q.type === "open" || !q.guessable) continue;
       const r = scoreQ(q, deck ?? {}, role);
       if (!r.guessed || r.guessRight) continue;

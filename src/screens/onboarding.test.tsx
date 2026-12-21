@@ -8,8 +8,9 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Onboarding from "./Onboarding";
-import { DECKS } from "../lib/questions";
-import { STARTER_QIDS } from "../lib/onboarding";
+import { STAGE_KEYS } from "../lib/aud";
+import { lvlQs } from "../lib/leveling";
+import { ONB_STAGES, STARTER_QIDS } from "../lib/onboarding";
 
 vi.mock("../firebase", () => ({ app: {}, auth: { currentUser: null }, db: {}, googleProvider: {} }));
 vi.mock("../lib/functions", () => ({
@@ -34,10 +35,29 @@ describe("onboarding, the person who starts", () => {
     expect(screen.getByRole("heading", { name: "Before we start." })).toBeTruthy();
   });
 
-  it("has five starter questions, each with its own guess screen", () => {
-    const byId = new Map(DECKS["fun-icebreakers"].questions.map((q) => [q.id, q]));
-    const qs = STARTER_QIDS.map((id) => byId.get(id)!);
-    expect(qs).toHaveLength(5);
-    expect(qs.every((q) => q.guessable && q.type !== "open")).toBe(true);
+  it("offers four stages, and asks about children of everyone but friends", async () => {
+    render(<Onboarding invite={null} onDone={() => {}} />);
+    await userEvent.click(screen.getByRole("button", { name: "Start" }));
+    const kids = () => screen.queryByRole("group", { name: /already have children/ });
+    expect(ONB_STAGES.map((s) => s.key)).toEqual(STAGE_KEYS);
+    expect(kids()).toBeNull(); // not before they've said where they are
+    for (const s of ONB_STAGES) {
+      await userEvent.click(screen.getByRole("button", { name: s.en }));
+      expect(!!kids()).toBe(s.key !== "friends");
+    }
+    // It's optional: Continue doesn't wait for it.
+    await userEvent.type(screen.getByLabelText("Your name"), "Sarah");
+    await userEvent.type(screen.getByLabelText("And who are you doing this with?"), "Judah");
+    expect((screen.getByRole("button", { name: /Continue/ }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it("has five starter questions, each with its own guess screen, the same at every stage", () => {
+    expect(STARTER_QIDS).toHaveLength(5);
+    for (const stage of STAGE_KEYS) {
+      // Onboarding marks this part finished, so it must be all of it, in order.
+      const qs = lvlQs("fun", 0, { stage });
+      expect(qs.map((q) => q.id)).toEqual(STARTER_QIDS);
+      expect(qs.every((q) => q.guessable && q.type !== "open")).toBe(true);
+    }
   });
 });

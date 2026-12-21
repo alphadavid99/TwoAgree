@@ -4,8 +4,7 @@ import { db } from "../firebase";
 import type { Session } from "../types";
 import type { Role } from "../lib/scoring";
 import { mergePrivate, unpublished, type PrivateSpace } from "../lib/privacy";
-import { markStepDone, requestPublish } from "../lib/session";
-import { orderedSteps, stepDoneBy } from "../lib/path";
+import { requestPublish } from "../lib/session";
 
 // Live subscription to sessions/{code}. Replaces the legacy 1.5s REST polling.
 // `role` is derived from which member slot holds the current uid.
@@ -71,22 +70,6 @@ export function useSession(code: string | null, uid: string | undefined) {
       void requestPublish(code, part);
     }
   }, [code, role, shared]);
-
-  // A Path step you've answered every question of gets your "walked" flag —
-  // the step's equivalent of finishing a part, and what lets it publish.
-  // Here rather than in the step screen so leaving early can't skip it.
-  const marked = useRef(new Set<string>());
-  useEffect(() => {
-    if (!code || !role || !session) return;
-    for (const { index, data } of orderedSteps(session)) {
-      if (session.pathDone?.[String(index)]?.[role] === true) continue;
-      if (!stepDoneBy(session, data, role)) continue;
-      const key = `${code}|${index}`;
-      if (marked.current.has(key)) continue;
-      marked.current.add(key);
-      void markStepDone(code, index, role).catch(() => marked.current.delete(key));
-    }
-  }, [code, role, session]);
 
   return { session, role, loading, denied };
 }

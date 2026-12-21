@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { revealedRows } from "../lib/results";
-import { other, type Role } from "../lib/scoring";
+import { MIN_BASIS, other, type Role } from "../lib/scoring";
 import type { Session } from "../types";
 import { ShareCard } from "./CoreScore";
 import DecksScreen from "./DecksScreen";
 import { catComplete } from "../lib/progress";
-import { ORDER } from "../lib/questions";
 import { DeckIcon, IconShare } from "../components/icons";
 import { toneFor } from "../components/Avatar";
 import { HowScores } from "../components/HowScores";
@@ -15,6 +14,8 @@ import { shareTopic } from "../lib/shareTopic";
 import { revealWords } from "../lib/reveal";
 import { talkNext } from "../lib/talkNext";
 import { useT, useLang } from "../lib/i18n";
+import { useAud } from "../lib/audContext";
+import { topicsFor } from "../lib/leveling";
 import { Heart, RotateCw } from "lucide-react";
 import { iconLine } from "../lib/iconLine";
 
@@ -42,20 +43,25 @@ export default function ResultsScreen({
 }) {
   const t = useT();
   const lang = useLang();
+  const aud = useAud();
   const [sharing, setSharing] = useState(false);
   const [how, setHow] = useState(false);
   const [stats, setStats] = useState(false);
   const [past, setPast] = useState(rememberPast);
 
   const myName = session.members?.[role]?.name ?? t("You", "Vous");
-  const partnerName = session.members?.[other(role)]?.name ?? t("your partner", "votre partenaire");
+  const partnerName = session.members?.[other(role)]?.name ?? (aud.stage === "friends" ? t("your friend", "votre ami") : t("your partner", "votre partenaire"));
   const names = namesFor(session.members, role, myName, partnerName);
 
-  const { rows, overallPct, knownPct, basis, right, made } = revealedRows(session.decks, role);
-  const ranked = [...rows].sort((a, b) => a.pct - b.pct);
+  const { rows, overallPct: rawPct, knownPct, basis, right, made } = revealedRows(session.decks, role, aud);
+  // Too few questions that count, and there's no score to show yet.
+  const overallPct = basis >= MIN_BASIS ? rawPct : null;
+  // Only topics with enough behind them can say you're close.
+  const ranked = rows.filter((r) => r.pct != null && r.basis >= MIN_BASIS).sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0));
   const closest = ranked.length >= 2 ? ranked[ranked.length - 1] : undefined;
-  const { talked } = talkNext(session.decks, role);
-  const completeCount = ORDER.filter((s) => catComplete(s, session.decks?.[s], role)).length;
+  const { talked } = talkNext(session.decks, role, aud);
+  const topics = topicsFor(aud);
+  const completeCount = topics.filter((s) => catComplete(s, session.decks?.[s], role, aud)).length;
 
   // Day zero. Before the first reveal this tab was machinery with nothing in
   // it: two rings reading "—%", an empty agenda, an empty discoveries list.
@@ -66,7 +72,7 @@ export default function ResultsScreen({
       [
         "star",
         "Two numbers",
-        "How much you agree, and how well you actually know each other.",
+        "How much you agree on what matters, and how well you know each other.",
         "À quel point vous êtes d’accord, et à quel point vous vous connaissez vraiment.",
       ],
       [
@@ -114,7 +120,7 @@ export default function ResultsScreen({
           ))}
         </div>
         {onOpen && (
-          <button className="btn pill" type="button" onClick={() => onOpen(ORDER[0])}>
+          <button className="btn pill" type="button" onClick={() => onOpen(topics[0])}>
             {t("Start your first conversation →", "Commencer votre première conversation →")}
           </button>
         )}
@@ -183,13 +189,20 @@ export default function ResultsScreen({
             </span>
             <span className="revcard-body">
               <span className="bignum-lb">
-                {t(`You and ${firstOf(partnerName)} agree on`, `${firstOf(partnerName)} et vous êtes d’accord sur`)}
+                {overallPct != null
+                  ? t(`You and ${firstOf(partnerName)} agree on`, `${firstOf(partnerName)} et vous êtes d’accord sur`)
+                  : t(`You and ${firstOf(partnerName)} have opened`, `${firstOf(partnerName)} et vous avez ouvert`)}
               </span>
               <span className="bignum">
-                {overallPct ?? "–"}
-                <span className="bignum-pc">%</span>
+                {overallPct ?? rows.length}
+                {overallPct != null && <span className="bignum-pc">%</span>}
               </span>
             </span>
+            {overallPct == null && (
+              <span className="revcard-line">
+                {t(rows.length === 1 ? "conversation so far" : "conversations so far", rows.length === 1 ? "conversation pour l’instant" : "conversations pour l’instant")}
+              </span>
+            )}
             {words && <span className="revcard-line">{words.line}</span>}
             <span className="revcard-acts">
               <button
@@ -212,15 +225,17 @@ export default function ResultsScreen({
             {flipChip(t("Back", "Retour"))}
             <h2 className="tgback-h">{t("Your stats", "Vos chiffres")}</h2>
             <dl className="tgrows">
-              <div>
-                <dt>
-                  {t("Agree", "D’accord")}
-                  <small>
-                    {t(`Based on ${basis} question${basis === 1 ? "" : "s"} you both answered`, `Sur ${basis} question${basis === 1 ? "" : "s"} auxquelles vous avez tous deux répondu`)}
-                  </small>
-                </dt>
-                <dd>{overallPct ?? "–"}%</dd>
-              </div>
+              {overallPct != null && (
+                <div>
+                  <dt>
+                    {t("Agree", "D’accord")}
+                    <small>
+                      {t(`Based on ${basis} question${basis === 1 ? "" : "s"} where it matters that you agree`, `Sur ${basis} question${basis === 1 ? "" : "s"} où il compte que vous soyez d’accord`)}
+                    </small>
+                  </dt>
+                  <dd>{overallPct}%</dd>
+                </div>
+              )}
               {knownPct != null && (
                 <div>
                   <dt>
@@ -258,7 +273,7 @@ export default function ResultsScreen({
           known={{ pct: knownPct, done: made, total: made, right, made }}
           myName={myName}
           partnerName={partnerName}
-          conversations={{ done: completeCount, total: ORDER.length }}
+          conversations={{ done: completeCount, total: topics.length }}
           // A shared card never names a sensitive topic (lib/shareTopic.ts).
           closest={closest ? shareTopic(closest.slug, lang) : undefined}
           t={t}

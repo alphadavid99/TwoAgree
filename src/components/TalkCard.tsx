@@ -19,6 +19,11 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
 // What the label says about where you landed on this one.
 function landed(s: NextTalk, t: T): { text: string; tone: string } {
+  // Different on something it doesn't matter to agree on is only different.
+  if (!s.q.matters && s.r.verdict !== "Shared")
+    return s.r.score === 1
+      ? { text: t("The same", "Pareil"), tone: "shared" }
+      : { text: t("Different", "Différent"), tone: "shared" };
   switch (s.r.verdict) {
     case "Worth a chat":
       return { text: t("Saw it differently", "Vu différemment"), tone: "chat" };
@@ -68,9 +73,9 @@ export function TalkCard({
   const tick = async (note = "") => {
     if (!code) return;
     // Ticking a suggestion puts it on the list too, so it shows for both of you.
-    if (s.suggested) await writeTalkPin(code, s.slug, s.q.id, role, true);
+    if (s.suggested) await writeTalkPin(code, s.q.id, role, true);
     if (s.talkedByThem) setCheer(true);
-    await writeTalked(code, s.slug, s.q.id, role, true, note);
+    await writeTalked(code, s.q.id, role, true, note);
   };
   return (
     <div className="card hhero htalk">

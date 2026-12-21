@@ -3,8 +3,9 @@
 // rest of the list, and the ones you've had, with when and what you'll try.
 import { DECKS, ORDER, type Question } from "./questions";
 import { revealedQs } from "./progress";
-import { scoreQ, other, type Role, type ScoreResult } from "./scoring";
+import { jointQuestions, scoreQ, other, type Role, type ScoreResult } from "./scoring";
 import { talkList, type TalkState } from "./talks";
+import type { Aud } from "./aud";
 import type { Session } from "../types";
 
 export type NextTalk = TalkState & {
@@ -27,25 +28,28 @@ const urgency = (s: TalkState) => (s.talkedByThem && !s.talkedByMe ? 0 : !s.talk
 export function talkNext(
   decks: Session["decks"],
   role: Role,
+  aud: Aud,
 ): { next: NextTalk[]; talked: TalkedTalk[] } {
-  const { open, closed } = talkList(decks, role);
+  const { open, closed } = talkList(decks, role, aud);
   const scored = (s: TalkState) => scoreQ(s.q, decks?.[s.slug] ?? {}, role);
   const next: NextTalk[] = open
     .map((s) => ({ ...s, r: scored(s), suggested: false }))
     .sort((a, b) => urgency(a) - urgency(b));
 
   if (!next.length) {
-    // Nothing on the list yet: suggest where you were furthest apart (lowest
-    // score among the revealed differences), never one you've talked about.
+    // Nothing on the list yet: suggest where you were furthest apart on
+    // something it matters to agree on, or where you both chose something that
+    // still deserves a talk. Never one you've talked about.
     const done = new Set(closed.map((s) => s.q.id));
     let best: { slug: string; q: Question; r: ScoreResult } | null = null;
     for (const slug of ORDER) {
       const deck = decks?.[slug];
       if (!deck || !DECKS[slug]) continue;
-      for (const q of revealedQs(slug, deck, role)) {
-        if (q.type === "open" || done.has(q.id)) continue;
+      for (const q of jointQuestions(revealedQs(slug, deck, role, aud), deck)) {
+        if (!q.matters || done.has(q.id)) continue;
         const r = scoreQ(q, deck, role);
-        if (r.verdict !== "Worth a chat" || r.score == null) continue;
+        const risk = r.flags.includes("risk");
+        if ((r.verdict !== "Worth a chat" && !risk) || r.score == null) continue;
         if (!best || r.score < (best.r.score ?? 1)) best = { slug, q, r };
       }
     }

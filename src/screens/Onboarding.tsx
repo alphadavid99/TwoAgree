@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   signInAnonymously,
   linkWithCredential,
@@ -22,7 +22,12 @@ import {
 import { redeemInvite, joinByCode, createInvite } from "../lib/functions";
 import { inviteLink, type Invite } from "../lib/invite";
 import { useScrollMemory } from "../lib/scroll";
-import { optValue, withNames } from "../lib/who";
+import { forGuess, optValue, withNames } from "../lib/who";
+import { toStage } from "../lib/aud";
+import { lvlQs } from "../lib/leveling";
+import { mergePrivate } from "../lib/privacy";
+import { AudContext } from "../lib/audContext";
+import { ChildrenAsk } from "../components/ChildrenAsk";
 import {
   getOnbCheckpoint,
   setOnbCheckpoint,
@@ -30,9 +35,9 @@ import {
   setActiveCode,
 } from "../lib/local";
 import { prettyError } from "../lib/errors";
-import { DECKS, type Question } from "../lib/questions";
+import type { Question } from "../lib/questions";
 import { ONB_STAGES, STARTER_QIDS, type OnbStage } from "../lib/onboarding";
-import type { Stage } from "../types";
+import type { Session } from "../types";
 import { Mark } from "../brand/Mark";
 import { Wordmark } from "../brand/Wordmark";
 import { TopBar } from "../components/TopBar";
@@ -45,19 +50,12 @@ import type { DeckData } from "../lib/scoring";
 import { useT } from "../lib/i18n";
 import { scaleText } from "../lib/answerWords";
 
-// The onboarding starter: a hand-picked set of warm "Who's more likely to…?"
-// questions (STARTER_QIDS in ../lib/onboarding — chosen so every couple fits an
-// option). Each guessable question is answered, then you predict your partner's
-// answer (the "predict your partner" layer, same as the main play flow). Both
-// partners answer the SAME questions so the reveal overlaps. The ids live in
-// fun-icebreakers' level-0 slice, so marking that level done reveals exactly them.
-const STARTER_SLUG = "fun-icebreakers";
-const STARTER_BY_ID = new Map(
-  DECKS[STARTER_SLUG].questions.map((q) => [q.id, q]),
-);
-const STARTER_QS: Question[] = STARTER_QIDS.map((id) => STARTER_BY_ID.get(id)).filter(
-  (q): q is Question => !!q && (q.type === "mc" || q.type === "scale"),
-);
+// The onboarding starter: the first part of Fun (STARTER_QIDS in
+// ../lib/onboarding). Each question is answered, then you predict your
+// partner's answer (the same layer as the main flow). Both of you answer the
+// SAME questions, in your stage's words, so the reveal overlaps.
+const STARTER_SLUG = "fun";
+const starterQs = (stage: OnbStage): Question[] => lvlQs(STARTER_SLUG, 0, { stage });
 
 // The eight-child stagger is an ARRIVAL gesture — it takes ~0.9s to settle.
 // Onboarding replayed it on every one of its ~15 steps, so each tap was
@@ -124,9 +122,9 @@ export default function Onboarding({
 
   const [myName, setMyName] = useState(saved?.myName ?? "");
   const [partnerName, setPartnerName] = useState(saved?.partnerName ?? "");
-  const [stage, setStage] = useState<OnbStage | null>(
-    (saved?.stage as OnbStage) ?? null,
-  );
+  const [stage, setStage] = useState<OnbStage | null>(() => toStage(saved?.stage) ?? null);
+  // "Do either of you already have children?": optional, kept on the session.
+  const [kids, setKids] = useState<boolean | null>(null);
   const [code, setCode] = useState(saved?.code ?? "");
   const [role, setRole] = useState<"host" | "guest">(saved?.role ?? "host");
   const [busy, setBusy] = useState(false);
@@ -152,7 +150,8 @@ export default function Onboarding({
   );
   const [bankedCount, setBankedCount] = useState(0);
 
-  const partner = partnerName.trim() || t("your partner", "votre partenaire");
+  const partner =
+    partnerName.trim() || (stage === "friends" ? t("your friend", "votre ami") : t("your partner", "votre partenaire"));
 
   const enter = useStepEnter(`${stage}|${stepA}|${stepB}|${signIn}|${fallback}`);
 
@@ -210,7 +209,7 @@ export default function Onboarding({
     if (!user) return setBusy(false);
     try {
       await recordConsent(user.uid);
-      const c = await createSession(user.uid, myName.trim(), (stage ?? undefined) as Stage);
+      const c = await createSession(user.uid, myName.trim(), stage ?? undefined, stage === "friends" ? undefined : (kids ?? undefined));
       setCode(c);
       setRole("host");
       // The seat exists from here on — record it immediately so a reload can
@@ -249,11 +248,11 @@ export default function Onboarding({
         setInitiatorName(val?.members?.host?.name ?? "");
         // The path screen after the reveal is stage-keyed — inherit the stage
         // the initiator set so the invitee sees the same tailored conversations.
-        if (val?.stage) setStage(val.stage as OnbStage);
+        setStage(toStage(val?.stage) ?? null);
         // Their answers stay private until you've both finished, so this
         // reads only the shared "done" flag on the starter questions.
         const decks = (val.decks ?? {}) as Record<string, { done?: Record<string, { host?: boolean }> }>;
-        setBankedCount(decks[STARTER_SLUG]?.done?.[0]?.host === true ? STARTER_QS.length : 0);
+        setBankedCount(decks[STARTER_SLUG]?.done?.[0]?.host === true ? STARTER_QIDS.length : 0);
       } catch {
         /* count is a nicety */
       }
@@ -386,6 +385,7 @@ export default function Onboarding({
     if (stepB === "questions") {
       return (
         <OnbQuestions
+          stage={stage ?? "relationship"}
           code={code}
           role={role}
           t={t}
@@ -406,6 +406,7 @@ export default function Onboarding({
     if (stepB === "reveal") {
       return (
         <RevealStep
+          stage={stage ?? "relationship"}
           code={code}
           role={role}
           myName={myName.trim() || t("You", "Vous")}
@@ -442,7 +443,7 @@ export default function Onboarding({
     // path — the same "Where would you like to start?" chooser the initiator gets
     return (
       <StartMenu
-        stage={stage ?? "dating"}
+        stage={stage ?? "relationship"}
         onPick={(slug) => finish(slug)}
         onSeeAll={() => finish()}
       />
@@ -503,13 +504,14 @@ export default function Onboarding({
         <label htmlFor="them">{t("And who are you doing this with?", "Et avec qui faites-vous ceci ?")}</label>
         <input className="input" id="them" maxLength={20} value={partnerName} onChange={(e) => setPartnerName(e.target.value)} placeholder={t("e.g. Judah", "p. ex. Judah")} />
         <div className="fieldlabel" id="stage-l">{t("Where are you two right now?", "Où en êtes-vous tous les deux ?")}</div>
-        <div className="stagegrid stagerow" role="group" aria-labelledby="stage-l">
+        <div className="stagegrid" role="group" aria-labelledby="stage-l">
           {ONB_STAGES.map((s) => (
             <button key={s.key} type="button" className={`stagechip ${stage === s.key ? "on" : ""}`} onClick={() => setStage(s.key)} aria-pressed={stage === s.key}>
               {t(s.en, s.fr)}
             </button>
           ))}
         </div>
+        {stage && stage !== "friends" && <ChildrenAsk value={kids} onPick={setKids} />}
         <button className="btn pill" type="button" disabled={!myName.trim() || !partnerName.trim() || !stage} onClick={() => setStepA("consent")}>
           {t("Continue →", "Continuer →")}
         </button>
@@ -528,6 +530,7 @@ export default function Onboarding({
   if (stepA === "questions") {
     return (
       <OnbQuestions
+        stage={stage ?? "relationship"}
         code={code}
         role={role}
         t={t}
@@ -570,7 +573,7 @@ export default function Onboarding({
   // the app.
   return (
     <StartMenu
-      stage={stage ?? "dating"}
+      stage={stage ?? "relationship"}
       onPick={(slug) => finish(slug)}
       onSeeAll={() => finish()}
     />
@@ -704,6 +707,7 @@ function AboutBody({
 
 // ---- Answer + predict-your-partner sequence --------------------------------
 function OnbQuestions({
+  stage,
   code,
   role,
   heading,
@@ -712,6 +716,7 @@ function OnbQuestions({
   onDone,
   t,
 }: {
+  stage: OnbStage;
   code: string;
   role: "host" | "guest";
   heading: string;
@@ -720,6 +725,7 @@ function OnbQuestions({
   onDone: () => void;
   t: T;
 }) {
+  const [qs] = useState(() => starterQs(stage));
   const [idx, setIdx] = useState(0);
   const [pend, setPend] = useState<number | null>(null);
   const [pendGuess, setPendGuess] = useState<number | null>(null);
@@ -732,9 +738,9 @@ function OnbQuestions({
     guest: role === "guest" ? myName : partnerName,
     me: role,
   };
-  const q = STARTER_QS[idx] ? withNames(STARTER_QS[idx], names) : undefined;
+  const q = qs[idx] ? withNames(qs[idx], names) : undefined;
   const stored = (v: number) => (q ? optValue(q, v) : v);
-  const last = idx + 1 >= STARTER_QS.length;
+  const last = idx + 1 >= qs.length;
   const guessable = !!q && q.guessable && q.type !== "open";
   // Arrival on the first question only; the other ~9 answer/guess screens are
   // steps, and the question card carries its own glide.
@@ -758,7 +764,7 @@ function OnbQuestions({
   const submitAnswer = async () => {
     if (pend == null || busy || !q) return;
     setBusy(true);
-    await writeAnswer(code, STARTER_SLUG, q.id, role, q.type === "mc" ? stored(pend) : pend);
+    await writeAnswer(code, q.id, role, q.type === "mc" ? stored(pend) : pend, "talk");
     setBusy(false);
     // Guessable → predict the partner before advancing; otherwise move on.
     if (guessable) {
@@ -772,7 +778,7 @@ function OnbQuestions({
   const lockGuess = async () => {
     if (pendGuess == null || busy || !q) return;
     setBusy(true);
-    await writeGuess(code, STARTER_SLUG, q.id, role, q.type === "mc" ? stored(pendGuess) : pendGuess);
+    await writeGuess(code, q.id, q.type === "mc" ? stored(pendGuess) : pendGuess);
     setBusy(false);
     await advance();
   };
@@ -783,7 +789,7 @@ function OnbQuestions({
   }
 
   // Shared input — the scale orbs / MC options, reused by answer and guess steps.
-  const input = (value: number | null, onPick: (i: number) => void, guess?: boolean) =>
+  const input = (q: Question, value: number | null, onPick: (i: number) => void, guess?: boolean) =>
     q.type === "scale" ? (
       <>
         <div className="slabels">
@@ -823,12 +829,14 @@ function OnbQuestions({
 
   const progress = (
     <div className="qprog">
-      <i style={{ "--p": `${Math.round(((idx + 1) / STARTER_QS.length) * 100)}%` } as CSSProperties} />
+      <i style={{ "--p": `${Math.round(((idx + 1) / qs.length) * 100)}%` } as CSSProperties} />
     </div>
   );
 
   // ---- Guess step: predict the partner's answer ----
   if (guessing) {
+    // The question about your partner where it has one, in their words.
+    const gq = forGuess(q);
     const yourText = q.type === "scale" ? scaleText(q, pend, t) : q.opts?.[pend as number];
     return (
       <section className={enter}>
@@ -845,7 +853,7 @@ function OnbQuestions({
             <div className="eyebrow">{t("Your guess", "Votre intuition")}</div>
             <span className="badge honey">&#10022; {t("Guess", "Devinez")}</span>
           </div>
-          <div className="qtext">{q.q}</div>
+          <div className="qtext">{gq.q}</div>
           <div className="yousaid">
             <div>
               <div className="eyebrow">
@@ -859,7 +867,7 @@ function OnbQuestions({
             <span style={{ color: "var(--amber)" }}>{partnerName}</span>
             {t(" say?", " ?")}
           </p>
-          {input(pendGuess, setPendGuess, true)}
+          {input(gq, pendGuess, setPendGuess, true)}
         </div>
         <button
           className="btn honey"
@@ -886,7 +894,7 @@ function OnbQuestions({
       <p className="helper muted center" style={{ marginTop: 12 }}>{heading}</p>
       <div key={q.id} className="qcard glide-in" style={{ marginTop: 12 }}>
         <div className="qtext">{q.q}</div>
-        {input(pend, setPend)}
+        {input(q, pend, setPend)}
       </div>
       <button className="btn" type="button" disabled={pend == null || busy} onClick={submitAnswer}>
         {guessable
@@ -895,7 +903,7 @@ function OnbQuestions({
             ? t("Done →", "Terminé →")
             : t("Next →", "Suivant →")}
       </button>
-      <div className="hint">{t(`${idx + 1} OF ${STARTER_QS.length}`, `${idx + 1} SUR ${STARTER_QS.length}`)}</div>
+      <div className="hint">{t(`${idx + 1} OF ${qs.length}`, `${idx + 1} SUR ${qs.length}`)}</div>
     </section>
   );
 }
@@ -905,6 +913,7 @@ function OnbQuestions({
 // Both partners have answered by now, so the level-0 ceremony is ready; we read
 // the warm-up deck once and hand it to the shared RevealScreen.
 function RevealStep({
+  stage,
   code,
   role,
   myName,
@@ -912,6 +921,7 @@ function RevealStep({
   onDone,
   t,
 }: {
+  stage: OnbStage;
   code: string;
   role: "host" | "guest";
   myName: string;
@@ -923,10 +933,12 @@ function RevealStep({
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let live = true;
-    get(ref(db, `sessions/${code}/decks/${STARTER_SLUG}`))
+    get(ref(db, `sessions/${code}`))
       .then((snap) => {
         if (!live) return;
-        setDeck((snap.val() ?? {}) as DeckData);
+        // Gathered by topic, wherever each answer is stored (lib/privacy.ts).
+        const s = snap.val() as Session | null;
+        setDeck((s ? mergePrivate(s, null, role)?.decks?.[STARTER_SLUG] : undefined) ?? {});
         setLoaded(true);
       })
       .catch(() => {
@@ -935,7 +947,8 @@ function RevealStep({
     return () => {
       live = false;
     };
-  }, [code]);
+  }, [code, role]);
+  const aud = useMemo(() => ({ stage }), [stage]);
 
   if (!loaded) {
     return (
@@ -948,16 +961,18 @@ function RevealStep({
     );
   }
   return (
-    <RevealScreen
-      slug={STARTER_SLUG}
-      level={0}
-      role={role}
-      deck={deck ?? {}}
-      pick={deck?.pick?.[0]}
-      myName={myName}
-      partnerName={partnerName}
-      onDone={onDone}
-    />
+    <AudContext.Provider value={aud}>
+      <RevealScreen
+        slug={STARTER_SLUG}
+        level={0}
+        role={role}
+        deck={deck ?? {}}
+        pick={deck?.pick?.[0]}
+        myName={myName}
+        partnerName={partnerName}
+        onDone={onDone}
+      />
+    </AudContext.Provider>
   );
 }
 

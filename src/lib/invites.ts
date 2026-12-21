@@ -9,6 +9,8 @@
 // database rules hold both partners to that (database.rules.json, "invites").
 import { ref, set, serverTimestamp } from "firebase/database";
 import { db } from "../firebase";
+import { lvlQs } from "./leveling";
+import { audOf } from "./aud";
 import type { Role } from "./scoring";
 import type { Session } from "../types";
 
@@ -30,8 +32,11 @@ export const KEEP_MS = 14 * 24 * 60 * 60 * 1000;
 
 export const inviteKey = (slug: string, level: number) => `${slug}~${level}`;
 
+/** Only for parts this couple has: one sent before the topics changed is ignored. */
 export const invitesOf = (s: Session | null | undefined): Invite[] =>
-  Object.values(s?.invites ?? {}).filter((i): i is Invite => !!i && typeof i.slug === "string");
+  Object.values(s?.invites ?? {}).filter(
+    (i): i is Invite => !!i && typeof i.slug === "string" && lvlQs(i.slug, i.level, audOf(s)).length > 0,
+  );
 
 export const inviteFor = (s: Session | null | undefined, slug: string, level: number): Invite | undefined =>
   s?.invites?.[inviteKey(slug, level)];

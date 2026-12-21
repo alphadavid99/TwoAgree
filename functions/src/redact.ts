@@ -31,6 +31,7 @@ export interface RawDeck {
 export interface RawSession {
   created?: number;
   stage?: string;
+  children?: boolean;
   members?: Partial<Record<Role, { name?: string; uid?: string }>>;
   uids?: Record<string, boolean>;
   decks?: Record<string, RawDeck>;
@@ -51,6 +52,8 @@ export interface Talk {
 export interface RedactedSession {
   created?: number;
   stage?: string;
+  /** "Do either of you already have children?", if one of you answered it. */
+  children?: boolean;
   yourRole: Role | null;
   /** The partner's display name only — they chose to show you that. */
   partnerName?: string;
@@ -128,6 +131,7 @@ export function redactSessionForSubject(s: RawSession, uid: string): RedactedSes
   return {
     created: s.created,
     stage: s.stage,
+    ...(s.children !== undefined ? { children: s.children } : {}),
     yourRole: role,
     ...(partnerName ? { partnerName } : {}),
     decks,

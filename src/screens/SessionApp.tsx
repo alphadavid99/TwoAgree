@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type { User } from "firebase/auth";
 import { ORDER } from "../lib/questions";
-import { lvlQs, nLevels, partName } from "../lib/leveling";
+import { lvlQs, nLevels, partName, partNo, topicsFor } from "../lib/leveling";
+import { audKey, audOf, type Aud } from "../lib/aud";
+import { AudContext } from "../lib/audContext";
+import { hasPath } from "../lib/path";
+import { firstName } from "../lib/who";
 import {
   curLevel,
   levelDone,
@@ -92,11 +96,12 @@ function deckEntry(
   slug: string,
   session: Session,
   role: Role,
+  aud: Aud,
 ): { flow: Flow; level: number } {
   const d = session.decks?.[slug];
-  if (catComplete(slug, d, role)) return { flow: "reviewDeck", level: 0 };
-  if (nLevels(slug) > 1) return { flow: "picker", level: 0 };
-  const lvl = curLevel(slug, d, role);
+  if (catComplete(slug, d, role, aud)) return { flow: "reviewDeck", level: 0 };
+  if (nLevels(slug, aud) > 1) return { flow: "picker", level: 0 };
+  const lvl = curLevel(slug, d, role, aud);
   return { flow: levelDone(d, lvl, role) ? "review" : "play", level: lvl };
 }
 
@@ -131,13 +136,21 @@ function SessionScreens({
   const t = useT();
   const lang = useLang();
   const { session, role, loading, denied } = useSession(code, user.uid);
+  // Where the two of you are decides which questions there are, and how
+  // they're worded. One object while it doesn't change.
+  const audNow = audOf(session);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const aud = useMemo(() => audNow, [audKey(audNow)]);
   const [tab, setTab] = useState<Tab>("home");
   // Where the couple actually is, remembered across app opens. Defaulting to
   // ORDER[0] meant Home pointed at the first deck in the bank on every reload,
   // under a greeting that promises "Where you left off, together".
-  const [slug, setSlug] = useState(
+  const [slugState, setSlug] = useState(
     () => openSlug ?? getLastDeck(user.uid, code) ?? ORDER[0],
   );
+  // The last conversation you opened, if it's one this couple has.
+  const topics = topicsFor(aud);
+  const slug = topics.includes(slugState) ? slugState : topics[0];
   const [level, setLevel] = useState(0);
   const [flow, setFlow] = useState<Flow>(null);
   // Was this reveal already unlocked when we arrived? If it unlocks WHILE the
@@ -155,11 +168,11 @@ function SessionScreens({
   useEffect(() => {
     if (!openSlug || opened.current || !session || !role) return;
     opened.current = true;
-    const { flow: f, level: l } = deckEntry(openSlug, session, role);
+    const { flow: f, level: l } = deckEntry(openSlug, session, role, aud);
     setSlug(openSlug);
     setLevel(l);
     setFlow(f);
-  }, [openSlug, session, role]);
+  }, [openSlug, session, role, aud]);
 
   // A reveal counts as seen once its ceremony is actually on screen — that's
   // what retires the herald card on Home.
@@ -168,13 +181,13 @@ function SessionScreens({
     const d = session.decks?.[slug];
     const ready =
       levelComplete(d, level, role) &&
-      jointQuestions(lvlQs(slug, level), d ?? {}).length > 0;
+      jointQuestions(lvlQs(slug, level, aud), d ?? {}).length > 0;
     if (!ready) return;
     if (lockedOnEntry.current && !openReveal) return; // still on the threshold
     const key = revealKey(slug, level);
     markRevealSeen(user.uid, code, key);
     setSeen((prev) => (prev.includes(key) ? prev : [...prev, key]));
-  }, [flow, slug, level, openReveal, session, role, user.uid, code]);
+  }, [flow, slug, level, openReveal, session, role, aud, user.uid, code]);
   // Which tab the play/reveal flow was entered from, so × returns there.
   const [flowReturn, setFlowReturn] = useState<Tab>("home");
   // The Path step being walked (full-screen, no bottom nav), or null on the map.
@@ -259,7 +272,8 @@ function SessionScreens({
   const deck = session.decks?.[slug];
   const myName = session.members?.[role]?.name ?? t("You", "Vous");
   const partnerName =
-    session.members?.[other(role)]?.name ?? t("your partner", "votre partenaire");
+    session.members?.[other(role)]?.name ??
+    (aud.stage === "friends" ? t("your friend", "votre ami") : t("your partner", "votre partenaire"));
   // Both names by role, for "which of you" questions: the same order on both
   // phones, whoever is looking (lib/who.ts).
   const names = {
@@ -274,10 +288,10 @@ function SessionScreens({
     setTab(flowReturn);
   };
 
-  const pending = readyReveals(session.decks, role).filter(
+  const pending = readyReveals(session.decks, role, aud).filter(
     (r) =>
       !seen.includes(revealKey(r.slug, r.level)) &&
-      jointQuestions(lvlQs(r.slug, r.level), session.decks?.[r.slug] ?? {}).length > 0,
+      jointQuestions(lvlQs(r.slug, r.level, aud), session.decks?.[r.slug] ?? {}).length > 0,
   );
 
   const openPendingReveal = (s: string, lvl: number) => {
@@ -292,8 +306,7 @@ function SessionScreens({
   };
 
   const revealReady = (s: string, lvl: number) =>
-    levelComplete(session.decks?.[s], lvl, role) &&
-    jointQuestions(lvlQs(s, lvl), session.decks?.[s] ?? {}).length > 0;
+    levelComplete(session.decks?.[s], lvl, role);
 
   // Starting a part you haven't begun, with your partner in the session:
   // offer to do it together, now, first.
@@ -301,7 +314,7 @@ function SessionScreens({
     !!session.members?.guest?.uid &&
     !levelDone(session.decks?.[s], lvl, role) &&
     !levelDone(session.decks?.[s], lvl, other(role)) &&
-    doneInLevel(s, lvl, session.decks?.[s], role) === 0;
+    doneInLevel(s, lvl, session.decks?.[s], role, aud) === 0;
 
   const enterFlow = (f: Flow, s: string, lvl: number, offerLive = true) => {
     if (f === "play" && offerLive && canAskLive(s, lvl)) {
@@ -321,7 +334,7 @@ function SessionScreens({
     // Finished decks reopen as the full breakdown; multi-part decks open the
     // picker so a couple can choose any part and see both partners' per-part
     // state (brief 2 §A7d); single-part decks go straight in.
-    const { flow: f, level: l } = deckEntry(s, session, role);
+    const { flow: f, level: l } = deckEntry(s, session, role, aud);
     enterFlow(f, s, l);
   };
 
@@ -340,9 +353,11 @@ function SessionScreens({
     enterFlow(levelDone(session.decks?.[slug], lvl, role) ? "review" : "play", slug, lvl);
   };
 
-  const partnerFirst = partnerName.trim().split(/\s+/)[0] || partnerName;
+  const partnerFirst = firstName(partnerName);
+  // Friends have conversations only.
+  const pathOn = PATH_ENABLED && hasPath(session);
   const partLabel = (s: string, lvl: number) =>
-    nLevels(s) > 1 ? `${deckName(s, lang)} · ${partName(s, lvl)}` : deckName(s, lang);
+    nLevels(s, aud) > 1 ? `${deckName(s, lang)} · ${partName(s, lvl)}` : deckName(s, lang);
 
   const askTogether = (s: string, lvl: number) => {
     track("live asked", { deck: s });
@@ -406,8 +421,8 @@ function SessionScreens({
   // the request.
   const shareLive = async () => {
     const text = t(
-      `${myName.trim().split(/\s+/)[0]} would like to start ${partLabel(slug, level)} with you on TwoAgree.`,
-      `${myName.trim().split(/\s+/)[0]} aimerait commencer ${partLabel(slug, level)} avec vous sur TwoAgree.`,
+      `${firstName(myName)} would like to start ${partLabel(slug, level)} with you on TwoAgree.`,
+      `${firstName(myName)} aimerait commencer ${partLabel(slug, level)} avec vous sur TwoAgree.`,
     );
     const url = window.location.origin;
     if (navigator.share) {
@@ -420,7 +435,7 @@ function SessionScreens({
   // From Results: always open the deck's revealed levels as a review, even if
   // the deck isn't finished yet (a row only exists once a level is revealed).
   const openReview = (s: string) => {
-    if (!revealedQs(s, session.decks?.[s], role).length) {
+    if (!revealedQs(s, session.decks?.[s], role, aud).length) {
       openDeck(s);
       return;
     }
@@ -442,8 +457,8 @@ function SessionScreens({
     <>
       {choose && !showIncoming && (
         <Sheet
-          eyebrow={nLevels(choose.slug) > 1 ? t(`${deckName(choose.slug, lang)} · Part ${choose.level + 1}`, `${deckName(choose.slug, lang)} · Partie ${choose.level + 1}`) : undefined}
-          title={nLevels(choose.slug) > 1 ? partName(choose.slug, choose.level) : deckName(choose.slug, lang)}
+          eyebrow={nLevels(choose.slug, aud) > 1 ? t(`${deckName(choose.slug, lang)} · Part ${partNo(choose.slug, choose.level, aud)}`, `${deckName(choose.slug, lang)} · Partie ${partNo(choose.slug, choose.level, aud)}`) : undefined}
+          title={nLevels(choose.slug, aud) > 1 ? partName(choose.slug, choose.level) : deckName(choose.slug, lang)}
           onClose={() => setChoose(null)}
         >
           <button className="livechoice live" type="button" onClick={() => askTogether(choose.slug, choose.level)}>
@@ -611,6 +626,8 @@ function SessionScreens({
           myName={myName}
           partnerName={partnerName}
           members={session.members}
+          code={code}
+          kids={session.children}
           onSelect={selectPart}
           onExit={exitFlow}
         />
@@ -648,7 +665,7 @@ function SessionScreens({
           deck={deck}
           myName={myName}
           partnerName={partnerName}
-          questions={revealedQs(slug, deck, role)}
+          questions={revealedQs(slug, deck, role, aud)}
           review
           code={code}
           talkFirst={flowReturn === "results"}
@@ -658,9 +675,7 @@ function SessionScreens({
     }
 
     if (flow === "review") {
-      const ready =
-        levelComplete(deck, level, role) &&
-        jointQuestions(lvlQs(slug, level), deck ?? {}).length > 0;
+      const ready = levelComplete(deck, level, role);
       if (ready) {
         // If it became ready while they were sitting here, hold the moment. The
         // live listener used to swap the waiting screen straight into the
@@ -719,10 +734,10 @@ function SessionScreens({
       // You've finished, they haven't (item 1): both of you, one quiet line, two
       // ways on, and an optional calendar link. No counts, no blame.
       const partLabel =
-        nLevels(slug) > 1
+        nLevels(slug, aud) > 1
           ? t(
-              `${deckName(slug, lang)} · Part ${level + 1}`,
-              `${deckName(slug, lang)} · Partie ${level + 1}`,
+              `${deckName(slug, lang)} · Part ${partNo(slug, level, aud)}`,
+              `${deckName(slug, lang)} · Partie ${partNo(slug, level, aud)}`,
             )
           : deckName(slug, lang);
       const ics = talkEventIcs(
@@ -750,8 +765,8 @@ function SessionScreens({
             </h2>
             <p className="sub center" style={{ margin: "10px 24px 0" }}>
               {t(
-                `${partLabel} opens when ${partnerName.trim().split(/\s+/)[0]} has answered too.`,
-                `${partLabel} s’ouvrira quand ${partnerName.trim().split(/\s+/)[0]} aura répondu aussi.`,
+                `${partLabel} opens when ${firstName(partnerName)} has answered too.`,
+                `${partLabel} s’ouvrira quand ${firstName(partnerName)} aura répondu aussi.`,
               )}
             </p>
             <p className="sub serif center" style={{ fontStyle: "italic", margin: "14px 24px 6px", color: "var(--ink)" }}>
@@ -800,8 +815,8 @@ function SessionScreens({
               button and the bell, always in the same place. */}
           <TabHeader
             role={role}
-            myName={firstWord(myName)}
-            partnerName={firstWord(partnerName)}
+            myName={firstName(myName)}
+            partnerName={firstName(partnerName)}
             joined={!!session.members?.[other(role)]}
             myPhoto={session.members?.[role]?.photo}
             partnerPhoto={session.members?.[other(role)]?.photo}
@@ -821,7 +836,7 @@ function SessionScreens({
                 onTogether={() => setTab("results")}
                 pending={pending}
                 onOpenReveal={openPendingReveal}
-                onPath={PATH_ENABLED ? () => setTab("path") : undefined}
+                onPath={pathOn ? () => setTab("path") : undefined}
               />
             )}
             {tab === "decks" && (
@@ -829,6 +844,7 @@ function SessionScreens({
                 actSlot={actSlot}
                 onPart={openPart}
                 session={session}
+                code={code}
                 role={role}
                 onPlay={openDeck}
                 current={slug}
@@ -836,7 +852,7 @@ function SessionScreens({
                 forYouFresh={fyFresh}
               />
             )}
-            {PATH_ENABLED && tab === "path" && (
+            {pathOn && tab === "path" && (
               <PathScreen
                 code={code}
                 session={session}
@@ -870,7 +886,7 @@ function SessionScreens({
 
         {/* Floating pill nav — the honey pill slides to whichever tab you pick. */}
         <PillNav
-          items={TABS.map(({ key, en, fr, Icon }) => ({ key, label: t(en, fr), Icon }))}
+          items={TABS.filter((x) => x.key !== "path" || pathOn).map(({ key, en, fr, Icon }) => ({ key, label: t(en, fr), Icon }))}
           active={tab}
           onSelect={(k) => setTab(k as Tab)}
         />
@@ -879,14 +895,9 @@ function SessionScreens({
   };
 
   return (
-    <>
+    <AudContext.Provider value={aud}>
       {renderView()}
       {sheets}
-    </>
+    </AudContext.Provider>
   );
-}
-
-// Headers speak in first names: full names stretch the chip.
-function firstWord(n: string): string {
-  return /^(your partner|votre partenaire)$/i.test(n.trim()) ? n.trim() : n.trim().split(/\s+/)[0] || n;
 }

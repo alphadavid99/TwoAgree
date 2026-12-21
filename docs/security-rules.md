@@ -34,7 +34,11 @@ Built and emulator-tested (`npm run test:rules`, `src/lib/privacy.rules.test.ts`
 This replaces the per-answer read gate that used to be staged here.
 
 - **Your answers, guesses and importance ratings** are written to
-  `private/{uid}/{code}/decks/{slug}/{answers|guesses|importance}/{qid}`.
+  `private/{uid}/{code}/decks/{store}/{answers|guesses|importance}/{qid}`.
+  `store` is the topic, or for a question older than the topics (Dec 2026) the
+  deck it was in then, so nobody's answers had to be moved
+  (`src/lib/questions.ts` `storeOf`). `via/{qid}` ("path", "talk" or "both")
+  sits beside them: where you've met the question. It is yours alone.
   Only you can read or write it; entries are scalars, only for a session
   you're a member of, and you can revise them until the part opens (the guess
   screen's "change").
@@ -45,8 +49,12 @@ This replaces the per-answer read gate that used to be staged here.
 - **A part opens when both "done" flags are in.** The `publishPart` callable
   (and the reveal-email trigger, once that's deployed) copies exactly that
   part's entries for both partners into the shared session and stamps it
-  published, in one atomic update. An entry already in the shared session is
-  never rewritten, so once a part opens its answers can't change. Each partner can only write their own role's
+  published, in one atomic update. A question opens only if you both answered
+  it, so nothing shared says who passed. A part opens once: asking again
+  changes nothing. A question can come up a second time (in your path, then in
+  a conversation); if one of you changes their answer there, finishing that
+  second part is what opens the new one, and `changed/{qid}/{role}` marks it.
+  Each partner can only write their own role's
   `done` / `started` / `pathDone` flag, so neither can open the other's answers
   early. Path steps use `pathDone/{step}/{role}` and `pathPublished/{step}`.
 - **Partner status** ("Judah hasn't started this part yet") reads only the
@@ -57,16 +65,21 @@ This replaces the per-answer read gate that used to be staged here.
   now; `note` ("One thing we'll try") is a 1–280 character string, readable by
   both members, never by an outsider. Export returns only your own; delete
   removes yours and keeps your partner's. Emulator-tested.
-- **Existing sessions** need the one-off move in
-  `scripts/migrate-private-answers.mjs` (dry run by default; emulator-tested).
+- **`stage` and `children`** (Dec 2026): either member can set the stage once,
+  when it has never been set; nobody can change it from a client. `children` is
+  a yes or no either member can set.
+- **The path** is laid by `generatePath` and can't be written by a client. A
+  couple on an older path move to the new steps; where they'd got to is kept
+  under `pathBefore`, and every answer stays with its question.
+- **Life right now** (check-in parts) can be answered again 90 days after it
+  opened: `publishPart({ slug, level, again: true })` closes the part. The
+  answers stay as they were until you've both finished it again.
 
 ### Deploy order (Dave)
 
 1. `firebase deploy --only functions` (adds `publishPart`).
 2. `firebase deploy --only database` (the new rules).
 3. Deploy Hosting (the client that writes to the private space).
-4. Run the migration dry run against live, check it, then `--apply`.
-
 Between 2 and 3, a client still on the old build cannot save answers (the old
 write path is closed), so do 2 and 3 back to back.
 

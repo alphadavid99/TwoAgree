@@ -47,8 +47,8 @@ export function markRevealSeen(uid: string, code: string, key: string): void {
   try {
     const seen = getSeenReveals(uid, code);
     if (seen.includes(key)) return;
-    // Keep the list bounded — the bank has 21 decks, so 60 is generous.
-    localStorage.setItem(seenKey(uid, code), JSON.stringify([...seen, key].slice(-60)));
+    // Keep the list bounded: the bank has about 95 parts.
+    localStorage.setItem(seenKey(uid, code), JSON.stringify([...seen, key].slice(-200)));
   } catch {
     /* storage blocked — the herald just reappears, which is harmless */
   }
@@ -96,7 +96,24 @@ export function clearOnbCheckpoint(uid: string): void {
   localStorage.removeItem(onbKey(uid));
 }
 
-// ---- Path lamps already witnessed ------------------------------------------
+// ---- The path's introduction, seen once --------------------------------------
+const introKey = (uid: string) => `aligned_pathintro_${uid}`;
+
+export function seenPathIntro(uid: string): boolean {
+  try {
+    return localStorage.getItem(introKey(uid)) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setSeenPathIntro(uid: string): void {
+  try {
+    localStorage.setItem(introKey(uid), "1");
+  } catch {
+    /* storage blocked: it shows again next time, which is harmless */
+  }
+}
 
 // ---- Path intake draft -----------------------------------------------------
 // The intake renders below a `key={tab}` remount, so tapping Decks mid-way and

@@ -24,8 +24,8 @@ export function HowScores({
           </div>
           <p>
             {t(
-              `How close your answers are, on the ${agree.basis} question${agree.basis === 1 ? "" : "s"} you’ve both answered.`,
-              `À quel point vos réponses sont proches, sur ${agree.basis} question${agree.basis === 1 ? "" : "s"} auxquelles vous avez tous deux répondu.`,
+              `How close your answers are, on the ${agree.basis} question${agree.basis === 1 ? "" : "s"} you’ve both answered where it matters that you agree.`,
+              `À quel point vos réponses sont proches, sur ${agree.basis} question${agree.basis === 1 ? "" : "s"} auxquelles vous avez tous deux répondu et où il compte que vous soyez d’accord.`,
             )}
           </p>
           <ul>
@@ -71,8 +71,8 @@ export function HowScores({
 
         <p className="sheet-note">
           {t(
-            "Left out: written answers, questions only one of you answered, and anything marked “Not yet”.",
-            "Non comptés : les réponses écrites, les questions auxquelles un seul de vous a répondu, et tout ce qui est marqué « Pas encore ».",
+            "Left out: questions that are only there to get to know each other, written answers, things you share about your past, questions only one of you answered, and anything marked “Not yet”.",
+            "Non comptés : les questions qui servent seulement à mieux vous connaître, les réponses écrites, ce que vous partagez sur votre passé, les questions auxquelles un seul de vous a répondu, et tout ce qui est marqué « Pas encore ».",
           )}
         </p>
         <p className="sheet-close-line">

@@ -2,11 +2,9 @@
 // publish.ts): once both partners have marked a part done, copy both private
 // spaces' entries for that part into the shared session and stamp it
 // published. Same rule as the server, over this frame's in-memory database.
-import { levelsOf } from '../../lib/leveling'
 import { PRIVATE_KINDS } from '../../lib/privacy'
-import { deckOf, AT_TABLE_SLUG } from '../../lib/path'
-import { DECKS } from '../../lib/questions'
-import { get, ref, update } from './database'
+import { DECKS, deckOf } from '../../lib/questions'
+import { get, ref, serverTimestamp, update } from './database'
 
 type Tree = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 const both = (f: Tree | undefined) => f?.host === true && f?.guest === true
@@ -29,30 +27,41 @@ export function stampPublished(tree: Tree): Tree {
 export async function publishInFrame(data: { code: string; slug?: string; level?: number; step?: number }) {
   const s = (await get(ref(null, `sessions/${data.code}`))).val() as Tree | null
   if (!s) return { status: 'waiting', reason: 'not-both-done' }
+  // Gathered by topic here; the real server uses the deck each is stored in.
   let slots: { slug: string; qid: string }[]
   let marker: string
   if (typeof data.step === 'number') {
     const step = s.path?.steps?.[data.step]
     if (!step || !both(s.pathDone?.[data.step])) return { status: 'waiting', reason: 'not-both-done' }
     slots = (step.qids as string[]).flatMap((qid) => (deckOf(qid) ? [{ slug: deckOf(qid)!, qid }] : []))
-    slots.push({ slug: AT_TABLE_SLUG, qid: step.key })
     marker = `sessions/${data.code}/pathPublished/${data.step}`
   } else {
     const slug = data.slug!
     if (!DECKS[slug] || !both(s.decks?.[slug]?.done?.[data.level!])) return { status: 'waiting', reason: 'not-both-done' }
-    slots = (levelsOf(slug)[data.level!] ?? []).map((q) => ({ slug, qid: q.id }))
+    slots = (DECKS[slug].parts[data.level!]?.qids ?? []).map((qid) => ({ slug, qid }))
     marker = `sessions/${data.code}/decks/${slug}/published/${data.level}`
   }
   const patch: Record<string, unknown> = { [marker]: true }
+  if (data.slug) patch[`sessions/${data.code}/decks/${data.slug}/publishedAt/${data.level}`] = serverTimestamp()
+  const space: Partial<Record<'host' | 'guest', Tree>> = {}
   for (const role of ['host', 'guest'] as const) {
     const uid = s.members?.[role]?.uid
-    if (!uid) continue
-    const mine = (await get(ref(null, `private/${uid}/${data.code}/decks`))).val() as Tree | null
-    for (const { slug, qid } of slots)
+    const v = uid ? ((await get(ref(null, `private/${uid}/${data.code}/decks`))).val() as Tree | null) : null
+    // By question, whatever deck it was written under (storeOf).
+    const flat: Tree = {}
+    for (const d of Object.values(v ?? {}))
+      for (const kind of PRIVATE_KINDS) flat[kind] = { ...flat[kind], ...(d as Tree)?.[kind] }
+    space[role] = flat
+  }
+  const open: Tree = {}
+  for (const d of Object.values((s.decks ?? {}) as Tree))
+    for (const kind of PRIVATE_KINDS) open[kind] = { ...open[kind], ...(d as Tree)?.[kind] }
+  for (const { slug, qid } of slots) {
+    const has = (r: 'host' | 'guest') => (space[r]?.answers?.[qid] ?? open.answers?.[qid]?.[r]) != null
+    if (!has('host') || !has('guest')) continue
+    for (const role of ['host', 'guest'] as const)
       for (const kind of PRIVATE_KINDS) {
-        const v = mine?.[slug]?.[kind]?.[qid]
-        // Same rule as the server: a shared answer never changes.
-        if (s.decks?.[slug]?.[kind]?.[qid]?.[role] != null) continue
+        const v = space[role]?.[kind]?.[qid]
         if (v != null) patch[`sessions/${data.code}/decks/${slug}/${kind}/${qid}/${role}`] = v
       }
   }

@@ -14,9 +14,9 @@
 // tidy document is a different act from handing back a database dump —
 // see the note in ProfileScreen. Flagged for Dave; the conservative reading
 // is the one implemented here.
-import { DECKS, ORDER } from "./questions";
+import { DECKS, ORDER, RETIRED, deckOf, questionOf } from "./questions";
 import { deckName } from "./questions.fr";
-import { questionOf, AT_TABLE_SLUG, stepMeta } from "./path";
+import { DEFAULT_AUD, toStage, type Aud } from "./aud";
 import { asTheirs, optText, withNames, type Names } from "./who";
 import type { AnswerValue } from "./scoring";
 import { INTAKE } from "../data/path.generated";
@@ -43,6 +43,7 @@ export type ExportPayload = {
 type RawSession = {
   created?: number;
   stage?: string;
+  children?: boolean;
   yourRole?: Role | null;
   partnerName?: string;
   decks?: Record<
@@ -68,8 +69,25 @@ const date = (ms?: number): string =>
 // you" options and the partner's name filled in). A guess is at the
 // partner's answer, so it reads in their words.
 const NO_NAMES: Names = { host: "", guest: "" };
-function answerText(qid: string, v: unknown, names?: Names, guess = false): string {
-  const raw = questionOf(qid);
+
+// The path's old "At the table" prompts (before Dec 2026), stored by step
+// name, so the answers people gave to them still read as answers to something.
+const AT_TABLE = "at-table";
+const AT_TABLE_PROMPTS: Record<string, string> = {
+  trailhead: "What’s one small thing you’d love more of in everyday life together?",
+  fork: "Name one thing that would help the two of you handle disagreements better.",
+  storehouse: "What’s one hope or worry about money you want to put on the table?",
+  table: "Family: the one you came from, and the one you might build. What’s one thing you want to talk through?",
+  garden: "What’s one thing that helps you feel close that you’d like more of?",
+  valley: "Is there something from the past you’d like the two of you to understand together?",
+  hilltop: "What’s one thing about your walk with God you’d love to share more of together?",
+  horizon: "What’s one dream for the future you want to make sure you’ve said out loud?",
+  summit: "What’s one conviction you’re holding that you want the other to really understand?",
+};
+// In the words they were asked it in, or as it was when it was retired.
+const ALL = (qid: string, aud: Aud) => questionOf(qid, aud) ?? RETIRED[qid];
+function answerText(qid: string, v: unknown, aud: Aud, names?: Names, guess = false): string {
+  const raw = ALL(qid, aud);
   const named = raw ? withNames(raw, names ?? NO_NAMES) : raw;
   const q = named && guess ? asTheirs(named) : named;
   if (v == null) return "—";
@@ -143,8 +161,8 @@ export function renderReadableExport(data: ExportPayload, lang: Lang = "en"): st
   if (ia && Object.keys(ia).length) {
     out.push(
       `<p>${T(
-        "These shaped your Path. Your partner has never seen them.",
-        "Elles ont façonné votre Chemin. Votre partenaire ne les a jamais vues.",
+        "What you said matters to you, when you started your path. Your partner has never seen them.",
+        "Ce que vous avez dit compter pour vous, en commençant votre chemin. Votre partenaire ne les a jamais vues.",
       )}</p>`,
     );
     out.push("<dl>");
@@ -158,7 +176,7 @@ export function renderReadableExport(data: ExportPayload, lang: Lang = "en"): st
     }
     out.push("</dl>");
   } else {
-    out.push(`<p class="none">${T("You haven’t started the Path.", "Vous n’avez pas commencé le Chemin.")}</p>`);
+    out.push(`<p class="none">${T("You haven’t answered any.", "Vous n’en avez donné aucune.")}</p>`);
   }
 
   // ---- Sessions: the answers themselves
@@ -186,47 +204,60 @@ export function renderReadableExport(data: ExportPayload, lang: Lang = "en"): st
       continue;
     }
 
-    // The Path's "At the table" prompts live under a synthetic slug keyed by
-    // step, not by question id — handled separately so they aren't dropped.
-    const table = s.decks?.[AT_TABLE_SLUG]?.answers ?? {};
-    const tableRows = Object.entries(table)
-      .filter(([, v]) => v != null)
-      .map(([stepKey, v]) => {
-        const meta = stepMeta(stepKey);
-        return `<tr><td>${esc(meta?.atTable ?? stepKey)}<span class="q-src">${esc(
-          meta?.name ?? stepKey,
-        )}</span></td><td>${esc(v)}</td><td>—</td></tr>`;
-      });
+    if (s.stage || s.children !== undefined) {
+      const stage = toStage(s.stage);
+      const words: Record<string, [string, string]> = {
+        friends: ["Friends", "Amis"],
+        relationship: ["In a relationship", "En couple"],
+        engaged: ["Engaged", "Fiancés"],
+        married: ["Married", "Mariés"],
+      };
+      out.push("<dl>");
+      if (stage) out.push(`<dt>${T("Where the two of you are", "Où vous en êtes")}</dt><dd>${esc(T(...words[stage]))}</dd>`);
+      if (s.children !== undefined)
+        out.push(`<dt>${T("Already have children", "Déjà des enfants")}</dt><dd>${s.children ? T("Yes", "Oui") : T("No", "Non")}</dd>`);
+      out.push("</dl>");
+    }
 
-    let any = tableRows.length > 0;
+    const tableRows = Object.entries(s.decks?.[AT_TABLE]?.answers ?? {})
+      .filter(([, v]) => v != null)
+      .map(([key, v]) => `<tr><td>${esc(AT_TABLE_PROMPTS[key] ?? key)}</td><td>${esc(v)}</td><td>—</td></tr>`);
+
+    // Answers are kept under the deck a question was first in, so gather them
+    // by question and lay them out by topic. A question no longer asked is
+    // still an answer you gave: it goes in a section of its own.
+    const aud: Aud = { stage: toStage(s.stage) ?? DEFAULT_AUD.stage, children: s.children };
+    type Own = { a?: unknown; g?: unknown; imp?: unknown };
+    const own = new Map<string, Own>();
+    for (const [store, deck] of Object.entries(s.decks ?? {})) {
+      if (store === AT_TABLE) continue;
+      const put = (key: keyof Own, src?: Record<string, unknown>) => {
+        for (const [qid, v] of Object.entries(src ?? {})) if (v != null) own.set(qid, { ...own.get(qid), [key]: v });
+      };
+      put("a", deck.answers);
+      put("g", deck.guesses);
+      put("imp", deck.importance);
+    }
+    const rowOf = (qid: string, o: Own) => {
+      const q = ALL(qid, aud);
+      return `<tr><td>${esc(q ? withNames(q, names ?? NO_NAMES).q : qid)}</td><td>${esc(answerText(qid, o.a, aud, names))}${
+        o.imp != null ? `<span class="q-src">${T("matters", "importance")} ${esc(o.imp)}/5</span>` : ""
+      }</td><td>${o.g == null ? "—" : esc(answerText(qid, o.g, aud, names, true))}</td></tr>`;
+    };
+    const table = (title: string, rows: string[]) =>
+      `<h4>${esc(title)}</h4><table><thead><tr><th>${T("Question", "Question")}</th><th>${T(
+        "You said",
+        "Vous avez dit",
+      )}</th><th>${T("You guessed they'd say", "Vous pensiez qu’ils diraient")}</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+
+    const any = tableRows.length > 0 || own.size > 0;
     const body: string[] = [];
     for (const slug of ORDER) {
-      const deck = s.decks?.[slug];
-      if (!deck) continue;
-      const rows: string[] = [];
-      for (const q of DECKS[slug].questions) {
-        const mine = deck.answers?.[q.id];
-        const guess = deck.guesses?.[q.id];
-        const imp = deck.importance?.[q.id];
-        if (mine == null && guess == null && imp == null) continue;
-        rows.push(
-          `<tr><td>${esc(withNames(q, names ?? NO_NAMES).q)}</td><td>${esc(answerText(q.id, mine, names))}${
-            imp != null ? `<span class="q-src">${T("matters", "importance")} ${esc(imp)}/5</span>` : ""
-          }</td><td>${guess == null ? "—" : esc(answerText(q.id, guess, names, true))}</td></tr>`,
-        );
-      }
-      if (!rows.length) continue;
-      any = true;
-      body.push(`<h4>${esc(deckName(slug, lang))}</h4>`);
-      body.push(
-        `<table><thead><tr><th>${T("Question", "Question")}</th><th>${T(
-          "You said",
-          "Vous avez dit",
-        )}</th><th>${T("You guessed they'd say", "Vous pensiez qu’ils diraient")}</th></tr></thead><tbody>${rows.join(
-          "",
-        )}</tbody></table>`,
-      );
+      const rows = DECKS[slug].questions.flatMap((q) => (own.has(q.id) ? [rowOf(q.id, own.get(q.id)!)] : []));
+      if (rows.length) body.push(table(deckName(slug, lang), rows));
     }
+    const old = [...own].filter(([qid]) => !deckOf(qid)).map(([qid, o]) => rowOf(qid, o));
+    if (old.length) body.push(table(T("Questions no longer asked", "Questions qui ne sont plus posées"), old));
     if (tableRows.length) {
       body.push(`<h4>${T("At the table", "À table")}</h4>`);
       body.push(

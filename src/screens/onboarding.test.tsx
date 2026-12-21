@@ -28,6 +28,7 @@ vi.mock("firebase/database", async (real) => ({
   get: async () => ({ val: () => live.session }),
 }));
 import StartScreen from "./StartScreen";
+import { pathOf } from "../gallery/fixtures";
 import { getActiveCode } from "../lib/local";
 import { StageCheck } from "../components/StageCheck";
 afterEach(() => {
@@ -103,10 +104,21 @@ describe("the person who joins confirms the stage", () => {
     expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(4);
   });
   it("never traps you once a step of the path is finished", async () => {
-    const onDone = await check({ stage: "married", pathDone: { 0: { host: true } } });
+    const onDone = await check({ stage: "married", path: pathOf("married"), pathDone: { 0: { host: true } } });
     expect(screen.queryByRole("button", { name: "Change it" })).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Continue" }));
     expect(onDone).toHaveBeenCalledWith("married");
+  });
+  it("an older path's finished step doesn't lock the stage", async () => {
+    await check({ stage: "dating", path: { version: 1, steps: { 0: {} } }, pathDone: { 0: { host: true } } });
+    expect(screen.getByRole("button", { name: "Change it" })).toBeTruthy();
+  });
+  it("never stays on a chooser that can't be saved", async () => {
+    const onDone = await check({});
+    generatePath.mockResolvedValueOnce({ data: { status: "locked" } });
+    await userEvent.click(screen.getByRole("button", { name: "Engaged" }));
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(onDone).toHaveBeenCalledWith(null);
   });
   it("nor when a step is finished while you're choosing", async () => {
     const onDone = await check({ stage: "married" });

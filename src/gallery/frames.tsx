@@ -363,7 +363,7 @@ export const FRAMES: FrameDef[] = [
   },
   {
     id: 'join-stage-locked', flow: 'join', title: 'Is this where you are? Too late to change', note: 'Sarah has already finished a step of the path.',
-    db: dbWith((c) => ({ ...sessionOf({ host: c.partnerUid, guest: c.uid }, { stage: 'engaged' }), pathDone: { 0: { host: true } } })),
+    db: dbWith((c) => ({ ...sessionOf({ host: c.partnerUid, guest: c.uid }, { stage: 'engaged' }), path: pathOf('engaged'), pathDone: { 0: { host: true } } })),
     render: (c) => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code={c.code} onDone={() => {}} /></section>),
   },
   onboarding(true, { id: 'join-about', title: 'What is TwoAgree?', note: 'Opened from the invitation; Back returns to it.', steps: [{ click: /What is TwoAgree/ }] }),

@@ -72,10 +72,10 @@ This replaces the per-answer read gate that used to be staged here.
   both members, never by an outsider. Export returns only your own; delete
   removes yours and moves your partner's to their private space (`before`).
   Emulator-tested.
-- **`stage` and `children`** (Dec 2026): either member can set the stage,
-  once. The person joining is asked to confirm it, and putting it right goes
+- **`stage` and `children`** (Dec 2026): the stage is set, and put right,
   through the server (`generatePath({ stage })`) until one of you has finished a
-  step of the path (`pathDone`). A finished part that has more questions at the
+  step of the current path (`pathDone`). A client can only write it where there
+  is none. The person joining is asked to confirm it. A finished part that has more questions at the
   new stage opens to whoever finished it again. `children` is
   a yes or no either member can set.
 - **The path** is laid by `generatePath` and can't be written by a client. Which

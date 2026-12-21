@@ -81,8 +81,25 @@ describe("putting the stage right", () => {
     expect((withStage(open as never, "relationship") as unknown as typeof s).decks[more.slug].done).toEqual({ [more.l]: host });
   });
   it("stands once either of you has finished a step", () => {
-    const s = { stage: "married", pathDone: { 0: { host: true } } };
+    const s = { stage: "married", path: { version: 2 }, pathDone: { 0: { host: true } } };
     expect(withStage(s, "engaged")).toBeUndefined();
     expect(withStage(s, "married")).toBe(s);
+  });
+  it("an older session: no stage, or a step finished on the old path, never stops it", () => {
+    const old = { path: { version: 1 }, pathDone: { 0: { host: true } } };
+    for (const s of [old, { ...old, stage: "dating" }]) {
+      const next = withStage(s, "engaged")!;
+      expect(next.stage).toBe("engaged");
+      const laid = withPath(next, "engaged", 5)! as { path: { stage: string }; pathDone?: unknown };
+      expect(laid.path.stage).toBe("engaged");
+      expect(laid.pathDone).toBeUndefined();
+    }
+  });
+  it("with no stage, a finished part was asked as for a couple in a relationship", () => {
+    const [slug, l] = Object.entries(LEVELS).flatMap(([sl, ls]) => ls.map((ids, i) => [sl, i, ids] as const))
+      .find(([, , ids]) => ids.some((q) => BANK[q].stages?.includes("married") && !BANK[q].stages!.includes("relationship")))!;
+    const s = { decks: { [slug]: { done: { [l]: { host: true } } } } };
+    expect(withStage(s as never, "married")).toMatchObject({ stage: "married", decks: { [slug]: { done: {} } } });
+    expect(withStage(s as never, "relationship")).toMatchObject({ decks: s.decks });
   });
 });

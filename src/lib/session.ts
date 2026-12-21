@@ -11,7 +11,7 @@ import { track } from "./observability";
 import { DECKS, deckOf, storeOf } from "./questions";
 import type { PrivateKind, Via } from "./privacy";
 import type { Place } from "./progress";
-import { publishPart } from "./functions";
+import { generatePath, publishPart } from "./functions";
 
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
@@ -54,9 +54,11 @@ export async function createSession(
   throw new Error("Couldn’t start a session: please try again.");
 }
 
-/** Set the stage, once. Putting it right afterwards is the server's (lib/functions.ts generatePath). */
-export const writeStage = (code: string, stage: Stage): Promise<void> =>
-  set(ref(db, `sessions/${code}/stage`), stage);
+/** Set the stage, or put it right. The server does it, because the path and
+ *  the parts you've finished move with it (functions/src/layPath.ts withStage).
+ *  False once either of you has finished a step of the path. */
+export const writeStage = async (code: string, stage: Stage): Promise<boolean> =>
+  (await generatePath({ code, stage })).data.status !== "locked";
 
 /** Whether either of you already has children. */
 export const writeChildren = (code: string, children: boolean): Promise<void> =>

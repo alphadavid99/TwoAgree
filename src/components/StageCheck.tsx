@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { get, ref } from "firebase/database";
 import { auth, db } from "../firebase";
 import { ONB_STAGES } from "../lib/onboarding";
-import { generatePath } from "../lib/functions";
+import { pathReady } from "../lib/path";
+import { writeStage } from "../lib/session";
 import { toStage } from "../lib/aud";
 import { firstName } from "../lib/who";
 import { useT } from "../lib/i18n";
@@ -44,7 +45,12 @@ export function StageCheck({ code, onDone }: { code: string; onDone: (stage: Sta
         const host = s?.members?.host;
         // Opening your own link: you're the one who chose it.
         if (!s || (host?.uid && host.uid === auth.currentUser?.uid)) return done.current(stage);
-        setNow({ stage, inviter: host?.name ? firstName(host.name) : "", locked: !!stage && !!s.pathDone });
+        setNow({
+          stage,
+          inviter: host?.name ? firstName(host.name) : "",
+          // A step finished on an older path doesn't count: that path is replaced.
+          locked: !!stage && !!s.pathDone && pathReady(s),
+        });
       })
       .catch(() => live && done.current(null));
     return () => {
@@ -62,9 +68,9 @@ export function StageCheck({ code, onDone }: { code: string; onDone: (stage: Sta
     setBusy(true);
     setErr("");
     try {
-      const res = await generatePath({ code, stage: pick });
-      if (res.data.status !== "locked") return onDone(pick);
+      if (await writeStage(code, pick)) return onDone(pick);
       // They finished a step while you were choosing.
+      if (!stage) return onDone(null);
       setNow({ ...now, locked: true });
     } catch {
       setErr(

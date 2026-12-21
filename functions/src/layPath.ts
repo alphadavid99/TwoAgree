@@ -92,21 +92,28 @@ const grows = (slug: string, level: string, from: string, to: string): boolean =
 /**
  * The session with its stage put right: the person who joins confirms what
  * their partner chose, or changes it. Undefined once either of you has
- * finished a step of the path, because its steps are the stage's. A part one
+ * finished a step of the path, because its steps are the stage's (one on an
+ * older path doesn't count: that path is replaced anyway). A part one
  * of you had finished that has more questions at the new stage is open to them
  * again, or the new ones would never be asked; the answers they gave are kept.
  */
-export function withStage<S extends { stage?: unknown; decks?: Record<string, DeckFlags>; pathDone?: unknown }>(
+export function withStage<
+  S extends { stage?: unknown; decks?: Record<string, DeckFlags>; path?: unknown; pathDone?: unknown },
+>(
   session: S,
   stage: PathStage | "friends",
 ): S | undefined {
   const from = pathStage(session.stage);
   if (from === stage) return session;
-  if (session.pathDone != null) return undefined;
+  const current = (session.path as { version?: number } | null | undefined)?.version === PATH_VERSION;
+  if (from && current && session.pathDone != null) return undefined;
+  // With no stage yet, they were asked a couple in a relationship's questions
+  // (DEFAULT_AUD in src/lib/aud.ts).
+  const askedAt = from ?? "relationship";
   const decks = Object.fromEntries(
     Object.entries(session.decks ?? {}).map(([slug, deck]) => {
-      if (!from || !deck?.done) return [slug, deck];
-      const done = Object.entries(deck.done).filter(([l]) => !!deck.published?.[l] || !grows(slug, l, from, stage));
+      if (!deck?.done) return [slug, deck];
+      const done = Object.entries(deck.done).filter(([l]) => !!deck.published?.[l] || !grows(slug, l, askedAt, stage));
       return [slug, { ...deck, done: Object.fromEntries(done) }];
     }),
   );

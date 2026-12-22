@@ -32,6 +32,18 @@ describe("mergePrivate", () => {
     expect(levelComplete(m.decks![SLUG], 0, "guest")).toBe(true);
   });
 
+  it("never shows an answer an older version shared from one of you alone", () => {
+    const shared = base({ [SLUG]: { answers: { [q0]: { host: 2 } }, guesses: { [q0]: { host: 1 } }, importance: { [q0]: { host: 5 } }, published: { 0: true }, done: { 0: { host: true, guest: true } } } });
+    // Judah has answered it now, in a part neither has finished.
+    const his = mergePrivate(shared, { decks: { [SLUG]: { answers: { [q0]: 3 } } } }, "guest")!.decks![SLUG];
+    expect(his.answers![q0]).toEqual({ guest: 3 });
+    expect(his.guesses?.[q0]).toBeUndefined();
+    expect(his.importance?.[q0]).toBeUndefined();
+    expect(revealedQs(SLUG, his, "guest", REL).map((q) => q.id)).not.toContain(q0);
+    // Sarah still has her own.
+    expect(mergePrivate(shared, null, "host")!.decks![SLUG].answers![q0]).toEqual({ host: 2 });
+  });
+
   it("keeps the steps you've opened to you: your partner's opening isn't yours", () => {
     expect(mergePrivate(base({}, { pathLamps: { 0: true } }), null, "guest")!.pathLamps).toBeUndefined();
     expect(mergePrivate(base({}), { pathLamps: { 0: true } }, "host")!.pathLamps).toEqual({ 0: true });

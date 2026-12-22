@@ -345,6 +345,14 @@ describe("passing takes back what you wrote", () => {
     expect(screen.queryByText("from my path")).toBeNull(); // moved on
   });
 
+  it("and never deletes an answer from before we kept where you gave it", async () => {
+    play(at, undefined, deck({ answers: { [q.id]: { host: "from before" } } }));
+    await skip();
+    expect(writes.withdrawAnswer).not.toHaveBeenCalled();
+    // Kept, but not to open from here.
+    expect(writes.leaveAnswer).toHaveBeenCalledWith("ABCD", q.id, "from before", null, "path");
+  });
+
   it("puts your path's answer back when you'd changed it here and then skip", async () => {
     play(at, undefined, deck({ answers: { [q.id]: { host: "from my path" } } }, "path"));
     await userEvent.click(screen.getByRole("button", { name: "Change it" }));

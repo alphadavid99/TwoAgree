@@ -22,7 +22,7 @@ import {
 import { redeemInvite, joinByCode, createInvite } from "../lib/functions";
 import { inviteLink, type Invite } from "../lib/invite";
 import { useScrollMemory } from "../lib/scroll";
-import { forGuess, optValue, withNames } from "../lib/who";
+import { firstName, forGuess, optValue, withNames } from "../lib/who";
 import { toStage } from "../lib/aud";
 import { lvlQs } from "../lib/leveling";
 import { mergePrivate } from "../lib/privacy";
@@ -989,6 +989,29 @@ function RevealStep({
         <p className="helper muted center">
           {t("Bringing it together…", "On rassemble tout…")}
         </p>
+      </section>
+    );
+  }
+  // They haven't answered these themselves yet (they started somewhere else, or
+  // before these were the first questions): there's nothing to open, so say so.
+  if (deck?.published?.[0] !== true) {
+    return (
+      <section className="screen-enter">
+        <div className="brandhead">
+          <Wordmark size={32} />
+        </div>
+        <h1 className="h1 center" style={{ margin: "24px 12px 8px" }}>
+          {t("Your answers are saved.", "Vos réponses sont enregistrées.")}
+        </h1>
+        <p className="sub center" style={{ margin: "0 18px 24px" }}>
+          {t(
+            `You’ll both see what you each said once ${firstName(partnerName)} has answered these too.`,
+            `Vous verrez tous les deux vos réponses quand ${firstName(partnerName)} aura répondu aussi.`,
+          )}
+        </p>
+        <button className="btn pill" type="button" onClick={onDone}>
+          {t("Continue", "Continuer")}
+        </button>
       </section>
     );
   }

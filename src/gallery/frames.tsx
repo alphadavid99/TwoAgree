@@ -371,6 +371,7 @@ export const FRAMES: FrameDef[] = [
   onboarding(true, { id: 'join-consent', title: 'Consent', steps: [{ click: /^Join Sarah/ }, { type: '#nm', value: 'Judah' }, { click: /^Continue/ }] }),
   onboarding(true, { id: 'join-questions', title: 'Their turn to answer', seed: cp({ flow: 'b', step: 'questions' }) }),
   onboarding(true, { id: 'join-reveal', title: 'First reveal', note: 'The warm-up reveal the invitee sees before making an account.', seed: cp({ flow: 'b', step: 'reveal' }), steps: [{ wait: 3800 }] }),
+  onboarding(true, { id: 'join-saved', title: 'Your answers are saved', note: 'Sarah hasn’t answered these yet, so there’s nothing to open.', db: dbWith((c) => sessionOf(seat(c))), seed: cp({ flow: 'b', step: 'reveal' }) }),
   onboarding(true, { id: 'join-account', title: 'Make it yours (account)', seed: cp({ flow: 'b', step: 'account' }) }),
   onboarding(true, { id: 'join-menu', title: 'Where would you like to start?', seed: cp({ flow: 'b', step: 'path' }) }),
   {

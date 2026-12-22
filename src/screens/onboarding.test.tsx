@@ -12,8 +12,9 @@ import { STAGE_KEYS } from "../lib/aud";
 import { lvlQs } from "../lib/leveling";
 import { ONB_STAGES, STARTER_QIDS } from "../lib/onboarding";
 
+const user = vi.hoisted(() => ({ current: null as object | null }));
 const generatePath = vi.hoisted(() => vi.fn(async (_: object) => ({ data: { status: "ready" } })));
-vi.mock("../firebase", () => ({ app: {}, auth: { currentUser: null }, db: {}, googleProvider: {} }));
+vi.mock("../firebase", () => ({ app: {}, auth: { get currentUser() { return user.current; } }, db: {}, googleProvider: {} }));
 vi.mock("../lib/functions", () => ({
   createInvite: vi.fn(),
   joinByCode: vi.fn(async () => ({ data: { code: "ABCD" } })),
@@ -29,7 +30,7 @@ vi.mock("firebase/database", async (real) => ({
 }));
 import StartScreen from "./StartScreen";
 import { pathOf } from "../gallery/fixtures";
-import { getActiveCode } from "../lib/local";
+import { getActiveCode, setOnbCheckpoint } from "../lib/local";
 import { StageCheck } from "../components/StageCheck";
 afterEach(() => {
   cleanup();
@@ -145,5 +146,25 @@ describe("joining from a signed-in account", () => {
     await userEvent.click(screen.getByRole("button", { name: /Join/ }));
     expect(getActiveCode("u2")).toBe("ABCD");
     expect(onEnter).toHaveBeenCalledWith("ABCD", true);
+  });
+});
+
+describe("the first reveal, when there's nothing to open yet", () => {
+  const at = async (session: object) => {
+    live.session = { members: { host: { name: "Sarah", uid: "u1" }, guest: { name: "Judah", uid: "u2" } }, ...session };
+    setOnbCheckpoint("u2", { flow: "b", step: "reveal", code: "ABCD", role: "guest", myName: "Judah", initiatorName: "Sarah", stage: "relationship" });
+    user.current = { uid: "u2", isAnonymous: true };
+    render(<Onboarding invite={null} onDone={() => {}} />);
+    await act(async () => {});
+    user.current = null;
+  };
+  it("says the answers are saved, and goes on to the account", async () => {
+    await at({ decks: { fun: { done: { 0: { guest: true } } } } });
+    expect(screen.getByRole("heading", { name: "Your answers are saved." })).toBeTruthy();
+    expect(screen.getByText(/once Sarah has answered these too/)).toBeTruthy();
+    user.current = { uid: "u2", isAnonymous: true };
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByRole("heading", { name: "You're on this journey together now." })).toBeTruthy();
+    user.current = null;
   });
 });

@@ -60,6 +60,13 @@ export function mergePrivate(
     (d[kind] ??= {})[qid] = v;
   };
 
+  // An older version shared whatever each of you had when a part opened, so the
+  // session can hold an answer from one of you alone. It never showed that to
+  // the other, and neither do we: it isn't open until both of yours are.
+  const PRIVATE = new Set<string>(PRIVATE_KINDS);
+  const alone = (d: DeckData, kind: string, qid: string) =>
+    PRIVATE.has(kind) && (d.answers?.[qid]?.host == null || d.answers[qid].guest == null);
+
   for (const [store, d] of Object.entries(shared.decks ?? {})) {
     if (DECKS[store])
       for (const kind of BY_PART) if (d[kind]) (topic(store) as Record<string, unknown>)[kind] = d[kind];
@@ -68,7 +75,10 @@ export function mergePrivate(
         // A question no longer asked has no topic: it stays in the database
         // (and in your export) and out of the app.
         const slug = deckOf(qid);
-        if (slug) put(slug, kind, qid, v);
+        if (!slug) continue;
+        if (!alone(d, kind, qid)) put(slug, kind, qid, v);
+        else if ((v as Partial<Record<Role, unknown>>)?.[role] != null)
+          put(slug, kind, qid, { [role]: (v as Partial<Record<Role, unknown>>)[role] });
       }
   }
 

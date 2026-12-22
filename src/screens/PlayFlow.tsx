@@ -348,12 +348,15 @@ export default function PlayFlow({
   // told. An answer given here is taken out again; if it had already opened, it
   // stays as it opened and a change you'd made to it is dropped. Skipping an
   // open question you answered in the other place (your path, say) leaves it
-  // there, as it was before this visit. Passing on something to share doesn't:
+  // there, as it was before this visit; so does one from before we kept where
+  // (no `via`) that isn't open yet. Passing on something to share doesn't:
   // you've said you'd rather not, so it goes from both.
   const pass = () => {
     const p = given.current.get(q.id)?.prior ?? { a: earlier, imp: was(q).imp, via: before };
     const elsewhere: Place = place === "path" ? "talk" : "path";
-    if (!q.disclosure && !share && p.a != null && (p.via === elsewhere || p.via === "both")) {
+    const isOpen = deck?.answers?.[q.id]?.[role] != null && deck.answers[q.id]?.[other(role)] != null;
+    const notOnlyHere = p.via === elsewhere || p.via === "both" || (p.via == null && !isOpen);
+    if (!q.disclosure && !share && p.a != null && notOnlyHere) {
       const { a, imp } = p;
       if (before !== elsewhere || a !== earlier || imp !== was(q).imp) {
         saves.run(() => leaveAnswer(code, q.id, a, imp, elsewhere), q.id);
@@ -361,7 +364,6 @@ export default function PlayFlow({
       }
       return advance(idx);
     }
-    const isOpen = deck?.answers?.[q.id]?.[role] != null && deck.answers[q.id]?.[other(role)] != null;
     const a = isOpen ? (deck!.answers![q.id]![role] as AnswerValue) : null;
     const imp = isOpen ? (deck?.importance?.[q.id]?.[role] ?? null) : null;
     if (earlier != null && (earlier !== a || was(q).imp !== imp)) {

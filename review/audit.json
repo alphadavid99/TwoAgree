@@ -1,5 +1,5 @@
 {
-  "screens": 126,
+  "screens": 139,
   "results": [
     {
       "id": "kit-sheet",
@@ -121,6 +121,27 @@
       "type": []
     },
     {
+      "id": "join-stage",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "join-stage-change",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "join-stage-locked",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
       "id": "join-about",
       "small": [],
       "taps": [],
@@ -150,6 +171,13 @@
     },
     {
       "id": "join-reveal",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "join-saved",
       "small": [],
       "taps": [],
       "contrast": [],
@@ -380,6 +408,13 @@
       "type": []
     },
     {
+      "id": "home-friends",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
       "id": "talk-decks",
       "small": [],
       "taps": [],
@@ -402,6 +437,27 @@
     },
     {
       "id": "talk-picker",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "talk-again",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "talk-children",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "talk-friends",
       "small": [],
       "taps": [],
       "contrast": [],
@@ -751,6 +807,13 @@
       "type": []
     },
     {
+      "id": "path-stage",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
       "id": "path-intro",
       "small": [],
       "taps": [],
@@ -779,13 +842,6 @@
       "type": []
     },
     {
-      "id": "path-start-walked",
-      "small": [],
-      "taps": [],
-      "contrast": [],
-      "type": []
-    },
-    {
       "id": "path-map",
       "small": [],
       "taps": [],
@@ -801,6 +857,41 @@
     },
     {
       "id": "path-step-play",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "path-step-keep",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "path-step-bonus",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "path-step-waiting",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "path-step-reveal",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "path-step-share",
       "small": [],
       "taps": [],
       "contrast": [],

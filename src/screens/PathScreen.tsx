@@ -1,38 +1,33 @@
-import { useEffect, useMemo, useState, type ReactNode, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import type { User } from "firebase/auth";
 import { get, ref } from "firebase/database";
 import { db } from "../firebase";
 import type { Role } from "../lib/scoring";
 import type { Session } from "../types";
-import {
-  pathReady,
-  pathPartial,
-  orderedSteps,
-  stepMeta,
-  journeyStats,
-  journeyDeck,
-  type Waypoint as JourneyWaypoint,
-} from "../lib/path";
-import { INTAKE, VERSES, type IntakeQuestion } from "../data/path.generated";
+import { journeyDeck, journeyStats, orderedSteps, pathReady, stepMeta, LOOKOUT, type Waypoint } from "../lib/path";
+import { PATHS, INTAKE, type IntakeQuestion } from "../data/path.generated";
+import { audOf } from "../lib/aud";
 import { writeIntake } from "../lib/session";
-import { readIntakeDraft, writeIntakeDraft, clearIntakeDraft } from "../lib/local";
+import { readIntakeDraft, writeIntakeDraft, clearIntakeDraft, seenPathIntro, setSeenPathIntro } from "../lib/local";
 import { generatePath } from "../lib/functions";
 import { ShareCard } from "./CoreScore";
 import { shareTopic } from "../lib/shareTopic";
 import { useLang, useT } from "../lib/i18n";
+import { localizeQuestion } from "../lib/questions.fr";
+import { namesFor } from "../lib/who";
 import PathStep from "./PathStep";
 import { PathMap } from "./PathMap";
 import RevealScreen from "./RevealScreen";
 import { PathScene } from "../components/PathScene";
-import { ScoreRings } from "../components/ScoreRings";
+import { StageAsk } from "../components/StageAsk";
 import { IconClose } from "../components/icons";
 import { Loading } from "../components/Loading";
 
 type T = (en: string, fr: string) => string;
 
-// The Path tab. Routes: private intake → waiting for the path to lay → the trail
-// map → a step → The Lookout. Generation runs server-side (generatePath); this
-// screen only triggers it and reads the result live via the session listener.
+// The Path tab: what the path is (once), then its map. The steps are fixed for
+// where the two of you are and laid by the server (generatePath); this screen
+// only asks for them and reads the result live via the session listener.
 export default function PathScreen({
   code,
   session,
@@ -49,68 +44,71 @@ export default function PathScreen({
   partnerName: string;
   onBrowseDecks: () => void;
   // Opening a step hands off to a full-screen flow in SessionApp (no bottom nav),
-  // the same way deck play/reveal do.
+  // the same way a conversation does.
   onOpenStep: (index: number) => void;
 }) {
   const t = useT();
-  const [intakeDone, setIntakeDone] = useState<boolean | null>(null);
+  // The introduction, then the questions about what matters to you: seen once
+  // on this phone, or never if you've already answered them.
+  const [met, setMet] = useState<boolean | null>(() => (seenPathIntro(user.uid) ? true : null));
+  const [asking, setAsking] = useState(false);
   const ready = pathReady(session);
+  const staged = !!session.stage;
 
-  // My own intake is author-only (rules) so I read it directly, not via the
-  // session. I never read my partner's — the path's mere existence tells me
-  // they're done, nothing about what they answered.
+  // My own answers there are author-only (rules), so I read them directly, not
+  // via the session.
   useEffect(() => {
+    if (met !== null) return;
     let live = true;
     get(ref(db, `intake/${user.uid}`))
-      .then((snap) => live && setIntakeDone(!!snap.val()))
-      .catch(() => live && setIntakeDone(false));
+      .then((snap) => live && setMet(!!snap.val()))
+      .catch(() => live && setMet(false));
     return () => {
       live = false;
     };
-  }, [user.uid]);
+  }, [met, user.uid]);
 
-  // Once my intake is in but the path isn't laid (or only its Trailhead is),
-  // nudge the generator. It's generate-once and reads both intakes
-  // server-side, so calling it whenever either partner lands here is safe:
-  // whoever finishes second lays the rest of the path.
-  const partial = pathPartial(session);
+  // Either of you landing here lays the path; asking twice changes nothing.
   useEffect(() => {
-    if (intakeDone && (!ready || partial)) void generatePath({ code }).catch(() => {});
-  }, [intakeDone, ready, partial, code]);
+    if (staged && !ready) void generatePath({ code }).catch(() => {});
+  }, [staged, ready, code]);
 
-  if (intakeDone === null) {
+  if (!staged) {
+    return (
+      <section className="screen-enter">
+        <h1 className="pagetitle">{t("The Path", "Le Chemin")}</h1>
+        <StageAsk code={code} />
+      </section>
+    );
+  }
+  if (met === null) {
     return <Loading label={t("Checking your path", "Vérification de votre chemin")} />;
   }
 
-  if (!intakeDone) {
-    return (
-      <PathIntake
-        uid={user.uid}
-        code={code}
-        // Onboarding already asked where you are as a couple (item 14).
-        skipStage={!!session.stage}
+  const begin = () => {
+    setSeenPathIntro(user.uid);
+    clearIntakeDraft(user.uid);
+    setMet(true);
+  };
+  if (!met) {
+    return asking || readIntakeDraft(user.uid) ? (
+      <PathIntake uid={user.uid} onDone={begin} onSkip={begin} t={t} />
+    ) : (
+      <PathIntro
+        steps={PATHS[audOf(session).stage as keyof typeof PATHS].length}
+        onBegin={() => setAsking(true)}
         onBrowseDecks={onBrowseDecks}
-        onDone={() => setIntakeDone(true)}
         t={t}
       />
     );
   }
 
-  // Your path questions are in: the server lays the Trailhead at once (and the
-  // rest once your partner's are in too), so this is only ever a moment.
+  // The server lays it at once, so this is only ever a moment.
   if (!ready) {
-    return <Loading label={t("Laying your path", "Votre chemin se trace")} onBack={onBrowseDecks} backLabel={t("Browse the conversations", "Parcourir les conversations")} />;
+    return <Loading label={t("Getting your path ready", "Votre chemin se prépare")} onBack={onBrowseDecks} backLabel={t("Browse the conversations", "Parcourir les conversations")} />;
   }
 
-  return (
-    <PathMap
-      session={session}
-      role={role}
-      partnerName={partnerName}
-      onOpen={onOpenStep}
-      t={t}
-    />
-  );
+  return <PathMap session={session} role={role} partnerName={partnerName} onOpen={onOpenStep} t={t} />;
 }
 
 // The full-screen step flow, rendered by SessionApp (no bottom nav). Resolves a
@@ -133,10 +131,22 @@ export function PathFlow({
   onExit: () => void;
 }) {
   const t = useT();
+  // The person who joined has just put the stage right, so this step is no
+  // longer on your path: back to the Path, which lays the right one. Every
+  // answer you gave stays with its question.
+  const ready = pathReady(session);
+  const exit = useRef(onExit);
+  exit.current = onExit;
+  useEffect(() => {
+    if (!ready) exit.current();
+  }, [ready]);
+  if (!ready) return null;
   const found = orderedSteps(session).find((s) => s.index === index);
   if (found) {
     return (
       <PathStep
+        // A path laid again starts its step again.
+        key={session.path?.generatedAt}
         code={code}
         role={role}
         session={session}
@@ -161,10 +171,7 @@ export function PathFlow({
   );
 }
 
-// ---- The Path intro: claret hero → a journey that ends at the payoff -------
-// Three waypoints on a lit trail: what it is, what makes it theirs, and — the
-// destination — the alignment they walk away with. Collaborative by design
-// (a shared alignment, never "you beat your partner"; brief §1 "no winner").
+// ---- What the path is, in three points on a trail --------------------------
 const NodeStart = () => (
   <svg viewBox="0 0 40 40" width={38} height={38} aria-hidden="true">
     <circle cx={20} cy={20} r={19} fill="var(--honey)" opacity={0.14} />
@@ -189,10 +196,13 @@ const NodeEnd = () => (
 );
 
 export function PathIntro({
+  steps: count,
   onBegin,
   onBrowseDecks,
   t,
 }: {
+  /** How many steps this couple's path has. */
+  steps: number;
   onBegin: () => void;
   onBrowseDecks: () => void;
   t: T;
@@ -200,27 +210,27 @@ export function PathIntro({
   const steps: { node: ReactNode; end?: boolean; h: string; s: string }[] = [
     {
       node: <NodeStart />,
-      h: t("A journey together", "Un chemin à deux"),
+      h: t(`${count} steps, one subject each`, `${count} étapes, un sujet chacune`),
       s: t(
-        "Ten steps, side by side, from light ground to the deepest questions.",
-        "Dix étapes, côte à côte, du terrain léger aux questions les plus profondes.",
+        "Money, faith, family, children and more: what matters most to agree on, for where the two of you are.",
+        "L’argent, la foi, la famille, les enfants et plus : ce sur quoi il compte le plus d’être d’accord, là où vous en êtes.",
       ),
     },
     {
       node: <NodeStep />,
-      h: t("Shaped by the two of you", "Façonné par vous deux"),
+      h: t("Seven questions, then one more", "Sept questions, puis une de plus"),
       s: t(
-        "Each step is drawn from what you both say matters, tailored to where you are now.",
-        "Chaque étape naît de ce qui compte pour vous deux, adaptée à là où vous en êtes.",
+        "You each answer on your own phone. The last question is just to talk about.",
+        "Chacun répond sur son téléphone. La dernière question est juste pour en parler.",
       ),
     },
     {
       node: <NodeEnd />,
       end: true,
-      h: t("Where the two of you land", "Où vous vous retrouvez"),
+      h: t("See where you agree", "Voyez où vous êtes d’accord"),
       s: t(
-        "You arrive at your alignment, how much you agree, how well you know each other, and what's worth talking about.",
-        "Vous arrivez à votre accord, à quel point vous vous rejoignez, vous vous connaissez, et ce qui mérite d'être discuté.",
+        "Each step opens when you’ve both finished it. At the end, you see everything you agreed on, and what is left to talk about.",
+        "Chaque étape s’ouvre quand vous l’avez tous deux terminée. À la fin, vous voyez tout ce sur quoi vous êtes d’accord, et ce qui reste à aborder.",
       ),
     },
   ];
@@ -250,20 +260,9 @@ export function PathIntro({
         ))}
       </ol>
 
-      {/* This was a padlock and "neither of you sees the other's until you
-          land". It sold separateness as the feature on the screen that sells
-          the Path. The line still has to explain why the CTA says "my part",
-          so it says the collaborative version of the same thing. */}
-      <p className="pi-privacy">
-        {t(
-          `You each shape it from your side, then walk it together.`,
-          `Vous le façonnez chacun de votre côté, puis vous le parcourez ensemble.`,
-        )}
-      </p>
-
       <div className="pi-cta">
         <button className="btn pill" type="button" onClick={onBegin}>
-          {t("Begin my part", "Commencer ma part")}
+          {t("Begin", "Commencer")}
         </button>
         <button className="btn ghost" type="button" onClick={onBrowseDecks}>
           {t("Browse the conversations instead", "Parcourir les conversations plutôt")}
@@ -273,33 +272,27 @@ export function PathIntro({
   );
 }
 
-// ---- Private intake (8 questions) ------------------------------------------
+// ---- What matters to you: optional, and only yours --------------------------
+// It doesn't change the path (docs/split/DECISIONS.md: the steps are fixed for
+// now and the answers are kept), so it says so, and it can be skipped.
 function PathIntake({
   uid,
-  code,
-  skipStage,
-  onBrowseDecks,
   onDone,
+  onSkip,
   t,
 }: {
   uid: string;
-  code: string;
-  skipStage: boolean;
-  onBrowseDecks: () => void;
   onDone: () => void;
+  onSkip: () => void;
   t: T;
 }) {
-  // The intake lives below a `key={tab}` remount, so switching to Decks and
-  // back silently threw away every answer — eight private questions, gone,
-  // with no warning. Draft state is mirrored into sessionStorage so a tab
-  // switch (or a reload mid-intake) resumes exactly where they were.
-  const QS = useMemo(() => (skipStage ? INTAKE.filter((q) => q.id !== "stage") : INTAKE), [skipStage]);
+  // The stage is asked when you start, and kept on the session.
+  const QS = useMemo(() => INTAKE.filter((q) => q.id !== "stage"), []);
+  // A draft survives switching tabs or a reload part way through.
   const draft = useMemo(() => {
     const d = readIntakeDraft(uid);
-    // A draft from before the stage question was skipped doesn't line up.
     return d && d.ans.length === QS.length ? d : null;
   }, [uid, QS]);
-  const [started, setStarted] = useState(draft != null);
   const [idx, setIdx] = useState(draft?.idx ?? 0);
   const [ans, setAns] = useState<(number | number[] | null)[]>(
     draft?.ans ?? QS.map((q) => (q.type === "multi" ? [] : null)),
@@ -307,12 +300,8 @@ function PathIntake({
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (started) writeIntakeDraft(uid, { idx, ans });
-  }, [uid, started, idx, ans]);
-
-  if (!started) {
-    return <PathIntro onBegin={() => setStarted(true)} onBrowseDecks={onBrowseDecks} t={t} />;
-  }
+    writeIntakeDraft(uid, { idx, ans });
+  }, [uid, idx, ans]);
 
   const q: IntakeQuestion = QS[idx];
   const a = ans[idx];
@@ -347,38 +336,19 @@ function PathIntake({
       const v = ans[i];
       if (v != null) answers[iq.id] = v;
     });
-    await writeIntake(uid, answers);
-    clearIntakeDraft(uid);
-    // Kick generation now that my part is in (it waits for both intakes).
-    void generatePath({ code }).catch(() => {});
+    await writeIntake(uid, answers).catch(() => {});
     setBusy(false);
     onDone();
   };
 
   return (
     <section className="screen-enter">
-      <div style={{ display: "flex", justifyContent: "center", marginTop: 6 }}>
-        {/* .badge is nowrap by design (so "TIER 2" can't blob), but this one
-            carries a sentence and the French runs longer than a 375px phone.
-            Wrap it, and drop the pill tracking so two lines read as prose. */}
-        <span
-          className="badge"
-          style={{
-            background: "var(--blush)",
-            color: "var(--berry)",
-            whiteSpace: "normal",
-            lineHeight: 1.35,
-            maxWidth: 300,
-            textAlign: "center",
-          }}
-        >
-          {/* Was a padlock and "{partner} won't see this". The intake really is
-              author-only, but leading with a lock made a shared journey look
-              like a secret kept from the person you're walking it with. Same
-              fact, told as its purpose: it's what the Path is built from. */}
-          {t("Just for you: this shapes the path you walk together", "Rien que pour vous : cela façonne le chemin que vous parcourez ensemble")}
-        </span>
-      </div>
+      <p className="helper center" style={{ margin: "6px 12px 0" }}>
+        {t(
+          "First, what matters to you. Only you can see these answers, and they don’t change your steps.",
+          "D’abord, ce qui compte pour vous. Vous seul voyez ces réponses, et elles ne changent pas vos étapes.",
+        )}
+      </p>
       {/* (idx+1)/, not idx/ — the bar sat at 0% while the label already said
           "1 of 8", so the first question looked like nothing had started. */}
       <div className="qprog" style={{ marginTop: 14 }}>
@@ -410,21 +380,24 @@ function PathIntake({
         disabled={!canNext || busy}
         onClick={() => (idx === QS.length - 1 ? finish() : setIdx((i) => i + 1))}
       >
-        {idx === QS.length - 1 ? t("Finish my part", "Terminer ma part") : t("Next →", "Suivant →")}
+        {idx === QS.length - 1 ? t("Done", "Terminé") : t("Next →", "Suivant →")}
       </button>
       {idx > 0 && (
         <button className="btn ghost" type="button" onClick={() => setIdx((i) => i - 1)}>
           {t("Back", "Retour")}
         </button>
       )}
+      <button className="btn ghost" type="button" onClick={onSkip} disabled={busy}>
+        {t("Skip these", "Passer ces questions")}
+      </button>
     </section>
   );
 }
 
-// ---- The Lookout — journey's end (item 14) ---------------------------------
-// The same light scene as every step, the whole road's two rings, where you
-// were closest and what's most worth a conversation, one verse, then Review
-// our answers and the keepsake.
+// ---- The Lookout: the end of the path (item 14) -----------------------------
+// The steps added up, as counts, with the questions you saw differently listed
+// under each: not one percentage over the lot. Then the verse, your answers,
+// and the keepsake.
 function Lookout({
   code,
   session,
@@ -443,11 +416,11 @@ function Lookout({
   t: T;
 }) {
   const lang = useLang();
-  const meta = stepMeta("lookout");
-  const verse = (VERSES["lookout"] ?? [])[0];
+  const meta = stepMeta(LOOKOUT)!;
   const j = useMemo(() => journeyStats(session, role), [session, role]);
   const [keepsake, setKeepsake] = useState(false);
   const [review, setReview] = useState(false);
+  const names = namesFor(session.members, role, myName, partnerName);
 
   if (review) {
     const { deck, qs } = journeyDeck(session);
@@ -458,7 +431,8 @@ function Lookout({
         role={role}
         deck={deck}
         questions={qs}
-        title={meta?.name ?? "The Lookout"}
+        title={t("Your path", "Votre chemin")}
+        counts
         myName={myName}
         partnerName={partnerName}
         code={code}
@@ -468,6 +442,7 @@ function Lookout({
     );
   }
 
+  const closest = [...j.steps].sort((a, b) => b.agreed / b.counted - a.agreed / a.counted)[0];
   return (
     <section className="screen-enter pstep">
       <div className="pstep-top">
@@ -477,38 +452,48 @@ function Lookout({
           <IconClose size={22} />
         </button>
       </div>
-      <PathScene stepKey="lookout" lit={j.walked} label={meta?.name ?? "The Lookout"} className="pstep-scene" />
-      <p className="eyebrow center pstep-eyebrow">
-        {t("Step 10 · Journey’s end", "Étape 10 · Fin du voyage")}
-      </p>
-      <h1 className="h1 center" style={{ margin: "2px 0 6px" }}>
-        {meta?.name ?? "The Lookout"}
+      <PathScene stepKey={LOOKOUT} lit={j.walked} label={meta.name} className="pstep-scene" />
+      <h1 className="h1 center" style={{ margin: "14px 0 6px" }}>
+        {meta.name}
       </h1>
-      <p className="helper center" style={{ margin: "0 12px" }}>
+      <p className="helper center" style={{ margin: "0 12px 16px" }}>
         {t(
-          "You’ve walked the whole path together. Here’s where it brought you.",
-          "Vous avez parcouru tout le chemin ensemble. Voici où il vous a menés.",
+          `You’ve finished all ${j.total} steps together.`,
+          `Vous avez terminé les ${j.total} étapes ensemble.`,
         )}
       </p>
 
-      <ScoreRings agree={j.agreed} basis={j.scored} known={j.known} right={j.right} made={j.guesses} />
+      <div className="card lk-sum">
+        <p className="ktitle" style={{ margin: 0 }}>
+          {t(`You agreed on ${j.agreed} of ${j.counted} questions`, `Vous êtes d’accord sur ${j.agreed} questions sur ${j.counted}`)}
+        </p>
+        <p className="helper" style={{ margin: "4px 0 0" }}>
+          {t(
+            "Of the ones where it matters that you agree, and that you both answered.",
+            "Parmi celles où il compte que vous soyez d’accord, et auxquelles vous avez tous deux répondu.",
+          )}
+        </p>
+        {j.guesses > 0 && (
+          <p className="helper" style={{ margin: "10px 0 0" }}>
+            {t(`${j.right} of ${j.guesses} guesses about each other were right.`, `${j.right} intuitions justes sur ${j.guesses}.`)}
+          </p>
+        )}
+      </div>
 
-      {j.brightest && j.hardest && (
-        <div className="lk-cards">
-          <Waypoint wp={j.brightest} lb={t("Where you were closest", "Là où vous étiez le plus proches")} />
-          <Waypoint wp={j.hardest} lb={t("Most worth a conversation", "À aborder en priorité")} />
-        </div>
-      )}
+      <h2 className="ktitle" style={{ margin: "22px 0 10px" }}>
+        {t("Step by step", "Étape par étape")}
+      </h2>
+      {j.steps.map((w) => (
+        <LookoutStep key={w.key} w={w} say={(q) => localizeQuestion(q, lang, names).q} t={t} />
+      ))}
 
-      {verse && (
-        <blockquote className="pstep-verse">
-          <p>“{verse.v}”</p>
-          <cite>{verse.ref}</cite>
-        </blockquote>
-      )}
+      <blockquote className="pstep-verse" style={{ marginTop: 20 }}>
+        <p>“{meta.verse}”</p>
+        <cite>{meta.ref}</cite>
+      </blockquote>
 
       <button className="btn pill" type="button" onClick={() => setReview(true)}>
-        {t("Review our answers", "Revoir nos réponses")}
+        {t("Look back over your answers", "Revoir vos réponses")}
       </button>
       <button className="btn out" type="button" onClick={() => setKeepsake(true)}>
         {t("Take a keepsake", "Emporter un souvenir")}
@@ -516,14 +501,15 @@ function Lookout({
 
       {keepsake && (
         <ShareCard
-          agreed={{ pct: j.agreed, done: j.scored, total: j.scoredTotal }}
-          known={{ pct: j.known, done: j.right, total: j.guesses }}
+          // No single percentage for a whole path, here or on the card.
+          agreed={{ pct: null, done: j.agreed, total: j.counted }}
+          known={{ pct: j.guesses ? Math.round((j.right / j.guesses) * 100) : null, done: j.right, total: j.guesses }}
           myName={myName}
           partnerName={partnerName}
           conversations={{ done: j.walked, total: j.total }}
-          story={t("have walked the whole Path together", "ont parcouru tout le Chemin ensemble")}
+          story={t("have finished their whole path together", "ont terminé tout leur chemin ensemble")}
           // A shared card never names a sensitive step (lib/shareTopic.ts).
-          closest={j.brightest ? shareTopic(j.brightest.key, lang) : undefined}
+          closest={closest ? shareTopic(closest.key, lang, undefined, undefined, true) : undefined}
           t={t}
           onClose={() => setKeepsake(false)}
         />
@@ -532,14 +518,36 @@ function Lookout({
   );
 }
 
-function Waypoint({ wp, lb }: { wp: JourneyWaypoint; lb: string }) {
+// One step at the Lookout: its count, and the questions you saw differently.
+function LookoutStep({ w, say, t }: { w: Waypoint; say: (q: Waypoint["different"][number]["q"]) => string; t: T }) {
+  const [open, setOpen] = useState(false);
+  const n = w.different.length;
+  const count = t(`${w.agreed} of ${w.counted} agreed`, `${w.agreed} sur ${w.counted} en accord`);
+  if (!n)
+    return (
+      <div className="card irow lk-step">
+        <span className="irow-txt">
+          <span className="irow-val">{w.name}</span>
+          <span className="irow-meta">{count}</span>
+        </span>
+      </div>
+    );
   return (
-    <div className="card lk-card">
-      <span>
-        <span className="eyebrow">{lb}</span>
-        <span className="lk-card-nm">{wp.name}</span>
-      </span>
-      <span className="lk-card-pct">{wp.pct}%</span>
+    <div className="card lk-step">
+      <button className="lk-step-top" type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="irow-txt">
+          <span className="irow-val">{w.name}</span>
+          <span className="irow-meta">{count}</span>
+        </span>
+        <span className="lk-step-n">{open ? t("Hide", "Masquer") : t(`See ${n}`, `Voir ${n}`)}</span>
+      </button>
+      {open && (
+        <ul className="lk-diffs">
+          {w.different.map(({ q }) => (
+            <li key={q.id}>{say(q)}</li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

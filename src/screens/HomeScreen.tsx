@@ -1,11 +1,13 @@
 import { Illustration } from "../components/Illustration";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
-import { nLevels, lvlQs, partName } from "../lib/leveling";
+import { nLevels, levelList, lvlQs, partName, partNo, topicsFor } from "../lib/leveling";
+import { useAud } from "../lib/audContext";
+import type { Aud } from "../lib/aud";
 import { curLevel, doneInLevel, catComplete, levelDone, levelComplete } from "../lib/progress";
 import { startedLevel } from "../lib/privacy";
 import { inviteLink } from "../lib/invite";
 import { revealedRows, answersWaiting } from "../lib/results";
-import { DECKS, ORDER } from "../lib/questions";
+import { DECKS } from "../lib/questions";
 import { other, type DeckData, type Role } from "../lib/scoring";
 import { createInvite } from "../lib/functions";
 import { prettyError } from "../lib/errors";
@@ -18,7 +20,7 @@ import { PartsRing } from "../components/PartsRing";
 import { DeckIcon } from "../components/icons";
 import { deckName } from "../lib/questions.fr";
 import { talkNext } from "../lib/talkNext";
-import { namesFor } from "../lib/who";
+import { firstName, namesFor } from "../lib/who";
 import { track } from "../lib/observability";
 import { useT, useLang } from "../lib/i18n";
 
@@ -48,12 +50,13 @@ export default function HomeScreen({
 }) {
   const t = useT();
   const lang = useLang();
+  const aud = useAud();
+  const friends = aud.stage === "friends";
   // Home speaks in first names — full names elongate the chip and greeting.
-  const firstName = (n: string) => n.trim().split(/\s+/)[0] || n;
   const myName = firstName(session.members?.[role]?.name ?? t("You", "Vous"));
   const partner = session.members?.[other(role)];
   const partnerName = firstName(
-    partner?.name ?? t("your partner", "votre partenaire"),
+    partner?.name ?? (friends ? t("your friend", "votre ami") : t("your partner", "votre partenaire")),
   );
   const joined = !!partner;
 
@@ -79,8 +82,8 @@ export default function HomeScreen({
 
   // What you've opened together: only to choose what to suggest next. No
   // score is shown on Home.
-  const { rows } = revealedRows(session.decks, role);
-  const talk = talkNext(session.decks, role).next[0];
+  const { rows } = revealedRows(session.decks, role, aud);
+  const talk = talkNext(session.decks, role, aud).next[0];
   const names = namesFor(session.members, role, myName, partnerName);
   // Solo-first: answers you've banked that your partner hasn't matched yet.
   const waiting = answersWaiting(session.decks, role);
@@ -161,7 +164,7 @@ export default function HomeScreen({
     card(
       "invite",
       <div className="card hhero">
-        <span className="hkind">{t("Invite your partner", "Invitez votre partenaire")}</span>
+        <span className="hkind">{friends ? t("Invite your friend", "Invitez votre ami") : t("Invite your partner", "Invitez votre partenaire")}</span>
         <span className="hero-body">
           <Illustration name="home-invite-lamps" className="hinvite-art" sizes="120px" />
           <h2 className="hero-nm hero-nm-sm">{t("Do this together", "Faites-le à deux")}</h2>
@@ -179,8 +182,8 @@ export default function HomeScreen({
           ) : waiting > 0 ? (
             <span className="hero-them">
               {t(
-                `${waiting} ${waiting === 1 ? "answer" : "answers"} saved, waiting for your partner`,
-                `${waiting} réponse${waiting === 1 ? "" : "s"} enregistrée${waiting === 1 ? "" : "s"}, en attente de votre partenaire`,
+                `${waiting} ${waiting === 1 ? "answer" : "answers"} saved, waiting for ${partnerName}`,
+                `${waiting} réponse${waiting === 1 ? "" : "s"} enregistrée${waiting === 1 ? "" : "s"}, en attente de ${partnerName}`,
               )}
             </span>
           ) : null}
@@ -202,7 +205,7 @@ export default function HomeScreen({
           </span>
           <h2 className="hero-nm">{deckName(ready.slug, lang)}</h2>
           <span className="hero-sub">
-            {nLevels(ready.slug) > 1 ? `${partName(ready.slug, ready.level)} · ` : ""}
+            {nLevels(ready.slug, aud) > 1 ? `${partName(ready.slug, ready.level)} · ` : ""}
             {t("you’ve both finished", "vous avez tous deux terminé")}
           </span>
           <button className="btn pill hero-go" type="button" onClick={() => onOpenReveal(ready.slug, ready.level)}>
@@ -213,7 +216,7 @@ export default function HomeScreen({
     );
   }
   // Your partner finished a part you haven't.
-  const turn = joined ? yourTurn(slug, session.decks, role) : null;
+  const turn = joined ? yourTurn(slug, session.decks, role, aud) : null;
   if (turn) {
     card(
       `turn:${turn.slug}`,
@@ -227,11 +230,11 @@ export default function HomeScreen({
             {t(`${partnerName} finished ${deckName(turn.slug, lang)}`, `${partnerName} a terminé ${deckName(turn.slug, lang)}`)}
           </h2>
           <span className="hero-sub">
-            {nLevels(turn.slug) > 1 ? `${partName(turn.slug, turn.level)} · ` : ""}
+            {nLevels(turn.slug, aud) > 1 ? `${partName(turn.slug, turn.level)} · ` : ""}
             {t("answer it too and see where you landed", "répondez aussi et voyez où vous en êtes")}
           </span>
           <button className="btn pill hero-go" type="button" onClick={() => onPlay(turn.slug)}>
-            {nLevels(turn.slug) > 1 ? t(`Answer Part ${turn.level + 1} →`, `Répondre à la partie ${turn.level + 1} →`) : t("Answer it →", "Répondre →")}
+            {nLevels(turn.slug, aud) > 1 ? t(`Answer Part ${partNo(turn.slug, turn.level, aud)} →`, `Répondre à la partie ${partNo(turn.slug, turn.level, aud)} →`) : t("Answer it →", "Répondre →")}
           </button>
         </span>
       </div>,
@@ -265,7 +268,7 @@ export default function HomeScreen({
     );
   }
   // What to do next, picked from what you've just done.
-  const rec = recommend(rows, session.decks, role, shown);
+  const rec = recommend(rows, session.decks, role, shown, aud);
   if (rec) {
     card(
       `next:${rec.slug}`,
@@ -288,7 +291,7 @@ export default function HomeScreen({
     );
   }
   // Then the other conversations you've started, up to six cards in all.
-  for (const s of startedElsewhere(session.decks, role, shown)) {
+  for (const s of startedElsewhere(session.decks, role, shown, aud)) {
     if (cards.length >= 6) break;
     card(
       `cont:${s}`,
@@ -316,14 +319,15 @@ export default function HomeScreen({
   );
 }
 
-const begun = (decks: Session["decks"], s: string, role: Role) =>
-  Object.values(decks?.[s]?.answers ?? {}).some((a) => a?.[role] != null);
+// Begun as a conversation: answers that came from your path don't count, or
+// every topic would look half done.
+const begun = (decks: Session["decks"], s: string, role: Role, aud: Aud) =>
+  levelList(s, aud).some((l) => levelDone(decks?.[s], l, role) || doneInLevel(s, l, decks?.[s], role, aud) > 0);
 
 // A part your partner has finished and you haven't: the one you're in first.
-function yourTurn(slug: string, decks: Session["decks"], role: Role): { slug: string; level: number } | null {
-  for (const s of [slug, ...ORDER.filter((x) => x !== slug)]) {
-    if (!DECKS[s]) continue;
-    for (let l = 0; l < nLevels(s); l++) {
+function yourTurn(slug: string, decks: Session["decks"], role: Role, aud: Aud): { slug: string; level: number } | null {
+  for (const s of [slug, ...topicsFor(aud).filter((x) => x !== slug)]) {
+    for (const l of levelList(s, aud)) {
       if (levelDone(decks?.[s], l, other(role)) && !levelDone(decks?.[s], l, role)) return { slug: s, level: l };
     }
   }
@@ -338,21 +342,23 @@ function recommend(
   decks: Session["decks"],
   role: Role,
   shown: Set<string>,
-): { slug: string; from: { slug: string; pct: number } | null } | null {
-  const fresh = (s: string) => DECKS[s] && !shown.has(s) && !begun(decks, s, role);
+  aud: Aud,
+): { slug: string; from: { slug: string } | null } | null {
+  const topics = topicsFor(aud);
+  const fresh = (s: string) => topics.includes(s) && !shown.has(s) && !begun(decks, s, role, aud);
   const opened = rows.filter((r) => r.pct != null).sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0));
   for (const r of opened) {
     const group = SUBJECTS.find((g) => g.slugs.includes(r.slug));
     const pick = group?.slugs.find(fresh);
-    if (pick) return { slug: pick, from: { slug: r.slug, pct: r.pct as number } };
+    if (pick) return { slug: pick, from: { slug: r.slug } };
   }
-  const any = ORDER.find(fresh);
+  const any = topics.find(fresh);
   return any ? { slug: any, from: null } : null;
 }
 
 // Conversations you've started and not finished, not already on a card.
-function startedElsewhere(decks: Session["decks"], role: Role, shown: Set<string>): string[] {
-  return ORDER.filter((s) => DECKS[s] && !shown.has(s) && begun(decks, s, role) && !catComplete(s, decks?.[s], role));
+function startedElsewhere(decks: Session["decks"], role: Role, shown: Set<string>, aud: Aud): string[] {
+  return topicsFor(aud).filter((s) => !shown.has(s) && begun(decks, s, role, aud) && !catComplete(s, decks?.[s], role, aud));
 }
 
 // A real deck (Dave, Nov 2026). The card on top; the next one waiting
@@ -499,30 +505,32 @@ function HeroCard({
 }) {
   const t = useT();
   const lang = useLang();
-  const L = nLevels(slug);
-  const lvl = curLevel(slug, deck, role);
-  const lvlTotal = lvlQs(slug, lvl).length;
-  const mine = doneInLevel(slug, lvl, deck, role);
+  const aud = useAud();
+  const L = nLevels(slug, aud);
+  const lvl = curLevel(slug, deck, role, aud);
+  const no = partNo(slug, lvl, aud);
+  const lvlTotal = lvlQs(slug, lvl, aud).length;
+  const mine = doneInLevel(slug, lvl, deck, role, aud);
   // Their answers are private until you've both finished, so partner status
   // comes from the shared started/done flags only.
   const theyStarted = startedLevel(deck, lvl, other(role));
   const theyFinished = levelDone(deck, lvl, other(role));
-  const allDone = catComplete(slug, deck, role);
+  const allDone = catComplete(slug, deck, role, aud);
   const cta = allDone
     ? t("See where you agree →", "Voir où vous êtes d’accord →")
     : L > 1
       ? mine > 0
-        ? t(`Continue Part ${lvl + 1} →`, `Continuer la partie ${lvl + 1} →`)
-        : t(`Start Part ${lvl + 1} →`, `Commencer la partie ${lvl + 1} →`)
+        ? t(`Continue Part ${no} →`, `Continuer la partie ${no} →`)
+        : t(`Start Part ${no} →`, `Commencer la partie ${no} →`)
       : mine > 0
         ? t("Continue →", "Continuer →")
         : t("Start answering →", "Commencer à répondre →");
 
   // The ring: each part by how much of it you've answered.
-  const parts = Array.from({ length: L }, (_, i) => i);
+  const parts = levelList(slug, aud);
   const fills = parts.map((i) => {
-    const n = lvlQs(slug, i).length;
-    return levelDone(deck, i, role) ? 1 : n ? doneInLevel(slug, i, deck, role) / n : 0;
+    const n = lvlQs(slug, i, aud).length;
+    return levelDone(deck, i, role) ? 1 : n ? doneInLevel(slug, i, deck, role, aud) / n : 0;
   });
   const answered = parts.filter((i) => levelDone(deck, i, role)).length;
   const together = parts.filter((i) => levelComplete(deck, i, role)).length;
@@ -588,7 +596,7 @@ function HeroCard({
           <span className="hero-sub">
             {L > 1 && (
               <>
-                <b>{t(`Part ${lvl + 1}`, `Partie ${lvl + 1}`)}</b> ·{" "}
+                <b>{t(`Part ${no}`, `Partie ${no}`)}</b> ·{" "}
               </>
             )}
             {partName(slug, lvl)}

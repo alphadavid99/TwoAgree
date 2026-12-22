@@ -80,10 +80,10 @@ const fill = (o: string, key: string, name: string) => {
 export function withNames(q: Question, names: Names, owner?: Role): Question {
   const me = names.me ?? "host";
   const whose = owner ?? me;
-  const partnerOf = (r: Role) => (names.me ? first(names[otherOf(r)]) : "your partner");
+  const partnerOf = (r: Role) => (names.me ? firstName(names[otherOf(r)]) : "your partner");
   const inQ = (x: string) => fill(x, "{P}", partnerOf(me));
   const inA = (x: string) => fill(x, "{P}", partnerOf(whose));
-  const who = (x: string) => (isWho(q) ? fill(fill(x, "{A}", first(names.host)), "{B}", first(names.guest)) : x);
+  const who = (x: string) => (isWho(q) ? fill(fill(x, "{A}", firstName(names.host)), "{B}", firstName(names.guest)) : x);
   const out: Question = {
     ...q,
     q: inQ(q.q),
@@ -111,3 +111,9 @@ export const forGuess = (q: Question): Question => {
 /** A who-question answer to the old Him/Her wording (needs asking again). */
 export const isLegacyWho = (q: Question, v: AnswerValue | null | undefined): boolean =>
   isWho(q) && (v === 0 || v === 1);
+
+/** "your partner" (or "your friend"), before they've joined: not a name. */
+export const isUnnamed = (n: string): boolean => /^(your (partner|friend)|votre (partenaire|ami))$/i.test(n.trim());
+
+/** A first name; the whole fallback when there's no name yet. */
+export const firstName = (n: string): string => (isUnnamed(n) ? n.trim() : first(n));

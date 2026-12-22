@@ -35,6 +35,7 @@ export function RevealCeremony({
   me,
   them,
   pct,
+  by = "agree",
   rows,
   agreed,
   toTalk,
@@ -52,6 +53,8 @@ export function RevealCeremony({
   me: Person;
   them: Person;
   pct: number;
+  /** What the number is: how far you agree, or how well you guessed. */
+  by?: "agree" | "known";
   rows: CeremonyRow[];
   agreed: number;
   toTalk: number;
@@ -61,7 +64,8 @@ export function RevealCeremony({
   status: string;
   onExit: () => void;
   onSeeAnswers: () => void;
-  onShare: () => void;
+  /** Absent when there is no score to share. */
+  onShare?: () => void;
 }) {
   const t = useT();
   const [still] = useState(prefersStill);
@@ -268,14 +272,14 @@ export function RevealCeremony({
                   {shown}
                   <span>%</span>
                 </div>
-                <div className="rc-on rc-aft">{t(`agreed on ${topic}`, `d’accord sur ${topic}`)}</div>
+                <div className="rc-on rc-aft">{by === "agree" ? t(`agreed on ${topic}`, `d’accord sur ${topic}`) : t("guessed right", "deviné juste")}</div>
                 <div className="rc-bar rc-aft" aria-hidden="true" />
                 <div className="rc-meta rc-aft">
-                  <span>
+                  {by === "agree" && <span>
                     {toTalk === 0
                       ? t(`All ${agreed} agreed`, `${agreed} sur ${agreed} en accord`)
                       : t(`${agreed} agreed · ${toTalk} to talk about`, `${agreed} en accord · ${toTalk} à aborder`)}
-                  </span>
+                  </span>}
                   {guesses && guesses.made > 0 && (
                     <span>
                       {t(`${guesses.right} of ${guesses.made} guesses right`, `${guesses.right} réponses devinées sur ${guesses.made}`)}
@@ -298,11 +302,11 @@ export function RevealCeremony({
           <button className="btn pill" type="button" onClick={onSeeAnswers}>
             {t("See your answers →", "Voir vos réponses →")}
           </button>
-          <button className="pcircle rc-share" type="button" onClick={onShare} aria-label={t("Share your score", "Partager votre score")}>
+          {onShare && <button className="pcircle rc-share" type="button" onClick={onShare} aria-label={t("Share your score", "Partager votre score")}>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </button>
+          </button>}
         </div>
       )}
     </section>

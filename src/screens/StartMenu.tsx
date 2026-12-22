@@ -1,7 +1,7 @@
 import { a7Cards, type OnbStage } from "../lib/onboarding";
 import { useT, useLang } from "../lib/i18n";
 import { deckName } from "../lib/questions.fr";
-import { nLevels } from "../lib/leveling";
+import { nLevels, topicsFor } from "../lib/leveling";
 
 // A7 (brief 2 §A7) — "Where would you like to start?" Five stage-keyed
 // conversations, each showing a REAL question from inside it (the hook), so the
@@ -20,6 +20,8 @@ export default function StartMenu({
   const t = useT();
   const lang = useLang();
   const cards = a7Cards(stage);
+  const parts = (slug: string) => nLevels(slug, { stage });
+  const all = topicsFor({ stage }).length;
   return (
     <section className="screen-enter">
       <div className="eyebrow center" style={{ marginTop: 26 }}>
@@ -38,14 +40,14 @@ export default function StartMenu({
             </div>
             <div className="menucard-hook">“{c.hook}”</div>
             <div className="menucard-count">
-              {t(`${nLevels(c.slug)} part${nLevels(c.slug) === 1 ? "" : "s"}`, `${nLevels(c.slug)} partie${nLevels(c.slug) === 1 ? "" : "s"}`)}
+              {t(`${parts(c.slug)} part${parts(c.slug) === 1 ? "" : "s"}`, `${parts(c.slug)} partie${parts(c.slug) === 1 ? "" : "s"}`)}
             </div>
           </button>
         ))}
       </div>
 
       <button className="btn ghost" type="button" onClick={onSeeAll}>
-        {t("See all 21", "Voir les 21")}
+        {t(`See all ${all}`, `Voir les ${all}`)}
       </button>
     </section>
   );

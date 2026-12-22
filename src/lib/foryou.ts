@@ -2,7 +2,8 @@
 // from the shared session alone (invites, and the started/done flags), never
 // from anyone's answers. Shown behind the bell and at the top of Talk.
 import { DECKS } from "./questions";
-import { nLevels } from "./leveling";
+import { levelList } from "./leveling";
+import { audOf } from "./aud";
 import { levelDone } from "./progress";
 import { startedLevel } from "./privacy";
 import { other, type Role } from "./scoring";
@@ -46,7 +47,7 @@ export function forYou(session: Session | null | undefined, role: Role, now: num
   for (const slug of Object.keys(decks)) {
     if (!DECKS[slug]) continue;
     const deck = decks[slug];
-    for (let level = 0; level < nLevels(slug); level++) {
+    for (const level of levelList(slug, audOf(session))) {
       const key = inviteKey(slug, level);
       if (covered.has(key)) continue;
       if (levelDone(deck, level, them)) {

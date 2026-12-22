@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT BY HAND.
-// Source of truth: data/path.json. Regenerate with: npm run build:path
+// Source of truth: data/path.json + data/questions.json. Regenerate with: npm run build:path
 
 export type IntakeType = "single" | "multi";
 export interface IntakeQuestion {
@@ -16,18 +16,22 @@ export type StepMechanic = "guess" | "noguess" | "finale";
 export interface PathStepMeta {
   key: string;
   name: string;
-  theme: string;
   glyph: string;
   verse: string;
   ref: string;
+  /** What the step is about, in one line. */
   frame: string;
+  /** "noguess" is Things to share: nothing in it is scored or guessed. */
   mechanic: StepMechanic;
-  atTable?: string;
 }
 
-export interface Verse {
-  v: string;
-  ref: string;
+/** Friends have no path. */
+export type PathStage = "relationship" | "engaged" | "married";
+/** One step: seven questions, then an open one that is never scored. */
+export interface PathStepSpec {
+  key: string;
+  qids: string[];
+  bonus: string;
 }
 
 export const INTAKE: IntakeQuestion[] = [
@@ -75,7 +79,7 @@ export const INTAKE: IntakeQuestion[] = [
   {
     "id": "avoided",
     "q": "Does anything feel avoided or unresolved between you?",
-    "hint": "Pick any that apply. Answer honestly, it shapes where your path goes.",
+    "hint": "Pick any that apply.",
     "type": "multi",
     "excl": "Nothing comes to mind",
     "opts": [
@@ -149,255 +153,708 @@ export const INTAKE: IntakeQuestion[] = [
 
 export const PATH_STEPS: PathStepMeta[] = [
   {
-    "key": "trailhead",
-    "name": "The Trailhead",
-    "theme": "Warm-up",
-    "glyph": "g-trailhead",
-    "verse": "Can two walk together, unless they are agreed?",
-    "ref": "Amos 3:3",
-    "frame": "A few gentle openers to find your footing before the road climbs.",
-    "mechanic": "guess",
-    "atTable": "What's one small thing you'd love more of in everyday life together?"
+    "key": "us",
+    "name": "Us",
+    "glyph": "g-us",
+    "verse": "Two are better than one, because they have a good reward for their labour.",
+    "ref": "Ecclesiastes 4:9",
+    "frame": "How the two of you are doing, and what keeps you close.",
+    "mechanic": "guess"
   },
   {
-    "key": "fork",
-    "name": "The Fork",
-    "theme": "Conflict & communication",
-    "glyph": "g-fork",
+    "key": "conflict",
+    "name": "Conflict",
+    "glyph": "g-conflict",
     "verse": "A soft answer turns away wrath, but a harsh word stirs up anger.",
     "ref": "Proverbs 15:1",
-    "frame": "Where the road splits, how do the two of you choose a way? This step leans on guessing. See how well you already read each other.",
-    "mechanic": "guess",
-    "atTable": "Name one thing that would help the two of you handle disagreements better."
+    "frame": "How you argue, when you stop, and how you make up.",
+    "mechanic": "guess"
   },
   {
-    "key": "storehouse",
-    "name": "The Storehouse",
-    "theme": "Money & provision",
-    "glyph": "g-storehouse",
-    "verse": "Honour the Lord with your wealth.",
-    "ref": "Proverbs 3:9",
-    "frame": "What you keep, what you give, and who decides.",
-    "mechanic": "guess",
-    "atTable": "What's one hope or worry about money you want to put on the table?"
+    "key": "going",
+    "name": "Where this is going",
+    "glyph": "g-going",
+    "verse": "Can two walk together, unless they are agreed?",
+    "ref": "Amos 3:3",
+    "frame": "What each of you hopes this becomes, and how soon.",
+    "mechanic": "guess"
   },
   {
-    "key": "table",
-    "name": "The Table",
-    "theme": "Family, children & in-laws",
-    "glyph": "g-table",
-    "verse": "Your children will be like olive shoots around your table.",
-    "ref": "Psalm 128:3",
-    "frame": "The family you came from, and the one you may build.",
-    "mechanic": "guess",
-    "atTable": "Family: the one you came from, and the one you might build. What's one thing you want to talk through?"
+    "key": "faith",
+    "name": "Faith",
+    "glyph": "g-faith",
+    "verse": "As for me and my house, we will serve the Lord.",
+    "ref": "Joshua 24:15",
+    "frame": "Church, prayer, and following God together.",
+    "mechanic": "guess"
   },
   {
-    "key": "garden",
-    "name": "The Garden",
-    "theme": "Intimacy & affection",
-    "glyph": "g-garden",
-    "verse": "A garden enclosed is my sister, my bride.",
-    "ref": "Song of Solomon 4:12",
-    "frame": "Tenderness, desire, and what each of you needs to feel loved.",
-    "mechanic": "guess",
-    "atTable": "What's one thing that helps you feel close that you'd like more of?"
+    "key": "beliefs",
+    "name": "Beliefs",
+    "glyph": "g-beliefs",
+    "verse": "Test all things, and hold firmly that which is good.",
+    "ref": "1 Thessalonians 5:21",
+    "frame": "What you each believe, and what has shaped it.",
+    "mechanic": "guess"
   },
   {
-    "key": "valley",
-    "name": "The Valley",
-    "theme": "Past & healing",
-    "glyph": "g-valley",
-    "verse": "Though I walk through the valley of the shadow of death, I will fear no evil, for you are with me.",
-    "ref": "Psalm 23:4",
-    "frame": "What each of you carries in, and how you will carry it together.",
-    "mechanic": "guess",
-    "atTable": "Is there something from the past you'd like the two of you to understand together?"
+    "key": "family",
+    "name": "Family",
+    "glyph": "g-family",
+    "verse": "Therefore shall a man leave his father and his mother, and shall cleave unto his wife: and they shall be one flesh.",
+    "ref": "Genesis 2:24",
+    "frame": "The families you came from, and how close they will be.",
+    "mechanic": "guess"
   },
   {
-    "key": "hilltop",
-    "name": "The Hilltop",
-    "theme": "Faith & church life",
-    "glyph": "g-hilltop",
-    "verse": "I will lift up my eyes to the hills. Where does my help come from?",
-    "ref": "Psalm 121:1",
-    "frame": "Your walk with God: alone, and side by side.",
-    "mechanic": "guess",
-    "atTable": "What's one thing about your walk with God you'd love to share more of together?"
+    "key": "money",
+    "name": "Money",
+    "glyph": "g-money",
+    "verse": "For where your treasure is, there will your heart be also.",
+    "ref": "Matthew 6:21",
+    "frame": "Earning, spending, saving and giving, and who decides.",
+    "mechanic": "guess"
   },
   {
-    "key": "horizon",
-    "name": "The Horizon",
-    "theme": "Dreams & future",
-    "glyph": "g-horizon",
-    "verse": "For I know the plans I have for you, says the Lord.",
-    "ref": "Jeremiah 29:11",
-    "frame": "Where you each hope the road leads from here.",
-    "mechanic": "guess",
-    "atTable": "What's one dream for the future you want to make sure you've said out loud?"
+    "key": "roles",
+    "name": "Roles",
+    "glyph": "g-roles",
+    "verse": "Submitting yourselves one to another in the fear of God.",
+    "ref": "Ephesians 5:21",
+    "frame": "Who does what, and how you make decisions.",
+    "mechanic": "guess"
   },
   {
-    "key": "summit",
-    "name": "The Summit",
-    "theme": "Deepest convictions",
-    "glyph": "g-summit",
-    "verse": "A wise man built his house on the rock.",
-    "ref": "Matthew 7:24",
-    "frame": "The hardest questions, kept for last. No guessing up here. Just honest answers, then the reveal.",
-    "mechanic": "noguess",
-    "atTable": "What's one conviction you're holding that you want the other to really understand?"
+    "key": "home",
+    "name": "Home",
+    "glyph": "g-home",
+    "verse": "Unless the Lord builds the house, they labour in vain who build it.",
+    "ref": "Psalm 127:1",
+    "frame": "Where you live, how you live, and who looks after it.",
+    "mechanic": "guess"
+  },
+  {
+    "key": "children",
+    "name": "Children",
+    "glyph": "g-children",
+    "verse": "Behold, children are a heritage of the Lord.",
+    "ref": "Psalm 127:3",
+    "frame": "Whether you want them, when, and what you would do if it isn’t easy.",
+    "mechanic": "guess"
+  },
+  {
+    "key": "raising",
+    "name": "Raising children",
+    "glyph": "g-raising",
+    "verse": "Train up a child in the way he should go, and when he is old he will not depart from it.",
+    "ref": "Proverbs 22:6",
+    "frame": "How you want to bring them up.",
+    "mechanic": "guess"
+  },
+  {
+    "key": "big-issues",
+    "name": "Big issues",
+    "glyph": "g-big-issues",
+    "verse": "Speaking the truth in love, we will grow up in all things into him.",
+    "ref": "Ephesians 4:15",
+    "frame": "Subjects Christians often disagree on. Say what you really think.",
+    "mechanic": "guess"
+  },
+  {
+    "key": "trust",
+    "name": "Trust",
+    "glyph": "g-trust",
+    "verse": "Love bears all things, believes all things, hopes all things, endures all things.",
+    "ref": "1 Corinthians 13:7",
+    "frame": "What being faithful means to you, and what builds trust.",
+    "mechanic": "guess"
+  },
+  {
+    "key": "sex",
+    "name": "Sex",
+    "glyph": "g-sex",
+    "verse": "Many waters cannot quench love, neither can the floods drown it.",
+    "ref": "Song of Solomon 8:7",
+    "frame": "What you believe, what you hope for, and what is hard to say.",
+    "mechanic": "guess"
+  },
+  {
+    "key": "sharing",
+    "name": "Things to share",
+    "glyph": "g-sharing",
+    "verse": "He heals the broken-hearted, and binds up their wounds.",
+    "ref": "Psalm 147:3",
+    "frame": "Things to tell each other. Nothing here is scored or guessed, and you can pass on any of them.",
+    "mechanic": "noguess"
+  },
+  {
+    "key": "ready",
+    "name": "Getting ready",
+    "glyph": "g-ready",
+    "verse": "Commit your way to the Lord; trust also in him, and he will act.",
+    "ref": "Psalm 37:5",
+    "frame": "What is left to talk about before you marry.",
+    "mechanic": "guess"
+  },
+  {
+    "key": "future",
+    "name": "The future",
+    "glyph": "g-future",
+    "verse": "A man’s heart plans his way, but the Lord directs his steps.",
+    "ref": "Proverbs 16:9",
+    "frame": "Where you hope to be, years from now.",
+    "mechanic": "guess"
   },
   {
     "key": "lookout",
     "name": "The Lookout",
-    "theme": "Journey's end",
     "glyph": "g-lookout",
     "verse": "Your word is a lamp to my feet, and a light to my path.",
     "ref": "Psalm 119:105",
-    "frame": "Turn around. The whole road behind you is lit.",
+    "frame": "Turn around. You have walked the whole path.",
     "mechanic": "finale"
   }
 ];
 
-export const VERSES: Record<string, Verse[]> = {
-  "trailhead": [
+/** Each stage's steps, in order. The Lookout comes after the last one. */
+export const PATHS: Record<PathStage, PathStepSpec[]> = {
+  "relationship": [
     {
-      "v": "A man's heart plans his way, but the Lord directs his steps.",
-      "ref": "Proverbs 16:9"
+      "key": "conflict",
+      "qids": [
+        "CONF-050",
+        "CONF-016",
+        "NEW-025",
+        "CONF-034",
+        "NEW-028",
+        "NEW-030",
+        "NEW-031"
+      ],
+      "bonus": "NEW-041"
     },
     {
-      "v": "Two are better than one, because they have a good reward for their labour.",
-      "ref": "Ecclesiastes 4:9"
+      "key": "going",
+      "qids": [
+        "US-034",
+        "US-062",
+        "US-063",
+        "US-061",
+        "US-067",
+        "US-071",
+        "DEAL-004"
+      ],
+      "bonus": "NEW-156"
     },
     {
-      "v": "Commit your way to the Lord; trust also in him, and he will act.",
-      "ref": "Psalm 37:5"
+      "key": "faith",
+      "qids": [
+        "FAITH-040",
+        "FAITH-024",
+        "NEW-045",
+        "NEW-050",
+        "FAITH-004",
+        "FAITH-003",
+        "FAITH-018"
+      ],
+      "bonus": "NEW-054"
+    },
+    {
+      "key": "beliefs",
+      "qids": [
+        "THEO-011",
+        "THEO-013",
+        "THEO-016",
+        "THEO-020",
+        "THEO-022",
+        "THEO-026",
+        "NEW-060"
+      ],
+      "bonus": "NEW-063"
+    },
+    {
+      "key": "family",
+      "qids": [
+        "INLAW-006",
+        "INLAW-023",
+        "INLAW-027",
+        "INLAW-025",
+        "INLAW-012",
+        "INLAW-021",
+        "INLAW-029"
+      ],
+      "bonus": "NEW-089"
+    },
+    {
+      "key": "money",
+      "qids": [
+        "NEW-016",
+        "FIN-026",
+        "NEW-002",
+        "NEW-003",
+        "NEW-004",
+        "FIN-019",
+        "FIN-036"
+      ],
+      "bonus": "FIN-038"
+    },
+    {
+      "key": "roles",
+      "qids": [
+        "FAITH-051",
+        "ROLE-020",
+        "ROLE-021",
+        "ROLE-024",
+        "ROLE-026",
+        "ROLE-027",
+        "ROLE-017"
+      ],
+      "bonus": "NEW-099"
+    },
+    {
+      "key": "children",
+      "qids": [
+        "FAM-011",
+        "FAM-001",
+        "FAM-014",
+        "FAM-016",
+        "FAM-020",
+        "FAM-017",
+        "FAM-023"
+      ],
+      "bonus": "NEW-115"
+    },
+    {
+      "key": "big-issues",
+      "qids": [
+        "VAL-015",
+        "VAL-020",
+        "VAL-026",
+        "VAL-036",
+        "VAL-033",
+        "VAL-039",
+        "VAL-019"
+      ],
+      "bonus": "NEW-128"
+    },
+    {
+      "key": "trust",
+      "qids": [
+        "LOYAL-009",
+        "LOYAL-023",
+        "LOYAL-011",
+        "LOYAL-022",
+        "LOYAL-005",
+        "LOYAL-025",
+        "DEAL-027"
+      ],
+      "bonus": "NEW-136"
+    },
+    {
+      "key": "sex",
+      "qids": [
+        "INT-012",
+        "INT-026",
+        "INT-029",
+        "INT-031",
+        "INT-032",
+        "INT-037",
+        "INT-034"
+      ],
+      "bonus": "NEW-141"
+    },
+    {
+      "key": "sharing",
+      "qids": [
+        "NEW-147",
+        "PAST-021",
+        "PAST-022",
+        "PAST-031",
+        "PAST-029",
+        "HEALTH-005",
+        "PAST-033"
+      ],
+      "bonus": "PAST-018"
     }
   ],
-  "fork": [
+  "engaged": [
     {
-      "v": "Let every man be swift to hear, slow to speak, slow to wrath.",
-      "ref": "James 1:19"
+      "key": "conflict",
+      "qids": [
+        "CONF-002",
+        "NEW-025",
+        "NEW-027",
+        "CONF-054",
+        "NEW-033",
+        "NEW-034",
+        "NEW-036"
+      ],
+      "bonus": "NEW-042"
     },
     {
-      "v": "Let not the sun go down upon your wrath.",
-      "ref": "Ephesians 4:26"
+      "key": "faith",
+      "qids": [
+        "NEW-052",
+        "NEW-045",
+        "NEW-048",
+        "FAITH-004",
+        "FAITH-046",
+        "FAITH-048",
+        "FAITH-017"
+      ],
+      "bonus": "FAITH-012"
     },
     {
-      "v": "There is one whose rash words are like sword thrusts, but the tongue of the wise brings healing.",
-      "ref": "Proverbs 12:18"
+      "key": "beliefs",
+      "qids": [
+        "THEO-012",
+        "THEO-013",
+        "THEO-017",
+        "THEO-021",
+        "THEO-027",
+        "THEO-019",
+        "THEO-014"
+      ],
+      "bonus": "NEW-064"
+    },
+    {
+      "key": "family",
+      "qids": [
+        "INLAW-024",
+        "INLAW-010",
+        "INLAW-017",
+        "INLAW-016",
+        "INLAW-009",
+        "INLAW-028",
+        "INLAW-027"
+      ],
+      "bonus": "NEW-090"
+    },
+    {
+      "key": "money",
+      "qids": [
+        "FIN-018",
+        "NEW-004",
+        "NEW-003",
+        "FIN-019",
+        "NEW-006",
+        "FIN-028",
+        "FIN-036"
+      ],
+      "bonus": "NEW-013"
+    },
+    {
+      "key": "roles",
+      "qids": [
+        "ROLE-023",
+        "ROLE-024",
+        "ROLE-025",
+        "FAITH-037",
+        "ROLE-013",
+        "CAREER-012",
+        "ROLE-015"
+      ],
+      "bonus": "NEW-100"
+    },
+    {
+      "key": "home",
+      "qids": [
+        "HOME-006",
+        "HOME-013",
+        "HOME-012",
+        "HOME-011",
+        "HOME-010",
+        "HOME-019",
+        "HEALTH-017"
+      ],
+      "bonus": "NEW-109"
+    },
+    {
+      "key": "children",
+      "qids": [
+        "FAM-001",
+        "FAM-014",
+        "FAM-016",
+        "FAM-017",
+        "FAM-018",
+        "FAM-022",
+        "FAM-025"
+      ],
+      "bonus": "NEW-116"
+    },
+    {
+      "key": "raising",
+      "qids": [
+        "PAR-008",
+        "NEW-120",
+        "PAR-011",
+        "PAR-013",
+        "PAR-015",
+        "PAR-018",
+        "PAR-017"
+      ],
+      "bonus": "PAR-012"
+    },
+    {
+      "key": "big-issues",
+      "qids": [
+        "VAL-036",
+        "VAL-037",
+        "VAL-038",
+        "VAL-033",
+        "VAL-034",
+        "VAL-020",
+        "VAL-021"
+      ],
+      "bonus": "NEW-129"
+    },
+    {
+      "key": "trust",
+      "qids": [
+        "LOYAL-023",
+        "LOYAL-024",
+        "LOYAL-019",
+        "LOYAL-005",
+        "LOYAL-025",
+        "LOYAL-027",
+        "LOYAL-029"
+      ],
+      "bonus": "NEW-137"
+    },
+    {
+      "key": "sex",
+      "qids": [
+        "INT-001",
+        "INT-039",
+        "INT-040",
+        "INT-041",
+        "INT-042",
+        "INT-037",
+        "INT-034"
+      ],
+      "bonus": "NEW-142"
+    },
+    {
+      "key": "sharing",
+      "qids": [
+        "PAST-025",
+        "PAST-022",
+        "PAST-033",
+        "HEALTH-005",
+        "HEALTH-006",
+        "PAST-026",
+        "PAST-035"
+      ],
+      "bonus": "PAST-034"
+    },
+    {
+      "key": "ready",
+      "qids": [
+        "US-076",
+        "US-077",
+        "NEW-161",
+        "US-116",
+        "US-119",
+        "US-080",
+        "US-114"
+      ],
+      "bonus": "US-004"
     }
   ],
-  "storehouse": [
+  "married": [
     {
-      "v": "For where your treasure is, there will your heart be also.",
-      "ref": "Matthew 6:21"
+      "key": "us",
+      "qids": [
+        "NEW-167",
+        "NEW-171",
+        "CONF-041",
+        "CONF-042",
+        "US-102",
+        "US-083",
+        "US-104"
+      ],
+      "bonus": "US-058"
     },
     {
-      "v": "The plans of the diligent lead surely to abundance.",
-      "ref": "Proverbs 21:5"
+      "key": "conflict",
+      "qids": [
+        "NEW-024",
+        "NEW-026",
+        "NEW-025",
+        "NEW-035",
+        "CONF-034",
+        "NOW-019",
+        "NEW-034"
+      ],
+      "bonus": "NEW-043"
     },
     {
-      "v": "Keep your life free from the love of money, and be content with what you have.",
-      "ref": "Hebrews 13:5"
-    }
-  ],
-  "table": [
-    {
-      "v": "Therefore shall a man leave his father and his mother, and shall cleave unto his wife: and they shall be one flesh.",
-      "ref": "Genesis 2:24"
+      "key": "faith",
+      "qids": [
+        "FAITH-047",
+        "NEW-046",
+        "NEW-045",
+        "NEW-047",
+        "FAITH-004",
+        "NEW-049",
+        "NEW-048"
+      ],
+      "bonus": "NEW-055"
     },
     {
-      "v": "Unless the Lord builds the house, they labour in vain who build it.",
-      "ref": "Psalm 127:1"
+      "key": "beliefs",
+      "qids": [
+        "NEW-062",
+        "THEO-013",
+        "THEO-021",
+        "THEO-022",
+        "THEO-027",
+        "THEO-019",
+        "THEO-017"
+      ],
+      "bonus": "NEW-065"
     },
     {
-      "v": "Train up a child in the way he should go, and when he is old he will not depart from it.",
-      "ref": "Proverbs 22:6"
-    }
-  ],
-  "garden": [
-    {
-      "v": "Many waters cannot quench love, neither can the floods drown it.",
-      "ref": "Song of Solomon 8:7"
+      "key": "family",
+      "qids": [
+        "INLAW-014",
+        "NEW-086",
+        "INLAW-010",
+        "NEW-087",
+        "INLAW-015",
+        "INLAW-027",
+        "INLAW-020"
+      ],
+      "bonus": "NEW-091"
     },
     {
-      "v": "Your body is a temple of the Holy Spirit. Therefore glorify God in your body.",
-      "ref": "1 Corinthians 6:19-20"
+      "key": "money",
+      "qids": [
+        "NEW-012",
+        "NEW-008",
+        "FIN-019",
+        "NEW-005",
+        "NEW-004",
+        "NEW-007",
+        "NEW-006"
+      ],
+      "bonus": "NEW-014"
     },
     {
-      "v": "Love is patient and is kind. Love does not envy, does not boast, is not proud.",
-      "ref": "1 Corinthians 13:4"
-    }
-  ],
-  "valley": [
-    {
-      "v": "He heals the broken-hearted, and binds up their wounds.",
-      "ref": "Psalm 147:3"
+      "key": "roles",
+      "qids": [
+        "NEW-096",
+        "ROLE-013",
+        "ROLE-014",
+        "NEW-097",
+        "ROLE-021",
+        "NEW-098",
+        "ROLE-025"
+      ],
+      "bonus": "NEW-101"
     },
     {
-      "v": "Do not remember the former things. Behold, I am doing a new thing.",
-      "ref": "Isaiah 43:18-19"
+      "key": "home",
+      "qids": [
+        "NEW-107",
+        "HOME-013",
+        "NEW-108",
+        "HOME-012",
+        "HOME-011",
+        "HEALTH-017",
+        "HEALTH-014"
+      ],
+      "bonus": "NEW-110"
     },
     {
-      "v": "If anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come.",
-      "ref": "2 Corinthians 5:17"
-    }
-  ],
-  "hilltop": [
-    {
-      "v": "As for me and my house, we will serve the Lord.",
-      "ref": "Joshua 24:15"
+      "key": "children",
+      "qids": [
+        "NEW-114",
+        "FAM-001",
+        "FAM-022",
+        "FAM-017",
+        "FAM-020",
+        "FAM-023",
+        "FAM-025"
+      ],
+      "bonus": "NEW-117"
     },
     {
-      "v": "Let us not give up meeting together, but encourage one another.",
-      "ref": "Hebrews 10:25"
+      "key": "raising",
+      "qids": [
+        "PAR-008",
+        "PAR-013",
+        "PAR-014",
+        "PAR-015",
+        "PAR-017",
+        "PAR-020",
+        "PAR-025"
+      ],
+      "bonus": "NEW-121"
     },
     {
-      "v": "Seek first the kingdom of God and his righteousness, and all these things shall be added to you.",
-      "ref": "Matthew 6:33"
-    }
-  ],
-  "horizon": [
-    {
-      "v": "Many are the plans in a man's heart, but the counsel of the Lord shall stand.",
-      "ref": "Proverbs 19:21"
+      "key": "big-issues",
+      "qids": [
+        "VAL-015",
+        "VAL-036",
+        "VAL-034",
+        "VAL-027",
+        "VAL-023",
+        "VAL-025",
+        "VAL-020"
+      ],
+      "bonus": "NEW-130"
     },
     {
-      "v": "Where there is no vision, the people perish.",
-      "ref": "Proverbs 29:18"
+      "key": "trust",
+      "qids": [
+        "LOYAL-016",
+        "LOYAL-022",
+        "LOYAL-005",
+        "LOYAL-020",
+        "LOYAL-026",
+        "LOYAL-027",
+        "LOYAL-028"
+      ],
+      "bonus": "NEW-138"
     },
     {
-      "v": "Forgetting the things which are behind, I press on toward the goal.",
-      "ref": "Philippians 3:13-14"
-    }
-  ],
-  "summit": [
-    {
-      "v": "Be strong and courageous. Do not be afraid, for the Lord your God is with you wherever you go.",
-      "ref": "Joshua 1:9"
+      "key": "sex",
+      "qids": [
+        "INT-023",
+        "INT-019",
+        "INT-039",
+        "INT-040",
+        "INT-041",
+        "INT-034",
+        "INT-035"
+      ],
+      "bonus": "NEW-143"
     },
     {
-      "v": "Speaking the truth in love, we will grow up in all things into him.",
-      "ref": "Ephesians 4:15"
+      "key": "sharing",
+      "qids": [
+        "PAST-031",
+        "PAST-030",
+        "PAST-022",
+        "HEALTH-005",
+        "HEALTH-006",
+        "PAST-001",
+        "PAST-028"
+      ],
+      "bonus": "PAST-009"
     },
     {
-      "v": "God gave us not a spirit of fear, but of power, and of love, and of self-control.",
-      "ref": "2 Timothy 1:7"
-    }
-  ],
-  "lookout": [
-    {
-      "v": "Encourage one another and build each other up.",
-      "ref": "1 Thessalonians 5:11"
-    },
-    {
-      "v": "A threefold cord is not quickly broken.",
-      "ref": "Ecclesiastes 4:12"
-    },
-    {
-      "v": "He who began a good work in you will complete it.",
-      "ref": "Philippians 1:6"
+      "key": "future",
+      "qids": [
+        "DREAM-017",
+        "DREAM-008",
+        "DREAM-020",
+        "DREAM-011",
+        "CAREER-009",
+        "DREAM-021",
+        "NEW-187"
+      ],
+      "bonus": "NEW-191"
     }
   ]
 };

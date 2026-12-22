@@ -710,6 +710,7 @@ textarea.input {
   color: var(--berry);
   margin-top: 2px;
   overflow-wrap: anywhere;
+  white-space: pre-line; /* a ranking, one line each */
 }
 .btn.honey {
   background: linear-gradient(135deg, var(--honey), var(--honeyD));
@@ -5050,6 +5051,9 @@ textarea.input {
 .playfoot > .btn {
   margin-top: 0;
 }
+.playfoot > .btn + .playfoot-row {
+  margin-top: 10px;
+}
 .playfoot-slot {
   min-height: 52px;
 }
@@ -6615,34 +6619,55 @@ a.btn {
   line-height: 1.25;
   color: var(--ta-ink);
 }
-.lk-cards {
+.again {
+  margin-top: 16px;
+}
+.again .btn.out {
+  flex-direction: column;
+  height: auto;
+  min-height: 56px;
+  padding-block: 10px;
+}
+.again-when {
+  display: block;
+  font-size: var(--t-small);
+  font-weight: 400;
+  color: var(--ta-grey);
+}
+.lk-step {
+  margin-bottom: 10px;
+  cursor: default;
+}
+.lk-step-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lk-step-n {
+  flex: 0 0 auto;
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--app-amber);
+}
+.lk-diffs {
+  margin: 10px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--ta-line);
+  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 8px 0 18px;
-}
-.lk-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.lk-card > span:first-child {
-  display: flex;
-  flex-direction: column;
-}
-.lk-card .eyebrow {
-  color: var(--app-amber);
-}
-.lk-card-nm {
-  font-family: var(--font-ui);
-  font-size: var(--t-heading);
+  font-size: var(--t-body);
+  line-height: 1.4;
   color: var(--ta-ink);
-}
-.lk-card-pct {
-  font-size: var(--t-heading);
-  color: var(--ta-ink);
-  font-weight: 600;
 }
 
 /* ---- You (item 15): a settings list ---- */
@@ -7979,7 +8004,6 @@ html .pp-nm,
 html .tg-tile-name,
 html .readycard-nm,
 html .cv-pick-nm,
-html .lk-card-nm,
 html .pstep-next-nm {
   font-family: var(--font-ui);
   font-size: var(--t-heading);
@@ -9663,6 +9687,7 @@ html .ansrow.both {
 }
 html .hring-legend b {
   font-family: var(--font-ui);
+  font-size: var(--t-body);
   font-weight: 600;
   color: var(--ta-ink);
 }

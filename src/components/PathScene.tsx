@@ -35,7 +35,7 @@ function Lamp({ x, y, lit }: { x: number; y: number; lit: boolean }) {
 
 const LANDMARKS: Record<string, ReactNode> = {
   // A gate to set out through.
-  trailhead: (
+  ready: (
     <g>
       <line x1={338} y1={146} x2={338} y2={86} style={stroke("scene-wood", 6)} strokeLinecap="round" />
       <line x1={402} y1={146} x2={402} y2={86} style={stroke("scene-wood", 6)} strokeLinecap="round" />
@@ -44,7 +44,7 @@ const LANDMARKS: Record<string, ReactNode> = {
     </g>
   ),
   // A signpost where the road splits.
-  fork: (
+  going: (
     <g>
       <path d="M290 150 C 330 140, 360 132, 372 128 C 400 120, 440 118, 480 116" style={stroke("scene-road", 5)} />
       <line x1={372} y1={150} x2={372} y2={66} style={stroke("scene-wood", 5)} strokeLinecap="round" />
@@ -53,7 +53,7 @@ const LANDMARKS: Record<string, ReactNode> = {
     </g>
   ),
   // A storehouse.
-  storehouse: (
+  money: (
     <g>
       <rect x={342} y={96} width={56} height={50} style={fill("scene-rose")} />
       <path d="M332 99 L370 66 L408 99z" style={fill("ta-claret")} />
@@ -63,7 +63,7 @@ const LANDMARKS: Record<string, ReactNode> = {
     </g>
   ),
   // A table under a tree.
-  table: (
+  family: (
     <g>
       <line x1={418} y1={150} x2={418} y2={92} style={stroke("scene-wood", 6)} />
       <circle cx={408} cy={80} r={22} style={fill("scene-leaf")} />
@@ -78,7 +78,7 @@ const LANDMARKS: Record<string, ReactNode> = {
     </g>
   ),
   // A rose arbour.
-  garden: (
+  sex: (
     <g>
       <ellipse cx={330} cy={142} rx={18} ry={10} style={fill("scene-leaf")} />
       <ellipse cx={412} cy={142} rx={18} ry={10} style={fill("scene-leaf")} />
@@ -98,7 +98,7 @@ const LANDMARKS: Record<string, ReactNode> = {
     </g>
   ),
   // A bridge over a stream.
-  valley: (
+  trust: (
     <g>
       <path d="M270 142 C 330 126, 400 150, 480 132" style={stroke("scene-water", 14)} strokeLinecap="round" />
       <path d="M344 142 Q370 112 396 142" style={stroke("ta-claret", 7)} strokeLinecap="round" />
@@ -107,7 +107,7 @@ const LANDMARKS: Record<string, ReactNode> = {
     </g>
   ),
   // A chapel on the hill.
-  hilltop: (
+  faith: (
     <g>
       <ellipse cx={370} cy={148} rx={64} ry={14} style={fill("scene-hill-mid")} />
       <rect x={350} y={102} width={40} height={42} style={{ ...fill("ta-white"), stroke: "var(--ta-claret)", strokeWidth: 3 }} />
@@ -118,7 +118,7 @@ const LANDMARKS: Record<string, ReactNode> = {
     </g>
   ),
   // Sunrise over the sea.
-  horizon: (
+  future: (
     <g>
       <path d="M352 122 A22 22 0 0 1 396 122z" style={fill("app-honey")} />
       {[-60, -30, 0, 30, 60].map((a) => (
@@ -138,11 +138,100 @@ const LANDMARKS: Record<string, ReactNode> = {
     </g>
   ),
   // The peak, with the mark's gold bar.
-  summit: (
+  "big-issues": (
     <g>
       <path d="M296 150 L370 54 L444 150z" style={fill("scene-peak")} />
       <path d="M352 77 L370 54 L388 77 L379 72 L370 80 L361 72z" style={fill("ta-white")} />
       <rect x={350} y={30} width={40} height={8} rx={4} style={fill("ta-honey")} />
+    </g>
+  ),
+  // A bench under a tree.
+  us: (
+    <g>
+      <line x1={404} y1={150} x2={404} y2={92} style={stroke("scene-wood", 6)} />
+      <circle cx={394} cy={78} r={24} style={fill("scene-leaf")} />
+      <circle cx={416} cy={90} r={17} style={fill("scene-leaf-deep")} />
+      <rect x={326} y={124} width={62} height={6} rx={2} style={fill("app-honey")} />
+      <rect x={326} y={110} width={62} height={5} rx={2} style={fill("app-honey")} />
+      <path d="M332 108 V148 M382 108 V148" style={stroke("scene-wood", 4)} strokeLinecap="round" />
+    </g>
+  ),
+  // Stepping stones across a stream.
+  conflict: (
+    <g>
+      <path d="M262 146 C 320 118, 410 142, 480 112" style={stroke("scene-water", 24)} strokeLinecap="round" />
+      <ellipse cx={334} cy={142} rx={13} ry={5} style={fill("scene-rose")} />
+      <ellipse cx={358} cy={133} rx={12} ry={5} style={fill("app-honey")} />
+      <ellipse cx={382} cy={125} rx={11} ry={4.5} style={fill("scene-rose")} />
+      <ellipse cx={404} cy={116} rx={10} ry={4} style={fill("app-honey")} />
+      <path d="M316 132 l8 -26 l8 26z M424 108 l8 -26 l8 26z" style={fill("scene-leaf-deep")} />
+    </g>
+  ),
+  // An open book on a stone.
+  beliefs: (
+    <g>
+      <path d="M338 150 L344 118 H396 L402 150z" style={fill("scene-peak")} />
+      <path d="M370 112 C 356 100, 340 100, 328 106 V80 C 340 74, 356 74, 370 86z" style={{ ...fill("ta-white"), stroke: "var(--ta-claret)", strokeWidth: 3 }} strokeLinejoin="round" />
+      <path d="M370 112 C 384 100, 400 100, 412 106 V80 C 400 74, 384 74, 370 86z" style={{ ...fill("ta-white"), stroke: "var(--ta-claret)", strokeWidth: 3 }} strokeLinejoin="round" />
+      <path d="M338 87 C 346 84, 354 85, 361 89 M338 95 C 346 92, 354 93, 361 97 M379 89 C 386 85, 394 84, 402 87 M379 97 C 386 93, 394 92, 402 95" style={stroke("app-honey", 2)} strokeLinecap="round" />
+    </g>
+  ),
+  // A windmill.
+  roles: (
+    <g>
+      <path d="M352 150 L358 98 H382 L388 150z" style={fill("ta-white")} />
+      <path d="M354 100 Q370 78 386 100z" style={fill("ta-claret")} />
+      <rect x={363} y={128} width={14} height={22} rx={7} style={fill("app-honey")} />
+      {[20, 110, 200, 290].map((a) => (
+        <g key={a} transform={`rotate(${a} 370 94)`}>
+          <line x1={370} y1={94} x2={370} y2={54} style={stroke("scene-wood", 3)} strokeLinecap="round" />
+          <rect x={371} y={56} width={9} height={28} rx={1} style={fill("scene-rose")} />
+        </g>
+      ))}
+      <circle cx={370} cy={94} r={4} style={fill("app-honey")} />
+    </g>
+  ),
+  // A house with its lights on.
+  home: (
+    <g>
+      <rect x={386} y={70} width={10} height={22} style={fill("scene-wood")} />
+      <rect x={336} y={102} width={68} height={48} style={{ ...fill("ta-white"), stroke: "var(--ta-claret)", strokeWidth: 3 }} />
+      <path d="M326 105 L370 70 L414 105z" style={fill("ta-claret")} />
+      <rect x={362} y={122} width={16} height={28} style={fill("scene-rose")} />
+      <rect x={344} y={114} width={12} height={12} style={fill("app-honey")} />
+      <rect x={384} y={114} width={12} height={12} style={fill("app-honey")} />
+    </g>
+  ),
+  // A swing in a tree.
+  children: (
+    <g>
+      <path d="M406 150 V86 M406 96 H338" style={stroke("scene-wood", 6)} strokeLinecap="round" />
+      <circle cx={404} cy={72} r={24} style={fill("scene-leaf")} />
+      <circle cx={372} cy={82} r={17} style={fill("scene-leaf-deep")} />
+      <circle cx={342} cy={88} r={12} style={fill("scene-leaf")} />
+      <path d="M346 98 V134 M368 98 V134" style={stroke("ta-claret", 2)} />
+      <rect x={340} y={133} width={34} height={6} rx={2} style={fill("app-honey")} />
+    </g>
+  ),
+  // A young tree and a watering can.
+  raising: (
+    <g>
+      <ellipse cx={352} cy={148} rx={28} ry={7} style={fill("scene-wood")} />
+      <line x1={352} y1={146} x2={352} y2={92} style={stroke("scene-leaf-deep", 5)} strokeLinecap="round" />
+      <path d="M352 112 C 336 110, 328 100, 328 88 C 344 88, 352 98, 352 112z" style={fill("scene-leaf")} />
+      <path d="M352 100 C 368 98, 376 88, 376 74 C 360 74, 352 86, 352 100z" style={fill("scene-leaf")} />
+      <path d="M396 118 H426 L422 148 H400z" style={fill("app-honey")} />
+      <path d="M398 126 L382 112 M426 122 Q440 126 424 142" style={stroke("app-honey", 4)} strokeLinecap="round" />
+    </g>
+  ),
+  // A campfire with two logs to sit on.
+  sharing: (
+    <g>
+      <path d="M354 148 L386 138 M386 148 L354 138" style={stroke("scene-wood", 6)} strokeLinecap="round" />
+      <path d="M370 142 C 350 138, 352 116, 366 104 C 366 114, 374 112, 372 96 C 390 108, 392 136, 370 142z" style={fill("app-honey")} />
+      <path d="M370 140 C 361 137, 362 126, 369 119 C 370 126, 378 126, 377 131 C 377 136, 375 139, 370 140z" style={fill("ta-white")} />
+      <rect x={304} y={138} width={36} height={11} rx={5.5} style={fill("scene-wood")} />
+      <rect x={400} y={138} width={36} height={11} rx={5.5} style={fill("scene-wood")} />
     </g>
   ),
   // A bench at the lookout.
@@ -177,7 +266,7 @@ export function PathScene({
   stepKey: string;
   /** How many steps you've walked: that many lamps glow. */
   lit: number;
-  /** What a screen reader hears ("Step 4, The Table"). */
+  /** What a screen reader hears ("Step 4, Beliefs"). */
   label: string;
   className?: string;
 }) {

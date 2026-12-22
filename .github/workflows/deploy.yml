@@ -11,18 +11,15 @@ name: Deploy to Firebase Hosting
 # a rules change (e.g. the consents node) reaches production without a manual
 # step.
 #
-# ORDERING, and why the later steps use `!cancelled()`:
-# Functions go first so that in the normal case the front-end never goes live
-# pointing at a function that isn't there. But a *failed* Functions deploy used
-# to skip Hosting entirely — and a Functions deploy can fail for reasons that
-# have nothing to do with the app (a missing Secret Manager entry, an Eventarc
-# IAM binding CI isn't allowed to grant). That turned infrastructure hiccups
-# into "the site silently stayed on the previous build while the PR check sat
-# green", which cost three release attempts on 26 Jul.
-# So Hosting and the rules now deploy even if Functions failed. The job still
-# goes RED, and the summary says plainly what shipped and what didn't. A
-# front-end that genuinely needs a brand-new function ships behind a flag —
-# that's the existing pattern (VITE_PATH_ENABLED), and it's the right one.
+# ORDERING: rules, then Cloud Functions, then the site, each only if the one
+# before it shipped (Dec 2026). The site and the functions carry the same
+# question bank: a site on the other's bank finishes parts the functions don't
+# know, and nothing opens. The old site keeps working on new rules, so stopping
+# part way leaves people on the site they had.
+# If the functions can't deploy (a missing Secret Manager entry, an Eventarc IAM
+# binding CI isn't allowed to grant), the site stays on the previous build, the
+# job goes RED and the summary says what shipped. Fix the cause in
+# docs/DEPLOY.md and re-run the job.
 on:
   push:
     branches: [main]
@@ -71,54 +68,11 @@ jobs:
           VITE_PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
           VITE_BUILD_SHA: ${{ github.sha }}
 
-      # Cloud Functions (generatePath, invites, GDPR, and — once enabled — the
-      # reveal-ready email). First, so the happy path publishes them before the
-      # front-end that calls them. See the ordering note at the top of the file
-      # for why a failure here no longer stops the release.
-      - name: Deploy Cloud Functions (live)
-        id: functions
-        if: steps.gate.outputs.ready == 'true'
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          # Binds the RESEND_API_KEY secret to the reveal-ready email trigger and
-          # exports the trigger at all. Leave unset until BOTH the secret exists
-          # and the Eventarc IAM roles have been granted by a project owner —
-          # docs/DEPLOY.md has the three gcloud commands. Turning it on without
-          # them fails this step (though no longer the whole release).
-          NOTIFY_EMAIL_ENABLED: ${{ vars.NOTIFY_EMAIL_ENABLED }}
-        run: |
-          npm --prefix functions ci
-          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
-          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          npx --yes firebase-tools@latest deploy \
-            --only functions \
-            --project twoagreeapp \
-            --non-interactive
-          rm -f "$RUNNER_TEMP/sa.json"
-
-      # `!cancelled()` rather than `success()`: the site must still ship when the
-      # Functions step failed for an infrastructure reason. A failed Functions
-      # deploy leaves the PREVIOUS generation of functions running, so the app
-      # lands on a working backend, just not a newer one.
-      - name: Deploy to Firebase Hosting (live)
-        id: hosting
-        # Requires the BUILD to have succeeded — `!cancelled()` alone would
-        # happily publish a stale or half-written dist. It deliberately does not
-        # require the Functions step.
-        if: ${{ !cancelled() && steps.gate.outputs.ready == 'true' && steps.build.outcome == 'success' }}
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: twoagreeapp
-          channelId: live
-
       # Deploy the Realtime Database security rules from database.rules.json.
       # The Hosting action above never touches rules, so without this the
       # committed rules (e.g. the consents/{uid} node onboarding writes to)
       # never reach production and those writes get PERMISSION_DENIED.
-      # These are SECURITY rules — the last thing that should be held hostage by
-      # an unrelated Functions failure, hence `!cancelled()` here too.
+      # First, so nothing else can hold them up: they are SECURITY rules.
       - name: Deploy Realtime Database rules (live)
         id: rules
         # database.rules.json is a committed file — this needs neither the build
@@ -134,6 +88,41 @@ jobs:
             --project twoagreeapp \
             --non-interactive
           rm -f "$RUNNER_TEMP/sa.json"
+
+      # Cloud Functions (generatePath, invites, GDPR, and — once enabled — the
+      # reveal-ready email). Before the site that calls them: see the ordering
+      # note at the top of the file.
+      - name: Deploy Cloud Functions (live)
+        id: functions
+        if: steps.gate.outputs.ready == 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          # Binds the RESEND_API_KEY secret to the reveal-ready email trigger and
+          # exports the trigger at all. Leave unset until BOTH the secret exists
+          # and the Eventarc IAM roles have been granted by a project owner —
+          # docs/DEPLOY.md has the three gcloud commands. Turning it on without
+          # them fails this step, and the site then stays on the previous build.
+          NOTIFY_EMAIL_ENABLED: ${{ vars.NOTIFY_EMAIL_ENABLED }}
+        run: |
+          npm --prefix functions ci
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx --yes firebase-tools@latest deploy \
+            --only functions \
+            --project twoagreeapp \
+            --non-interactive
+          rm -f "$RUNNER_TEMP/sa.json"
+
+      - name: Deploy to Firebase Hosting (live)
+        id: hosting
+        # Only once the build, the rules and the functions have all succeeded.
+        if: steps.gate.outputs.ready == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: twoagreeapp
+          channelId: live
 
       # Every callable must be callable from the app. A NEW function that CI
       # deploys can't be made public by the deploy account ("Unable to set the
@@ -187,7 +176,5 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [ "$HOSTING" != "success" ]; then
-            echo "::error title=The site did NOT update::Hosting did not ship, so twoagree.app is still on the previous build."
-          elif [ "$FUNCTIONS" != "success" ]; then
-            echo "::error title=Site shipped, Cloud Functions did not::twoagree.app IS updated and running against the PREVIOUS generation of functions. Common causes: a Secret Manager entry that does not exist, or Eventarc IAM roles CI cannot grant — see docs/DEPLOY.md."
+            echo "::error title=The site did NOT update::Hosting did not ship, so twoagree.app is still on the previous build. If the functions shipped, re-run this job soon: parts finished on the old site can't open until it does."
           fi

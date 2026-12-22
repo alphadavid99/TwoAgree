@@ -81,16 +81,20 @@ users/{uid}
 
 sessions/{CODE}
   created
+  stage                       # friends | relationship | engaged | married (see §9)
+  children                    # optional yes/no; decides whether NEW-119 is asked
   members/
     host/  { name, uid }      # name auto-filled from users/{uid} at create time
     guest/ { name, uid }      # name auto-filled from users/{uid} at join time
   uids/                       # membership set, for security rules
     {hostUid}: true
     {guestUid}: true
-  decks/{slug}/
+  decks/{store}/               # by question, under the deck it is stored in (§9)
     answers/{qid}/{host|guest}
     guesses/{qid}/{host|guest}
+  decks/{topic}/
     done/{level}/{host|guest}
+  path/steps/{i}               # laid by the server; pathDone, pathPublished by step
 ```
 
 The additive graft: a signed-in user has ONE persistent `users/{uid}` profile; `createSession`/`joinSession` write `uid` into the member slot and copy `name`/`photo` from the profile so all downstream host/guest code is untouched. Add the `uids` set so rules can gate membership.
@@ -140,17 +144,26 @@ Dave is not a lawyer; flag legal specifics for him to confirm, don't invent them
 
 ## 9. Question bank
 
-**Single source of truth: `data/questions.json`** (+ `data/decks.json` for deck metadata + display order + ID-prefix map). The `.xlsx`/TSV and the HTML viewer are **dead** — the xlsx has been deleted; anything left under `legacy/` is a frozen historical snapshot, never a source. Do NOT reintroduce a parallel authoring surface; there is exactly one bank and it lives in the repo.
+**Single source of truth: `data/questions.json`** (+ `data/decks.json` for the topics and their parts, `data/path.json` for the path's steps). There is exactly one bank and it lives in the repo; anything under `legacy/` is a frozen snapshot. `data/README.md` lists every field. Decisions behind it are in `docs/split/DECISIONS.md`.
 
-- `data/questions.json` is a flat array, one object per question. Fields: `id`, `deck` (slug), `type`, `tier` ("1"–"3"), `level` (1–5), `q`, plus `opts` (mc/rank) or `lo`+`hi` (scale), `guessable` (bool), optional `complement`, `ref`, `note`, and authoring metadata `subcat`/`status`/`source`/`dateAdded`.
-- **Build:** `npm run build:questions` validates the bank and regenerates the typed `src/data/questions.generated.ts` (a discriminated bank keyed by deck). The app imports from `src/lib/questions.ts`, which just re-exports the generated file — do not hand-edit either generated file. `prebuild`/`pretest` run `--check`, which fails the build if the JSON is invalid **or** the generated file is stale, so the two can never drift.
-- **Validation (fails loudly with the offending ID):** unique IDs; ID prefix matches its deck; mc/rank have ≥2 options; scale has `lo`+`hi` (no opts); open has neither; `tier` 1–3; `level` 1–5; **every question in exactly one named part**.
-- **Parts are fixed (design refresh, item 11):** each deck in `data/decks.json` has `parts: [{ name, qids }]`, in order. A deck's questions run in part order and the app's "levels" are these parts, so adding a question never shifts anyone's progress. The publish Cloud Function reads the same parts (`LEVELS` in `functions/src/questionBank.generated.ts`).
-- **Adding questions (the only workflow now):** drop new objects into `data/questions.json` and run `npm run build:questions`. IDs are allocated as the next free number per prefix by reading the current bank, so a hand-supplied block can't collide. The run then stops with "in no part" for each new ID: add it to a part (or a new named part) in `data/decks.json` and run it again. Runtime types (`SCALE`/`MC`/`RANK`/`OPEN`) — legacy `HHB` folds into `mc`. `OPEN` is kept deliberately for disclosure/identity prompts and cannot feed alignment scores.
+**The Dec 2026 bank:** 753 questions, 692 asked and 61 retired, in 16 topics. Four stages (friends, relationship, engaged, married; stored on the session).
+
+- **IDs and choices never move.** Answers are stored by question ID and choice position, under `store` (the deck an older question was in), so a question can change topic or wording and keep its answers. Read them through `src/lib/questions.ts` (`storeOf`, `questionOf`) and `mergePrivate`, never by topic slug.
+- **Each question is asked in the couple's stage's words** (`stageWording`: same choices, same order). Library functions take an `Aud` (`src/lib/aud.ts`); screens get it from `useAud()`. Topics and parts with nothing to ask at a stage don't show.
+- **Agree counts only `agreementMatters` questions**, and shows no percentage below 3 of them (`MIN_BASIS`). On the rest, a different answer is only "Different". Disclosures are never scored or guessed.
+- **The stage** is chosen by the one who starts and confirmed by the one who joins (`StageCheck`). The server puts it right (`generatePath({ stage })`) until either has finished a path step.
+- **The path** is fixed per stage: 12 steps in a relationship, 14 engaged, 15 married, seven questions each, then one open bonus question that is never scored. Friends have none. The server lays it (`functions/src/layPath.ts`).
+- **A question is asked once.** Answered on the path, it comes up in Conversations as "keep or change", and the other way round.
+- **`showIf` questions** (only NEW-119, for couples who have children) sit in a part of their own, so they can be reached whenever the answer changes.
+- **Passing is private.** Anything to share can be passed; nothing shared may say who passed.
+- **Life right now** (`checkIn`) can be answered again 90 days after it opened. The app offers it on that topic's page and never reminds.
+- **Build:** `npm run build:questions` then `npm run build:path`. Both validate, name the question they stop on, and write the app's and the functions' generated files (never hand-edit those). `prebuild`/`pretest` run `--check`.
+- **Parts are fixed and named** in `data/decks.json` (`parts: [{ name, qids }]`), and the app's "levels" are their indexes. Add a part at the end of its topic and never reorder parts: progress is stored by index.
+- **Adding a question:** add it to `data/questions.json`, put its ID in a part, run the builds. To stop asking one, mark it `retired`; never delete it.
 - A **Guessable** flag marks questions that support the "predict your partner" scoring layer. No `RANK` question is guessable: the app can't score a guess on a ranking.
 - **Who's speaking (Nov 2026, Dave-approved):** the app asks, so a question never talks as the partner ("understood by me?"). The partner is `{P}`, shown as their first name. In a choice, "I" is whoever's answer it is and `{P}` is their partner, so Judah's answer reads "When Sarah makes time for me" on Sarah's results (`withNames`/`asTheirs` in `src/lib/who.ts`). A guessable question that names `{P}` carries `qGuess`, the same question about the partner, for the guess screen; other guesses show "Judah was asked:". The build rejects "I/me" in a question.
 - **Mirrored scales:** `mirror: true` marks a scale whose ends are the two of you ("I give more" … "you give more"); scoring flips one partner's answer before comparing. A pick-one question about the two of you is a `who` question instead (`{A}`/`{B}`, stored by person).
-- **The Oct 2026 overhaul** (558 questions, 78 parts) is recorded in `docs/bank-review/` (`grouping.json` holds every decision). Follow-ups carry `followsId` and always sit straight after their main question in the same part.
+- **The Oct 2026 overhaul** is recorded in `docs/bank-review/` (`grouping.json` holds every decision). Follow-ups carry `followsId` and always sit straight after their main question in the same part.
 - **Complementary scoring:** a question flagged `complement` in the bank scores as fully aligned even when answers differ (shown with a purple "Complementary" verdict). No question carries the flag. Scoring version 2 (design refresh, item 4, Oct 2026) **dropped the PAR-004 exception**: firm against gentle discipline counts as a difference. The Agree score stays weighted, and every score shows its count ("Based on 22 questions you both answered") with a How scores work sheet.
 - **Plain language (Oct 2026, Dave-approved):** every question is at most 100 characters, in simple words with no idioms, so it reads easily and translates. A rewrite keeps the meaning and never reorders or adds/removes options (stored answers are positions). Scale ends (`lo`/`hi`) are short labels, at most 40 characters with no colon (the build enforces it); `steps` gives each point's full wording, shown when that point is picked.
 - Question principle: don't take a prompt literally — extract the underlying value. Don't be too quick to dismiss as duplicate/unscoreable; re-mine harder when challenged.

@@ -15,6 +15,7 @@ import Onboarding from "./screens/Onboarding";
 import { Wordmark } from "./brand/Wordmark";
 import { Loading } from "./components/Loading";
 import { Flux } from "./components/Flux";
+import { StageCheck } from "./components/StageCheck";
 import { IconSettings, IconBack } from "./components/icons";
 import { useT } from "./lib/i18n";
 
@@ -40,7 +41,7 @@ function NoSession({
   user: User;
   name: string;
   inviteErr: string;
-  onEnter: (code: string) => void;
+  onEnter: (code: string, joined: boolean) => void;
 }) {
   const t = useT();
   const [view, setView] = useState<"start" | "profile">("start");
@@ -78,6 +79,8 @@ function SignedIn({ user, invite }: { user: User; invite: Invite | null }) {
   const t = useT();
   const { profile, loading } = useProfile(user.uid);
   const [code, setCode] = useState<string | null>(() => getActiveCode(user.uid));
+  // You've just joined your partner's session: is the stage they chose right?
+  const [joined, setJoined] = useState(false);
   const [redeeming, setRedeeming] = useState(!!invite);
   const [inviteErr, setInviteErr] = useState("");
   // Attempt the redeem exactly once, so a state change can never re-trigger it
@@ -130,6 +133,7 @@ function SignedIn({ user, invite }: { user: User; invite: Invite | null }) {
       .then((res) => {
         if (cancelled) return;
         setActiveCode(user.uid, res.data.code);
+        setJoined(true);
         setCode(res.data.code);
       })
       .catch((e) => !cancelled && setInviteErr(prettyError(e)))
@@ -174,8 +178,20 @@ function SignedIn({ user, invite }: { user: User; invite: Invite | null }) {
         user={user}
         name={profile.name}
         inviteErr={inviteErr}
-        onEnter={setCode}
+        onEnter={(c, j) => {
+          setJoined(j);
+          setCode(c);
+        }}
       />
+    );
+  }
+
+  if (joined) {
+    return (
+      <section className="screen-enter">
+        <BrandHead />
+        <StageCheck code={code} onDone={() => setJoined(false)} />
+      </section>
     );
   }
 

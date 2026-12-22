@@ -1,51 +1,51 @@
-// Deck leveling (levelsOf / nLevels / lvlQs / stageOf, first ported from
-// legacy/index.html). A deck's parts ("levels" in code) used to be cut on the
-// fly into ~7-question slices, so adding one question shifted every later part.
-// They are now fixed in the bank: each part is a name plus its question ids in
-// data/decks.json (design refresh, item 11), cut exactly where the old split
-// fell, so nobody's progress moved. Pure + cached.
-import { DECKS, type Question } from "./questions";
+// A topic's parts ("levels" in code). They are fixed in the bank: each part is
+// a name plus its question ids in data/decks.json, so adding a question never
+// shifts anyone's progress. Pure + cached.
+//
+// A part keeps its place (its index) for everyone, because that is how
+// progress is stored. What a couple sees depends on their stage (lib/aud.ts):
+// a part whose questions aren't asked at their stage is left out, and
+// partNo() numbers only the ones they see.
+import { DECKS, ORDER, type Question } from "./questions";
+import { audKey, forStage, isAsked, type Aud } from "./aud";
 
 const cache: Record<string, Question[][]> = {};
 
-export function levelsOf(slug: string): Question[][] {
-  if (cache[slug]) return cache[slug];
+/** Every part's questions, in place; a part this couple doesn't see is []. */
+export function levelsOf(slug: string, aud: Aud): Question[][] {
+  const key = `${slug}|${audKey(aud)}`;
+  if (cache[key]) return cache[key];
   const byId = new Map(DECKS[slug].questions.map((q) => [q.id, q]));
-  const out = DECKS[slug].parts.map((p) => p.qids.map((id) => byId.get(id)!));
-  cache[slug] = out;
+  const out = DECKS[slug].parts.map((p) =>
+    p.qids
+      .map((id) => byId.get(id)!)
+      .filter((q) => isAsked(q, aud))
+      .map((q) => forStage(q, aud.stage)),
+  );
+  cache[key] = out;
   return out;
 }
+
+/** The parts this couple sees, as indexes. */
+export const levelList = (slug: string, aud: Aud): number[] =>
+  levelsOf(slug, aud).flatMap((qs, i) => (qs.length ? [i] : []));
+
+/** How many parts this couple sees. */
+export const nLevels = (slug: string, aud: Aud): number => levelList(slug, aud).length;
+
+/** Which part this is for this couple, counted from 1. */
+export const partNo = (slug: string, lvl: number, aud: Aud): number =>
+  levelList(slug, aud).filter((l) => l < lvl).length + 1;
+
+/** The topics this couple can talk through, in display order. */
+export const topicsFor = (aud: Aud): string[] => ORDER.filter((s) => nLevels(s, aud) > 0);
 
 /** A part's approved name ("Who does what"), never "Part 2". */
 export const partName = (slug: string, lvl: number): string =>
   DECKS[slug]?.parts[lvl]?.name ?? "";
 
-export const nLevels = (slug: string): number => levelsOf(slug).length;
-
-export const lvlQs = (slug: string, lvl: number): Question[] =>
-  levelsOf(slug)[lvl] ?? [];
-
-// Derived 1/2/3 tier from depth, for display grouping only (brief 2 §A3):
-// depth 1 → 1, depth 2–3 → 2, depth 4–5 → 3.
-const tierOf = (depth: number): number => (depth <= 1 ? 1 : depth <= 3 ? 2 : 3);
-
-// Difficulty stage 0/1/2 from the deck's average derived tier (Warm-up / Core /
-// Deep). Thresholds unchanged from the old tier-based version.
-export function stageOf(slug: string): number {
-  const qs = DECKS[slug].questions;
-  let s = 0;
-  qs.forEach((q) => {
-    s += tierOf(Number(q.depth) || 3);
-  });
-  const a = s / qs.length;
-  return a < 1.7 ? 0 : a < 2.35 ? 1 : 2;
-}
-
-export const STAGES: [string, string][] = [
-  ["Warm-up", "Light, easy openers"],
-  ["Core", "The everyday substance"],
-  ["Deep & honest", "Convictions and harder truths"],
-];
+export const lvlQs = (slug: string, lvl: number, aud: Aud): Question[] =>
+  (DECKS[slug] ? levelsOf(slug, aud)[lvl] : undefined) ?? [];
 
 // Depth as words, never numbers (brief 2 §A7c). Dave's own labels; "Hot-button"
 // renamed to "Hardest". Index 1–5; [en, fr] so call sites can localise.
@@ -57,19 +57,13 @@ export const depthWord = (d: number): [string, string] => {
   return [DEPTH_EN[i], DEPTH_FR[i]];
 };
 
-// Deck card label = "what this is like" = word for the MEDIAN depth.
-export function deckDepthWord(slug: string): [string, string] {
-  const ds = DECKS[slug].questions.map((q) => q.depth).sort((a, b) => a - b);
-  if (!ds.length) return depthWord(3);
+/** A topic's median depth, as this couple sees it. */
+export function deckDepth(slug: string, aud: Aud): number {
+  const ds = levelsOf(slug, aud).flat().map((q) => q.depth).sort((a, b) => a - b);
+  if (!ds.length) return 3;
   const mid = Math.floor(ds.length / 2);
-  const median = ds.length % 2 ? ds[mid] : (ds[mid - 1] + ds[mid]) / 2;
-  return depthWord(median);
+  return ds.length % 2 ? ds[mid] : (ds[mid - 1] + ds[mid]) / 2;
 }
 
-// Part label = "what you're agreeing to" = word for the MAX depth in the part.
-// Max, not median: one hardest question takes the whole part there (§A7c).
-export function partDepthWord(slug: string, lvl: number): [string, string] {
-  const qs = lvlQs(slug, lvl);
-  if (!qs.length) return depthWord(1);
-  return depthWord(Math.max(...qs.map((q) => q.depth)));
-}
+// Topic card label = "what this is like" = word for the MEDIAN depth.
+export const deckDepthWord = (slug: string, aud: Aud): [string, string] => depthWord(deckDepth(slug, aud));

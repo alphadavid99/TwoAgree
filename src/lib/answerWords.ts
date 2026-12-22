@@ -2,7 +2,8 @@
 // anywhere). A 1–5 scale reads as a strength plus the end it leans toward:
 // "Leaning: spender at heart", "Right in the middle".
 import type { Question } from "./questions";
-import type { AnswerValue } from "./scoring";
+import { isNotYet, type AnswerValue } from "./scoring";
+import { optText } from "./who";
 
 type T = (en: string, fr: string) => string;
 
@@ -35,4 +36,17 @@ export function scaleText(q: Question, v: AnswerValue | null | undefined, t: T):
   if (n === 3) return scaleWord(n, t);
   const end = n >= 4 ? q.hi : n <= 2 ? q.lo : undefined;
   return end ? `${scaleWord(n, t)}: ${tail(end)}` : scaleWord(n, t);
+}
+
+/** Any answer in words, as the person who gave it said it (names filled in). */
+export function answerWords(q: Question, v: AnswerValue, t: T): string {
+  if (isNotYet(v)) return t("Not yet", "Pas encore");
+  if (q.type === "open") return String(v);
+  if (q.type === "scale") return scaleText(q, v, t);
+  if (q.type === "rank")
+    return String(v)
+      .split(",")
+      .map((i, n) => `${n + 1}. ${q.opts?.[Number(i)] ?? "—"}`)
+      .join("\n");
+  return optText(q, v) ?? "—";
 }

@@ -6,6 +6,7 @@ import {
   connectFunctionsEmulator,
 } from "firebase/functions";
 import { app } from "../firebase";
+import type { Stage } from "../types";
 
 const functions = getFunctions(app, "europe-west1");
 
@@ -38,17 +39,22 @@ export const redeemInvite = httpsCallable<{ token: string }, { code: string }>(
   "redeemInvite",
 );
 
-// The Path generator. Returns "waiting" until both partners' intakes are in;
-// "ready" once the path is laid (or already existed). regenerate re-lays it.
+// Lays the couple's path: the fixed steps for their stage. "ready" once it's
+// there; "waiting" when the session has no stage yet, or they're friends (who
+// have no path). With `stage`, it first puts the stage right: "locked" once
+// either of you has finished a step of the path.
 export const generatePath = httpsCallable<
-  { code: string; regenerate?: boolean },
-  { status: "ready" | "waiting"; reason?: "partner-missing" | "intake-missing" }
+  { code: string; stage?: Stage },
+  { status: "ready" | "waiting" | "locked"; reason?: "stage-missing" | "no-path" }
 >(functions, "generatePath");
 
-// Publish a part (or Path step) once both partners have finished it: copies
+// Open a part (or a path step) once both partners have finished it: copies
 // both sets of answers from their private spaces into the shared session.
 // "waiting" until both "done" flags are in. See functions/src/publish.ts.
+// `again` closes a check-in part so you can both answer it again; it is on this
+// callable, not one of its own, because CI can't make a new callable public
+// (docs/DEPLOY.md).
 export const publishPart = httpsCallable<
-  { code: string; slug?: string; level?: number; step?: number },
-  { status: "published" | "waiting"; reason?: string }
+  { code: string; slug?: string; level?: number; step?: number; again?: boolean },
+  { status: "published" | "waiting" | "reopened" | "too-soon"; reason?: string }
 >(functions, "publishPart");

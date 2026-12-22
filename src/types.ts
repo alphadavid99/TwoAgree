@@ -22,14 +22,17 @@ export interface Member {
   photo?: string;
 }
 
-// Relationship stage, captured on the couple at pairing (brief §8). Stored on
-// the session (not the individual) because it describes the two of you. Drives
-// conversation ordering later, and eventually Paths — which are out of scope now.
-export type Stage = "dating" | "engaged" | "married" | "blended";
+// Relationship stage, chosen when the two of you start (docs/split/DECISIONS.md)
+// and kept on the session, because it describes both of you. Read it with
+// audOf (lib/aud.ts): sessions from before Dec 2026 can hold "dating" or
+// "blended".
+export type { Stage } from "./data/questions.generated";
+import type { Stage } from "./data/questions.generated";
+export type StoredStage = Stage | "dating" | "blended";
 
-// The generated Path curriculum, written server-side by the generatePath Cloud
-// Function (clients read only). A step is a thin sequencer over existing
-// question ids — never a new question store.
+// The couple's path, written by the generatePath Cloud Function (clients read
+// only): the fixed steps for their stage. A step lists existing question ids,
+// its bonus question last; it never stores answers of its own.
 export interface PathStepData {
   key: string;
   mechanic: "guess" | "noguess";
@@ -37,26 +40,28 @@ export interface PathStepData {
 }
 export interface SessionPath {
   generatedAt?: number;
+  /** 2 since Dec 2026: one fixed path per stage. */
   version?: number;
-  questionCount?: number;
+  stage?: Stage;
   steps?: Record<string, PathStepData>;
-  /** Only the Trailhead is laid so far: the rest is chosen once you've both
-   *  answered the path questions (item 14). */
-  partial?: boolean;
 }
 
 export interface Session {
   created?: number;
-  stage?: Stage;
+  stage?: StoredStage;
+  /** Either of you already has children (asked when you start, optional). */
+  children?: boolean;
   members?: Partial<Record<Role, Member>>;
   uids?: Record<string, boolean>;
   decks?: Record<string, DeckData>;
   path?: SessionPath;
   pathLamps?: Record<string, boolean>;
-  /** Each partner's "I've walked this step" flag, keyed by step index. */
+  /** Each partner's "I've finished this step" flag, keyed by step index. */
   pathDone?: Record<string, Partial<Record<Role, boolean>>>;
-  /** Steps the server has published (both walked them). */
+  /** Steps the server has opened (you've both done them). */
   pathPublished?: Record<string, boolean>;
+  /** A path you were on before this one, by when it was replaced. */
+  pathBefore?: Record<string, Pick<Session, "path" | "pathPublished">>;
   /** Each published step's reveal line and verse (lib/reveal.ts). */
   pathPick?: Record<string, { line: number; verse: number }>;
   /** Invites to do a part together, one per part (lib/invites.ts). */

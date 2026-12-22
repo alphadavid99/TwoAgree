@@ -11,6 +11,7 @@
 // deciding a conversation happened isn't the same as having had it.
 import { DECKS, type Question } from "./questions";
 import { other, type DeckData, type Role } from "./scoring";
+import { forStage, type Aud } from "./aud";
 import type { Session } from "../types";
 
 export type TalkState = {
@@ -65,6 +66,7 @@ export const isPinned = (s: TalkState) => s.pinnedByMe || s.pinnedByThem;
 export function talkList(
   decks: Session["decks"],
   role: Role,
+  aud: Aud,
 ): { open: TalkState[]; closed: TalkState[] } {
   const open: TalkState[] = [];
   const closed: TalkState[] = [];
@@ -74,7 +76,7 @@ export function talkList(
     for (const qid in deck?.talks ?? {}) {
       const q = byId.get(qid);
       if (!q) continue; // a question retired from the bank — skip, don't crash
-      const s = stateOf(slug, q, deck, role);
+      const s = stateOf(slug, forStage(q, aud.stage), deck, role);
       if (!isPinned(s) && !s.closed) continue; // un-pinned and never closed
       (s.closed ? closed : open).push(s);
     }

@@ -10347,6 +10347,9 @@ html .rc .topbar-title {
   /* min-height, not height: on a very short phone the card keeps the room
      its words need and the page scrolls a little, sooner than clip them. */
   min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 60px);
+  /* The card ends 20px above the dock (the dock's top is 34px into this
+     reserve), the same gap it keeps from the sides of the screen. */
+  padding-bottom: 54px;
 }
 .tabwrap:has(.tg-screen) > .pane-in,
 .tg-screen {
@@ -10362,14 +10365,14 @@ html .rc .topbar-title {
   flex: none;
 }
 .tgflip {
-  position: relative;
-  flex: 1;
-  min-height: 432px;
+  flex: 1 0 auto;
+  display: flex;
   perspective: 1400px;
 }
 .tgflip-in {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 1;
+  display: flex;
   transform-style: preserve-3d;
   transition: transform 520ms var(--ease-glide);
 }
@@ -10379,14 +10382,19 @@ html .rc .topbar-title {
 .tgflip .revcard.tgcard {
   /* The circles and the number give way a little on a short phone. */
   --tgd: min(38vw, 150px, 17vh);
-  position: absolute;
-  inset: 0;
+  /* In the flow, so the card is never shorter than its words: a line that
+     wraps to two makes the card taller, not the buttons lower than its edge. */
+  position: relative;
+  flex: 1;
+  min-width: 0;
   min-height: 0;
   margin: 0;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 .tgflip .revcard.tgback {
+  position: absolute;
+  inset: 0;
   transform: rotateY(180deg);
 }
 @media (prefers-reduced-motion: reduce) {

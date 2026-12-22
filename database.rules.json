@@ -28,12 +28,18 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         "$code": {
+          "pathLamps": {
+            "$step": {
+              ".write": "auth != null && auth.uid === $uid && root.child('sessions/'+$code+'/uids/'+auth.uid).exists()",
+              ".validate": "newData.isBoolean()"
+            }
+          },
           "decks": {
             "$slug": {
               "$kind": {
                 "$qid": {
                   ".write": "auth != null && auth.uid === $uid && root.child('sessions/'+$code+'/uids/'+auth.uid).exists()",
-                  ".validate": "($kind === 'answers' || $kind === 'guesses' || $kind === 'importance') && (newData.isString() || newData.isNumber())"
+                  ".validate": "(($kind === 'answers' || $kind === 'guesses' || $kind === 'importance') && (newData.isString() || newData.isNumber())) || ($kind === 'via' && (newData.val() === 'path' || newData.val() === 'talk' || newData.val() === 'both'))"
                 }
               }
             }
@@ -45,11 +51,22 @@
       "$code": {
         ".read": "auth != null && data.child('uids').child(auth.uid).exists()",
         ".write": "auth != null && !data.exists()",
-        ".validate": "data.exists() || (newData.child('members/host/uid').val() === auth.uid && !newData.child('members/guest').exists() && !newData.child('decks').exists() && !newData.child('path').exists() && !newData.child('pathDone').exists() && !newData.child('pathPublished').exists() && !newData.child('pathLamps').exists())",
+        ".validate": "data.exists() || (newData.child('members/host/uid').val() === auth.uid && !newData.child('members/guest').exists() && !newData.child('decks').exists() && !newData.child('path').exists() && !newData.child('pathBefore').exists() && !newData.child('pathDone').exists() && !newData.child('pathPublished').exists() && !newData.child('pathLamps').exists())",
         "uids": {
           "$uid": {
             ".validate": "auth.uid === $uid"
           }
+        },
+        "stage": {
+          ".write": "auth != null && root.child('sessions/'+$code+'/uids/'+auth.uid).exists() && !data.exists()",
+          ".validate": "newData.val() === 'friends' || newData.val() === 'relationship' || newData.val() === 'engaged' || newData.val() === 'married' || newData.val() === 'dating' || newData.val() === 'blended'"
+        },
+        "children": {
+          ".write": "auth != null && root.child('sessions/'+$code+'/uids/'+auth.uid).exists()",
+          ".validate": "newData.isBoolean()"
+        },
+        "pathBefore": {
+          ".write": false
         },
         "meetAt": {
           ".write": "auth != null && root.child('sessions/'+$code+'/uids/'+auth.uid).exists()"

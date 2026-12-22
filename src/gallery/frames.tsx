@@ -3,6 +3,8 @@
 // SessionApp, Onboarding…) against a fixture database, then script the same
 // taps a person would make to reach the state — so what's reviewed is what
 // ships, not a redrawn imitation.
+import { StageCheck } from '../components/StageCheck'
+import { Wordmark } from '../brand/Wordmark'
 import { Flux } from '../components/Flux'
 import type { ReactNode } from 'react'
 import App from '../App'
@@ -13,8 +15,11 @@ import PathStep, { WalkedScreen } from '../screens/PathStep'
 import { PathFlow } from '../screens/PathScreen'
 import SessionApp from '../screens/SessionApp'
 import { ErrorBoundary } from '../components/ErrorBoundary'
-import { ORDER, DECKS, type Question } from '../lib/questions'
-import { lvlQs, nLevels, partName } from '../lib/leveling'
+import { DECKS, deckOf, questionOf, type Question } from '../lib/questions'
+import { PATHS } from '../data/path.generated'
+import { mergePrivate } from '../lib/privacy'
+import { stepMeta } from '../lib/path'
+import { levelList, lvlQs, partName } from '../lib/leveling'
 import { revealKey } from '../lib/progress'
 import { NOT_YET } from '../lib/scoring'
 import { PathScene, SCENE_KEYS } from '../components/PathScene'
@@ -25,6 +30,7 @@ import {
   setActiveCode,
   setLastDeck,
   setOnbCheckpoint,
+  setSeenPathIntro,
   type OnbCheckpoint,
 } from '../lib/local'
 import type { Session } from '../types'
@@ -33,8 +39,8 @@ import type { Ctx, FrameDef } from './Frame'
 import { CODE } from './Frame'
 import type { FrameRuntime } from './mock/runtime'
 import {
-  FIRST, FULL, GUEST_EMAIL, GUEST_NAME, HOST_EMAIL, HOST_NAME, MULTI, PATH_KEYS, SINGLE,
-  STARTER_SLUG, answerFor, fakeDeck, flagDeck, hostOnlyDeck, pathOf, profileOf, sessionOf,
+  AUD, FIRST, FULL, GUEST_EMAIL, GUEST_NAME, HOST_EMAIL, HOST_NAME, MULTI, SINGLE,
+  STARTER_SLUG, TOPICS, answerFor, fakeDeck, flagDeck, hostOnlyDeck, nLevels, pathOf, profileOf, sessionOf,
   starterDeck, talkDeck, tunedReveal,
 } from './fixtures'
 
@@ -61,7 +67,7 @@ const dbWith =
 // For you: Judah's invite kept for later, a part he's finished, one under way,
 // and Sarah's own invite he hasn't started.
 const forYouSession = (c: Ctx): Session => {
-  const [a, b, d] = ORDER.filter((x) => nLevels(x) > 1 && ![MULTI, FULL, FIRST, SINGLE].includes(x))
+  const [a, b, d] = TOPICS.filter((x) => nLevels(x) > 1 && ![MULTI, FULL, FIRST, SINGLE].includes(x))
   return {
     ...couple(c),
     invites: {
@@ -81,7 +87,7 @@ const couple = (c: Ctx, o: Parameters<typeof sessionOf>[1] = {}) =>
   })
 
 // A multi-part conversation neither of the couple has started.
-const FRESH = ORDER.find((x) => nLevels(x) > 1 && ![MULTI, FULL, FIRST, SINGLE].includes(x))!
+const FRESH = TOPICS.find((x) => nLevels(x) > 1 && ![MULTI, FULL, FIRST, SINGLE].includes(x))!
 
 // ---- App-hosted frames (signed in, in a session) ----------------------------
 type AppOpts = Partial<Omit<FrameDef, 'render' | 'bare' | 'db'>> & {
@@ -106,8 +112,8 @@ function inSession(o: AppOpts): FrameDef {
       setActiveCode(c.uid, c.code)
       if (lastDeck) setLastDeck(c.uid, c.code, lastDeck)
       if (!heraldFor)
-        for (const slug of ORDER)
-          for (let l = 0; l < nLevels(slug); l++) markRevealSeen(c.uid, c.code, revealKey(slug, l))
+        for (const slug of TOPICS)
+          for (const l of levelList(slug, AUD)) markRevealSeen(c.uid, c.code, revealKey(slug, l))
       seed?.(c)
     },
     steps: [...(tab ? ([{ wait: 150 }, { click: tab }] as Step[]) : []), ...(steps ?? [])],
@@ -134,7 +140,7 @@ const cp = (o: Partial<OnbCheckpoint> & Pick<OnbCheckpoint, 'flow' | 'step'>) =>
     myName: o.flow === 'a' ? 'Sarah' : 'Judah',
     partnerName: o.flow === 'a' ? 'Judah' : 'Sarah',
     initiatorName: o.flow === 'b' ? 'Sarah' : undefined,
-    stage: 'dating',
+    stage: 'relationship',
     ...o,
   })
 
@@ -165,9 +171,9 @@ const tick: Step[] = [{ sel: 'input[type=checkbox]', nth: 0 }, { sel: 'input[typ
 // Find the first question matching a predicate, then answer everything before it
 // so a PlayScreen opens exactly there.
 function playAt(pred: (q: Question) => boolean): { slug: string; level: number; deck: DeckData } | null {
-  for (const slug of ORDER)
-    for (let level = 0; level < nLevels(slug); level++) {
-      const qs = lvlQs(slug, level)
+  for (const slug of TOPICS)
+    for (const level of levelList(slug, AUD)) {
+      const qs = lvlQs(slug, level, AUD)
       const i = qs.findIndex(pred)
       if (i < 0) continue
       // Earlier questions are fully done (answer + guess) so the screen opens
@@ -185,9 +191,9 @@ function playAt(pred: (q: Question) => boolean): { slug: string; level: number; 
 // Open the last question of the first part that ends on a question matching
 // `pred`, with everything before it answered.
 function playLast(pred: (q: Question) => boolean): { slug: string; level: number; deck: DeckData } | null {
-  for (const slug of ORDER)
-    for (let level = 0; level < nLevels(slug); level++) {
-      const qs = lvlQs(slug, level)
+  for (const slug of TOPICS)
+    for (const level of levelList(slug, AUD)) {
+      const qs = lvlQs(slug, level, AUD)
       if (!pred(qs[qs.length - 1])) continue
       const answers: NonNullable<DeckData['answers']> = {}
       const guesses: NonNullable<DeckData['guesses']> = {}
@@ -224,7 +230,7 @@ const partnerFinishes = (slug: string) => (rt: FrameRuntime) => {
   const s = (rt.db.sessions as Record<string, Session>)[CODE]
   const d = fakeDeck(slug, nLevels(slug))
   // ...and the server publishes it (functions/src/publish.ts).
-  d.published = Object.fromEntries(Array.from({ length: nLevels(slug) }, (_, l) => [l, true]))
+  d.published = Object.fromEntries(levelList(slug, AUD).map((l) => [l, true]))
   s.decks![slug] = d
   rt.listeners.forEach((fn) => fn())
 }
@@ -251,7 +257,7 @@ const fakePhoto = (hue: number): string => {
 }
 
 const revealTier = (id: string, title: string, hit: number, note: string, firstEver = false, more: Step[] = [], photos = false): FrameDef => {
-  const tuned = tunedReveal('fun-icebreakers', hit)
+  const tuned = tunedReveal('work-money', hit)
   return {
     id, flow: 'reveal', title, note,
     db: dbWith((c) => sessionOf(seat(c))),
@@ -259,26 +265,23 @@ const revealTier = (id: string, title: string, hit: number, note: string, firstE
     // the celebration play behind the settled card.
     steps: [{ wait: 600 }, { sel: '.rc' }, { wait: 300 }, { sel: '.rc' }, { wait: 2600 }, ...more],
     render: (c) => (
-      <RevealScreen slug="fun-icebreakers" level={0} role="host" deck={tuned.deck} myName="Sarah"
+      <RevealScreen slug="work-money" level={0} role="host" deck={tuned.deck} myName="Sarah"
         partnerName="Judah" questions={tuned.qs} firstEver={firstEver} code={c.code} pick={{ line: 0, verse: 0 }} onDone={() => {}}
         myPhoto={photos ? fakePhoto(330) : undefined} partnerPhoto={photos ? fakePhoto(30) : undefined} />
     ),
   }
 }
 
-// No synthetic 'at-table' deck in these sessions: readyReveals() once crashed
-// SessionApp on it (fixed in cfad38d; covered by screens.test.tsx).
-const pathSession = (c: Ctx, lamps = 9): Session =>
-  sessionOf(seat(c), { path: true, lamps })
-
-// Only the Trailhead laid: the other path questions aren't in yet (item 14).
-const partialSession = (c: Ctx, walked = false): Session => ({
-  ...sessionOf(seat(c)),
-  path: { generatedAt: 1, version: 1, questionCount: 7, partial: true, steps: { 0: { key: 'trailhead', mechanic: 'guess', qids: [] } } },
-  ...(walked ? { pathLamps: { 0: true } } : {}),
-})
-
-const intakeDone = (c: Ctx) => ({ intake: { [c.uid]: { updated: 1, answers: { fixture: 0 } } } })
+const pathSession = (c: Ctx, walked = 3): Session => sessionOf(seat(c), { path: true, lamps: walked })
+// PathStep and the Lookout are mounted on their own here, so they get the
+// session as useSession hands it to the app.
+const asSeen = (x: Session): Session => mergePrivate(x, null, 'host')!
+const STEP = (i: number) => pathOf().steps![String(i)]
+// One step finished by Sarah only.
+const stepWaiting = (c: Ctx, i: number): Session => ({ ...pathSession(c, i), pathDone: { ...pathSession(c, i).pathDone, [i]: { host: true } } })
+const LAST = PATHS.relationship.length
+const SHARE = PATHS.relationship.findIndex((x) => stepMeta(x.key)?.mechanic === 'noguess')
+const seenIntro = (c: Ctx) => setSeenPathIntro(c.uid)
 
 const FLOW_TITLES: [string, string][] = [
   ['kit', '0 · The kit (design system)'],
@@ -307,7 +310,7 @@ export const FRAMES: FrameDef[] = [
   // ============ 0 · The kit ============
   { id: 'kit-sheet', flow: 'kit', title: 'Every kit piece', note: 'docs/design-system.md. Pressing a button drops its base.', render: () => <KitSheet /> },
   {
-    id: 'kit-scenes', flow: 'kit', title: 'The Path: ten code-drawn landmarks', note: 'One per step, the lamps lit so far. Illustrated versions drop into the same spot later.',
+    id: 'kit-scenes', flow: 'kit', title: 'The Path: every code-drawn landmark', note: 'One per step, the lamps lit so far. Illustrated versions drop into the same spot later.',
     render: () => (
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: 12 }}>
         {SCENE_KEYS.map((k, i) => <PathScene key={k} stepKey={k} lit={i} label={k} className="scene-thumb" />)}
@@ -347,11 +350,28 @@ export const FRAMES: FrameDef[] = [
 
   // ============ 3 · Joining by invite ============
   onboarding(true, { id: 'join-arrive', title: 'You’ve been invited' }),
+  {
+    id: 'join-stage', flow: 'join', title: 'Is this where you are? (stage)', note: 'Sarah set it; Judah says it’s right, or changes it.',
+    db: dbWith((c) => sessionOf({ host: c.partnerUid, guest: c.uid }, { stage: 'engaged' })),
+    render: (c) => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code={c.code} onDone={() => {}} /></section>),
+  },
+  {
+    id: 'join-stage-change', flow: 'join', title: 'Is this where you are? Changing it',
+    db: dbWith((c) => sessionOf({ host: c.partnerUid, guest: c.uid }, { stage: 'engaged' })),
+    steps: [{ wait: 200 }, { click: 'Change it' }, { click: 'Married' }],
+    render: (c) => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code={c.code} onDone={() => {}} /></section>),
+  },
+  {
+    id: 'join-stage-locked', flow: 'join', title: 'Is this where you are? Too late to change', note: 'Sarah has already finished a step of the path.',
+    db: dbWith((c) => ({ ...sessionOf({ host: c.partnerUid, guest: c.uid }, { stage: 'engaged' }), path: pathOf('engaged'), pathDone: { 0: { host: true } } })),
+    render: (c) => (<section className="screen-enter"><div className="brandhead"><Wordmark size={32} /></div><StageCheck code={c.code} onDone={() => {}} /></section>),
+  },
   onboarding(true, { id: 'join-about', title: 'What is TwoAgree?', note: 'Opened from the invitation; Back returns to it.', steps: [{ click: /What is TwoAgree/ }] }),
   onboarding(true, { id: 'join-name', title: 'Your name', steps: [{ click: /^Join Sarah/ }] }),
   onboarding(true, { id: 'join-consent', title: 'Consent', steps: [{ click: /^Join Sarah/ }, { type: '#nm', value: 'Judah' }, { click: /^Continue/ }] }),
   onboarding(true, { id: 'join-questions', title: 'Their turn to answer', seed: cp({ flow: 'b', step: 'questions' }) }),
   onboarding(true, { id: 'join-reveal', title: 'First reveal', note: 'The warm-up reveal the invitee sees before making an account.', seed: cp({ flow: 'b', step: 'reveal' }), steps: [{ wait: 3800 }] }),
+  onboarding(true, { id: 'join-saved', title: 'Your answers are saved', note: 'Sarah hasn’t answered these yet, so there’s nothing to open.', db: dbWith((c) => sessionOf(seat(c))), seed: cp({ flow: 'b', step: 'reveal' }) }),
   onboarding(true, { id: 'join-account', title: 'Make it yours (account)', seed: cp({ flow: 'b', step: 'account' }) }),
   onboarding(true, { id: 'join-menu', title: 'Where would you like to start?', seed: cp({ flow: 'b', step: 'path' }) }),
   {
@@ -444,6 +464,15 @@ export const FRAMES: FrameDef[] = [
     openSlug: MULTI,
   }),
 
+  inSession({
+    id: 'talk-again', flow: 'talk', title: 'Life right now, three months on: answer it again', note: 'An offer on the conversation’s own page. Nothing reminds you.',
+    session: (c) => { const d = fakeDeck('right-now', nLevels('right-now')); d.publishedAt = Object.fromEntries(Object.keys(d.done!).map((l) => [l, Date.now() - 100 * 86_400_000])); return sessionOf(seat(c), { decks: { 'right-now': d } }) },
+    tab: 'Talk', lastDeck: 'right-now',
+  }),
+  inSession({ id: 'talk-children', flow: 'talk', title: 'Children: do either of you already have any?', session: (c) => couple(c), openSlug: 'children' }),
+  inSession({ id: 'home-friends', flow: 'home', title: 'Friends: conversations only, no path', session: (c) => sessionOf(seat(c), { stage: 'friends', decks: { fun: fakeDeck('fun', 1) } }), lastDeck: 'fun' }),
+  inSession({ id: 'talk-friends', flow: 'talk', title: 'Friends: the conversations they have', session: (c) => sessionOf(seat(c), { stage: 'friends', decks: { fun: fakeDeck('fun', 1) } }), tab: 'Talk', lastDeck: 'fun' }),
+
   // Doing a part together, now (feedback 23).
   inSession({
     id: 'live-choose', flow: 'talk', title: 'Starting a part: with Judah now, or on my own',
@@ -491,9 +520,9 @@ export const FRAMES: FrameDef[] = [
   playFrame('play-mc-saved', 'After Next: the guess at once, ✓ Saved', playAt((q) => q.type === 'mc' && !asksImportance(q)), [{ sel: '.opt', nth: 0 }, { click: /Next/ }, { wait: 250 }]),
   playFrame('play-save-failed', 'An answer didn’t save', playAt((q) => q.type === 'mc' && !asksImportance(q)), [{ sel: '.opt', nth: 0 }, { click: /Next/ }, { wait: 250 }], 'Write denied: you can keep going; Try again resends it.', { denyWrites: ['private'] }),
   playFrame('play-guess', 'Guess your partner', playAt((q) => q.type === 'mc' && !!q.guessable && !asksImportance(q)), [{ sel: '.opt', nth: 0 }, { click: /Next/ }, { wait: 250 }, { sel: '.opt', nth: 1 }]),
-  playFrame('play-named', 'Your partner by name, never "me"', playAt((q) => q.id === 'US-053'), [{ sel: '.opt', nth: 0 }],
+  playFrame('play-named', 'Your partner by name, never "me"', playAt((q) => q.id === 'US-054' || (q.type === 'mc' && !!q.qGuess && q.q.includes('{P}'))), [{ sel: '.opt', nth: 0 }],
     'The app asks, so Judah is named. In the choices, "I" is you.'),
-  playFrame('play-named-guess', 'The guess, about Judah, in Judah’s words', playAt((q) => q.id === 'US-053'), [{ sel: '.opt', nth: 0 }, { click: /Next/ }, { wait: 250 }, { sel: '.opt', nth: 1 }],
+  playFrame('play-named-guess', 'The guess, about Judah, in Judah’s words', playAt((q) => q.id === 'US-054' || (q.type === 'mc' && !!q.qGuess && q.q.includes('{P}'))), [{ sel: '.opt', nth: 0 }, { click: /Next/ }, { wait: 250 }, { sel: '.opt', nth: 1 }],
     'The question turns to Judah and the choices read as he would say them.'),
   playFrame('play-was-asked', 'Guessing a plain question: Judah was asked', playAt((q) => q.type === 'mc' && !!q.guessable && !q.qGuess && !asksImportance(q)), [{ sel: '.opt', nth: 0 }, { click: /Next/ }, { wait: 250 }]),
   playFrame('play-rank', 'Rank question', playAt((q) => q.type === 'rank')),
@@ -535,13 +564,13 @@ export const FRAMES: FrameDef[] = [
   inSession({
     id: 'reveal-notyet', flow: 'reveal', title: 'A “Not yet” answer, shown and unscored',
     session: (c) => {
-      const slug = ORDER.find((sl) => DECKS[sl].questions.some((q) => q.notYet))!
+      const slug = TOPICS.find((sl) => levelList(sl, AUD).some((l) => lvlQs(sl, l, AUD).some((q) => q.notYet)))!
       const deck = fakeDeck(slug, nLevels(slug))
-      const q = DECKS[slug].questions.find((x) => x.notYet)!
+      const q = levelList(slug, AUD).flatMap((l) => lvlQs(slug, l, AUD)).find((x) => x.notYet)!
       deck.answers![q.id] = { host: q.type === 'scale' ? 3 : deck.answers![q.id].host!, guest: NOT_YET }
       return sessionOf(seat(c), { decks: { [slug]: deck } })
     },
-    openSlug: ORDER.find((sl) => DECKS[sl].questions.some((q) => q.notYet)),
+    openSlug: TOPICS.find((sl) => levelList(sl, AUD).some((l) => lvlQs(sl, l, AUD).some((q) => q.notYet))),
     steps: [{ wait: 500 }, { scrollToText: /Not yet/ }],
   }),
   inSession({ id: 'reveal-answers', flow: 'reveal', title: 'Every answer, side by side (review)', session: (c) => sessionOf(seat(c), { decks: { [FULL]: fakeDeck(FULL, nLevels(FULL)) } }), openSlug: FULL, steps: [{ wait: 500 }] }),
@@ -550,7 +579,7 @@ export const FRAMES: FrameDef[] = [
     db: dbWith((c) => sessionOf(seat(c))),
     render: (c) => (
       <RevealScreen slug={FULL} level={0} role="host" deck={flagDeck(FULL)} myName="Sarah" partnerName="Judah"
-        questions={lvlQs(FULL, 0)} review code={c.code} onDone={() => {}} />
+        questions={lvlQs(FULL, 0, AUD)} review code={c.code} onDone={() => {}} />
     ),
   },
 
@@ -566,42 +595,91 @@ export const FRAMES: FrameDef[] = [
   inSession({ id: 'together-talked', flow: 'together', title: 'Talked about together, with the date and the note', session: (c) => sessionOf(seat(c), { decks: { [FULL]: talkDeck(FULL), [FIRST]: fakeDeck(FIRST, 1) } }), tab: 'Together', steps: [{ wait: 300 }, { scrollToText: /Talked about together/ }] }),
 
   // ============ 13 · The Path ============
-  inSession({ id: 'path-loading', flow: 'path', title: 'Path: checking your progress', pending: (c) => [`intake/${c.uid}`], tab: 'Path' }),
-  inSession({ id: 'path-intro', flow: 'path', title: 'Path: intro', session: (c) => sessionOf(seat(c)), tab: 'Path' }),
-  inSession({ id: 'path-intake', flow: 'path', title: 'Path: private intake', session: (c) => sessionOf(seat(c)), tab: 'Path', steps: [{ click: /Begin my part/ }] }),
-  inSession({ id: 'path-waiting', flow: 'path', title: 'Path: laying your path', note: 'Only for a moment: the server lays the Trailhead as soon as your path questions are in.', session: (c) => sessionOf(seat(c)), extraDb: intakeDone, callables: { generatePath: () => ({ status: 'waiting', reason: 'partner-missing' }) }, tab: 'Path' }),
-  inSession({ id: 'path-start', flow: 'path', title: 'Path: start with the Trailhead', note: 'Before Judah has answered the path questions. No dead end.', session: (c) => partialSession(c), extraDb: intakeDone, tab: 'Path' }),
-  inSession({ id: 'path-start-walked', flow: 'path', title: 'Path: Trailhead walked, the rest still being chosen', session: (c) => partialSession(c, true), extraDb: intakeDone, tab: 'Path' }),
-  inSession({ id: 'path-map', flow: 'path', title: 'Path: the map, opened where you are', session: (c) => pathSession(c, 3), extraDb: intakeDone, tab: 'Path' }),
+  inSession({ id: 'path-loading', flow: 'path', title: 'Path: checking your progress', pending: (c) => [`intake/${c.uid}`], session: (c) => couple(c), tab: 'Path' }),
+  inSession({ id: 'path-stage', flow: 'path', title: 'Path: where are the two of you?', note: 'Only for a couple who started before this was asked.', session: (c) => ({ ...couple(c), stage: undefined }), tab: 'Path' }),
+  inSession({ id: 'path-intro', flow: 'path', title: 'Path: what it is, once', session: (c) => sessionOf(seat(c)), tab: 'Path' }),
+  inSession({ id: 'path-intake', flow: 'path', title: 'Path: what matters to you (optional)', note: 'Only for you, and it says it doesn’t change the steps.', session: (c) => sessionOf(seat(c)), tab: 'Path', steps: [{ click: /^Begin$/ }] }),
+  inSession({ id: 'path-waiting', flow: 'path', title: 'Path: laying your path', note: 'Only for a moment: the server lays every step at once.', session: (c) => sessionOf(seat(c)), seed: seenIntro, tab: 'Path' }),
+  inSession({ id: 'path-start', flow: 'path', title: 'Path: at the first step', session: (c) => pathSession(c, 0), seed: seenIntro, tab: 'Path' }),
+  inSession({ id: 'path-map', flow: 'path', title: 'Path: the map, opened where you are', session: (c) => pathSession(c, 3), seed: seenIntro, tab: 'Path' }),
   {
     id: 'path-step-arrival', flow: 'path', title: 'Path: arriving at a step', note: 'The step’s scene, what it’s about, what to expect, the verse.',
     db: dbWith((c) => pathSession(c, 1)),
     render: (c) => (
-      <PathStep code={c.code} role="host" session={pathSession(c, 1)} index={1} step={{ key: 'fork', mechanic: 'guess', qids: ['CONF-038', 'CONF-002'] }}
-        myName="Sarah" partnerName="Judah" onExit={() => {}} />
+      <PathStep code={c.code} role="host" session={asSeen(pathSession(c, 1))} index={1} step={STEP(1)} myName="Sarah" partnerName="Judah" onExit={() => {}} />
     ),
   },
   {
-    id: 'path-step-play', flow: 'path', title: 'Path: a waypoint question',
-    db: dbWith((c) => pathSession(c, 1)), steps: [{ click: /Take the step/ }],
+    id: 'path-step-play', flow: 'path', title: 'Path: a question in a step',
+    db: dbWith((c) => pathSession(c, 1)), steps: [{ click: /Start this step/ }],
     render: (c) => (
-      <PathStep code={c.code} role="host" session={pathSession(c, 1)} index={1} step={{ key: 'fork', mechanic: 'guess', qids: ['CONF-038', 'CONF-002'] }}
-        myName="Sarah" partnerName="Judah" onExit={() => {}} />
+      <PathStep code={c.code} role="host" session={asSeen(pathSession(c, 1))} index={1} step={STEP(1)} myName="Sarah" partnerName="Judah" onExit={() => {}} />
     ),
   },
   {
-    id: 'path-step-walked', flow: 'path', title: 'Path: “You’ve walked The Table together”', note: 'In place of “Light the lamp”.',
+    id: 'path-step-keep', flow: 'path', title: 'A question you’ve already answered: keep it or change it',
+    note: 'Here it was answered in a conversation first; it works the same the other way round.',
+    db: dbWith((c) => pathSession(c, 1)), steps: [{ click: /Start this step/ }, { wait: 300 }],
+    render: (c) => {
+      const s = asSeen(pathSession(c, 1))
+      const id = STEP(1).qids[0]
+      const slug = deckOf(id)!
+      const q = questionOf(id, AUD)!
+      const d = s.decks![slug] ?? {}
+      s.decks![slug] = { ...d, answers: { ...d.answers, [id]: { host: answerFor(q, 'host', 0) } }, via: { ...d.via, [id]: 'talk' } }
+      return <PathStep code={c.code} role="host" session={s} index={1} step={STEP(1)} myName="Sarah" partnerName="Judah" onExit={() => {}} />
+    },
+  },
+  {
+    id: 'path-step-bonus', flow: 'path', title: 'Path: the bonus question, after the seven',
+    db: dbWith((c) => pathSession(c, 1)), steps: [{ click: /Carry on/ }, { wait: 300 }],
+    render: (c) => {
+      const s = asSeen(pathSession(c, 1))
+      for (const id of STEP(1).qids.slice(0, 7)) {
+        const slug = deckOf(id)!
+        const q = questionOf(id, AUD)!
+        const d = (s.decks![slug] ??= {})
+        d.answers = { ...d.answers, [id]: { host: answerFor(q, 'host', 0) } }
+        d.guesses = { ...d.guesses, [id]: { host: answerFor(q, 'host', 0) } }
+        d.importance = { ...d.importance, [id]: { host: 3 } }
+        d.via = { ...d.via, [id]: 'path' }
+      }
+      return <PathStep code={c.code} role="host" session={s} index={1} step={STEP(1)} myName="Sarah" partnerName="Judah" onExit={() => {}} />
+    },
+  },
+  {
+    id: 'path-step-waiting', flow: 'path', title: 'Path: your part of a step is in',
+    db: dbWith((c) => stepWaiting(c, 1)),
+    render: (c) => (
+      <PathStep code={c.code} role="host" session={asSeen(stepWaiting(c, 1))} index={1} step={STEP(1)} myName="Sarah" partnerName="Judah" onExit={() => {}} />
+    ),
+  },
+  {
+    id: 'path-step-reveal', flow: 'path', title: 'Path: looking back at a finished step',
+    db: dbWith((c) => pathSession(c, 3)),
+    render: (c) => (
+      <PathStep code={c.code} role="host" session={asSeen(pathSession(c, 3))} index={1} step={STEP(1)} myName="Sarah" partnerName="Judah" onExit={() => {}} />
+    ),
+  },
+  {
+    id: 'path-step-share', flow: 'path', title: 'Path: Things to share, looked back on', note: 'What you each said. No score, no guesses, no verdicts.',
+    db: dbWith((c) => pathSession(c, LAST)),
+    render: (c) => (
+      <PathStep code={c.code} role="host" session={asSeen(pathSession(c, LAST))} index={SHARE} step={STEP(SHARE)} myName="Sarah" partnerName="Judah" onExit={() => {}} />
+    ),
+  },
+  {
+    id: 'path-step-walked', flow: 'path', title: 'Path: “You’ve finished Family together”', note: 'In place of “Light the lamp”.',
     db: dbWith((c) => pathSession(c, 4)),
     render: () => (
-      <WalkedScreen index={3} stepKey="table" name="The Table" lit={4} partnerName="Judah" onDone={() => {}} t={(en) => en}
-        next={{ index: 4, key: 'garden', name: 'The Garden', theme: 'Intimacy & affection', laid: true }} />
+      <WalkedScreen index={3} stepKey="family" name="Family" lit={4} onDone={() => {}} t={(en) => en} next={{ index: 4, meta: stepMeta('money')! }} />
     ),
   },
   {
-    id: 'path-lookout', flow: 'path', title: 'Path: The Lookout', note: 'Rings, two highlights, one verse.',
-    db: dbWith((c) => pathSession(c)),
+    id: 'path-lookout', flow: 'path', title: 'Path: the Lookout', note: 'Counts, not one percentage, with the questions you saw differently under each step.',
+    db: dbWith((c) => pathSession(c, LAST)), steps: [{ wait: 200 }, { sel: '.lk-step-top' }],
     render: (c) => (
-      <PathFlow code={c.code} role="host" session={lookoutSession(c)} index={PATH_KEYS.length} myName="Sarah" partnerName="Judah" onExit={() => {}} />
+      <PathFlow code={c.code} role="host" session={asSeen(pathSession(c, LAST))} index={LAST} myName="Sarah" partnerName="Judah" onExit={() => {}} />
     ),
   },
 
@@ -625,30 +703,3 @@ export const FRAMES: FrameDef[] = [
   inSession({ id: 'profile-delete', flow: 'profile', title: 'Delete your account and answers?', tab: 'You', steps: [{ click: 'Delete my account' }] }),
   inSession({ id: 'profile-delete-busy', flow: 'profile', title: 'Deleting: no Cancel once it has started', tab: 'You', callables: { deleteMyAccount: never }, steps: [{ click: 'Delete my account' }, { wait: 150 }, { click: 'Delete my account' }] }),
 ]
-
-// A finished journey: real answers behind every waypoint so the finale's numbers
-// are the real scoring, not a mock.
-function lookoutSession(c: Ctx): Session {
-  const SRC = ['fun-icebreakers', 'conflict-communication', 'finances-money', 'in-the-home', 'intimacy-physical', 'past-baggage', 'faith-worship-practice', 'dreams-future', 'values-convictions']
-  const decks: Record<string, DeckData> = { 'at-table': { answers: {}, guesses: {} } }
-  const steps: Record<string, { key: string; mechanic: 'guess' | 'noguess'; qids: string[] }> = {}
-  PATH_KEYS.forEach((key, i) => {
-    const slug = SRC[i]
-    const qs = (DECKS[slug]?.questions ?? []).filter((q) => q.type !== 'open').slice(0, 5)
-    decks[slug] ??= { answers: {}, guesses: {} }
-    qs.forEach((q, n) => {
-      const apart = i >= 5 && n % 2 === 0
-      const hi = q.type === 'scale' ? 5 : (q.opts?.length ?? 2) - 1
-      decks[slug].answers![q.id] = { host: q.type === 'scale' ? 3 : 0, guest: apart ? hi : q.type === 'scale' ? 3 : 0 }
-      if (q.guessable) decks[slug].guesses![q.id] = { host: q.type === 'scale' ? 3 : 0, guest: q.type === 'scale' ? 3 : 0 }
-    })
-    decks['at-table'].answers![key] = { host: 'Sample answer (fixture)', guest: 'Sample answer (fixture)' }
-    steps[i] = { key, mechanic: i === 8 ? 'noguess' : 'guess', qids: qs.map((q) => q.id) }
-  })
-  return {
-    ...sessionOf(seat(c)),
-    decks,
-    path: { ...pathOf(45), steps },
-    pathLamps: Object.fromEntries(PATH_KEYS.map((_, i) => [i, true])),
-  }
-}

@@ -2,19 +2,21 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { useEdgeFade } from "../hooks/useEdgeFade";
 import { createPortal } from "react-dom";
 import { DECKS } from "../lib/questions";
-import { nLevels, lvlQs, partName, deckDepthWord } from "../lib/leveling";
-import { catComplete, curLevel, doneInLevel, levelComplete, levelDone } from "../lib/progress";
+import { nLevels, levelList, lvlQs, partName, deckDepthWord, topicsFor } from "../lib/leveling";
+import { catComplete, curLevel, doneInLevel, levelComplete, levelDone, revealedQs } from "../lib/progress";
+import { hadConversation } from "../lib/results";
+import { useAud } from "../lib/audContext";
+import { firstName } from "../lib/who";
+import { AnswerAgain } from "../components/AnswerAgain";
+import { StageAsk } from "../components/StageAsk";
 import { startedLevel } from "../lib/privacy";
-import { other, overall, type Role } from "../lib/scoring";
+import { agreeBasis, MIN_BASIS, other, overall, type Role } from "../lib/scoring";
 import { SUBJECTS } from "../lib/subjects";
 import type { Session } from "../types";
 import { DeckIcon, IconBell } from "../components/icons";
 import { Avatar, toneFor } from "../components/Avatar";
 import { deckName } from "../lib/questions.fr";
 import { useT, useLang } from "../lib/i18n";
-
-// Every conversation, subject by subject, in display order.
-const ALL: string[] = SUBJECTS.flatMap((g) => g.slugs).filter((s) => DECKS[s]);
 
 type Ring = "turn" | "going" | "done" | "new";
 
@@ -29,6 +31,7 @@ const FY = "__for-you";
 // counts or time estimates.
 export default function DecksScreen({
   session,
+  code,
   role,
   onPlay,
   onPart,
@@ -42,6 +45,8 @@ export default function DecksScreen({
   actSlot,
 }: {
   session: Session;
+  /** Needed to answer a part again. */
+  code?: string;
   role: Role;
   /** Open a conversation the usual way (its whole review once finished). */
   onPlay: (slug: string) => void;
@@ -65,6 +70,10 @@ export default function DecksScreen({
 }) {
   const t = useT();
   const lang = useLang();
+  const aud = useAud();
+  // Every conversation this couple has, subject by subject, in display order.
+  const mineToo = topicsFor(aud);
+  const ALL = SUBJECTS.flatMap((g) => g.slugs).filter((s) => mineToo.includes(s));
   const [query, setQuery] = useState("");
   // Search opens from the round button in the header (Dave, Nov 2026).
   const [searching, setSearching] = useState(false);
@@ -72,18 +81,20 @@ export default function DecksScreen({
   const me = session.members?.[role];
   const them = session.members?.[other(role)];
   const myName = me?.name ?? t("You", "Vous");
-  const partnerName = them?.name ?? t("your partner", "votre partenaire");
-  const theirFirst = partnerName.trim().split(/\s+/)[0] || partnerName;
+  const partnerName = them?.name ?? (aud.stage === "friends" ? t("your friend", "votre ami") : t("your partner", "votre partenaire"));
+  const theirFirst = firstName(partnerName);
 
-  const begun = (s: string) => Object.values(decks?.[s]?.answers ?? {}).some((a) => a?.[role] != null);
-  // Past conversations: only the ones with a part you've both opened.
-  const opened = (s: string) => Array.from({ length: nLevels(s) }, (_, l) => levelComplete(decks?.[s], l, role)).some(Boolean);
+  const begun = (s: string) =>
+    levelList(s, aud).some((l) => levelDone(decks?.[s], l, role) || doneInLevel(s, l, decks?.[s], role, aud) > 0);
+  // Past conversations: only the ones where something is open to you both,
+  // from the conversation or from your path.
+  const opened = (s: string) => revealedQs(s, decks?.[s], role, aud).length > 0;
   const POOL = past ? ALL.filter(opened) : ALL;
   const ring = (s: string): Ring => {
     const d = decks?.[s];
-    if (past) return catComplete(s, d, role) ? "done" : "going";
-    for (let l = 0; l < nLevels(s); l++) if (levelDone(d, l, other(role)) && !levelDone(d, l, role)) return "turn";
-    if (catComplete(s, d, role)) return "done";
+    if (past) return catComplete(s, d, role, aud) ? "done" : "going";
+    for (const l of levelList(s, aud)) if (levelDone(d, l, other(role)) && !levelDone(d, l, role)) return "turn";
+    if (catComplete(s, d, role, aud)) return "done";
     return begun(s) ? "going" : "new";
   };
 
@@ -156,9 +167,9 @@ export default function DecksScreen({
   // The conversation whose parts show (For you has none of its own).
   const ds = sel === FY ? (shown[0] ?? POOL[0] ?? ALL[0]) : sel;
   const d = decks?.[ds];
-  const n = nLevels(ds);
-  const openedCount = Array.from({ length: n }, (_, i) => levelComplete(d, i, role)).filter(Boolean).length;
-  const here = curLevel(ds, d, role);
+  const n = nLevels(ds, aud);
+  const openedCount = levelList(ds, aud).filter((i) => levelComplete(d, i, role)).length;
+  const here = curLevel(ds, d, role, aud);
   const selRing = ring(ds);
 
   const ringWord: Record<Ring, string> = {
@@ -203,6 +214,8 @@ export default function DecksScreen({
           />
         </label>
       )}
+
+      {!past && code && !session.stage && <StageAsk code={code} />}
 
       {/* Every conversation as a big circle; its ring says where you are. */}
       <div ref={rowRef} className="cv-circles" role="group" aria-label={t("Conversations", "Conversations")}>
@@ -271,30 +284,38 @@ export default function DecksScreen({
               {selRing === "turn"
                 ? ringWord.turn
                 : n > 1
-                  ? t(`${openedCount} of ${n} parts opened`, `${openedCount} parties ouvertes sur ${n}`)
-                  : t(...deckDepthWord(ds))}
+                  ? past && !openedCount
+                    ? hadConversation(session, ds, role, aud)
+                      ? t("Opened together", "Ouvert ensemble")
+                      : t("Opened on your path", "Ouvert sur votre chemin")
+                    : t(`${openedCount} of ${n} parts opened`, `${openedCount} parties ouvertes sur ${n}`)
+                  : t(...deckDepthWord(ds, aud))}
             </span>
           </div>
           {/* Only the parts move (Dave, Dec 2026): the two of you, the title
               and the circles stay put and this list scrolls under them. */}
           <div ref={listRef} className="cv-scroll">
           <div className="cv-parts">
-            {Array.from({ length: n }, (_, i) => {
+            {levelList(ds, aud).map((i, k) => {
               if (past && !levelComplete(d, i, role)) return null;
               const youDone = levelDone(d, i, role);
               const themDone = levelDone(d, i, other(role));
               const both = levelComplete(d, i, role);
-              const mine = doneInLevel(ds, i, d, role);
+              const mine = doneInLevel(ds, i, d, role, aud);
               const theyStarted = startedLevel(d, i, other(role));
               const turn = themDone && !youDone;
-              const pct = both ? overall(lvlQs(ds, i), d ?? {}, role) : null;
+              const pqs = both ? lvlQs(ds, i, aud) : [];
+              // Too few questions that count, and there's no score to show.
+              const pct = agreeBasis(pqs, d ?? {}) >= MIN_BASIS ? overall(pqs, d ?? {}, role) : null;
               const theirs = themDone
                 ? t(`${theirFirst} has finished`, `${theirFirst} a terminé`)
                 : theyStarted
                   ? t(`${theirFirst} has started`, `${theirFirst} a commencé`)
                   : t(`${theirFirst} hasn’t started`, `${theirFirst} n’a pas commencé`);
               const sub = both
-                ? t(`Opened together · ${pct}% agree`, `Ouverte ensemble · ${pct} % d’accord`)
+                ? pct == null
+                  ? t("Opened together", "Ouverte ensemble")
+                  : t(`Opened together · ${pct}% agree`, `Ouverte ensemble · ${pct} % d’accord`)
                 : turn
                   ? t(`${theirFirst} finished · your turn`, `${theirFirst} a terminé · à vous`)
                   : youDone
@@ -312,14 +333,14 @@ export default function DecksScreen({
                   onClick={() => (onPart ? onPart(ds, i) : onPlay(ds))}
                 >
                   <span className={`cv-part-n${both ? " done" : turn ? " turn" : ""}`} aria-hidden="true">
-                    {both ? "✓" : i + 1}
+                    {both ? "✓" : k + 1}
                   </span>
                   <span className="cv-part-txt">
                     <span className="cv-part-nm">{n > 1 ? partName(ds, i) : deckName(ds, lang)}</span>
                     <span className="cv-part-sub">{sub}</span>
                   </span>
                   {both ? (
-                    <span className="cv-part-pct">{pct}%</span>
+                    pct == null ? <span className="cv-part-go" aria-hidden="true">&#8250;</span> : <span className="cv-part-pct">{pct}%</span>
                   ) : turn ? (
                     <span className="cv-part-dot" aria-hidden="true" />
                   ) : youDone || mine > 0 || theyStarted ? (
@@ -334,7 +355,8 @@ export default function DecksScreen({
               );
             })}
           </div>
-          {catComplete(ds, d, role) && (
+          {!past && code && <AnswerAgain code={code} slug={ds} deck={d} role={role} />}
+          {(past || catComplete(ds, d, role, aud)) && (
             <button className="linkbtn hero-alt cv-all" type="button" onClick={() => onPlay(ds)}>
               {t("See every answer side by side", "Voir toutes les réponses côte à côte")}
             </button>

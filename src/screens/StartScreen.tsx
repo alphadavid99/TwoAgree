@@ -6,16 +6,9 @@ import { setActiveCode } from "../lib/local";
 import { prettyError } from "../lib/errors";
 import { flagField } from "../lib/motion";
 import { useT } from "../lib/i18n";
+import { ONB_STAGES } from "../lib/onboarding";
+import { ChildrenAsk } from "../components/ChildrenAsk";
 import type { Stage } from "../types";
-
-// Relationship stage, captured on the couple at pairing (brief §8). The order
-// mirrors a rough journey; "blended" sits apart as a family shape, not a step.
-const STAGES: { key: Stage; en: string; fr: string }[] = [
-  { key: "dating", en: "Dating", fr: "En couple" },
-  { key: "engaged", en: "Engaged", fr: "Fiancés" },
-  { key: "married", en: "Married", fr: "Mariés" },
-  { key: "blended", en: "Blended family", fr: "Famille recomposée" },
-];
 
 // Create a new session or join a partner's by code. The signed-in user's
 // profile name rides into the member slot (the account graft).
@@ -26,25 +19,27 @@ export default function StartScreen({
 }: {
   uid: string;
   name: string;
-  onEnter: (code: string) => void;
+  /** `joined`: it's your partner's session, so you're asked if the stage is right. */
+  onEnter: (code: string, joined: boolean) => void;
 }) {
   const t = useT();
   const [mode, setMode] = useState<"choose" | "join">("choose");
   const [code, setCode] = useState("");
   const [stage, setStage] = useState<Stage | null>(null);
+  const [kids, setKids] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
-  const enter = (c: string) => {
+  const enter = (c: string, joined = false) => {
     setActiveCode(uid, c);
-    onEnter(c);
+    onEnter(c, joined);
   };
 
   const create = async () => {
     setErr("");
     setBusy(true);
     try {
-      const c = await createSession(uid, name, stage ?? undefined);
+      const c = await createSession(uid, name, stage ?? undefined, stage === "friends" ? undefined : (kids ?? undefined));
       enter(c);
     } catch (e) {
       setErr(prettyError(e));
@@ -60,7 +55,7 @@ export default function StartScreen({
       setBusy(true);
       try {
         const res = await redeemInvite({ token: parsed.token });
-        enter(res.data.code);
+        enter(res.data.code, true);
       } catch (e) {
         setErr(prettyError(e));
         setBusy(false);
@@ -81,7 +76,7 @@ export default function StartScreen({
     setBusy(true);
     try {
       const res = await joinByCode({ code: c });
-      enter(res.data.code);
+      enter(res.data.code, true);
     } catch (e) {
       setErr(prettyError(e));
       setBusy(false);
@@ -145,20 +140,21 @@ export default function StartScreen({
               {t("Where are the two of you?", "Où en êtes-vous tous les deux ?")}
             </div>
             <div className="stagegrid">
-              {STAGES.map((s) => (
+              {ONB_STAGES.map((s) => (
                 <button
                   key={s.key}
                   type="button"
                   className={`stagechip ${stage === s.key ? "on" : ""}`}
-                  onClick={() => setStage(stage === s.key ? null : s.key)}
+                  onClick={() => setStage(s.key)}
                   aria-pressed={stage === s.key}
                 >
                   {t(s.en, s.fr)}
                 </button>
               ))}
             </div>
+            {stage && stage !== "friends" && <ChildrenAsk value={kids} onPick={setKids} />}
           </div>
-          <button className={busy ? "btn pill busy" : "btn pill"} type="button" onClick={create} disabled={busy}>
+          <button className={busy ? "btn pill busy" : "btn pill"} type="button" onClick={create} disabled={busy || !stage}>
             {busy
               ? t("One moment…", "Un instant…")
               : t("Create a session →", "Créer une session →")}

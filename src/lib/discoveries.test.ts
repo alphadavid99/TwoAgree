@@ -2,14 +2,17 @@ import { describe, it, expect } from "vitest";
 import { discoveries, answerText } from "./discoveries";
 import { DECKS } from "./questions";
 import { lvlQs } from "./leveling";
+import { mergePrivate } from "./privacy";
+import type { Aud } from "./aud";
 import type { DeckData } from "./scoring";
 
-const SLUG = "in-the-home";
-const L0 = lvlQs(SLUG, 0);
+const REL: Aud = { stage: "relationship" };
+const SLUG = "everyday-life";
+const L0 = lvlQs(SLUG, 0, REL);
 const mc = L0.find((q) => q.type === "mc" && q.guessable && !q.who)!;
 const scale = DECKS[SLUG].questions.find((q) => q.type === "scale")!;
 
-// A revealed level: both finished, so its questions are scoreable.
+// An opened part: both answers are in the session.
 const revealed = (extra: Partial<DeckData>): Record<string, DeckData> => ({
   [SLUG]: { done: { 0: { host: true, guest: true } }, ...extra },
 });
@@ -22,6 +25,7 @@ describe("discoveries", () => {
         guesses: { [mc.id]: { host: 0 } }, // host guessed guest would say 0
       }),
       "host",
+      REL,
     );
     expect(out).toHaveLength(1);
     expect(out[0].theirAnswer).toBe(1);
@@ -35,6 +39,7 @@ describe("discoveries", () => {
         guesses: { [mc.id]: { host: 1 } },
       }),
       "host",
+      REL,
     );
     expect(out).toEqual([]);
   });
@@ -45,22 +50,32 @@ describe("discoveries", () => {
       // Only the guest guessed, and wrongly: host said 0, guest predicted 1.
       guesses: { [mc.id]: { guest: 1 } },
     });
-    expect(discoveries(decks, "host")).toEqual([]);
-    expect(discoveries(decks, "guest")).toHaveLength(1);
+    expect(discoveries(decks, "host", REL)).toEqual([]);
+    expect(discoveries(decks, "guest", REL)).toHaveLength(1);
   });
 
-  it("stays out of levels the two of them haven't both finished", () => {
-    const out = discoveries(
-      {
-        [SLUG]: {
-          done: { 0: { host: true } },
-          answers: { [mc.id]: { host: 0, guest: 1 } },
-          guesses: { [mc.id]: { host: 0 } },
-        },
-      },
-      "host",
-    );
-    expect(out).toEqual([]);
+  // Your partner's answer reaches the session only when a part opens.
+  it("stays out of parts that haven't opened for you both", () => {
+    const mine = { decks: { [SLUG]: { answers: { [mc.id]: 0 }, guesses: { [mc.id]: 0 } } } };
+    for (const done of [{ host: true }, { host: true, guest: true }]) {
+      const m = mergePrivate({ decks: { [SLUG]: { done: { 0: done } } } }, mine, "host")!;
+      expect(m.decks![SLUG].guesses![mc.id]).toEqual({ host: 0 });
+      expect(discoveries(m.decks, "host", REL)).toEqual([]);
+    }
+  });
+
+  it("counts one your path opened, with no part finished", () => {
+    const deck = { answers: { [mc.id]: { host: 0, guest: 1 } }, guesses: { [mc.id]: { host: 0 } } };
+    expect(discoveries({ [SLUG]: deck }, "host", REL).map((d) => d.q.id)).toEqual([mc.id]);
+  });
+
+  it("drops a guess about an answer they've since changed", () => {
+    const decks = revealed({
+      answers: { [mc.id]: { host: 0, guest: 1 } },
+      guesses: { [mc.id]: { host: 0 } },
+      changed: { [mc.id]: { guest: true } },
+    });
+    expect(discoveries(decks, "host", REL)).toEqual([]);
   });
 
   it("drops a guess that can't be shown as words (sentinel or retired option)", () => {
@@ -70,12 +85,13 @@ describe("discoveries", () => {
         guesses: { [mc.id]: { host: 99 } }, // no such option
       }),
       "host",
+      REL,
     );
     expect(out).toEqual([]);
   });
 
   it("is empty with nothing played", () => {
-    expect(discoveries(undefined, "host")).toEqual([]);
+    expect(discoveries(undefined, "host", REL)).toEqual([]);
   });
 });
 

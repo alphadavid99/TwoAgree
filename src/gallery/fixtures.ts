@@ -3,8 +3,10 @@
 // (a reserved TLD that can never resolve), and every free-text answer says it
 // is a sample. No value is derived from a real account or a real session.
 import type { User } from 'firebase/auth'
-import { DECKS, ORDER, type Question } from '../lib/questions'
-import { lvlQs, nLevels } from '../lib/leveling'
+import { DECKS, questionOf, type Question } from '../lib/questions'
+import { levelList, lvlQs, nLevels as nLevelsFor, topicsFor } from '../lib/leveling'
+import type { Aud } from '../lib/aud'
+import { PATHS, PATH_STEPS } from '../data/path.generated'
 import type { DeckData, AnswerValue } from '../lib/scoring'
 import { STARTER_QIDS } from '../lib/onboarding'
 import { optValue } from '../lib/who'
@@ -36,11 +38,16 @@ export const profileOf = (name: string, email: string): Profile => ({
 })
 
 // ---- Decks the gallery leans on --------------------------------------------
+// The couple every frame shares, unless it says otherwise: in a relationship.
+export const AUD: Aud = { stage: 'relationship' }
+const ORDER = topicsFor(AUD)
+export const TOPICS = ORDER
+export const nLevels = (slug: string) => nLevelsFor(slug, AUD)
 export const MULTI = ORDER.find((s) => nLevels(s) >= 3) ?? ORDER[0] // mid-deck, several parts
-export const FULL = ORDER[1] // fully answered by both
+export const FULL = 'marriage-roles' // fully answered by both
 export const FIRST = ORDER[0]
 export const SINGLE = ORDER.find((s) => nLevels(s) === 1 && s !== FULL) ?? ORDER[2]
-export const STARTER_SLUG = 'fun-icebreakers'
+export const STARTER_SLUG = 'fun'
 
 // ---- Answer builders (host and guest deliberately differ a little) ---------
 const SAMPLE_OPEN: Record<'host' | 'guest', string> = {
@@ -82,8 +89,9 @@ export function fakeDeck(
     guesses: {},
     done: {},
   }
-  for (let l = 0; l < levels; l++) {
-    lvlQs(slug, l).forEach((q, i) => {
+  const parts = levelList(slug, AUD)
+  for (const l of parts.slice(0, levels)) {
+    lvlQs(slug, l, AUD).forEach((q, i) => {
       const host = answerFor(q, 'host', i)
       deck.answers[q.id] = { host, guest: perfect ? host : answerFor(q, 'guest', i) }
       if (q.guessable && q.type !== 'rank' && i % 2 === 0) {
@@ -95,8 +103,8 @@ export function fakeDeck(
     })
     deck.done[l] = { host: true, guest: true }
   }
-  if (hostPartialNext > 0 && levels < nLevels(slug)) {
-    lvlQs(slug, levels)
+  if (hostPartialNext > 0 && levels < parts.length) {
+    lvlQs(slug, parts[levels], AUD)
       .slice(0, hostPartialNext)
       .forEach((q, i) => {
         deck.answers[q.id] = { host: answerFor(q, 'host', i) }
@@ -108,7 +116,7 @@ export function fakeDeck(
 /** Host finished part 1 of a deck; the guest answered nothing. */
 export function hostOnlyDeck(slug: string, level = 0): DeckData {
   const deck: Required<Pick<DeckData, 'answers' | 'done'>> = { answers: {}, done: {} }
-  lvlQs(slug, level).forEach((q, i) => {
+  lvlQs(slug, level, AUD).forEach((q, i) => {
     deck.answers[q.id] = { host: answerFor(q, 'host', i) }
   })
   deck.done[level] = { host: true }
@@ -117,7 +125,7 @@ export function hostOnlyDeck(slug: string, level = 0): DeckData {
 
 /** Shows every flag shape: mutual blind spot, one-sided, and uneven stakes. */
 export function flagDeck(slug: string): DeckData {
-  const qs0 = lvlQs(slug, 0)
+  const qs0 = lvlQs(slug, 0, AUD)
   const mcqs = qs0.filter((q) => q.type === 'mc')
   const scaleqs = qs0.filter((q) => q.type === 'scale')
   const answers: NonNullable<DeckData['answers']> = {}
@@ -147,7 +155,8 @@ export function flagDeck(slug: string): DeckData {
 
 /** A part pinned to ≈`hit`% agreement, for each rung of the celebration ladder. */
 export function tunedReveal(slug: string, hit: number): { deck: DeckData; qs: Question[] } {
-  const qs = DECKS[slug].questions.filter((q) => q.type === 'mc')
+  // Only what counts towards Agree, or the percentage wouldn't be `hit`.
+  const qs = levelList(slug, AUD).flatMap((l) => lvlQs(slug, l, AUD)).filter((q) => q.type === 'mc' && q.matters)
   const answers: NonNullable<DeckData['answers']> = {}
   qs.forEach((q, i) => {
     const last = (q.opts?.length ?? 2) - 1
@@ -161,9 +170,8 @@ export function tunedReveal(slug: string, hit: number): { deck: DeckData; qs: Qu
 export function starterDeck(): DeckData {
   const answers: NonNullable<DeckData['answers']> = {}
   const guesses: NonNullable<DeckData['guesses']> = {}
-  const byId = new Map(DECKS[STARTER_SLUG].questions.map((q) => [q.id, q]))
   STARTER_QIDS.forEach((id, i) => {
-    const q = byId.get(id)
+    const q = questionOf(id, AUD)
     if (!q || (q.type !== 'mc' && q.type !== 'scale')) return
     const host = answerFor(q, 'host', i)
     answers[id] = { host, guest: answerFor(q, 'guest', i) }
@@ -178,7 +186,7 @@ export function starterDeck(): DeckData {
 // dates and a note. `ticked`: you've ticked the first one and are waiting.
 export function talkDeck(slug: string, mode: 'asked' | 'ticked' = 'asked'): DeckData {
   const d = fakeDeck(slug, nLevels(slug))
-  const mcs = DECKS[slug].questions.filter((q) => q.type === 'mc').slice(0, 3)
+  const mcs = DECKS[slug].questions.filter((q) => q.type === 'mc' && q.matters && d.answers?.[q.id]).slice(0, 3)
   return {
     ...d,
     talks: {
@@ -195,18 +203,46 @@ export function talkDeck(slug: string, mode: 'asked' | 'ticked' = 'asked'): Deck
 }
 
 // ---- The Path ---------------------------------------------------------------
-export const PATH_KEYS = [
-  'trailhead', 'fork', 'storehouse', 'table', 'garden', 'valley', 'hilltop', 'horizon', 'summit',
-]
-
-export const pathOf = (qcount = 63): NonNullable<Session['path']> => ({
+export const pathOf = (stage: 'relationship' | 'engaged' | 'married' = 'relationship'): NonNullable<Session['path']> => ({
   generatedAt: 1,
-  version: 1,
-  questionCount: qcount,
+  version: 2,
+  stage,
   steps: Object.fromEntries(
-    PATH_KEYS.map((key, i) => [i, { key, mechanic: 'guess' as const, qids: [] as string[] }]),
+    PATHS[stage].map((x, i) => [
+      i,
+      { key: x.key, mechanic: PATH_STEPS.find((m) => m.key === x.key)!.mechanic as 'guess' | 'noguess', qids: [...x.qids, x.bonus] },
+    ]),
   ),
 })
+
+/** A path with its first `walked` steps finished together, answers and all.
+ *  They agree on most of it, less so further along. */
+export function walkedPath(walked: number): Pick<Session, 'path' | 'pathLamps' | 'pathDone' | 'pathPublished' | 'decks'> {
+  const path = pathOf()
+  const decks: Record<string, DeckData> = {}
+  const on: Record<string, true> = {}
+  const done: Record<string, { host: true; guest: true }> = {}
+  for (let i = 0; i < walked; i++) {
+    const { qids } = path.steps![String(i)]
+    qids.forEach((id, n) => {
+      const q = questionOf(id, AUD)
+      if (!q) return
+      const slug = STORE
+      const d = (decks[slug] ??= { answers: {}, guesses: {} })
+      const host = answerFor(q, 'host', n)
+      const apart = n < 1 + Math.floor(i / 4)
+      const other = q.type === 'scale' ? 1 : q.type === 'mc' ? mcValue(q, (q.opts?.length ?? 2) - 1) : answerFor(q, 'guest', 0)
+      d.answers![id] = { host, guest: apart || q.type === 'open' ? other : host }
+      if (q.guessable && q.type !== 'rank' && q.type !== 'open') d.guesses![id] = { host, guest: host }
+    })
+    on[i] = true
+    done[i] = { host: true, guest: true }
+  }
+  return { path, pathLamps: on, pathDone: done, pathPublished: on, decks }
+}
+// Answers are gathered by question (lib/privacy.ts mergePrivate), so where a
+// fixture keeps them doesn't matter as long as it goes through that.
+const STORE = 'us'
 
 // ---- Sessions ---------------------------------------------------------------
 export type Seat = { host: string; guest?: string }
@@ -217,7 +253,7 @@ export function sessionOf(
 ): Session {
   const s: Session = {
     created: 1_700_000_000_000,
-    stage: o.stage ?? 'dating',
+    stage: o.stage ?? 'relationship',
     members: {
       host: { name: HOST_NAME, uid: seat.host },
       ...(seat.guest ? { guest: { name: GUEST_NAME, uid: seat.guest } } : {}),
@@ -226,10 +262,16 @@ export function sessionOf(
     decks: o.decks ?? {},
   }
   if (o.path) {
-    s.path = pathOf()
-    s.pathLamps = Object.fromEntries(
-      Array.from({ length: o.lamps ?? 3 }, (_, i) => [i, true]),
-    )
+    const { decks, ...rest } = walkedPath(o.lamps ?? 3)
+    Object.assign(s, rest)
+    for (const [slug, d] of Object.entries(decks ?? {})) {
+      const was = s.decks![slug]
+      s.decks![slug] = {
+        ...was,
+        answers: { ...d.answers, ...was?.answers },
+        guesses: { ...d.guesses, ...was?.guesses },
+      }
+    }
   }
   return s
 }

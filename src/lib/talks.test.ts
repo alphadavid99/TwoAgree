@@ -1,9 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { talkList, talkStateOf, isPinned } from "./talks";
 import { DECKS } from "./questions";
+import { STAGE_KEYS, forStage, type Aud } from "./aud";
 import type { DeckData } from "./scoring";
 
-const SLUG = "in-the-home";
+const REL: Aud = { stage: "relationship" };
+const SLUG = "everyday-life";
 const [q1, q2] = DECKS[SLUG].questions;
 
 const deckWith = (talks: DeckData["talks"]): Record<string, DeckData> => ({
@@ -35,7 +37,7 @@ describe("talkStateOf", () => {
 
 describe("talkList", () => {
   it("puts either partner's pin on the shared agenda", () => {
-    const { open } = talkList(deckWith({ [q1.id]: { pinned: { guest: true } } }), "host");
+    const { open } = talkList(deckWith({ [q1.id]: { pinned: { guest: true } } }), "host", REL);
     expect(open.map((s) => s.q.id)).toEqual([q1.id]);
     expect(isPinned(open[0])).toBe(true);
   });
@@ -47,6 +49,7 @@ describe("talkList", () => {
         [q2.id]: { pinned: { host: true }, talked: { host: true, guest: true } },
       }),
       "host",
+      REL,
     );
     expect(open.map((s) => s.q.id)).toEqual([q1.id]);
     expect(closed.map((s) => s.q.id)).toEqual([q2.id]);
@@ -56,17 +59,28 @@ describe("talkList", () => {
     const { open, closed } = talkList(
       deckWith({ [q1.id]: { pinned: { host: false, guest: false } } }),
       "host",
+      REL,
     );
     expect(open).toEqual([]);
     expect(closed).toEqual([]);
   });
 
   it("survives a talk node for a question no longer in the bank", () => {
-    const { open } = talkList(deckWith({ "GONE-999": { pinned: { host: true } } }), "host");
+    const { open } = talkList(deckWith({ "GONE-999": { pinned: { host: true } } }), "host", REL);
     expect(open).toEqual([]);
   });
 
   it("is empty when nothing has been pinned", () => {
-    expect(talkList(undefined, "host")).toEqual({ open: [], closed: [] });
+    expect(talkList(undefined, "host", REL)).toEqual({ open: [], closed: [] });
+  });
+
+  it("asks each question in your stage's own words", () => {
+    const slug = Object.keys(DECKS).find((s) => DECKS[s].questions.some((q) => q.stageWording))!;
+    const q = DECKS[slug].questions.find((x) => x.stageWording)!;
+    const decks = { [slug]: { talks: { [q.id]: { pinned: { host: true } } } } };
+    for (const stage of STAGE_KEYS)
+      expect(talkList(decks, "host", { stage }).open.map((s) => s.q)).toEqual([forStage(q, stage)]);
+    const stage = STAGE_KEYS.find((s) => q.stageWording![s])!;
+    expect(talkList(decks, "host", { stage }).open[0].q).toMatchObject(q.stageWording![stage]!);
   });
 });

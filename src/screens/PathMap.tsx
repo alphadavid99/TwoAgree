@@ -1,42 +1,47 @@
 import { useEffect, useRef, useState } from "react";
-import type { Role } from "../lib/scoring";
 import type { Session } from "../types";
-import { orderedSteps, currentIndex, lampLit, pathPartial, SHORT_THEME, stepQuestions } from "../lib/path";
-import { PATH_STEPS } from "../data/path.generated";
+import {
+  currentIndex,
+  isShareStep,
+  lampLit,
+  orderedSteps,
+  pathKeys,
+  stepDeckData,
+  stepDoneBy,
+  stepMeta,
+  stepRevealable,
+  PER_STEP,
+} from "../lib/path";
+import { metIn } from "../lib/progress";
+import { firstName } from "../lib/who";
+import { other, type Role } from "../lib/scoring";
 import { Landmark } from "../components/PathScene";
 
 type T = (en: string, fr: string) => string;
 
-// The Path map (design refresh, item 14): one illustrated road from the
-// Trailhead at the bottom to the Lookout under the sun, every landmark on it.
+// The path's map (design refresh, item 14): one illustrated road from the
+// first step at the bottom to the Lookout under the sun, a landmark for each.
 // It opens where you are, with a card pinned at the bottom. The drawing is
 // decoration; each step is a real button, so the map works by keyboard and
-// screen reader as well as touch. Walked steps keep a small lit lamp.
+// screen reader as well as touch. Finished steps keep a small lit lamp.
+// How many steps there are depends on where the two of you are.
 
 const W = 360;
 const GAP = 150;
-const N = PATH_STEPS.length; // ten: nine steps and the Lookout
-const H = 170 + GAP * (N - 1) + 150;
 const nodeX = (i: number) => (i % 2 === 0 ? 108 : 252);
-const nodeY = (i: number) => H - 150 - GAP * i;
 
-function road(): string {
-  let d = `M ${nodeX(0)} ${H}`;
-  d += ` L ${nodeX(0)} ${nodeY(0)}`;
-  for (let i = 1; i < N; i++) {
+function road(n: number, nodeY: (i: number) => number, H: number): string {
+  let d = `M ${nodeX(0)} ${H} L ${nodeX(0)} ${nodeY(0)}`;
+  for (let i = 1; i < n; i++) {
     const my = (nodeY(i - 1) + nodeY(i)) / 2;
     d += ` C ${nodeX(i - 1)} ${my}, ${nodeX(i)} ${my}, ${nodeX(i)} ${nodeY(i)}`;
   }
   return d;
 }
 
-// A few trees, placed by hand away from the road and the labels.
-const TREES: [number, number][] = [
-  [40, 1540], [330, 1440], [40, 1190], [330, 900], [40, 760], [330, 470], [40, 320], [330, 200],
-];
-
 export function PathMap({
   session,
+  role,
   partnerName,
   onOpen,
   t,
@@ -48,40 +53,46 @@ export function PathMap({
   t: T;
 }) {
   const steps = orderedSteps(session);
-  const partial = pathPartial(session);
-  const cur = currentIndex(session);
-  const atLookout = !partial && cur >= N - 1;
-  const here = Math.min(cur, N - 1);
+  const stops = pathKeys(session).flatMap((key) => stepMeta(key) ?? []);
+  const N = stops.length;
+  const H = 170 + GAP * (N - 1) + 150;
+  const nodeY = (i: number) => H - 150 - GAP * i;
+  const here = Math.min(currentIndex(session), N - 1);
+  const atLookout = here === N - 1;
   const [toast, setToast] = useState("");
   const curBtn = useRef<HTMLButtonElement>(null);
-  const them = partnerName.trim().split(/\s+/)[0] || partnerName;
+  const them = firstName(partnerName);
 
   // Open where you are.
   useEffect(() => {
     curBtn.current?.scrollIntoView?.({ block: "center" });
   }, []);
 
-  const laid = (i: number) => i === N - 1 ? !partial && steps.length > 0 : steps.some((s) => s.index === i);
   const walked = (i: number) => lampLit(session, i);
-  const open = (i: number) => walked(i) || (i === here && laid(i));
+  const open = (i: number) => walked(i) || i === here;
 
   const tap = (i: number) => {
     if (open(i)) return onOpen(i);
-    setToast(
-      partial && i > 0
-        ? t(
-            `This step is chosen once ${them} has answered the path questions too.`,
-            `Cette étape sera choisie quand ${them} aura répondu aux questions du chemin.`,
-          )
-        : t("The path opens one step at a time.", "Le chemin s’ouvre une étape à la fois."),
-    );
+    setToast(t("The path opens one step at a time.", "Le chemin s’ouvre une étape à la fois."));
     setTimeout(() => setToast(""), 2600);
   };
 
-  const meta = PATH_STEPS[here];
-  const step = steps.find((s) => s.index === here);
-  const count = step ? stepQuestions(step.data).length : 0;
-  const trailheadWalked = partial && walked(0);
+  const meta = stops[here];
+  const step = steps.find((s) => s.index === here)?.data;
+  const mineDone = !!step && stepDoneBy(session, here, role);
+  const ready = !!step && stepRevealable(session, here);
+  const begun = !!step && step.qids.some((id) => metIn(stepDeckData(session, step), id, role, "path"));
+  const line = !step
+    ? t("The end of your path", "La fin de votre chemin")
+    : ready
+      ? t("You’ve both finished this step", "Vous avez tous deux terminé cette étape")
+      : mineDone
+        ? t(`It opens when ${them} has finished too`, `Elle s’ouvrira quand ${them} aura terminé aussi`)
+        : stepDoneBy(session, here, other(role))
+          ? t(`${them} has finished this step`, `${them} a terminé cette étape`)
+          : isShareStep(step)
+            ? t(`${PER_STEP} things to tell each other`, `${PER_STEP} choses à vous dire`)
+            : t(`${PER_STEP} questions, and one more to talk about`, `${PER_STEP} questions, et une de plus pour en parler`);
 
   return (
     <section className="screen-enter pmap-screen">
@@ -89,13 +100,7 @@ export function PathMap({
         {t("The Path", "Le Chemin")}
       </p>
       <h1 className="h1" style={{ margin: "4px 0 14px" }}>
-        {partial && !walked(0)
-          ? t("Ten steps, walked together", "Dix étapes, parcourues ensemble")
-          : atLookout
-            ? t("The Lookout", "Le Belvédère")
-            : trailheadWalked
-              ? t("Step 2 · The Fork", "Étape 2 · La Bifurcation")
-              : t(`Step ${here + 1} · ${meta.name}`, `Étape ${here + 1} · ${meta.name}`)}
+        {atLookout ? meta.name : t(`Step ${here + 1} · ${meta.name}`, `Étape ${here + 1} · ${meta.name}`)}
       </h1>
 
       <div className="pmap">
@@ -121,16 +126,17 @@ export function PathMap({
               style={{ fill: "var(--scene-hill-mid)", opacity: 0.35 }}
             />
           ))}
-          {TREES.map(([x, y], i) => (
-            <g key={i}>
+          {/* A few trees, beside the road and clear of the names. */}
+          {stops.map((m, i) => ({ key: m.key, x: i % 2 === 0 ? 38 : 330, y: nodeY(i) + 26, on: i % 3 !== 2 })).filter((x) => x.on).map(({ key, x, y }) => (
+            <g key={key}>
               <line x1={x} y1={y} x2={x} y2={y + 14} style={{ stroke: "var(--scene-wood)", strokeWidth: 2 }} />
               <circle cx={x} cy={y} r={10} style={{ fill: "var(--scene-leaf)" }} />
             </g>
           ))}
-          <path d={road()} style={{ fill: "none", stroke: "var(--kit-card-base)", strokeWidth: 34, strokeLinecap: "round" }} />
-          <path d={road()} style={{ fill: "none", stroke: "var(--scene-road)", strokeWidth: 28, strokeLinecap: "round" }} />
-          <path d={road()} style={{ fill: "none", stroke: "var(--app-honey)", strokeWidth: 2.4, strokeDasharray: "7 8" }} />
-          {PATH_STEPS.map((m, i) => {
+          <path d={road(N, nodeY, H)} style={{ fill: "none", stroke: "var(--kit-card-base)", strokeWidth: 34, strokeLinecap: "round" }} />
+          <path d={road(N, nodeY, H)} style={{ fill: "none", stroke: "var(--scene-road)", strokeWidth: 28, strokeLinecap: "round" }} />
+          <path d={road(N, nodeY, H)} style={{ fill: "none", stroke: "var(--app-honey)", strokeWidth: 2.4, strokeDasharray: "7 8" }} />
+          {stops.map((m, i) => {
             const x = nodeX(i);
             const y = nodeY(i);
             const ahead = !walked(i) && i !== here;
@@ -156,10 +162,10 @@ export function PathMap({
         </svg>
 
         <ol className="pmap-stops">
-          {PATH_STEPS.map((m, i) => {
-            const isHere = i === here && laid(i);
+          {stops.map((m, i) => {
+            const isHere = i === here;
             const state = walked(i)
-              ? t("walked", "parcourue")
+              ? t("finished", "terminée")
               : isHere
                 ? t("you are here", "vous êtes ici")
                 : t("not open yet", "pas encore ouverte");
@@ -174,10 +180,10 @@ export function PathMap({
                   className={`pmap-stop${isHere ? " here" : walked(i) ? " walked" : " ahead"}`}
                   onClick={() => tap(i)}
                   aria-current={isHere ? "step" : undefined}
-                  aria-label={`${t(`Step ${i + 1}`, `Étape ${i + 1}`)}, ${m.name}, ${m.theme}: ${state}`}
+                  aria-label={`${i === N - 1 ? "" : `${t(`Step ${i + 1}`, `Étape ${i + 1}`)}, `}${m.name}: ${state}`}
                 >
                   <b>{m.name}</b>
-                  <span>{t(`Step ${i + 1} · ${SHORT_THEME[m.key] ?? m.theme}`, `Étape ${i + 1} · ${SHORT_THEME[m.key] ?? m.theme}`)}</span>
+                  <span>{i === N - 1 ? t("The end", "La fin") : t(`Step ${i + 1}`, `Étape ${i + 1}`)}</span>
                 </button>
               </li>
             );
@@ -193,46 +199,25 @@ export function PathMap({
 
       {/* The pinned card: where you are and the one thing to do. */}
       <div className="card pmap-card">
-        {partial && !walked(0) ? (
-          <>
-            <h2 className="ktitle">{t("Start with The Trailhead", "Commencez par le Départ")}</h2>
-            <p className="helper">
-              {t(
-                `It’s the same for every couple. The questions in the steps after it are chosen from both your answers, once ${them} has answered the path questions too.`,
-                `Elle est la même pour chaque couple. Les questions des étapes suivantes seront choisies à partir de vos deux réponses, quand ${them} aura répondu aux questions du chemin.`,
-              )}
-            </p>
-            <button className="btn pill" type="button" onClick={() => onOpen(0)}>
-              {t("Take the first step", "Faire le premier pas")}
-            </button>
-          </>
-        ) : trailheadWalked ? (
-          <>
-            <h2 className="ktitle">{t("Next: The Fork", "Ensuite : la Bifurcation")}</h2>
-            <p className="helper">
-              {t(
-                `The rest of the path is chosen from both your answers. It opens once ${them} has answered the path questions too.`,
-                `La suite du chemin est choisie à partir de vos deux réponses. Elle s’ouvre quand ${them} aura répondu aux questions du chemin.`,
-              )}
-            </p>
-          </>
-        ) : (
-          <div className="pmap-card-row">
-            <span>
-              <span className="pmap-card-nm">
-                {atLookout ? t("The Lookout", "Le Belvédère") : t(`Step ${here + 1} · ${meta.name}`, `Étape ${here + 1} · ${meta.name}`)}
-              </span>
-              <span className="helper">
-                {atLookout
-                  ? t("Journey’s end", "Fin du voyage")
-                  : `${meta.theme} · ${t(`${count} question${count === 1 ? "" : "s"}`, `${count} question${count === 1 ? "" : "s"}`)}`}
-              </span>
+        <div className="pmap-card-row">
+          <span>
+            <span className="pmap-card-nm">
+              {atLookout ? meta.name : t(`Step ${here + 1} · ${meta.name}`, `Étape ${here + 1} · ${meta.name}`)}
             </span>
-            <button className="btn pill" type="button" onClick={() => onOpen(here)}>
-              {t("Continue", "Continuer")}
-            </button>
-          </div>
-        )}
+            <span className="helper">{line}</span>
+          </span>
+          <button className="btn pill" type="button" onClick={() => onOpen(here)}>
+            {!step
+              ? t("Look back", "Regarder en arrière")
+              : ready
+                ? t("Open it", "L’ouvrir")
+                : mineDone
+                  ? t("View", "Voir")
+                  : begun
+                    ? t("Continue", "Continuer")
+                    : t("Start", "Commencer")}
+          </button>
+        </div>
       </div>
     </section>
   );

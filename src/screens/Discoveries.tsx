@@ -5,6 +5,7 @@ import { forGuess, namesFor } from "../lib/who";
 import type { Session } from "../types";
 import type { Role } from "../lib/scoring";
 import { useLang } from "../lib/i18n";
+import { useAud } from "../lib/audContext";
 
 type T = (en: string, fr: string) => string;
 const SHOWN = 3;
@@ -28,7 +29,7 @@ export function Discoveries({
 }) {
   const lang = useLang();
   const [all, setAll] = useState(false);
-  const found = discoveries(session.decks, role);
+  const found = discoveries(session.decks, role, useAud());
   if (!found.length) return null;
 
   const them = partnerName.trim().split(/\s+/)[0] || partnerName;

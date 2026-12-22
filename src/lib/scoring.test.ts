@@ -8,17 +8,23 @@ import {
   jointQuestions,
   weightOf,
   combinedImportance,
+  agreeQuestions,
   NOT_YET,
+  type AnswerValue,
   type DeckData,
+  type Role,
 } from "./scoring";
-import type { Question } from "./questions";
+import { DECKS, ORDER, type Question } from "./questions";
 
-const scale = (id = "S"): Question => ({ id, q: "", type: "scale", depth: 3 });
+// Questions it matters to agree on, unless a test says otherwise: only those
+// make an Agree score.
+const scale = (id = "S"): Question => ({ id, q: "", type: "scale", depth: 3, matters: true });
 const mc = (id = "M"): Question => ({
   id,
   q: "",
   type: "mc",
   depth: 3,
+  matters: true,
   opts: ["a", "b"],
 });
 const rank = (id = "R"): Question => ({
@@ -26,8 +32,11 @@ const rank = (id = "R"): Question => ({
   q: "",
   type: "rank",
   depth: 3,
+  matters: true,
   opts: ["a", "b", "c", "d"],
 });
+
+const LIVE = ORDER.flatMap((s) => DECKS[s].questions);
 
 // answers/guesses helper
 const deck = (
@@ -99,6 +108,9 @@ describe("PAR-004 (scoring version 2: no exception)", () => {
     const r = scoreQ(par, deck({ "PAR-004": { host: 3, guest: 3 } }), "host");
     expect(r.verdict).toBe("Agreed");
   });
+  it("no question in the bank is complementary", () => {
+    expect(LIVE.filter(isComplement)).toEqual([]);
+  });
 });
 
 describe("a question flagged complement in the bank", () => {
@@ -141,20 +153,23 @@ describe("a mirrored scale (I give more … you give more)", () => {
 
 describe("agreeBasis — the count under every score", () => {
   const qs: Question[] = [
-    { id: "A", q: "", type: "scale", depth: 3 },
-    { id: "B", q: "", type: "mc", depth: 3, opts: ["x", "y"] },
-    { id: "C", q: "", type: "open", depth: 1 },
-    { id: "D", q: "", type: "mc", depth: 3, opts: ["x", "y"] },
-    { id: "E", q: "", type: "scale", depth: 3 },
+    scale("A"),
+    mc("B"),
+    { id: "C", q: "", type: "open", depth: 1, matters: true },
+    mc("D"),
+    scale("E"),
+    { ...mc("F"), matters: undefined },
   ];
-  it("counts scoreable questions you both answered, leaving out written, one-sided and Not yet", () => {
+  it("counts questions it matters to agree on that you both answered, leaving out written, one-sided and Not yet", () => {
     const d = deck({
       A: { host: 1, guest: 2 },
       B: { host: 0, guest: 0 },
       C: { host: "x", guest: "y" },
       D: { host: 0 },
       E: { host: NOT_YET, guest: 3 },
+      F: { host: 0, guest: 0 },
     });
+    expect(agreeQuestions(qs, d).map((q) => q.id)).toEqual(["A", "B"]);
     expect(agreeBasis(qs, d)).toBe(2);
   });
 });
@@ -194,6 +209,15 @@ describe("aggregate scores", () => {
     // (1 + 0.75 + 0) / 3 = 0.5833 -> 58
     expect(overall(qs, d, "host")).toBe(58);
   });
+  it("overall is null, never 0%, when nothing here counts", () => {
+    expect(overall(qs, deck({}), "host")).toBeNull();
+    expect(overall([], d, "host")).toBeNull();
+  });
+  it("knowScore counts guesses on questions that don't count towards Agree", () => {
+    const know = [{ ...mc("C"), matters: undefined, guessable: true }];
+    const r = knowScore(know, deck({ C: { host: 0, guest: 1 } }, { C: { host: 1, guest: 1 } }), "host");
+    expect(r).toEqual({ pct: 50, made: 2, right: 1 });
+  });
   it("knowScore counts guesses made/right", () => {
     const guessable = [{ ...mc("C"), guessable: true }];
     const r = knowScore(guessable, deck({ C: { host: 0, guest: 1 } }, { C: { host: 1, guest: 0 } }), "host");
@@ -216,7 +240,7 @@ describe("Not yet (§7)", () => {
 });
 
 describe("weighting (brief 2 §1a — depth)", () => {
-  const at = (id: string, depth: number): Question => ({ id, q: "", type: "scale", depth });
+  const at = (id: string, depth: number): Question => ({ ...scale(id), depth });
 
   it("weightOf uses depth as the default weight (5 buckets)", () => {
     expect(weightOf(at("A", 1))).toBe(0.5);
@@ -266,5 +290,68 @@ describe("weighting (brief 2 §1a — depth)", () => {
   it("stays symmetric — host and guest see the same number", () => {
     const d: DeckData = { ...deck(answers), importance: { C: { host: 5, guest: 1 } } };
     expect(overall(qs, d, "host")).toBe(overall(qs, d, "guest"));
+  });
+});
+
+describe("only what it matters to agree on makes the Agree score", () => {
+  const d = (extra: DeckData["answers"]) => deck({ A: { host: 3, guest: 3 }, B: { host: 3, guest: 4 }, ...extra });
+  const counted = [scale("A"), scale("B")];
+  // As far apart as the type allows, at the heaviest depth.
+  const apart: Question[] = [
+    { ...scale("K"), depth: 5, matters: undefined },
+    { ...scale("D"), depth: 5, matters: undefined, disclosure: true },
+    { ...rank("R"), depth: 5, matters: undefined },
+  ];
+  const far = { K: { host: 1, guest: 5 }, D: { host: 1, guest: 5 }, R: { host: "0,1,2,3", guest: "3,2,1,0" } };
+
+  it("a getting-to-know-you question or a disclosure never moves it", () => {
+    const before = overall(counted, d({}), "host");
+    expect(before).toBe(88); // (1 + 0.75) / 2
+    for (const role of ["host", "guest"] as Role[]) {
+      expect(overall([...counted, ...apart], d(far), role)).toBe(before);
+    }
+    expect(agreeBasis([...counted, ...apart], d(far))).toBe(2);
+  });
+
+  it("rating its importance doesn't bring one in", () => {
+    const rated: DeckData = { ...d(far), importance: { K: { host: 5, guest: 5 }, D: { host: 5 } } };
+    expect(overall([...counted, ...apart], rated, "host")).toBe(88);
+  });
+
+  it("there is no score at all when nothing counts", () => {
+    expect(overall(apart, d(far), "host")).toBeNull();
+    expect(agreeBasis(apart, d(far))).toBe(0);
+  });
+
+  it("whether you gave the same answer is still known, for the card", () => {
+    expect(scoreQ(apart[0], d(far), "host").verdict).toBe("Worth a chat");
+    expect(scoreQ(apart[0], d({ K: { host: 2, guest: 2 } }), "host").verdict).toBe("Agreed");
+  });
+
+  it("holds across the whole bank: only the counted questions decide it", () => {
+    const pair = (q: Question, same: boolean): [AnswerValue, AnswerValue] => {
+      if (q.type === "open") return ["x", "y"];
+      if (q.type === "scale") return [1, same !== !!q.mirror ? 1 : 5];
+      if (q.type === "rank") {
+        const order = q.opts!.map((_, i) => i);
+        return [order.join(","), (same ? order : [...order].reverse()).join(",")];
+      }
+      return [2, same ? 2 : 0];
+    };
+    const answers: NonNullable<DeckData["answers"]> = {};
+    for (const q of LIVE) {
+      const [host, guest] = pair(q, !!q.matters);
+      answers[q.id] = { host, guest };
+    }
+    expect(overall(LIVE, deck(answers), "host")).toBe(100);
+    expect(agreeBasis(LIVE, deck(answers))).toBe(LIVE.filter((q) => q.matters).length);
+  });
+
+  it("no disclosure in the bank is scored or guessed, and no written question is either", () => {
+    const told = LIVE.filter((q) => q.disclosure);
+    expect(told.length).toBeGreaterThan(0);
+    expect(told.filter((q) => q.matters || q.guessable).map((q) => q.id)).toEqual([]);
+    const written = LIVE.filter((q) => q.type === "open");
+    expect(written.filter((q) => q.matters || q.guessable).map((q) => q.id)).toEqual([]);
   });
 });

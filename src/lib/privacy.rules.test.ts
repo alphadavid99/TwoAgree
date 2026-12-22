@@ -16,7 +16,11 @@ import {
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
 import { ref, get, set, update } from "firebase/database";
-import { lvlQs } from "./leveling";
+import { lvlQs as partQs } from "./leveling";
+import { storeOf } from "./questions";
+import { PATHS } from "../data/path.generated";
+import { mergePrivate } from "./privacy";
+import type { Session } from "../types";
 import { overall, knowScore, jointQuestions, type DeckData } from "./scoring";
 
 const PROJECT = "twoagree-privacy-test";
@@ -24,8 +28,12 @@ const HOST = "sarah-uid";
 const GUEST = "judah-uid";
 const OUTSIDER = "outsider-uid";
 const CODE = "PRIV";
-// The onboarding starter deck: its first part is the five starter questions.
-const SLUG = "fun-icebreakers";
+// A topic whose first part mixes questions from the old bank (stored under the
+// deck they were in then) with new ones (stored under the topic).
+const SLUG = "work-money";
+const AUD = { stage: "relationship" } as const;
+const lvlQs = (slug: string, level: number) => partQs(slug, level, AUD);
+const under = (kind: string, qid: string) => `decks/${storeOf(qid)}/${kind}/${qid}`;
 
 // Point the admin SDK (used by the function code) at the emulator BEFORE the
 // functions module initialises its app.
@@ -87,6 +95,10 @@ const part1 = lvlQs(SLUG, 1);
 const answerOf = (role: "host" | "guest", i: number) =>
   role === "host" ? i % 2 : (i + 1) % 2;
 
+/** A topic's answers as the app shows them, whatever deck they're stored in. */
+const deckIn = (s: unknown): DeckData => mergePrivate(s as Session, null, "host")?.decks?.[SLUG] ?? {};
+const deckSeenBy = async (uid: string) => deckIn((await get(ref(asUser(uid), `sessions/${CODE}`))).val());
+
 /** Everything one partner does in a part, through the client rules. */
 async function playPart(uid: string, role: "host" | "guest", level: number, finish: boolean) {
   const db = asUser(uid);
@@ -95,17 +107,17 @@ async function playPart(uid: string, role: "host" | "guest", level: number, fini
     const value = q.type === "open" ? `Written by ${role} ${i}` : answerOf(role, i);
     await assertSucceeds(
       update(ref(db), {
-        [`private/${uid}/${CODE}/decks/${SLUG}/answers/${q.id}`]: value,
+        [`private/${uid}/${CODE}/${under("answers", q.id)}`]: value,
         [`sessions/${CODE}/decks/${SLUG}/started/${level}/${role}`]: true,
       }),
     );
     if (q.guessable) {
       await assertSucceeds(
-        set(ref(db, `private/${uid}/${CODE}/decks/${SLUG}/guesses/${q.id}`), answerOf(role, i + 1)),
+        set(ref(db, `private/${uid}/${CODE}/${under("guesses", q.id)}`), answerOf(role, i + 1)),
       );
     }
     await assertSucceeds(
-      set(ref(db, `private/${uid}/${CODE}/decks/${SLUG}/importance/${q.id}`), 3),
+      set(ref(db, `private/${uid}/${CODE}/${under("importance", q.id)}`), 3),
     );
   }
   if (finish) {
@@ -120,14 +132,13 @@ async function assertCannotSee(readerUid: string, authorUid: string, authorRole:
   await assertFails(get(ref(db, `private/${authorUid}/${CODE}`)));
   await assertFails(get(ref(db, `private/${authorUid}/${CODE}/decks/${SLUG}`)));
   for (const q of lvlQs(SLUG, level)) {
-    await assertFails(get(ref(db, `private/${authorUid}/${CODE}/decks/${SLUG}/answers/${q.id}`)));
-    await assertFails(get(ref(db, `private/${authorUid}/${CODE}/decks/${SLUG}/guesses/${q.id}`)));
-    await assertFails(get(ref(db, `private/${authorUid}/${CODE}/decks/${SLUG}/importance/${q.id}`)));
+    await assertFails(get(ref(db, `private/${authorUid}/${CODE}/${under("answers", q.id)}`)));
+    await assertFails(get(ref(db, `private/${authorUid}/${CODE}/${under("guesses", q.id)}`)));
+    await assertFails(get(ref(db, `private/${authorUid}/${CODE}/${under("importance", q.id)}`)));
   }
   // The shared session is readable to a member, and holds nothing of the
   // author's for this part.
-  const shared = await get(ref(db, `sessions/${CODE}/decks/${SLUG}`)).catch(() => null);
-  const deck = (shared?.val() ?? {}) as DeckData;
+  const deck = await deckSeenBy(readerUid);
   for (const q of lvlQs(SLUG, level)) {
     expect(deck.answers?.[q.id]?.[authorRole]).toBeUndefined();
     expect(deck.guesses?.[q.id]?.[authorRole]).toBeUndefined();
@@ -168,12 +179,12 @@ describe("an unopened part: nobody reads the other's answers", () => {
     const q = part0[0].id;
     await assertFails(set(ref(db, `sessions/${CODE}/decks/${SLUG}/done/0/host`), true));
     await assertFails(set(ref(db, `sessions/${CODE}/decks/${SLUG}/started/0/host`), true));
-    await assertFails(set(ref(db, `sessions/${CODE}/decks/${SLUG}/answers/${q}/guest`), 1));
-    await assertFails(set(ref(db, `sessions/${CODE}/decks/${SLUG}/answers/${q}/host`), 1));
+    await assertFails(set(ref(db, `sessions/${CODE}/${under("answers", q)}/guest`), 1));
+    await assertFails(set(ref(db, `sessions/${CODE}/${under("answers", q)}/host`), 1));
     await assertFails(set(ref(db, `sessions/${CODE}/decks/${SLUG}/published/0`), true));
     await assertFails(set(ref(db, `sessions/${CODE}/pathPublished/0`), true));
     // Nor write into Sarah's private space.
-    await assertFails(set(ref(db, `private/${HOST}/${CODE}/decks/${SLUG}/answers/${part0[1].id}`), 1));
+    await assertFails(set(ref(db, `private/${HOST}/${CODE}/${under("answers", part0[1].id)}`), 1));
   });
 
   it("you can revise your own answer until the part opens, only in a session you're in, only as a value", async () => {
@@ -182,10 +193,10 @@ describe("an unopened part: nobody reads the other's answers", () => {
     await playPart(HOST, "host", 0, false);
     const db = asUser(HOST);
     const q = part0[0].id;
-    await assertSucceeds(set(ref(db, `private/${HOST}/${CODE}/decks/${SLUG}/answers/${q}`), 4));
-    await assertFails(set(ref(db, `private/${HOST}/ELSE/decks/${SLUG}/answers/${q}`), 1));
+    await assertSucceeds(set(ref(db, `private/${HOST}/${CODE}/${under("answers", q)}`), 4));
+    await assertFails(set(ref(db, `private/${HOST}/ELSE/${under("answers", q)}`), 1));
     await assertFails(set(ref(db, `private/${HOST}/${CODE}/decks/${SLUG}/notes/${q}`), 1));
-    await assertFails(set(ref(db, `private/${HOST}/${CODE}/decks/${SLUG}/answers/${part1[0].id}`), { x: 1 }));
+    await assertFails(set(ref(db, `private/${HOST}/${CODE}/${under("answers", part1[0].id)}`), { x: 1 }));
     // Still nobody else's to read.
     await assertCannotSee(GUEST, HOST, "host", 0);
   });
@@ -195,21 +206,21 @@ describe("an unopened part: nobody reads the other's answers", () => {
     await playPart(GUEST, "guest", 0, true);
     await call(GUEST, { code: CODE, slug: SLUG, level: 0 });
     const q = part0.find((x) => x.type !== "open")!.id;
-    const before = (await get(ref(asUser(GUEST), `sessions/${CODE}/decks/${SLUG}/answers/${q}`))).val();
+    const before = (await get(ref(asUser(GUEST), `sessions/${CODE}/${under("answers", q)}`))).val();
     // Sarah revises her private copy after the reveal and asks to publish again.
-    await assertSucceeds(set(ref(asUser(HOST), `private/${HOST}/${CODE}/decks/${SLUG}/answers/${q}`), 4));
+    await assertSucceeds(set(ref(asUser(HOST), `private/${HOST}/${CODE}/${under("answers", q)}`), 4));
     expect(await call(HOST, { code: CODE, slug: SLUG, level: 0 })).toEqual({ status: "published" });
-    const after = (await get(ref(asUser(GUEST), `sessions/${CODE}/decks/${SLUG}/answers/${q}`))).val();
+    const after = (await get(ref(asUser(GUEST), `sessions/${CODE}/${under("answers", q)}`))).val();
     expect(after).toEqual(before);
     // And no client can write the shared copy directly.
-    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/decks/${SLUG}/answers/${q}/host`), 4));
+    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/${under("answers", q)}/host`), 4));
   });
 
   it("a new session can't be created with answers, flags or a guest already in it", async () => {
     const db = asUser(HOST);
     const base = { created: 1, "members/host/name": "Sarah", "members/host/uid": HOST, [`uids/${HOST}`]: true };
     await assertSucceeds(update(ref(db, "sessions/NEW1"), base));
-    await assertFails(update(ref(db, "sessions/NEW2"), { ...base, [`decks/${SLUG}/answers/${part0[0].id}/guest`]: 1 }));
+    await assertFails(update(ref(db, "sessions/NEW2"), { ...base, [`${under("answers", part0[0].id)}/guest`]: 1 }));
     await assertFails(update(ref(db, "sessions/NEW3"), { ...base, [`decks/${SLUG}/done/0/guest`]: true }));
     await assertFails(update(ref(db, "sessions/NEW4"), { ...base, "members/guest/uid": GUEST }));
     await assertFails(update(ref(db, "sessions/NEW5"), { ...base, "pathDone/0/guest": true }));
@@ -227,9 +238,7 @@ describe("a published part: both read it, the outsider reads nothing", () => {
     expect(await call(GUEST, { code: CODE, slug: SLUG, level: 0 })).toEqual({ status: "published" });
 
     for (const uid of [HOST, GUEST]) {
-      const deck = (await get(ref(asUser(uid), `sessions/${CODE}/decks/${SLUG}`))).val() as DeckData & {
-        published?: Record<string, boolean>;
-      };
+      const deck = await deckSeenBy(uid);
       expect(deck.published?.[0]).toBe(true);
       for (const [i, q] of part0.entries()) {
         const want = (role: "host" | "guest") =>
@@ -281,7 +290,7 @@ describe("a published part: both read it, the outsider reads nothing", () => {
       expected.importance![q.id] = { host: 3, guest: 3 };
       if (q.guessable) expected.guesses![q.id] = { host: answerOf("host", i + 1), guest: answerOf("guest", i + 1) };
     }
-    const deck = (await get(ref(asUser(GUEST), `sessions/${CODE}/decks/${SLUG}`))).val() as DeckData;
+    const deck = await deckSeenBy(GUEST);
     for (const role of ["host", "guest"] as const) {
       const qs = jointQuestions(part0, deck);
       expect(qs.length).toBe(jointQuestions(part0, expected).length);
@@ -291,50 +300,154 @@ describe("a published part: both read it, the outsider reads nothing", () => {
   });
 });
 
-describe("the Path: steps and their written 'At the table' answers use the same route", () => {
-  const qids = [part1[0].id, part1[1].id];
-  const seedPath = () =>
-    env.withSecurityRulesDisabled(async (ctx) => {
-      await update(ref(ctx.database(), `sessions/${CODE}`), {
-        "path/steps/0/key": "table",
-        "path/steps/0/mechanic": "guess",
-        "path/steps/0/qids": qids,
-      });
-    });
-  const walk = async (uid: string, role: "host" | "guest", finish: boolean) => {
-    const db = asUser(uid);
-    for (const [i, qid] of qids.entries()) {
-      await assertSucceeds(set(ref(db, `private/${uid}/${CODE}/decks/${SLUG}/answers/${qid}`), answerOf(role, i)));
+describe("the path: laid by the server, opened step by step", () => {
+  const stage = (v: string) =>
+    env.withSecurityRulesDisabled((ctx) => set(ref(ctx.database(), `sessions/${CODE}/stage`), v));
+  const lay = (uid: string) => generatePath.run({ auth: { uid }, data: { code: CODE }, rawRequest: {} });
+  const session = async () => (await get(ref(asUser(HOST), `sessions/${CODE}`))).val();
+  const step0 = PATHS.relationship[0];
+  const ids = [...step0.qids, step0.bonus];
+  const walk = async (uid: string, role: "host" | "guest", skip: string[] = []) => {
+    for (const [i, qid] of ids.entries()) {
+      if (skip.includes(qid)) continue;
+      await assertSucceeds(
+        update(ref(asUser(uid)), {
+          [`private/${uid}/${CODE}/${under("answers", qid)}`]: qid === step0.bonus ? `Written by ${role}` : answerOf(role, i),
+          [`private/${uid}/${CODE}/${under("via", qid)}`]: "path",
+        }),
+      );
     }
-    await assertSucceeds(set(ref(db, `private/${uid}/${CODE}/decks/at-table/answers/table`), `${role} at the table`));
-    if (finish) await assertSucceeds(set(ref(db, `sessions/${CODE}/pathDone/0/${role}`), true));
+    await assertSucceeds(set(ref(asUser(uid), `sessions/${CODE}/pathDone/0/${role}`), true));
   };
 
-  it("keeps a step private until both have walked it, then opens it to both", async () => {
-    await seedPath();
-    await walk(HOST, "host", true);
-    await walk(GUEST, "guest", false);
+  it("lays every step for the couple's stage, once, and no client can", async () => {
+    expect(await lay(HOST)).toMatchObject({ status: "waiting" });
+    await stage("friends");
+    expect(await lay(HOST)).toMatchObject({ status: "waiting" });
+    await stage("relationship");
+    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/path/steps/0/key`), "money"));
+    await Promise.all([lay(HOST), lay(GUEST)]);
+    const s = await session();
+    expect(Object.values(s.path.steps).map((x) => (x as { key: string }).key)).toEqual(PATHS.relationship.map((x) => x.key));
+    expect(s.path.steps[0].qids).toEqual(ids);
+    expect(await lay(GUEST)).toEqual({ status: "ready" });
+    expect((await session()).path).toEqual(s.path);
+    await expect(lay(OUTSIDER)).rejects.toThrow(/not in this session/);
+    await assertFails(get(ref(asUser(OUTSIDER), `sessions/${CODE}/path`)));
+  });
 
+  it("moves a couple on the old path to the new one, keeping where they'd got to and every answer", async () => {
+    await stage("dating");
+    const qid = part0[0].id;
+    await env.withSecurityRulesDisabled((ctx) =>
+      update(ref(ctx.database(), `sessions/${CODE}`), {
+        path: { generatedAt: 1, version: 1, steps: { 0: { key: "trailhead", mechanic: "guess", qids: [qid] } } },
+        "pathDone/0": { host: true, guest: true },
+        "pathLamps/0": true,
+        [under("answers", qid)]: { host: 0, guest: 1 },
+      }),
+    );
+    expect(await lay(HOST)).toEqual({ status: "ready" });
+    const s = await session();
+    expect(s.path.version).toBe(2);
+    expect(s.pathDone).toBeUndefined();
+    expect(s.pathLamps).toBeUndefined();
+    const [before] = Object.values(s.pathBefore) as Record<string, unknown>[];
+    expect(before.pathDone).toEqual([{ host: true, guest: true }]);
+    expect(s.decks[storeOf(qid)].answers[qid]).toEqual({ host: 0, guest: 1 });
+    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/pathBefore`), null));
+  });
+
+  it("keeps a step private until both have finished it, then opens it to both", async () => {
+    await stage("relationship");
+    await lay(HOST);
+    await walk(HOST, "host");
     expect(await call(HOST, { code: CODE, step: 0 })).toMatchObject({ status: "waiting" });
-    await assertFails(get(ref(asUser(GUEST), `private/${HOST}/${CODE}/decks/at-table`)));
-    const before = (await get(ref(asUser(GUEST), `sessions/${CODE}/decks`))).val();
-    expect(before).toBeNull();
+    expect((await session()).decks).toBeUndefined();
+    await assertFails(get(ref(asUser(GUEST), `private/${HOST}/${CODE}`)));
     await assertFails(set(ref(asUser(GUEST), `sessions/${CODE}/pathDone/0/host`), true));
-
-    await assertSucceeds(set(ref(asUser(GUEST), `sessions/${CODE}/pathDone/0/guest`), true));
+    await walk(GUEST, "guest");
     expect(await call(GUEST, { code: CODE, step: 0 })).toEqual({ status: "published" });
+    const s = await session();
+    expect(s.pathPublished[0]).toBe(true);
+    for (const [i, qid] of ids.entries())
+      expect(s.decks[storeOf(qid)].answers[qid]).toEqual(
+        qid === step0.bonus
+          ? { host: "Written by host", guest: "Written by guest" }
+          : { host: answerOf("host", i), guest: answerOf("guest", i) },
+      );
+  });
 
-    for (const uid of [HOST, GUEST]) {
-      const s = (await get(ref(asUser(uid), `sessions/${CODE}`))).val();
-      expect(s.pathPublished[0]).toBe(true);
-      expect(s.decks["at-table"].answers.table).toEqual({ host: "host at the table", guest: "guest at the table" });
-      for (const [i, qid] of qids.entries()) {
-        expect(s.decks[SLUG].answers[qid]).toEqual({ host: answerOf("host", i), guest: answerOf("guest", i) });
-      }
-    }
-    for (const p of [`sessions/${CODE}`, `private/${HOST}`, `private/${GUEST}`]) {
-      await assertFails(get(ref(asUser(OUTSIDER), p)));
-    }
+  it("a question one of you passed stays closed, and nothing shared says who passed", async () => {
+    await stage("relationship");
+    await lay(HOST);
+    const passed = ids[2];
+    await walk(HOST, "host");
+    await walk(GUEST, "guest", [passed]);
+    await call(GUEST, { code: CODE, step: 0 });
+    expect(JSON.stringify(await session()).split(passed)).toHaveLength(2); // in the step's list, and nowhere else
+  });
+});
+
+describe("where the two of you are, and what's asked again", () => {
+  it("a stage is written once, then only the server puts it right, until a step is finished; only a member can; children is a yes or no", async () => {
+    await assertFails(set(ref(asUser(OUTSIDER), `sessions/${CODE}/stage`), "engaged"));
+    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "separated"));
+    await assertSucceeds(set(ref(asUser(GUEST), `sessions/${CODE}/stage`), "engaged"));
+    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/stage`), "married"));
+    const right = (uid: string, to: string) =>
+      generatePath.run({ auth: { uid }, data: { code: CODE, stage: to }, rawRequest: {} });
+    await expect(right(OUTSIDER, "married")).rejects.toThrow();
+    await expect(right(GUEST, "separated")).rejects.toThrow();
+    expect(await right(GUEST, "married")).toEqual({ status: "ready" });
+    const s = (await get(ref(asUser(GUEST), `sessions/${CODE}`))).val() as Session;
+    expect([s.stage, s.path?.stage]).toEqual(["married", "married"]);
+    await assertFails(set(ref(asUser(OUTSIDER), `sessions/${CODE}/stage`), "friends"));
+    await env.withSecurityRulesDisabled((ctx) => set(ref(ctx.database(), `sessions/${CODE}/pathDone/0/host`), true));
+    expect(await right(GUEST, "engaged")).toEqual({ status: "locked" });
+    // The steps you've opened are yours alone.
+    await assertSucceeds(update(ref(asUser(HOST), `private/${HOST}/${CODE}/pathLamps`), { 0: true }));
+    await assertFails(get(ref(asUser(GUEST), `private/${HOST}/${CODE}/pathLamps`)));
+    await assertFails(update(ref(asUser(GUEST), `private/${HOST}/${CODE}/pathLamps`), { 0: true }));
+    await assertFails(update(ref(asUser(HOST), `private/${HOST}/${CODE}/pathLamps`), { 0: "yes" }));
+    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/children`), "two"));
+    await assertFails(set(ref(asUser(OUTSIDER), `sessions/${CODE}/children`), true));
+    await assertSucceeds(set(ref(asUser(HOST), `sessions/${CODE}/children`), true));
+  });
+
+  it("where you met a question is yours alone, and only one of three words", async () => {
+    const at = `private/${HOST}/${CODE}/${under("via", part0[0].id)}`;
+    await assertSucceeds(set(ref(asUser(HOST), at), "path"));
+    await assertFails(set(ref(asUser(HOST), at), "elsewhere"));
+    await assertFails(get(ref(asUser(GUEST), at)));
+  });
+
+  it("a check-in part can be answered again after three months, not before, and no answer is lost", async () => {
+    const NOW = "right-now";
+    const qs = lvlQs(NOW, 0);
+    const answer = async (uid: string, role: "host" | "guest", v: number) => {
+      for (const q of qs)
+        await set(ref(asUser(uid), `private/${uid}/${CODE}/${under("answers", q.id)}`), q.type === "open" ? "x" : v);
+      await assertSucceeds(set(ref(asUser(uid), `sessions/${CODE}/decks/${NOW}/done/0/${role}`), true));
+    };
+    await answer(HOST, "host", 1);
+    await answer(GUEST, "guest", 1);
+    await call(HOST, { code: CODE, slug: NOW, level: 0 });
+    expect(await call(HOST, { code: CODE, slug: NOW, level: 0, again: true })).toMatchObject({ status: "too-soon" });
+    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/decks/${NOW}/publishedAt/0`), 1));
+    await env.withSecurityRulesDisabled((ctx) =>
+      set(ref(ctx.database(), `sessions/${CODE}/decks/${NOW}/publishedAt/0`), Date.now() - 91 * 86_400_000),
+    );
+    expect(await call(GUEST, { code: CODE, slug: NOW, level: 0, again: true })).toEqual({ status: "reopened" });
+    const q = qs.find((x) => x.type !== "open")!.id;
+    const open = async () => (await get(ref(asUser(GUEST), `sessions/${CODE}/${under("answers", q)}`))).val();
+    expect(await open()).toEqual({ host: 1, guest: 1 });
+    // Sarah changes hers; Judah still sees the old one until he's finished too.
+    await answer(HOST, "host", 2);
+    expect(await open()).toEqual({ host: 1, guest: 1 });
+    await answer(GUEST, "guest", 1);
+    expect(await call(GUEST, { code: CODE, slug: NOW, level: 0 })).toEqual({ status: "published" });
+    expect(await open()).toEqual({ host: 2, guest: 1 });
   });
 });
 
@@ -345,7 +458,7 @@ describe("export and delete cover the private space", () => {
     const out = (await exportMyData.run({ auth: { uid: GUEST }, data: null, rawRequest: {} })) as {
       sessions: Record<string, { decks: Record<string, { answers?: Record<string, unknown> }> }>;
     };
-    const answers = out.sessions[CODE].decks[SLUG].answers!;
+    const answers = Object.assign({}, ...Object.values(out.sessions[CODE].decks).map((d) => d.answers)) as Record<string, unknown>;
     for (const [i, q] of part0.entries()) {
       const want = q.type === "open" ? `Written by guest ${i}` : answerOf("guest", i);
       expect(answers[q.id]).toEqual(want);
@@ -370,53 +483,6 @@ describe("export and delete cover the private space", () => {
   });
 });
 
-describe("the one-off migration of existing sessions", () => {
-  it("moves unopened answers into private spaces, keeps opened parts shared, and the app carries on", async () => {
-    const { migrateAll } = await import("../../functions/src/migratePrivate");
-    const { getDatabase } = await import("../../functions/node_modules/firebase-admin/lib/database/index.js");
-    // A session written by the old client: everything in the shared node.
-    const legacy: Record<string, unknown> = {};
-    part0.forEach((q, i) => {
-      legacy[`decks/${SLUG}/answers/${q.id}`] = { host: answerOf("host", i), guest: answerOf("guest", i) };
-    });
-    part1.forEach((q, i) => {
-      legacy[`decks/${SLUG}/answers/${q.id}/host`] = answerOf("host", i);
-    });
-    legacy[`decks/${SLUG}/done/0`] = { host: true, guest: true };
-    legacy[`decks/${SLUG}/done/1`] = { host: true };
-    await env.withSecurityRulesDisabled(async (ctx) => {
-      await update(ref(ctx.database(), `sessions/${CODE}`), legacy);
-    });
-
-    const dry = await migrateAll(getDatabase() as never, { apply: false });
-    expect(dry.find((r) => r.code === CODE)!.moved).toBe(part1.length);
-    // A dry run writes nothing.
-    await assertSucceeds(get(ref(asUser(GUEST), `sessions/${CODE}`)));
-    expect((await get(ref(asUser(GUEST), `sessions/${CODE}/decks/${SLUG}/answers/${part1[0].id}`))).val()).not.toBeNull();
-
-    await migrateAll(getDatabase() as never, { apply: true });
-
-    // Part 2 (unopened) is now Sarah's alone; part 1 (opened) is shared and published.
-    await assertCannotSee(GUEST, HOST, "host", 1);
-    const mine = (await get(ref(asUser(HOST), `private/${HOST}/${CODE}/decks/${SLUG}/answers`))).val();
-    expect(Object.keys(mine).sort()).toEqual(part1.map((q) => q.id).sort());
-    const shared = (await get(ref(asUser(GUEST), `sessions/${CODE}/decks/${SLUG}`))).val();
-    expect(shared.published[0]).toBe(true);
-    expect(shared.started[1].host).toBe(true);
-    expect(shared.answers[part0[0].id]).toEqual({ host: answerOf("host", 0), guest: answerOf("guest", 0) });
-
-    // Running it again changes nothing.
-    const again = await migrateAll(getDatabase() as never, { apply: true });
-    expect(again.find((r) => r.code === CODE)!.writes).toBe(0);
-
-    // Judah finishes part 2 in the new app; it opens with Sarah's moved answers.
-    await playPart(GUEST, "guest", 1, true);
-    expect(await call(GUEST, { code: CODE, slug: SLUG, level: 1 })).toEqual({ status: "published" });
-    const after = (await get(ref(asUser(GUEST), `sessions/${CODE}/decks/${SLUG}/answers`))).val();
-    part1.forEach((q, i) => expect(after[q.id].host).toBe(answerOf("host", i)));
-  });
-});
-
 describe("the one-off fresh start for the Oct 2026 bank", () => {
   it("clears every answer, the Path and both private spaces, keeps the couple, and they start again", async () => {
     const { migrateFreshAll } = await import("../../functions/src/migrateFresh");
@@ -429,7 +495,7 @@ describe("the one-off fresh start for the Oct 2026 bank", () => {
     await playPart(HOST, "host", 1, false);
     await env.withSecurityRulesDisabled(async (ctx) => {
       await update(ref(ctx.database(), `sessions/${CODE}`), {
-        path: { generatedAt: 1, steps: { 0: { key: "trailhead", qids: [part0[0].id] } } },
+        path: { generatedAt: 1, version: 1, steps: { 0: { key: "trailhead", qids: [part0[0].id] } } },
         "pathDone/0": { host: true },
         "pathLamps/0": true,
         meetAt: 1234,
@@ -464,7 +530,7 @@ describe("the one-off fresh start for the Oct 2026 bank", () => {
     await playPart(HOST, "host", 0, true);
     await playPart(GUEST, "guest", 0, true);
     expect(await call(HOST, { code: CODE, slug: SLUG, level: 0 })).toEqual({ status: "published" });
-    const after = (await get(ref(asUser(GUEST), `sessions/${CODE}/decks/${SLUG}/answers`))).val();
+    const after = (await deckSeenBy(GUEST)).answers! as Record<string, { host: unknown }>;
     part0.forEach((q, i) => expect(after[q.id].host).toBe(q.type === "open" ? `Written by host ${i}` : answerOf("host", i)));
   });
 });
@@ -496,7 +562,7 @@ describe("the reveal's line and verse", () => {
 
 describe("Talk it through: the shared note and the date you talked", () => {
   const QID = part0[0].id;
-  const base = `sessions/${CODE}/decks/${SLUG}/talks/${QID}`;
+  const base = `sessions/${CODE}/${under("talks", QID)}`;
   const tick = (uid: string, role: "host" | "guest", note?: string) =>
     update(ref(asUser(uid)), {
       [`${base}/talked/${role}`]: true,
@@ -525,7 +591,7 @@ describe("Talk it through: the shared note and the date you talked", () => {
     await assertFails(set(ref(asUser(HOST), `${base}/other/host`), true));
   });
 
-  it("your export includes your note and not your partner's; delete removes yours and keeps theirs", async () => {
+  it("your export includes your note and not your partner's; delete removes yours and moves theirs to their own space", async () => {
     const { getAuth } = await import("../../functions/node_modules/firebase-admin/lib/auth/index.js");
     await getAuth().createUser({ uid: GUEST }).catch(() => {});
     await assertSucceeds(tick(HOST, "host", "Sarah's idea"));
@@ -535,59 +601,22 @@ describe("Talk it through: the shared note and the date you talked", () => {
     const out = (await exportMyData.run({ auth: { uid: GUEST }, data: null, rawRequest: {} })) as {
       sessions: Record<string, { decks: Record<string, { talks?: Record<string, { note?: string; at?: number }> }> }>;
     };
-    const mine = out.sessions[CODE].decks[SLUG].talks![QID];
+    const mine = out.sessions[CODE].decks[storeOf(QID)].talks![QID];
     expect(mine.note).toBe("Judah's idea");
     expect(typeof mine.at).toBe("number");
     expect(JSON.stringify(out)).not.toContain("Sarah's idea");
 
     await deleteMyAccount.run({ auth: { uid: GUEST }, data: null, rawRequest: {} });
     await env.withSecurityRulesDisabled(async (ctx) => {
-      const node = (await get(ref(ctx.database(), base))).val();
-      expect(node.note).toEqual({ host: "Sarah's idea" });
-      expect(node.talked).toEqual({ host: true });
-      expect(Object.keys(node.at)).toEqual(["host"]);
-      expect(node.pinned).toBeUndefined();
+      expect((await get(ref(ctx.database(), base))).val()).toBeNull();
+      // Out of sight of whoever joins next, still Sarah's to download.
+      const [kept] = Object.values((await get(ref(ctx.database(), `private/${HOST}/${CODE}/before`))).val()) as Record<string, { talks: Record<string, { note: string; talked: boolean }> }>[];
+      expect(kept[storeOf(QID)].talks[QID]).toMatchObject({ note: "Sarah's idea", talked: true });
     });
-  });
-});
-
-describe("the Path: the Trailhead opens before you've both answered the path questions", () => {
-  const intake = (uid: string, depth: number) =>
-    set(ref(asUser(uid), `intake/${uid}`), { updated: 1, answers: { depth, talk: [1], avoided: [] } });
-  const path = async () => {
-    let v: { partial?: boolean; steps: Record<string, unknown> } | null = null;
-    await env.withSecurityRulesDisabled(async (ctx) => {
-      v = (await get(ref(ctx.database(), `sessions/${CODE}/path`))).val();
+    const hers = await exportMyData.run({ auth: { uid: HOST }, data: null, rawRequest: {} });
+    expect(JSON.stringify(hers)).toContain("Sarah's idea");
+    await env.withSecurityRulesDisabled(async () => {
     });
-    return v as unknown as { partial?: boolean; steps: Record<string, unknown> } | null;
-  };
-
-  it("lays only the Trailhead for the first to answer, then the whole route keeping it", async () => {
-    // Nothing until your own path questions are in.
-    await generatePath.run({ auth: { uid: HOST }, data: { code: CODE }, rawRequest: {} });
-    expect(await path()).toBeNull();
-
-    await assertSucceeds(intake(HOST, 2));
-    const first = (await generatePath.run({ auth: { uid: HOST }, data: { code: CODE }, rawRequest: {} })) as { status: string };
-    expect(first.status).toBe("waiting");
-    const early = (await path())!;
-    expect(early.partial).toBe(true);
-    expect(Object.keys(early.steps)).toEqual(["0"]);
-    // Both of you can see it; the outsider can't.
-    expect((await get(ref(asUser(GUEST), `sessions/${CODE}/path/steps/0`))).val().key).toBe("trailhead");
-    await assertFails(get(ref(asUser(OUTSIDER), `sessions/${CODE}/path`)));
-    // Nobody can lay or change it from the client.
-    await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/path/partial`), false));
-
-    await assertSucceeds(intake(GUEST, 2));
-    const second = (await generatePath.run({ auth: { uid: GUEST }, data: { code: CODE }, rawRequest: {} })) as { status: string };
-    expect(second.status).toBe("ready");
-    const full = (await path())!;
-    expect(full.partial).toBeUndefined();
-    expect(Object.keys(full.steps)).toHaveLength(9);
-    expect(full.steps[0]).toEqual(early.steps[0]);
-    // Your partner's path questions are never readable by you.
-    await assertFails(get(ref(asUser(HOST), `intake/${GUEST}`)));
   });
 });
 
@@ -601,8 +630,8 @@ describe("the You screen's Download and Delete do exactly what they say (item 15
     await assertSucceeds(set(ref(asUser(GUEST), `consents/${GUEST}`), { at: 1, version: "v1" }));
     await assertSucceeds(
       update(ref(asUser(GUEST)), {
-        [`sessions/${CODE}/decks/${SLUG}/talks/${part0[0].id}/talked/guest`]: true,
-        [`sessions/${CODE}/decks/${SLUG}/talks/${part0[0].id}/note/guest`]: "Judah's note",
+        [`sessions/${CODE}/${under("talks", part0[0].id)}/talked/guest`]: true,
+        [`sessions/${CODE}/${under("talks", part0[0].id)}/note/guest`]: "Judah's note",
       }),
     );
     const out = (await exportMyData.run({ auth: { uid: GUEST }, data: null, rawRequest: {} })) as {
@@ -614,10 +643,10 @@ describe("the You screen's Download and Delete do exactly what they say (item 15
     expect(out.profile.bio).toBe("Judah's line");
     expect(out.intake).not.toBeNull();
     expect(out.consent).not.toBeNull();
-    const deck = out.sessions[CODE].decks[SLUG];
-    expect(Object.keys(deck.answers ?? {})).toHaveLength(part0.length);
-    expect(Object.keys(deck.guesses ?? {}).length).toBeGreaterThan(0);
-    expect(deck.talks?.[part0[0].id]?.note).toBe("Judah's note");
+    const all = Object.values(out.sessions[CODE].decks);
+    expect(all.flatMap((d) => Object.keys(d.answers ?? {}))).toHaveLength(part0.length);
+    expect(all.flatMap((d) => Object.keys(d.guesses ?? {})).length).toBeGreaterThan(0);
+    expect(out.sessions[CODE].decks[storeOf(part0[0].id)].talks?.[part0[0].id]?.note).toBe("Judah's note");
     expect(JSON.stringify(out)).not.toContain("Written by host");
   });
 
@@ -647,14 +676,17 @@ describe("the You screen's Download and Delete do exactly what they say (item 15
       expect((await get(ref(db, `users/${GUEST}`))).val()).toBeNull();
       expect((await get(ref(db, `intake/${GUEST}`))).val()).toBeNull();
       // "Every answer, guess and rating you gave is removed from every session."
-      const deck = (await get(ref(db, `sessions/${CODE}/decks/${SLUG}`))).val() as DeckData;
+      const deck = deckIn((await get(ref(db, `sessions/${CODE}`))).val());
       for (const q of part0) {
         expect(deck.answers?.[q.id]?.guest).toBeUndefined();
         expect(deck.guesses?.[q.id]?.guest).toBeUndefined();
         expect(deck.importance?.[q.id]?.guest).toBeUndefined();
-        // "Your partner keeps their own answers."
-        expect(deck.answers?.[q.id]?.host).toBeDefined();
+        // "Your partner keeps their own answers.": theirs alone again, so a new
+        // partner here can't see them before they've answered too.
+        expect(deck.answers?.[q.id]?.host).toBeUndefined();
+        expect((await get(ref(db, `private/${HOST}/${CODE}/decks/${storeOf(q.id)}/answers/${q.id}`))).val()).not.toBeNull();
       }
+      expect((await get(ref(db, `sessions/${CODE}/decks/${SLUG}/published`))).val()).toBeNull();
       // "A session with no one else in it is removed entirely."
       expect((await get(ref(db, "sessions/SOLO"))).val()).toBeNull();
       // "What we keep: your consent record."

@@ -1,71 +1,37 @@
 // Onboarding config (brief 2 Part B). Screen order and copy live here, not
 // hardcoded in components — this flow WILL change, and §9 requires it be config.
-import { DECKS } from "./questions";
-import { deckDepthWord } from "./leveling";
+import { DECKS, type Stage } from "./questions";
+import { deckDepth, deckDepthWord, levelsOf } from "./leveling";
+import type { Aud } from "./aud";
 
-export type OnbStage = "dating" | "engaged" | "married";
+export type OnbStage = Stage;
 
-// Onboarding warm-ups — the "how well do you know each other?" hook. All are
-// "Who's more likely to…?" so every couple fits an option (the old free-day /
-// hobbies items failed because their fixed options didn't cover everyone).
-// Predict-your-partner turns each into a bet; a disagreement is the conversation.
-// The array order is the ask order.
+// Onboarding warm-ups — the "how well do you know each other?" hook. Each is
+// answered, then guessed for the other person, so they must all be guessable,
+// and asked at every stage.
 //
-// CONSTRAINT: every id must sit in fun-icebreakers' level-0 slice (its first
-// depth-1 questions — see the Fun-block order in data/questions.json). Onboarding
-// marks that level done and the reveal shows jointQuestions(lvlQs(slug, 0)); an id
-// outside the slice would be answered but never appear in the reveal.
-export const STARTER_QIDS = [
-  "FUN-010", // Who's more likely to be running late?
-  "FUN-008", // Who's more likely to cry at a film?
-  "FUN-023", // Who's more likely to overthink a text?
-  "FUN-009", // Who's more likely to apologise first after a row?
-  "FUN-011", // Who's more likely to fall asleep during the sermon?
-];
+// CONSTRAINT: together they are exactly the first part of Fun, in its order
+// (data/decks.json). Onboarding marks that part finished, and its reveal shows
+// that part; a question outside it would be answered and never shown.
+export const STARTER_QIDS = DECKS.fun.parts[0].qids;
 
-// Three stages only (§A3 Part B). Blended is a family structure, not a stage —
-// it gets its own field when it earns one. "dating" is labelled "In a relationship".
+// The four stages (docs/split/DECISIONS.md), chosen when you start and kept on
+// the session.
 export const ONB_STAGES: { key: OnbStage; en: string; fr: string }[] = [
-  { key: "dating", en: "In a relationship", fr: "En couple" },
+  { key: "friends", en: "Friends", fr: "Amis" },
+  { key: "relationship", en: "In a relationship", fr: "En couple" },
   { key: "engaged", en: "Engaged", fr: "Fiancés" },
   { key: "married", en: "Married", fr: "Mariés" },
 ];
 
 // A7 — five stage-keyed conversations (§A7). Each is a suggestion, never a gate;
-// "See all 21" is one tap away. Deal-breakers is offered to new couples, never
-// imposed — on a list of five with an honest snippet and a Hardest label, it's
-// simply available.
+// "See all" is one tap away.
 const A7_SETS: Record<OnbStage, string[]> = {
-  dating: [
-    "fun-icebreakers",
-    "faith-worship-practice",
-    "character-self-awareness",
-    "us-compatibility",
-    "deal-breakers",
-  ],
-  engaged: [
-    "in-the-home",
-    "in-laws-extended-family",
-    "finances-money",
-    "roles-responsibilities",
-    "intimacy-physical",
-  ],
-  married: [
-    "fun-icebreakers",
-    "conflict-communication",
-    "finances-money",
-    "where-we-are-now",
-    "intimacy-physical",
-  ],
+  friends: ["fun", "faith", "character", "hopes", "big-issues"],
+  relationship: ["fun", "faith", "character", "us", "hopes"],
+  engaged: ["everyday-life", "family", "work-money", "marriage-roles", "love-sex"],
+  married: ["fun", "feelings-stress", "work-money", "right-now", "love-sex"],
 };
-
-// Depth of a deck as a sortable rank (its median), so a set can be ordered
-// Warm-up → Hardest (§A7).
-function deckRank(slug: string): number {
-  const ds = DECKS[slug].questions.map((q) => q.depth).sort((a, b) => a - b);
-  const mid = Math.floor(ds.length / 2);
-  return ds.length % 2 ? ds[mid] : (ds[mid - 1] + ds[mid]) / 2;
-}
 
 export interface A7Card {
   slug: string;
@@ -76,19 +42,22 @@ export interface A7Card {
 }
 
 // The five cards for a stage, ordered Warm-up → Hardest, each carrying its hook
-// question resolved from the bank (never hand-copied).
+// question from the bank in that stage's words (never hand-copied).
 export function a7Cards(stage: OnbStage): A7Card[] {
+  const aud: Aud = { stage };
   return [...A7_SETS[stage]]
-    .sort((a, b) => deckRank(a) - deckRank(b))
+    .sort((a, b) => deckDepth(a, aud) - deckDepth(b, aud))
     .map((slug) => {
       const d = DECKS[slug];
+      const qs = levelsOf(slug, aud).flat();
+      const hook = qs.find((q) => q.id === d.hook?.id) ?? qs[0];
       return {
         slug,
         name: d.name,
-        depth: deckDepthWord(slug),
+        depth: deckDepthWord(slug, aud),
         // A teaser, before anyone's named: {P} reads "your partner".
-        hook: (d.hook?.q ?? d.questions[0].q).replaceAll("{P}", "your partner"),
-        count: d.questions.length,
+        hook: hook.q.replaceAll("{P}", stage === "friends" ? "your friend" : "your partner"),
+        count: qs.length,
       };
     });
 }

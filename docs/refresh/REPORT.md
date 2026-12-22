@@ -96,7 +96,7 @@ One slip to know about: commit `7fd4d83` broke the gallery build because the gal
 
 ## Migrations waiting for you (emulator-tested, never run live)
 Both are dry runs by default and safe to run twice.
-- `scripts/migrate-private-answers.mjs` moves answers in unopened parts into each author's private space, and stamps opened parts as published.
+- (Removed Dec 2026, no longer needed) `scripts/migrate-private-answers.mjs` moved answers in unopened parts into each author's private space, and stamps opened parts as published.
 - `scripts/migrate-who-reask.mjs` clears old Him / Her answers on the 18 which-of-you questions, so they're asked again by name.
 
 Run each one against live like this: `GOOGLE_APPLICATION_CREDENTIALS=… node scripts/<name>.mjs --live --project twoagreeapp` (dry run first, then `--apply`). Build the plans first with `npm --prefix functions run build`.

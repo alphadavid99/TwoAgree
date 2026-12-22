@@ -386,8 +386,9 @@ async function publishSlots(
   place: Place,
   stamp?: string,
 ): Promise<PublishResult> {
-  // Opened once, by whichever phone asks first. After that nothing you change
-  // moves it, so both of you always see the same answers.
+  // Opened once, by whichever phone asks first. After that an answer moves only
+  // when its owner changes the open one itself (changeOpenAnswer in the app's
+  // lib/session.ts), so both of you always see the same answers.
   if (already) return { status: "published" };
   const db = getDatabase();
   const hostUid = s.members?.host?.uid;

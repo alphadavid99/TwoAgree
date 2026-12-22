@@ -269,7 +269,7 @@ export function RevealCeremony({
                 {pair(40)}
                 <div className="rc-who">{names}</div>
                 <div className="rc-num" aria-hidden="true">
-                  {shown}
+                  {settled ? pct : shown}
                   <span>%</span>
                 </div>
                 <div className="rc-on rc-aft">{by === "agree" ? t(`agreed on ${topic}`, `d’accord sur ${topic}`) : t("guessed right", "deviné juste")}</div>

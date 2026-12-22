@@ -154,6 +154,7 @@ Dave is not a lawyer; flag legal specifics for him to confirm, don't invent them
 - **The stage** is chosen by the one who starts and confirmed by the one who joins (`StageCheck`). The server puts it right (`generatePath({ stage })`) until either has finished a path step.
 - **The path** is fixed per stage: 12 steps in a relationship, 14 engaged, 15 married, seven questions each, then one open bonus question that is never scored. Friends have none. The server lays it (`functions/src/layPath.ts`).
 - **A question is asked once.** Answered on the path, it comes up in Conversations as "keep or change", and the other way round.
+- **An open answer can be changed** from the answers screen ("Change my answer", Dec 2026), because talking can change your mind. It moves for both of you at once, the score follows, the card says it was changed, and a guess about the old answer stops counting.
 - **`showIf` questions** (only NEW-119, for couples who have children) sit in a part of their own, so they can be reached whenever the answer changes.
 - **Passing is private.** Anything to share can be passed; nothing shared may say who passed.
 - **Life right now** (`checkIn`) can be answered again 90 days after it opened. The app offers it on that topic's page and never reminds.

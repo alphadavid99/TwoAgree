@@ -1,30 +1,17 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { writeAnswer, keepAnswer, leaveAnswer, withdrawAnswer, writeGuess, writeImportance, clearImportance } from "../lib/session";
-import { firstName, forGuess, optIndex, optValue, withNames, type Names } from "../lib/who";
+import { firstName, forGuess, fromPick, toPick, withNames, type Names } from "../lib/who";
 import { type Question } from "../lib/questions";
 import { localizeQuestion } from "../lib/questions.fr";
-import { NOT_YET, isNotYet, other, type DeckData, type Role, type AnswerValue } from "../lib/scoring";
+import { NOT_YET, asksImportance, isNotYet, other, type DeckData, type Role, type AnswerValue } from "../lib/scoring";
 import { myAnswer, type Via } from "../lib/privacy";
 import { metIn, type Place } from "../lib/progress";
 import { answerWords } from "../lib/answerWords";
 import { IconClose } from "../components/icons";
+import { ImportanceAsk } from "../components/ImportanceAsk";
+import { QuestionInput } from "../components/QuestionInput";
 import { useT, useLang } from "../lib/i18n";
-import { scaleSay } from "../lib/scaleLabels";
 import { glideBy, useScrollMemory } from "../lib/scroll";
-
-// Importance is asked only where a gap would actually cost the couple: the
-// deeper questions it matters to agree on. Everything else silently rides the
-// default so nobody is taxed on every question (brief §2b).
-const asksImportance = (q: Question): boolean =>
-  q.matters === true && q.type !== "open" && (Number(q.depth) >= 4 || q.id.startsWith("DEAL-"));
-
-// Importance as three plain choices (item 12), stored as 1, 3 and 5 so the
-// weighting in scoring.ts is unchanged.
-const IMPORTANCE: [number, string, string][] = [
-  [1, "A little", "Un peu"],
-  [3, "Somewhat", "Assez"],
-  [5, "A lot", "Beaucoup"],
-];
 
 type SaveState = "idle" | "saving" | "saved" | "failed";
 
@@ -162,11 +149,6 @@ export default function PlayFlow({
   // Once your partner's answer is open to you there's nothing left to guess.
   const guesses = (q: Question) =>
     !share && !!q.guessable && q.type !== "open" && deck?.answers?.[q.id]?.[other(role)] == null;
-  // A stored answer as the screen holds it: an mc pick by position, "Not yet"
-  // as nothing picked.
-  const asPick = (q: Question, v: AnswerValue | null): AnswerValue | null =>
-    v == null || isNotYet(v) ? null : q.type === "mc" ? (optIndex(q, v) ?? null) : v;
-
   // Start at the first question you haven't been through here. Leaving between
   // banking an answer and locking the guess used to forfeit that guess for
   // good, so if the question just before is answered but unguessed, resume
@@ -189,7 +171,7 @@ export default function PlayFlow({
   // Which way the last step went, so Back glides in from the left and Next
   // from the right: you can tell where you are without reading the count.
   const [dir, setDir] = useState<"fwd" | "back">("fwd");
-  const [pendAns, setPendAns] = useState<AnswerValue | null>(() => (first ? asPick(first, was(first).a) : null));
+  const [pendAns, setPendAns] = useState<AnswerValue | null>(() => (first ? toPick(first, was(first).a) : null));
   const [pendImp, setPendImp] = useState<number | null>(() => (first ? was(first).imp : null));
   // The importance shown came from an earlier visit, not a tap just now.
   const [impEarlier, setImpEarlier] = useState(() => !!first && was(first).imp != null);
@@ -203,10 +185,10 @@ export default function PlayFlow({
     const w = was(q);
     setIdx(i);
     setPhase(to ?? (toKeep(q) ? "keep" : "answer"));
-    setPendAns(asPick(q, w.a));
+    setPendAns(toPick(q, w.a));
     setPendImp(w.imp);
     setImpEarlier(w.imp != null);
-    setPendGuess(asPick(q, w.g));
+    setPendGuess(toPick(q, w.g));
   };
 
   // Closed while the last answers were still saving (offline, say): the part is
@@ -294,9 +276,7 @@ export default function PlayFlow({
   if (!qs[idx]) return null;
   const localized = localizeQuestion(qs[idx], lang);
   const q = withNames(localized, names ?? { host: "", guest: "" });
-  // An mc pick is held as its position; it's stored as who was picked on a
-  // "which of you" question (lib/who.ts).
-  const stored = (v: AnswerValue): AnswerValue => (q.type === "mc" ? optValue(q, v as number) : v);
+  const stored = (v: AnswerValue): AnswerValue => fromPick(q, v);
   const last = idx === qs.length - 1;
   const isBonus = q.id === bonus;
   const scoredCount = qs.length - (bonus ? 1 : 0);
@@ -309,7 +289,7 @@ export default function PlayFlow({
     if (guesses(q) && !isNotYet(answer) && (always || was(q).g == null)) {
       setDir("fwd");
       setPhase("guess");
-      setPendGuess(asPick(q, was(q).g));
+      setPendGuess(toPick(q, was(q).g));
     } else {
       advance(idx);
     }
@@ -572,34 +552,14 @@ export default function PlayFlow({
         {/* Importance sits with the button, so it's always in view; it opens
             once they've chosen. Leaving it is a valid skip. */}
         {impOpen && (
-          <div className="impfoot">
-            <div className="impinline-head">
-              <span>{t("How much does this matter to you?", "À quel point est-ce important pour vous ?")}</span>
-              <span className="impinline-opt">
-                {pendImp != null && impEarlier
-                  ? t("Your earlier answer", "Votre réponse précédente")
-                  : t("Optional", "Facultatif")}
-              </span>
-            </div>
-            {/* A soft segmented control, so it never reads as a second main
-                button. Tapping the chosen one clears it. */}
-            <div className="impseg" role="group">
-              {IMPORTANCE.map(([v, en, fr]) => (
-                <button
-                  key={v}
-                  type="button"
-                  className={pendImp === v ? "on" : ""}
-                  aria-pressed={pendImp === v}
-                  onClick={() => {
-                    setImpEarlier(false);
-                    setPendImp(pendImp === v ? null : v);
-                  }}
-                >
-                  {t(en, fr)}
-                </button>
-              ))}
-            </div>
-          </div>
+          <ImportanceAsk
+            value={pendImp}
+            earlier={impEarlier}
+            onPick={(v) => {
+              setImpEarlier(false);
+              setPendImp(v);
+            }}
+          />
         )}
         {last && (
           <p className="lastline">
@@ -639,185 +599,6 @@ export default function PlayFlow({
         </div>
       </div>
     </section>
-  );
-}
-
-function QuestionInput({
-  q,
-  value,
-  guess,
-  mine,
-  onPick,
-}: {
-  q: Question;
-  value: AnswerValue | null;
-  guess?: boolean;
-  /** On a guess: your own answer, marked "You" in place. */
-  mine?: AnswerValue | null;
-  onPick: (v: AnswerValue | null) => void;
-}) {
-  const t = useT();
-  const lang = useLang();
-  const you = t("You", "Vous");
-  if (q.type === "scale") {
-    const n = value == null ? null : Number(value);
-    const m = mine == null ? null : Number(mine);
-    return (
-      <>
-        <div className="slabels">
-          <span>{q.lo}</span>
-          <span style={{ textAlign: "right" }}>{q.hi}</span>
-        </div>
-        <div className="scale" role="group" aria-label={q.q}>
-          {[1, 2, 3, 4, 5].map((i) => (
-            <button
-              key={i}
-              type="button"
-              className={`orb${value === i ? " sel" : ""}${m === i ? " mine" : ""}`}
-              onClick={() => onPick(i)}
-              aria-pressed={value === i}
-              aria-label={`${i}: ${scaleSay(q, i, lang)}${m === i ? ` (${you})` : ""}`}
-            >
-              {/* Five rings, deeper toward the top end; the chosen one fills
-                  and takes a tick. */}
-              {value === i && (
-                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </button>
-          ))}
-        </div>
-        {m != null && (
-          <div className="orbyou" aria-hidden="true">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <span key={i}>{m === i ? you : ""}</span>
-            ))}
-          </div>
-        )}
-        {/* What the chosen point means, in one line, in a bubble sized to its
-            words that points up at its orb. */}
-        <div className="orbsay" aria-live="polite">
-          <div className="orbsay-carets" aria-hidden="true">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <span key={i} className="orbsay-cell">
-                {value === i && <span className="caret" />}
-              </span>
-            ))}
-          </div>
-          {n != null && (
-            <p key={n} className={`orbsay-text p${n}`}>
-              {scaleSay(q, n, lang)}
-            </p>
-          )}
-        </div>
-      </>
-    );
-  }
-  if (q.type === "open") {
-    return (
-      <textarea
-        className="ta"
-        aria-label={q.q}
-        placeholder={t(
-          "Write as much or as little as you like…",
-          "Écrivez autant ou aussi peu que vous le souhaitez…",
-        )}
-        value={(value as string) ?? ""}
-        onChange={(e) => onPick(e.target.value.trim() === "" ? null : e.target.value)}
-      />
-    );
-  }
-  if (q.type === "rank") return <RankInput q={q} initial={value as string | null} onPick={onPick} />;
-  // mc
-  return (
-    <div role="group" aria-label={q.q}>
-      {q.opts?.map((o, i) => (
-        <button
-          key={i}
-          type="button"
-          className={`opt${guess ? " guess" : ""}${value === i ? " sel" : ""}${mine === i ? " mine" : ""}`}
-          onClick={() => onPick(i)}
-          aria-pressed={value === i}
-        >
-          <span className="opt-t">{o}</span>
-          {mine === i && <span className="youtag">{you}</span>}
-          <span className="dot" />
-        </button>
-      ))}
-    </div>
-  );
-}
-
-// Rank (feedback 19): tap the options in order and each takes the next
-// number; the last one left is numbered for you. Tap a numbered one to take it
-// out (the rest close up), or start again. Stored as the option positions in
-// order, most important first ("2,0,1,3"); coming back shows the order given.
-function RankInput({
-  q,
-  initial,
-  onPick,
-}: {
-  q: Question;
-  initial: string | null;
-  onPick: (v: AnswerValue | null) => void;
-}) {
-  const t = useT();
-  const n = q.opts?.length ?? 0;
-  const [order, setOrder] = useState<number[]>(() => {
-    const prev = (initial ?? "").split(",").map(Number);
-    const ok = prev.length === n && [...prev].sort((a, b) => a - b).every((v, i) => v === i);
-    return ok ? prev : [];
-  });
-  useEffect(() => {
-    onPick(order.length === n ? order.join(",") : null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [order]);
-  const tap = (oi: number) =>
-    setOrder((o) => {
-      if (o.includes(oi)) return o.filter((x) => x !== oi);
-      const next = [...o, oi];
-      if (next.length === n - 1) next.push(...Array.from({ length: n }, (_, i) => i).filter((i) => !next.includes(i)));
-      return next;
-    });
-  // A question that sets its own order ("Put your least favourite first")
-  // isn't contradicted by the usual one.
-  const ownOrder = q.q.endsWith(" first.");
-  return (
-    <>
-      <div className="rankhelp">
-        <p className="helper">
-          {ownOrder
-            ? t("Tap them in order.", "Touchez-les dans l’ordre.")
-            : t("Tap them in order, most important first.", "Touchez-les dans l’ordre, le plus important en premier.")}
-        </p>
-        {order.length > 0 && (
-          <button type="button" className="rankreset" onClick={() => setOrder([])}>
-            {t("Start again", "Recommencer")}
-          </button>
-        )}
-      </div>
-      <div role="group" aria-label={q.q}>
-        {q.opts?.map((label, oi) => {
-          const pos = order.indexOf(oi);
-          return (
-            <button
-              key={oi}
-              type="button"
-              className={`opt rankpick${pos >= 0 ? " ranked" : ""}`}
-              onClick={() => tap(oi)}
-              aria-pressed={pos >= 0}
-              aria-label={pos >= 0 ? t(`${label}: number ${pos + 1}`, `${label} : numéro ${pos + 1}`) : label}
-            >
-              <span key={pos} className={`rankno${pos >= 0 ? " on" : ""}`} aria-hidden="true">
-                {pos >= 0 ? pos + 1 : ""}
-              </span>
-              <span className="opt-t">{label}</span>
-            </button>
-          );
-        })}
-      </div>
-    </>
   );
 }
 

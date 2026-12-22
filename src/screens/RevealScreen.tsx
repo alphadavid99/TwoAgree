@@ -455,7 +455,12 @@ export default function RevealScreen({
           mine={editingMine}
           imp={data.importance?.[editing.id]?.[role] ?? null}
           partnerName={partnerName}
-          counts={score != null && !!editing.matters && editing.type !== "open"}
+          counts={
+            score != null &&
+            !!editing.matters &&
+            editing.type !== "open" &&
+            !isNotYet(data.answers?.[editing.id]?.[other(role)])
+          }
           onSave={(c) => {
             saveChange(editing.id, c, score);
             setChanging(null);

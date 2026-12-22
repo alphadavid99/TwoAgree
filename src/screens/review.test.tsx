@@ -234,4 +234,39 @@ describe("changing your answer once you've both seen it", () => {
     await userEvent.click(sheet().getByRole("button", { name: "Save my new answer" }));
     expect(card(q).querySelector(".kbadge")!.textContent).toBe("Agreed");
   });
+
+  it("never interrupts you typing when your partner does something", async () => {
+    const open = QS.find((x) => x.type === "open") ?? { ...QS[0], id: QS[0].id, type: "open" as const, opts: undefined };
+    const data = deck();
+    data.answers![open.id] = { host: "old", guest: "b" };
+    const at = (d: DeckData) => (
+      <RevealScreen slug={slug} level={0} role="host" deck={d} questions={[open]} myName="Sarah" partnerName="Judah" review code="ABCD" onDone={() => {}} />
+    );
+    const view = render(at(data));
+    await userEvent.click(screen.getByRole("button", { name: "Change my answer" }));
+    const box = sheet().getByRole("textbox") as HTMLTextAreaElement;
+    await userEvent.type(box, " one");
+    view.rerender(at({ ...data, talks: { [open.id]: { pinned: { guest: true } } } }));
+    expect(document.activeElement).toBe(box);
+    await userEvent.keyboard(" two");
+    expect(box.value).toBe("old one two");
+  });
+
+  it("doesn't promise a new score while your partner's answer is “Not yet”", async () => {
+    // Enough others that count for a score to show without this one.
+    const qs = topicsFor(DEFAULT_AUD).flatMap((s) => lvlQs(s, 0, DEFAULT_AUD)).filter((x) => x.matters && x.type === "mc").slice(0, 5);
+    const sheetFor = async (guest: string | number) => {
+      const answers = Object.fromEntries(qs.map((x) => [x.id, { host: optValue(x, 0), guest: optValue(x, 0) }]));
+      answers[qs[0].id] = { host: optValue(qs[0], 0), guest };
+      render(<RevealScreen slug={slug} level={0} role="host" deck={{ answers }} questions={qs} myName="Sarah" partnerName="Judah" review code="ABCD" onDone={() => {}} />);
+      await userEvent.click(change(qs[0]));
+      const text = screen.getByRole("dialog").textContent;
+      cleanup();
+      return text;
+    };
+    expect(await sheetFor(optValue(qs[0], 1))).toContain("your score will update");
+    const notYet = await sheetFor(NOT_YET);
+    expect(notYet).toContain("Judah will see your new answer.");
+    expect(notYet).not.toContain("score");
+  });
 });

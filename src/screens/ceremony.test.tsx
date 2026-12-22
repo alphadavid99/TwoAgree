@@ -77,6 +77,18 @@ describe("the reveal ceremony", () => {
     expect(screen.getByRole("button", { name: /Share your score/ })).toBeTruthy();
   });
 
+  it("keeps the score true to the counts when the other one changes an answer meanwhile", async () => {
+    const at = (d: DeckData) => (
+      <RevealScreen slug={SLUG} level={0} role="host" deck={d} questions={QS} myName="Sarah" partnerName="Judah" onDone={() => {}} />
+    );
+    const view = render(at(deckWith(1)));
+    const num = () => document.querySelector(".rc-num")!.textContent;
+    await skipToCard();
+    expect(num()).not.toContain("100");
+    view.rerender(at(deckWith(0)));
+    expect(num()).toContain("100");
+  });
+
   it("shows the real score, the counts and both names, with the count on the answers screen", async () => {
     const deck = deckWith(2);
     const pct = overall(QS, deck, "host");

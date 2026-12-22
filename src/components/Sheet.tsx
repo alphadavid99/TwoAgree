@@ -65,8 +65,10 @@ export function Sheet({
   useEffect(() => {
     setHost(anchor.current?.closest(".phone") ?? document.body);
   }, []);
+  // Once, as it opens: a screen that updates behind it (your partner doing
+  // something) must never take you out of what you're typing.
+  useEffect(() => sheet.current?.focus(), [host]);
   useEffect(() => {
-    sheet.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && dismiss();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

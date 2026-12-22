@@ -171,9 +171,15 @@ export function changeOpenAnswer(
   track("open answer changed");
   const open = `sessions/${code}/decks/${storeFor(qid)}`;
   return update(ref(db), {
-    [mineAt(code, "answers", qid)]: value,
-    [`${open}/answers/${qid}/${role}`]: value,
-    ...(moved ? { [`${open}/changed/${qid}/${role}`]: true } : {}),
+    // Only a rating: a newer answer you've given elsewhere, still waiting to
+    // open, is left alone.
+    ...(moved
+      ? {
+          [mineAt(code, "answers", qid)]: value,
+          [`${open}/answers/${qid}/${role}`]: value,
+          [`${open}/changed/${qid}/${role}`]: true,
+        }
+      : {}),
     ...(imp !== undefined
       ? { [mineAt(code, "importance", qid)]: imp, [`${open}/importance/${qid}/${role}`]: imp }
       : {}),

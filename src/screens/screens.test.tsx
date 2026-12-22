@@ -487,6 +487,28 @@ describe("SessionApp", () => {
     expect(tab("Path")).toBeNull();
   });
 
+  it.each([
+    ["a part", "engaged"],
+    ["a whole topic", "friends"],
+  ] as const)("leaves %s that isn't asked once the stage is put right", async (what, to) => {
+    // The first part of its topic, asked in a relationship and not at `to`.
+    const topic = topicsFor({ stage: "relationship" }).find((x) =>
+      what === "a part"
+        ? topicsFor({ stage: to }).includes(x) &&
+          levelList(x, { stage: "relationship" }).some((l) => !lvlQs(x, l, { stage: to }).length)
+        : !topicsFor({ stage: to }).includes(x),
+    )!;
+    const level = levelList(topic, { stage: "relationship" }).find((l) => !lvlQs(topic, l, { stage: to }).length)!;
+    const view = render(app(at("relationship")));
+    await userEvent.click(tab("Talk")!);
+    await userEvent.click(document.querySelector(`button.cv-circ[data-slug="${topic}"]`)!);
+    await userEvent.click(screen.getByRole("button", { name: new RegExp(partName(topic, level)) }));
+    await userEvent.click(screen.getByRole("button", { name: /^Answer on my own/ }));
+    expect(tab("Talk")).toBeNull(); // answering, full screen
+    view.rerender(app(at(to)));
+    expect(tab("Talk")).toBeTruthy();
+  });
+
   it("offers a check-in part again on the Talk tab", async () => {
     const part = partWhere((qs) => qs.every((q) => q.checkIn));
     const deck = { ...revealed(part.slug, [part.level]), publishedAt: { [part.level]: Date.now() - 91 * 24 * 60 * 60 * 1000 } };

@@ -225,6 +225,15 @@ function SessionScreens({
   const [seenFy, setSeenFy] = useState<string[]>(() => getSeenForYou(user.uid, code));
   // The part you've just picked, while you choose: with your partner, or alone.
   const [choose, setChoose] = useState<{ slug: string; level: number } | null>(null);
+  // Your partner put the stage right while you were in a part that isn't asked
+  // at the new one: back to the tab you came from. Your answers are kept.
+  const wasAud = useRef(aud);
+  useEffect(() => {
+    if (wasAud.current === aud) return;
+    wasAud.current = aud;
+    if (slug !== slugState || !lvlQs(slug, level, aud).length) setFlow(null);
+    setChoose((c) => (c && lvlQs(c.slug, c.level, aud).length ? c : null));
+  }, [aud, slug, slugState, level]);
   // Asking: the moment your partner says yes, you're both in.
   const myInvite = inviteFor(session, slug, level);
   useEffect(() => {

@@ -212,8 +212,79 @@ describe("an unopened part: nobody reads the other's answers", () => {
     expect(await call(HOST, { code: CODE, slug: SLUG, level: 0 })).toEqual({ status: "published" });
     const after = (await get(ref(asUser(GUEST), `sessions/${CODE}/${under("answers", q)}`))).val();
     expect(after).toEqual(before);
-    // And no client can write the shared copy directly.
+    // Nor can the shared copy be changed without saying it was.
     await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/${under("answers", q)}/host`), 4));
+  });
+
+  // "Change my answer" on the answers screen (lib/session.ts changeOpenAnswer).
+  describe("changing an answer you've both seen", () => {
+    const q = part0.find((x) => x.type !== "open")!.id;
+    const change = (uid: string, role: "host" | "guest", qid: string, value: unknown, more: Record<string, unknown> = {}) =>
+      update(ref(asUser(uid)), {
+        [`private/${uid}/${CODE}/${under("answers", qid)}`]: value,
+        [`sessions/${CODE}/${under("answers", qid)}/${role}`]: value,
+        [`sessions/${CODE}/${under("changed", qid)}/${role}`]: true,
+        ...more,
+      });
+    const rate = (uid: string, role: "host" | "guest", qid: string, v: number | null) => ({
+      [`private/${uid}/${CODE}/${under("importance", qid)}`]: v,
+      [`sessions/${CODE}/${under("importance", qid)}/${role}`]: v,
+    });
+    const openPart0 = async () => {
+      await playPart(HOST, "host", 0, true);
+      await playPart(GUEST, "guest", 0, true);
+      await call(GUEST, { code: CODE, slug: SLUG, level: 0 });
+    };
+
+    it("moves it for both, with its rating, and asking to publish again leaves it", async () => {
+      await openPart0();
+      await assertSucceeds(change(HOST, "host", q, 4, rate(HOST, "host", q, 5)));
+      await call(GUEST, { code: CODE, slug: SLUG, level: 0 });
+      const seen = await deckSeenBy(GUEST);
+      expect(seen.answers![q].host).toBe(4);
+      expect(seen.importance![q].host).toBe(5);
+      expect(seen.changed![q]).toEqual({ host: true });
+      // Hers is hers again next time it comes up, with nothing waiting to open.
+      const mine = (await get(ref(asUser(HOST), `private/${HOST}/${CODE}`))).val();
+      const merged = mergePrivate((await get(ref(asUser(HOST), `sessions/${CODE}`))).val(), mine, "host")!;
+      expect(merged.decks![SLUG].mine).toEqual({});
+      // The rating can come off again; the answer can't be taken away.
+      await assertSucceeds(update(ref(asUser(HOST)), rate(HOST, "host", q, null)));
+      await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/${under("answers", q)}/host`), null));
+    });
+
+    it("never before it's open to you both, whatever else is", async () => {
+      await playPart(HOST, "host", 0, true);
+      await playPart(GUEST, "guest", 0, false);
+      await assertFails(change(HOST, "host", q, 4));
+      await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/${under("changed", q)}/host`), true));
+      await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/${under("importance", q)}/host`), 5));
+      await assertSucceeds(set(ref(asUser(GUEST), `sessions/${CODE}/decks/${SLUG}/done/0/guest`), true));
+      await call(GUEST, { code: CODE, slug: SLUG, level: 0 });
+      await assertSucceeds(change(HOST, "host", q, 4));
+      await assertFails(change(HOST, "host", part1[0].id, 1));
+      // One from an older version that only one of you has in the session.
+      await env.withSecurityRulesDisabled((ctx) =>
+        set(ref(ctx.database(), `sessions/${CODE}/${under("answers", part1[0].id)}/host`), 1),
+      );
+      await assertFails(change(HOST, "host", part1[0].id, 2));
+      await assertFails(change(GUEST, "guest", part1[0].id, 2));
+    });
+
+    it("only your own, only as an answer, and never a guess", async () => {
+      await openPart0();
+      const at = (kind: string, role: string) => `sessions/${CODE}/${under(kind, q)}/${role}`;
+      for (const uid of [GUEST, OUTSIDER]) {
+        await assertFails(update(ref(asUser(uid)), { [at("answers", "host")]: 4, [at("changed", "host")]: true }));
+        await assertFails(set(ref(asUser(uid), at("importance", "host")), 1));
+      }
+      await assertFails(change(HOST, "host", q, { x: 1 }));
+      await assertFails(change(HOST, "host", q, true));
+      await assertFails(set(ref(asUser(HOST), at("importance", "host")), 9));
+      await assertFails(set(ref(asUser(HOST), at("changed", "host")), "yes"));
+      await assertFails(set(ref(asUser(HOST), at("guesses", "host")), 1));
+      await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/${under("answers", q)}`), { host: 1, guest: 1 }));
+    });
   });
 
   it("a new session can't be created with answers, flags or a guest already in it", async () => {

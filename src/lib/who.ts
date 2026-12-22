@@ -10,7 +10,7 @@
 // wording, which can't be mapped to a person; it reads as unknown. (The Oct
 // 2026 fresh start, functions/src/migrateFresh.ts, cleared every old answer.)
 import type { Question } from "./questions";
-import type { AnswerValue, Role } from "./scoring";
+import { isNotYet, type AnswerValue, type Role } from "./scoring";
 
 export const isWho = (q: Question): boolean => q.who === true && q.type === "mc";
 
@@ -31,6 +31,15 @@ export function optIndex(q: Question, v: AnswerValue | null | undefined): number
   const n = Number(v);
   return Number.isInteger(n) ? n : null;
 }
+
+/** A stored answer as a screen holds it: a choice by its position, "Not yet"
+ *  as nothing picked. */
+export const toPick = (q: Question, v: AnswerValue | null | undefined): AnswerValue | null =>
+  v == null || isNotYet(v) ? null : q.type === "mc" ? optIndex(q, v) : v;
+
+/** ...and back, to store it. */
+export const fromPick = (q: Question, v: AnswerValue): AnswerValue =>
+  q.type === "mc" ? optValue(q, v as number) : v;
 
 /** The option's words for a stored value (names already filled in). */
 export function optText(q: Question, v: AnswerValue | null | undefined): string | undefined {

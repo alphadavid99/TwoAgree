@@ -2,17 +2,19 @@
 // The review screen (design refresh, item 13): answers in words, never "4 / 5"
 // or a heart slider; filters that count right; guesses in words.
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { useState } from "react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { lvlQs, topicsFor } from "../lib/leveling";
 import { DEFAULT_AUD } from "../lib/aud";
 import type { Question } from "../lib/questions";
-import { agreeQuestions, scoreQ, jointQuestions, type DeckData } from "../lib/scoring";
+import { NOT_YET, agreeQuestions, scoreQ, jointQuestions, type DeckData } from "../lib/scoring";
 import { asTheirs, optText, optValue, withNames } from "../lib/who";
 
 vi.mock("../firebase", () => ({ app: {}, auth: { currentUser: null }, db: {}, googleProvider: {} }));
 vi.mock("../lib/functions", () => ({ publishPart: vi.fn() }));
-vi.mock("../lib/session", () => ({ writeTalkPin: vi.fn() }));
+const writes = vi.hoisted(() => ({ writeTalkPin: vi.fn(), changeOpenAnswer: vi.fn() }));
+vi.mock("../lib/session", () => writes);
 
 import RevealScreen from "./RevealScreen";
 
@@ -121,5 +123,115 @@ describe("things to share", () => {
     const { host, guest } = data.answers![mc.id];
     expect(card(mc).textContent).toContain(optText(named(mc), host));
     expect(card(mc).textContent).toContain(optText(asTheirs(named(mc)), guest));
+  });
+});
+
+describe("changing your answer once you've both seen it", () => {
+  // The review as the app shows it: a change lands in the session at once.
+  function Live({ data, role = "host", ...as }: { data: DeckData; role?: "host" | "guest"; unscored?: boolean }) {
+    const [d, setD] = useState(data);
+    writes.changeOpenAnswer.mockImplementation((_c, qid, r: "host" | "guest", value, moved, imp) => {
+      setD((x) => ({
+        ...x,
+        answers: { ...x.answers, [qid]: { ...x.answers![qid], [r]: value } },
+        ...(moved ? { changed: { ...x.changed, [qid]: { ...x.changed?.[qid], [r]: true } } } : {}),
+        ...(imp != null ? { importance: { ...x.importance, [qid]: { ...x.importance?.[qid], [r]: imp } } } : {}),
+      }));
+      return outcome();
+    });
+    return <RevealScreen slug={slug} level={0} role={role} deck={d} myName="Sarah" partnerName="Judah" review={!as.unscored} code="ABCD" onDone={() => {}} {...as} />;
+  }
+  let outcome: () => Promise<void> = () => Promise.resolve();
+  afterEach(() => {
+    outcome = () => Promise.resolve();
+    writes.changeOpenAnswer.mockReset();
+  });
+  const change = (q: Question) => within(card(q) as HTMLElement).getByRole("button", { name: "Change my answer" });
+  const sheet = () => within(screen.getByRole("dialog"));
+  const pct = () => document.querySelector(".sring svg")!.getAttribute("aria-label");
+  const mc = () => {
+    const d = deck();
+    return QS.find((q) => q.type === "mc" && q.matters && d.answers![q.id].host !== d.answers![q.id].guest)!;
+  };
+
+  it("opens on the answer you gave, saves a new one, and the score and badge follow", async () => {
+    const data = deck();
+    const q = mc();
+    render(<Live data={data} />);
+    const was = pct();
+    expect(card(q).querySelector(".kbadge")!.textContent).toBe("Worth a chat");
+    await userEvent.click(change(q));
+    const opts = named(q).opts!;
+    expect(sheet().getByRole("button", { name: opts[0] }).getAttribute("aria-pressed")).toBe("true");
+    expect(sheet().getByText(/Judah will see your new answer, and your score will update/)).toBeTruthy();
+    // Nothing to save until it's a different answer.
+    const save = sheet().getByRole("button", { name: "Save my new answer" }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    await userEvent.click(sheet().getByRole("button", { name: opts[1] }));
+    await userEvent.click(save);
+    expect(writes.changeOpenAnswer.mock.calls[0].slice(0, 5)).toEqual(["ABCD", q.id, "host", optValue(q, 1), true]);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(card(q).querySelector(".kbadge")!.textContent).toBe("Agreed");
+    expect(pct()).not.toBe(was);
+    expect(card(q).textContent).toMatch(/✓ Saved\. You now agree \d+%\./);
+    expect(pct()).toContain(card(q).textContent!.match(/agree (\d+%)/)![1]);
+    expect(card(q).textContent).toContain("You’ve changed your answer");
+  });
+
+  it("keeps the card in view under the filter you're on, until you pick another", async () => {
+    const q = mc();
+    render(<Live data={deck()} />);
+    await userEvent.click(screen.getByRole("button", { name: /^Different/ }));
+    await userEvent.click(change(q));
+    await userEvent.click(sheet().getByRole("button", { name: named(q).opts![1] }));
+    await userEvent.click(sheet().getByRole("button", { name: "Save my new answer" }));
+    expect(card(q).querySelector(".kbadge")!.textContent).toBe("Agreed");
+    await userEvent.click(screen.getByRole("button", { name: /^Agreed/ }));
+    await userEvent.click(screen.getByRole("button", { name: /^Different/ }));
+    expect(card(q)).toBeUndefined();
+  });
+
+  it("says so when it didn't save, and tries the same change again", async () => {
+    const q = mc();
+    outcome = () => Promise.reject(new Error("offline"));
+    render(<Live data={deck()} />);
+    await userEvent.click(change(q));
+    await userEvent.click(sheet().getByRole("button", { name: named(q).opts![1] }));
+    await userEvent.click(sheet().getByRole("button", { name: "Save my new answer" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("Your new answer didn’t save.");
+    outcome = () => Promise.resolve();
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(writes.changeOpenAnswer.mock.calls[1]).toEqual(writes.changeOpenAnswer.mock.calls[0]);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("tells you when your partner changed theirs, and stops counting your guess about it", () => {
+    const data = deck();
+    const q = QS.find((x) => x.type === "scale" && data.guesses![x.id])!;
+    show({ ...data, changed: { [q.id]: { guest: true } } });
+    // Read-only where there's no session to write to.
+    expect(screen.queryByRole("button", { name: "Change my answer" })).toBeNull();
+    cleanup();
+    render(<Live data={{ ...data, changed: { [q.id]: { guest: true } } }} />);
+    expect(card(q).textContent).toContain("Judah has changed this answer, so your guess isn’t counted.");
+    expect(card(q).textContent).not.toContain("You guessed");
+  });
+
+  it("lets you change something you shared, with no word about a score", async () => {
+    render(<Live data={deck()} unscored />);
+    await userEvent.click(change(mc()));
+    expect(sheet().getByText("Judah will see your new answer.")).toBeTruthy();
+  });
+
+  it("answers one you'd set aside with “Not yet”", async () => {
+    const q = mc();
+    const data = deck();
+    data.answers![q.id].host = NOT_YET;
+    render(<Live data={data} />);
+    await userEvent.click(change(q));
+    expect(sheet().queryAllByRole("button", { pressed: true })).toHaveLength(0);
+    await userEvent.click(sheet().getByRole("button", { name: named(q).opts![1] }));
+    await userEvent.click(sheet().getByRole("button", { name: "Save my new answer" }));
+    expect(card(q).querySelector(".kbadge")!.textContent).toBe("Agreed");
   });
 });

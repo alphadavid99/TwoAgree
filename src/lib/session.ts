@@ -151,6 +151,35 @@ export function writeAnswer(
   return update(ref(db), { [mineAt(code, "answers", qid)]: value, ...met(code, qid, role, place, before) });
 }
 
+/**
+ * Change an answer you've both already seen (from the answers screen, once
+ * you've talked). It moves for both of you at once, and so does the score:
+ * your own copy and the open one, in one write. The rules allow it only for
+ * your own answer, and only once both of yours are open. `changed` marks it,
+ * because a guess about your old answer says nothing about the new one.
+ */
+export function changeOpenAnswer(
+  code: string,
+  qid: string,
+  role: Role,
+  value: AnswerValue,
+  /** Is this a different answer, or only a different rating? */
+  moved: boolean,
+  /** How much it matters to you now; left as it is when it isn't asked. */
+  imp?: number | null,
+): Promise<void> {
+  track("open answer changed");
+  const open = `sessions/${code}/decks/${storeFor(qid)}`;
+  return update(ref(db), {
+    [mineAt(code, "answers", qid)]: value,
+    [`${open}/answers/${qid}/${role}`]: value,
+    ...(moved ? { [`${open}/changed/${qid}/${role}`]: true } : {}),
+    ...(imp !== undefined
+      ? { [mineAt(code, "importance", qid)]: imp, [`${open}/importance/${qid}/${role}`]: imp }
+      : {}),
+  });
+}
+
 /** Pass on a question you'd answered: your answer goes, and so does
  *  your rating. Only ever your own space, so nobody can tell. */
 export function withdrawAnswer(code: string, qid: string): Promise<void> {

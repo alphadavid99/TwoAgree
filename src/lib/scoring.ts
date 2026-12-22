@@ -90,6 +90,12 @@ export function weightOf(q: Question, importance?: number | null): number {
   return DEPTH_WEIGHT[Number(q.depth)] ?? 1;
 }
 
+// Importance is asked only where a gap would actually cost the couple: the
+// deeper questions it matters to agree on. Everything else silently rides the
+// default so nobody is taxed on every question (brief §2b).
+export const asksImportance = (q: Question): boolean =>
+  q.matters === true && q.type !== "open" && (Number(q.depth) >= 4 || q.id.startsWith("DEAL-"));
+
 // The shared score must read the SAME for both partners, so a question's weight
 // can't depend on the viewing role. When either partner has rated importance we
 // weight by the HIGHER of the two ratings — if it's a deal-breaker for one of

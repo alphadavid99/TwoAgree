@@ -21,7 +21,7 @@ import { mergePrivate } from '../lib/privacy'
 import { stepMeta } from '../lib/path'
 import { levelList, lvlQs, partName } from '../lib/leveling'
 import { revealKey } from '../lib/progress'
-import { NOT_YET } from '../lib/scoring'
+import { NOT_YET, asksImportance } from '../lib/scoring'
 import { PathScene, SCENE_KEYS } from '../components/PathScene'
 import { KitSheet } from './KitSheet'
 import type { DeckData } from '../lib/scoring'
@@ -205,7 +205,6 @@ function playLast(pred: (q: Question) => boolean): { slug: string; level: number
     }
   return null
 }
-const asksImportance = (q: Question) => q.type !== 'open' && (Number(q.depth) >= 4 || q.id.startsWith('DEAL-'))
 const playFrame = (
   id: string,
   title: string,
@@ -581,6 +580,33 @@ export const FRAMES: FrameDef[] = [
       <RevealScreen slug={FULL} level={0} role="host" deck={flagDeck(FULL)} myName="Sarah" partnerName="Judah"
         questions={lvlQs(FULL, 0, AUD)} review code={c.code} onDone={() => {}} />
     ),
+  },
+
+  {
+    id: 'reveal-change', flow: 'reveal', title: 'Change my answer, once you’ve both seen it', note: 'Opens on the answer you gave, and says Judah will see the new one. A deeper question asks how much it matters too.',
+    db: dbWith((c) => sessionOf(seat(c))),
+    steps: [{ wait: 300 }, { click: /^Change my answer$/ }, { wait: 500 }],
+    render: (c) => {
+      const q = TOPICS.flatMap((sl) => levelList(sl, AUD).flatMap((l) => lvlQs(sl, l, AUD))).find((x) => x.matters && x.type === 'scale' && Number(x.depth) >= 4)!
+      return (
+        <RevealScreen slug={deckOf(q.id)!} level={0} role="host" deck={{ answers: { [q.id]: { host: 2, guest: 5 } }, importance: { [q.id]: { host: 5, guest: 3 } } }}
+          questions={[q]} review myName="Sarah" partnerName="Judah" code={c.code} onDone={() => {}} />
+      )
+    },
+  },
+  {
+    id: 'reveal-changed', flow: 'reveal', title: 'After an answer was changed, by each of you', note: 'A guess about the old answer stops counting, and the card says so.',
+    db: dbWith((c) => sessionOf(seat(c))),
+    render: (c) => {
+      const deck = fakeDeck(FULL, nLevels(FULL))
+      const qs = levelList(FULL, AUD).flatMap((l) => lvlQs(FULL, l, AUD))
+      const guessed = qs.filter((q) => deck.guesses?.[q.id])
+      return (
+        <RevealScreen slug={FULL} level={0} role="host" myName="Sarah" partnerName="Judah" questions={guessed.slice(0, 5)}
+          deck={{ ...deck, changed: { [guessed[0].id]: { host: true }, [guessed[1].id]: { guest: true }, [guessed[2].id]: { host: true, guest: true } } }}
+          review code={c.code} onDone={() => {}} />
+      )
+    },
   },
 
   // ============ 12 · Together ============

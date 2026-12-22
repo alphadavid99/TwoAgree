@@ -41,6 +41,21 @@ export type DeckRow = {
 // weighted mean over every question that counts, across all topics, so it's a
 // true question-level mean, not an average of averages. knownPct is the same
 // idea over guesses (total right / total made).
+/**
+ * Is this a conversation you've had, or a topic your path has only touched?
+ * What you opened before the topics were regrouped (Dec 2026) has no finished
+ * part here, so it's the questions that tell: any that no step of your path
+ * opened came from talking.
+ */
+export function hadConversation(session: Session, slug: string, role: Role, aud: Aud): boolean {
+  const deck = session.decks?.[slug];
+  if (completedLevels(slug, deck, role, aud).length) return true;
+  const walked = new Set(
+    Object.entries(session.path?.steps ?? {}).flatMap(([i, s]) => (session.pathPublished?.[i] ? (s?.qids ?? []) : [])),
+  );
+  return revealedQs(slug, deck, role, aud).some((q) => !walked.has(q.id));
+}
+
 export function revealedRows(
   decks: Session["decks"],
   role: Role,

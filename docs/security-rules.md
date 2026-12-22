@@ -93,7 +93,8 @@ This replaces the per-answer read gate that used to be staged here.
 2. `firebase deploy --only database` (the new rules).
 3. Deploy Hosting (the client that writes to the private space).
 
-CI does this in the same order, and holds the site back if the rules fail.
+That was the first release of the private space. CI now deploys the rules, then
+the functions, then the site, and stops at the first one that fails.
 Between 2 and 3, a client still on the old build cannot save answers (the old
 write path is closed), so do 2 and 3 back to back.
 

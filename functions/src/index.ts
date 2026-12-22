@@ -20,6 +20,7 @@ import { redactSessionForSubject, withUnpublished, type RawSession } from "./red
 import { shouldNotify, revealReadyEmail, type Role as NotifyRole } from "./notify.js";
 import {
   levelSlots,
+  askedAt,
   stepSlots,
   publishUpdates,
   closeForOneUpdates,
@@ -435,7 +436,9 @@ export async function publishLevel(
   if (done?.host !== true || done?.guest !== true) {
     return { status: "waiting", reason: "not-both-done" };
   }
-  return publishSlots(code, s, slots, `sessions/${code}/decks/${slug}/published/${level}`, {
+  // No stage yet: they're asked what a couple in a relationship is (src/lib/aud.ts).
+  const asked = askedAt(slots, pathStage(s.stage) ?? "relationship");
+  return publishSlots(code, s, asked, `sessions/${code}/decks/${slug}/published/${level}`, {
     path: `sessions/${code}/decks/${slug}/pick/${level}`,
     existing: s.decks?.[slug]?.pick?.[level],
   }, s.decks?.[slug]?.published?.[level] === true, "talk", `sessions/${code}/decks/${slug}/publishedAt/${level}`);

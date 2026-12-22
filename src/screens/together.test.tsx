@@ -125,9 +125,20 @@ describe("Together", () => {
   it("counts path steps, not conversations, when only your path has opened", () => {
     const s = session(undefined);
     const only = { [mc.id]: s.decks![slug].answers![mc.id] };
-    render(<ResultsScreen session={{ ...s, decks: { [slug]: { answers: only } }, pathPublished: { 0: true } }} role="host" />);
+    const path = { version: 2, steps: { 0: { key: "us", mechanic: "guess", qids: [mc.id] } } };
+    render(<ResultsScreen session={{ ...s, path, decks: { [slug]: { answers: only } }, pathPublished: { 0: true } } as unknown as Session} role="host" />);
     expect(document.querySelector(".bignum")!.textContent).toBe("1");
     expect(screen.getByText("step of your path so far")).toBeTruthy();
+  });
+
+  it("keeps counting what you opened before the topics were regrouped", () => {
+    // Opened under an old deck, so no part here is marked finished; and then a
+    // first step of the new path, about something else.
+    const s = session(undefined);
+    const old = { [mc.id]: s.decks![slug].answers![mc.id] };
+    const path = { version: 2, steps: { 0: { key: "us", mechanic: "guess", qids: ["elsewhere"] } } };
+    render(<ResultsScreen session={{ ...s, path, decks: { [slug]: { answers: old } }, pathPublished: { 0: true } } as unknown as Session} role="host" />);
+    expect(screen.getByText("conversation so far")).toBeTruthy();
   });
 
   it("Past conversations lists only what you've both opened, and opens a part to review", async () => {

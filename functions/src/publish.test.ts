@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { levelSlots, stepSlots, publishUpdates, reopenUpdates, isCheckIn, closeForOneUpdates } from "./publish.js";
+import { levelSlots, stepSlots, publishUpdates, reopenUpdates, isCheckIn, closeForOneUpdates, askedAt } from "./publish.js";
 import { BANK, LEVELS } from "./questionBank.generated.js";
 
 const slug = "everyday-life";
@@ -187,5 +187,20 @@ describe("answering a check-in part again", () => {
     const first = LEVELS["right-now"][0][0];
     expect(u[`private/u1/ABCD/decks/${storeOf(first)}/via/${first}`]).toBeNull();
     expect(Object.keys(u).some((k) => k.includes("/answers/"))).toBe(false);
+  });
+});
+
+describe("questions for other stages", () => {
+  it("never open with a part that didn't ask them", () => {
+    // Held in a part a married couple are asked, but not of them.
+    const [slug, l, qid] = Object.entries(LEVELS).flatMap(([sl, ls]) => ls.flatMap((ids, i) => ids.map((q) => [sl, i, q] as const)))
+      .find(([sl, i, q]) => BANK[q].stages && !BANK[q].stages!.includes("married") && askedAt(levelSlots(sl, i)!, "married").length > 0)!;
+    const all = levelSlots(slug, l)!;
+    expect(all.map((x) => x.qid)).toContain(qid);
+    const asked = askedAt(all, "married");
+    expect(asked.map((x) => x.qid)).not.toContain(qid);
+    // Both answered it long ago, privately: it stays that way.
+    const old = { decks: { [BANK[qid].store]: { answers: { [qid]: 1 } } } };
+    expect(publishUpdates("ABCD", asked, { host: old, guest: old }, undefined, "talk")).toEqual({});
   });
 });

@@ -51,6 +51,11 @@ export function levelSlots(slug: string, level: number): Slot[] | null {
   return ids ? slotsOf(ids) : null;
 }
 
+/** The ones a couple at this stage are asked. A part can hold questions for
+ *  other stages: they were never put to these two here, so nothing opens. */
+export const askedAt = (slots: Slot[], stage: string): Slot[] =>
+  slots.filter(({ qid }) => BANK[qid].stages?.includes(stage) ?? true);
+
 /** The questions of one path step, its bonus question included. */
 export const stepSlots = (step: { qids?: string[] }): Slot[] => slotsOf(step.qids ?? []);
 

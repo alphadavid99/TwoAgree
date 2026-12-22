@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { DECKS } from "../lib/questions";
 import { nLevels, levelList, lvlQs, partName, deckDepthWord, topicsFor } from "../lib/leveling";
 import { catComplete, curLevel, doneInLevel, levelComplete, levelDone, revealedQs } from "../lib/progress";
+import { hadConversation } from "../lib/results";
 import { useAud } from "../lib/audContext";
 import { firstName } from "../lib/who";
 import { AnswerAgain } from "../components/AnswerAgain";
@@ -284,7 +285,9 @@ export default function DecksScreen({
                 ? ringWord.turn
                 : n > 1
                   ? past && !openedCount
-                    ? t("Opened on your path", "Ouvert sur votre chemin")
+                    ? hadConversation(session, ds, role, aud)
+                      ? t("Opened together", "Ouvert ensemble")
+                      : t("Opened on your path", "Ouvert sur votre chemin")
                     : t(`${openedCount} of ${n} parts opened`, `${openedCount} parties ouvertes sur ${n}`)
                   : t(...deckDepthWord(ds, aud))}
             </span>

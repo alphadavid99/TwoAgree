@@ -36,7 +36,9 @@ export default function PlayScreen({
   const qs = useMemo(() => lvlQs(slug, level, aud), [slug, level, aud]);
   return (
     <PlayFlow
-      key={`${slug}:${level}`}
+      // Its questions change if your partner puts the stage right: pick up at
+      // the first you haven't met, instead of a place that may be gone.
+      key={`${slug}:${level}:${qs.map((q) => q.id).join()}`}
       qs={qs}
       deck={deck}
       role={role}

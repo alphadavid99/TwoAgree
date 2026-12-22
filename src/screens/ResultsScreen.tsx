@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { hadConversation, revealedRows } from "../lib/results";
+import { hadConversation, openedSteps, revealedRows } from "../lib/results";
 import { MIN_BASIS, other, type Role } from "../lib/scoring";
 import type { Session } from "../types";
 import { ShareCard } from "./CoreScore";
@@ -130,7 +130,7 @@ export default function ResultsScreen({
 
   const words = overallPct != null ? revealWords(overallPct, null, `${code ?? ""}|together`) : null;
   // A topic your path has only touched isn't a conversation you've had.
-  const stepsOpen = Object.values(session.pathPublished ?? {}).filter(Boolean).length;
+  const stepsOpen = openedSteps(session).length;
   const had = rows.filter((r) => hadConversation(session, r.slug, role, aud)).length;
   const partsOpened = rows.reduce((n, r) => n + r.lvls, 0);
   const myPhoto = session.members?.[role]?.photo;

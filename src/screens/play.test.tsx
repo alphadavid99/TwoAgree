@@ -10,6 +10,7 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { levelList, lvlQs } from "../lib/leveling";
 import { DEFAULT_AUD } from "../lib/aud";
+import { AudContext } from "../lib/audContext";
 import { DECKS, ORDER, deckOf, questionOf, type Question } from "../lib/questions";
 import { PER_STEP } from "../lib/path";
 import type { DeckData } from "../lib/scoring";
@@ -520,5 +521,23 @@ describe("passing on something to share", () => {
     expect(about.every(([path, v]) => path.startsWith("private/u1/ABCD/") && v === null)).toBe(true);
     expect(about.some(([path]) => path.endsWith(`/answers/${q.id}`))).toBe(true);
     expect(JSON.stringify(shared())).not.toContain(q.id);
+  });
+});
+
+describe("the stage is put right while you're part way through", () => {
+  it("never leaves you on an empty screen when the part gets shorter", async () => {
+    const at = PARTS.find((x) => {
+      const n = lvlQs(x.slug, x.level, { stage: "friends" }).length;
+      return n > 0 && n < partQs(x).length;
+    })!;
+    const show = (stage: "relationship" | "friends") => (
+      <AudContext.Provider value={{ stage }}>
+        <PlayScreen code="ABCD" slug={at.slug} level={at.level} role="host" names={names} partnerName="Judah" onFinish={() => {}} onExit={() => {}}
+          deck={{ answers: Object.fromEntries(partQs(at).slice(0, -1).map((q) => [q.id, { host: 1 }])), via: Object.fromEntries(partQs(at).slice(0, -1).map((q) => [q.id, "talk" as const])), guesses: Object.fromEntries(partQs(at).map((q) => [q.id, { host: 1 }])) }} />
+      </AudContext.Provider>
+    );
+    const view = render(show("relationship"));
+    view.rerender(show("friends"));
+    expect(screen.getByText(/^Question \d+ of/)).toBeTruthy();
   });
 });

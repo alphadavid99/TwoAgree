@@ -60,6 +60,8 @@ export interface Session {
   pathDone?: Record<string, Partial<Record<Role, boolean>>>;
   /** Steps the server has opened (you've both done them). */
   pathPublished?: Record<string, boolean>;
+  /** A path you were on before this one, by when it was replaced. */
+  pathBefore?: Record<string, Pick<Session, "path" | "pathPublished">>;
   /** Each published step's reveal line and verse (lib/reveal.ts). */
   pathPick?: Record<string, { line: number; verse: number }>;
   /** Invites to do a part together, one per part (lib/invites.ts). */

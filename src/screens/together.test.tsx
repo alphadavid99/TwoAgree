@@ -131,6 +131,15 @@ describe("Together", () => {
     expect(screen.getByText("step of your path so far")).toBeTruthy();
   });
 
+  it("still counts the steps of the path you were on before", () => {
+    const s = session(undefined);
+    const only = { [mc.id]: s.decks![slug].answers![mc.id] };
+    const before = { 5: { path: { version: 1, steps: { 0: { key: "trailhead", mechanic: "guess", qids: [mc.id] } } }, pathPublished: { 0: true } } };
+    render(<ResultsScreen session={{ ...s, decks: { [slug]: { answers: only } }, pathBefore: before } as unknown as Session} role="host" />);
+    expect(document.querySelector(".bignum")!.textContent).toBe("1");
+    expect(screen.getByText("step of your path so far")).toBeTruthy();
+  });
+
   it("keeps counting what you opened before the topics were regrouped", () => {
     // Opened under an old deck, so no part here is marked finished; and then a
     // first step of the new path, about something else.

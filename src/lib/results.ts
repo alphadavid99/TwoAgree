@@ -35,12 +35,13 @@ export type DeckRow = {
   basis: number;
 };
 
-// One row per topic with something you've both answered and opened, from a
-// conversation or from your path, plus the two figures over all of them:
-// overallPct (agreement) and knownPct (guess accuracy). overallPct is a
-// weighted mean over every question that counts, across all topics, so it's a
-// true question-level mean, not an average of averages. knownPct is the same
-// idea over guesses (total right / total made).
+/** The questions of each path step you've both opened, on this path or an
+ *  earlier one (functions/src/layPath.ts pathBefore). */
+export const openedSteps = (session: Session): string[][] =>
+  [session, ...Object.values(session.pathBefore ?? {})].flatMap((p) =>
+    Object.entries(p.path?.steps ?? {}).flatMap(([i, s]) => (p.pathPublished?.[i] ? [s?.qids ?? []] : [])),
+  );
+
 /**
  * Is this a conversation you've had, or a topic your path has only touched?
  * What you opened before the topics were regrouped (Dec 2026) has no finished
@@ -50,12 +51,16 @@ export type DeckRow = {
 export function hadConversation(session: Session, slug: string, role: Role, aud: Aud): boolean {
   const deck = session.decks?.[slug];
   if (completedLevels(slug, deck, role, aud).length) return true;
-  const walked = new Set(
-    Object.entries(session.path?.steps ?? {}).flatMap(([i, s]) => (session.pathPublished?.[i] ? (s?.qids ?? []) : [])),
-  );
+  const walked = new Set(openedSteps(session).flat());
   return revealedQs(slug, deck, role, aud).some((q) => !walked.has(q.id));
 }
 
+// One row per topic with something you've both answered and opened, from a
+// conversation or from your path, plus the two figures over all of them:
+// overallPct (agreement) and knownPct (guess accuracy). overallPct is a
+// weighted mean over every question that counts, across all topics, so it's a
+// true question-level mean, not an average of averages. knownPct is the same
+// idea over guesses (total right / total made).
 export function revealedRows(
   decks: Session["decks"],
   role: Role,

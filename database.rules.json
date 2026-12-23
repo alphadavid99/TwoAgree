@@ -118,6 +118,30 @@
         },
         "decks": {
           "$slug": {
+            "answers": {
+              "$qid": {
+                "$role": {
+                  ".write": "auth != null && root.child('sessions/'+$code+'/members/'+$role+'/uid').val() === auth.uid && newData.exists() && root.child('sessions/'+$code+'/decks/'+$slug+'/answers/'+$qid+'/host').exists() && root.child('sessions/'+$code+'/decks/'+$slug+'/answers/'+$qid+'/guest').exists()",
+                  ".validate": "(newData.isString() || newData.isNumber()) && (newData.val() === data.val() || newData.parent().parent().parent().child('changed/'+$qid+'/'+$role).val() === true)"
+                }
+              }
+            },
+            "importance": {
+              "$qid": {
+                "$role": {
+                  ".write": "auth != null && root.child('sessions/'+$code+'/members/'+$role+'/uid').val() === auth.uid && root.child('sessions/'+$code+'/decks/'+$slug+'/answers/'+$qid+'/host').exists() && root.child('sessions/'+$code+'/decks/'+$slug+'/answers/'+$qid+'/guest').exists()",
+                  ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+                }
+              }
+            },
+            "changed": {
+              "$qid": {
+                "$role": {
+                  ".write": "auth != null && root.child('sessions/'+$code+'/members/'+$role+'/uid').val() === auth.uid && newData.exists() && root.child('sessions/'+$code+'/decks/'+$slug+'/answers/'+$qid+'/host').exists() && root.child('sessions/'+$code+'/decks/'+$slug+'/answers/'+$qid+'/guest').exists()",
+                  ".validate": "newData.val() === true"
+                }
+              }
+            },
             "started": {
               "$lvl": {
                 "$role": {

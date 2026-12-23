@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Mark } from "../brand/Mark";
 import { lvlQs, nLevels, partNo } from "../lib/leveling";
 import { useAud } from "../lib/audContext";
@@ -34,9 +34,10 @@ import { scaleText, scaleWord } from "../lib/answerWords";
 import { partName } from "../lib/leveling";
 import { answerText } from "../lib/discoveries";
 import { deckOf } from "../lib/questions";
-import { writeTalkPin } from "../lib/session";
+import { changeOpenAnswer, writeTalkPin } from "../lib/session";
 import { deckName, localizeQuestion } from "../lib/questions.fr";
 import { asTheirs, optText, withNames } from "../lib/who";
+import { ChangeAnswer, type Change } from "../components/ChangeAnswer";
 import { TopBar } from "../components/TopBar";
 import { Avatar, toneFor } from "../components/Avatar";
 import { useT, useLang } from "../lib/i18n";
@@ -60,6 +61,14 @@ const VERDICT_BADGE: Record<Verdict, string> = {
 };
 
 type Filter = "all" | "different" | "agreed" | "talk";
+
+/** An answer you've just changed here: how the save went, what to try again,
+ *  and the score as it was, so the card can say when it moved. */
+interface Changed {
+  state: "saving" | "saved" | "failed";
+  change: Change;
+  from: number | null;
+}
 
 // Level reveal: the shared alignment score plus a per-question breakdown.
 // Both partners see the same number (it only unlocks once both have finished).
@@ -151,7 +160,10 @@ export default function RevealScreen({
     Shared: 4,
   };
   const rank = (q: Question) => (counted.has(q.id) ? VERDICT_ORDER[scoreQ(q, data, role).verdict] : 5);
-  const joint = talkFirst ? [...jointRaw].sort((a, b) => rank(a) - rank(b)) : jointRaw;
+  // The order you opened it in: a card you change stays where it is.
+  const [firstRank] = useState(() => new Map(jointRaw.map((q) => [q.id, rank(q)])));
+  const at = (q: Question) => firstRank.get(q.id) ?? rank(q);
+  const joint = talkFirst ? [...jointRaw].sort((a, b) => at(a) - at(b)) : jointRaw;
   // A custom question list (review or Path) is single-part, so never touch the
   // deck-leveling helpers with a slug that may not be a real deck.
   const multi = questions ? false : nLevels(slug, aud) > 1;
@@ -169,6 +181,9 @@ export default function RevealScreen({
   // questions to say, how well you guessed each other.
   const byAgree = pct != null && basis >= MIN_BASIS;
   const big = unscored ? null : byAgree ? pct : know.pct != null && know.made >= MIN_BASIS ? know.pct : null;
+  // The answers screen follows the same rule: Known alone where there's no Agree
+  // score, and no rings at all on too few guesses (one lucky one reads as 100%).
+  const rings = !unscored && !countsOnly && big != null;
   const ceremony = !review && big != null;
   const [phase, setPhase] = useState<"ceremony" | "answers">(
     ceremony ? "ceremony" : "answers",
@@ -177,6 +192,25 @@ export default function RevealScreen({
   // The same line and verse for both of you (picked when the part opened).
   const words = revealWords(pct ?? 0, pick, `${code ?? ""}|${slug}|${level}`);
   const [sharing, setSharing] = useState(false);
+
+  // ---- Changing your answer, once it's open to you both ----
+  // Shown at once and saved behind (useSaveQueue's rule): the card and the
+  // score move as you tap, and the card says how the save went.
+  const [changing, setChanging] = useState<string | null>(null);
+  const [changes, setChanges] = useState<Record<string, Changed>>({});
+  const latest = useRef(new Map<string, Change>());
+  const saveChange = (qid: string, change: Change, from: number | null) => {
+    if (!code) return;
+    latest.current.set(qid, change);
+    const land = (state: Changed["state"]) =>
+      // Changed again since: only the newest one speaks.
+      latest.current.get(qid) === change && setChanges((c) => ({ ...c, [qid]: { state, change, from } }));
+    land("saving");
+    changeOpenAnswer(code, qid, role, change.value, change.moved, change.imp).then(
+      () => land("saved"),
+      () => land("failed"),
+    );
+  };
 
   const where =
     (title ?? deckName(slug, lang)) +
@@ -259,9 +293,33 @@ export default function RevealScreen({
     agreed: scored.filter(isAgreed).length,
     talk: scored.filter(onList).length,
   };
+  // One you've just changed stays put, so you see what became of it.
   const shown = scored.filter((x) =>
-    filter === "all" ? true : filter === "different" ? isDifferent(x) : filter === "agreed" ? isAgreed(x) : onList(x),
+    filter === "all" || changes[x.q.id] ? true : filter === "different" ? isDifferent(x) : filter === "agreed" ? isAgreed(x) : onList(x),
   );
+  const kindOf = (q: Question) => (unscored || q.disclosure ? "share" : counted.has(q.id) ? "agree" : "know");
+  const score = byAgree && !countsOnly && !unscored ? pct : null;
+  const foot = (q: Question, talk?: TalkState) =>
+    code ? (
+      <CardFoot
+        t={t}
+        talk={talk}
+        onPin={(on) => void writeTalkPin(code, q.id, role, on)}
+        onChange={() => setChanging(q.id)}
+        partnerName={partnerName}
+        mine={!!data.changed?.[q.id]?.[role]}
+        theirs={!!data.changed?.[q.id]?.[other(role)]}
+        guessed={{
+          me: kindOf(q) !== "share" && data.guesses?.[q.id]?.[role] != null,
+          them: kindOf(q) !== "share" && data.guesses?.[q.id]?.[other(role)] != null,
+        }}
+        just={changes[q.id]}
+        score={score}
+        onRetry={() => saveChange(q.id, changes[q.id].change, changes[q.id].from)}
+      />
+    ) : null;
+  const editing = changing ? qs.find((q) => q.id === changing) : undefined;
+  const editingMine = editing && data.answers?.[editing.id]?.[role];
   const partLabel = [title ?? deckName(slug, lang), !review && multi ? partName(slug, level) : ""]
     .filter(Boolean)
     .join(" · ");
@@ -271,10 +329,15 @@ export default function RevealScreen({
     ["agreed", "Agreed", "D’accord"],
     ["talk", "To talk", "À aborder"],
   ];
+  const pickFilter = (k: Filter) => {
+    setFilter(k);
+    // What was held in place goes where it belongs now, unless it still needs you.
+    setChanges((c) => Object.fromEntries(Object.entries(c).filter(([, x]) => x.state !== "saved")));
+  };
   const filters = counted.size ? (
     <div ref={fadePills} className="fpills" role="group" aria-label={t("Show", "Afficher")}>
       {FILTERS.map(([k, en, fr]) => (
-        <button key={k} type="button" className="fpill" aria-pressed={filter === k} onClick={() => setFilter(k)}>
+        <button key={k} type="button" className="fpill" aria-pressed={filter === k} onClick={() => pickFilter(k)}>
           {t(en, fr)}
           <span className="n">{counts[k]}</span>
         </button>
@@ -320,9 +383,7 @@ export default function RevealScreen({
           )}
         </div>
       )}
-      {countsOnly ? (
-        filters
-      ) : hasScore && !unscored ? (
+      {rings ? (
         <ScoreRings
           agree={byAgree ? pct : null}
           basis={basis}
@@ -331,7 +392,9 @@ export default function RevealScreen({
           made={know.made}
           sticky={filters}
         />
-      ) : null}
+      ) : (
+        filters && <div style={{ marginTop: 12 }}>{filters}</div>
+      )}
 
       <div className="qbreak" style={{ marginTop: 12 }}>
         {shown.map(({ q, r, talk }, i) => {
@@ -345,17 +408,17 @@ export default function RevealScreen({
               myName={myName}
               partnerName={partnerName}
               role={role}
-              kind={unscored || q.disclosure ? "share" : counted.has(q.id) ? "agree" : "know"}
+              kind={kindOf(q)}
               delay={Math.min(i * 50, 500)}
-              talk={talk}
-              onPin={code ? (on) => void writeTalkPin(code, q.id, role, on) : undefined}
+              foot={foot(q, talk)}
             />
           );
         })}
         {/* "Not yet" is shown, unscored (item 12): your partner sees it was
             set aside, and it can still be talked about. */}
-        {filter === "all" &&
-          notYet.map((q) => {
+        {notYet
+          .filter((q) => filter === "all" || changes[q.id])
+          .map((q) => {
             const lq = withNames(localizeQuestion(q, lang), names);
             const talkSlug = deckOf(q.id) ?? slug;
             return (
@@ -367,8 +430,7 @@ export default function RevealScreen({
                 myName={myName}
                 partnerName={partnerName}
                 t={t}
-                talk={code ? talkStateOf(talkSlug, q, data, role) : undefined}
-                onPin={code ? (on) => void writeTalkPin(code, q.id, role, on) : undefined}
+                foot={foot(q, talkStateOf(talkSlug, q, data, role))}
               />
             );
           })}
@@ -389,6 +451,26 @@ export default function RevealScreen({
       <button className="btn pill" type="button" onClick={onDone}>
         {t("Done", "Terminé")}
       </button>
+      {editing && editingMine != null && (
+        <ChangeAnswer
+          key={editing.id}
+          q={withNames(localizeQuestion(editing, lang), names)}
+          mine={editingMine}
+          imp={data.importance?.[editing.id]?.[role] ?? null}
+          partnerName={partnerName}
+          counts={
+            score != null &&
+            !!editing.matters &&
+            editing.type !== "open" &&
+            !isNotYet(data.answers?.[editing.id]?.[other(role)])
+          }
+          onSave={(c) => {
+            saveChange(editing.id, c, score);
+            setChanging(null);
+          }}
+          onClose={() => setChanging(null)}
+        />
+      )}
     </section>
   );
 }
@@ -439,8 +521,7 @@ function QCard({
   role,
   kind,
   delay,
-  talk,
-  onPin,
+  foot,
 }: {
   /** "agree": agreement matters and counts. "know": the same or different is
    *  just something to know. "share": what you each said, nothing more. */
@@ -452,10 +533,9 @@ function QCard({
   partnerName: string;
   role: Role;
   delay: number;
-  // The talk loop. Absent in contexts with no session to write to (the
-  // onboarding preview reveal), where the card is read-only.
-  talk?: TalkState;
-  onPin?: (on: boolean) => void;
+  // What you can do with it (CardFoot). Absent in contexts with no session to
+  // write to (the onboarding preview reveal), where the card is read-only.
+  foot?: ReactNode;
 }) {
   const me = { name: myName, tone: toneFor(role) };
   const them = { name: partnerName, tone: toneFor(other(role)) };
@@ -540,8 +620,84 @@ function QCard({
         </div>
       )}
 
-      {talk && onPin && <TalkLink talk={talk} onPin={onPin} t={t} />}
+      {foot}
     </div>
+  );
+}
+
+// The foot of a card: what became of an answer that was changed, then the two
+// quiet links, "Change my answer" and "+ Add to talk about".
+function CardFoot({
+  t,
+  talk,
+  onPin,
+  onChange,
+  partnerName,
+  mine,
+  theirs,
+  guessed,
+  just,
+  score,
+  onRetry,
+}: {
+  t: (en: string, fr: string) => string;
+  talk?: TalkState;
+  onPin: (on: boolean) => void;
+  onChange: () => void;
+  partnerName: string;
+  /** Whose answer has been changed since it opened. */
+  mine: boolean;
+  theirs: boolean;
+  /** Who had guessed: a guess about an answer since changed isn't counted. */
+  guessed: { me: boolean; them: boolean };
+  /** You've changed it just now. */
+  just?: Changed;
+  /** Your Agree score as it stands, where this screen shows one. */
+  score: number | null;
+  onRetry: () => void;
+}) {
+  const them = firstOf(partnerName);
+  const note =
+    mine && theirs
+      ? t("You’ve both changed your answers since this opened.", "Vous avez tous deux changé votre réponse depuis.")
+      : mine
+        ? guessed.them
+          ? t(`You’ve changed your answer, so ${them}’s guess isn’t counted.`, `Vous avez changé votre réponse : l’intuition de ${them} n’est plus comptée.`)
+          : t("You’ve changed your answer since this opened.", "Vous avez changé votre réponse depuis.")
+        : theirs
+          ? guessed.me
+            ? t(`${them} has changed this answer, so your guess isn’t counted.`, `${them} a changé sa réponse : votre intuition n’est plus comptée.`)
+            : t(`${them} has changed this answer since it opened.`, `${them} a changé sa réponse depuis.`)
+          : null;
+  return (
+    <>
+      {note && <p className="helper qc-changed">{note}</p>}
+      <div className="qc-saved" role="status">
+        {just?.state === "saving"
+          ? t("Saving…", "Enregistrement…")
+          : just?.state === "saved"
+            ? just.from != null && score != null && just.from !== score
+              ? t(`✓ Saved. You now agree ${score}%.`, `✓ Enregistré. Vous êtes maintenant d’accord à ${score} %.`)
+              : t("✓ Saved", "✓ Enregistré")
+            : null}
+      </div>
+      {just?.state === "failed" && (
+        <div className="savefail" role="alert">
+          <span>
+            {t("Your new answer didn’t save.", "Votre nouvelle réponse n’a pas été enregistrée.")}
+          </span>
+          <button className="btn out" type="button" onClick={onRetry}>
+            {t("Try again", "Réessayer")}
+          </button>
+        </div>
+      )}
+      <div className="qc-talk">
+        <button type="button" className="talklink" onClick={onChange}>
+          {t("Change my answer", "Changer ma réponse")}
+        </button>
+        {talk && <TalkLink talk={talk} onPin={onPin} t={t} />}
+      </div>
+    </>
   );
 }
 
@@ -561,21 +717,12 @@ function TalkLink({
   const label = on
     ? `✓ ${t("On your list to talk about", "Sur votre liste à aborder")}`
     : `+ ${t("Add to talk about", "Ajouter à aborder")}`;
-  return (
-    <div className="qc-talk">
-      {on && !talk.pinnedByMe ? (
-        <span className="talkchip">{label}</span>
-      ) : (
-        <button
-          type="button"
-          className="talklink"
-          aria-pressed={on}
-          onClick={() => onPin(!talk.pinnedByMe)}
-        >
-          {on ? <span className="talkchip">{label}</span> : label}
-        </button>
-      )}
-    </div>
+  return on && !talk.pinnedByMe ? (
+    <span className="talkchip">{label}</span>
+  ) : (
+    <button type="button" className="talklink" aria-pressed={on} onClick={() => onPin(!talk.pinnedByMe)}>
+      {on ? <span className="talkchip">{label}</span> : label}
+    </button>
   );
 }
 
@@ -775,8 +922,7 @@ function NotYetCard({
   myName,
   partnerName,
   t,
-  talk,
-  onPin,
+  foot,
 }: {
   q: Question;
   mine: AnswerValue | undefined;
@@ -784,8 +930,7 @@ function NotYetCard({
   myName: string;
   partnerName: string;
   t: (en: string, fr: string) => string;
-  talk?: TalkState;
-  onPin?: (on: boolean) => void;
+  foot?: ReactNode;
 }) {
   const first = (n: string) => n.trim().split(/\s+/)[0] || n;
   const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -823,7 +968,7 @@ function NotYetCard({
               "Vous avez tous deux choisi « Pas encore ». Elle n’est pas comptée.",
             )}
       </p>
-      {talk && onPin && <TalkLink talk={talk} onPin={onPin} t={t} />}
+      {foot}
     </div>
   );
 }

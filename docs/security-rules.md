@@ -10,9 +10,8 @@ before deploying.**
 
 ## What's enforced now (deployable)
 
-- **Write-once answers / guesses / importance.** `!data.exists()` at
-  `sessions/{code}/decks/{slug}/{answers|guesses|importance}/{qid}/{role}`.
-  Nobody can change an answer after the fact.
+- **Answers are private until they open, then only yours to change.** See
+  "Answers private" and "Changing an open answer" below.
 - **Role integrity.** A member can only write their *own* role's leaf — you
   can't write your partner's answer. Enforced by matching
   `members/{role}/uid === auth.uid`.
@@ -23,7 +22,7 @@ before deploying.**
 - **Consent node.** `consents/{uid}` — own read/write only (unbundled per §2).
 
 ### The two manual checks before `firebase deploy --only database`
-1. A second write to an answer that already exists is **rejected**.
+1. A write to a shared answer that hasn't opened yet is **rejected**.
 2. A member cannot write the other role's answer leaf.
 Plus a regression pass: create a session, join by code, answer, mark a part done,
 reveal — all still work.
@@ -43,7 +42,8 @@ This replaces the per-answer read gate that used to be staged here.
   you're a member of, and you can revise them until the part opens (the guess
   screen's "change").
 - **The shared session holds no answers until a part opens.** No client can
-  write `sessions/{code}/decks/{slug}/{answers|guesses|importance}` at all, nor
+  write `sessions/{code}/decks/{slug}/guesses` at all, nor `answers`,
+  `importance` or `changed` for a question that isn't open to you both, nor
   the `published` / `pathPublished` stamps, nor create a session that already
   carries answers, flags, a path or a guest.
 - **A part opens when both "done" flags are in.** The `publishPart` callable
@@ -58,6 +58,15 @@ This replaces the per-answer read gate that used to be staged here.
   Each partner can only write their own role's
   `done` / `started` / `pathDone` flag, so neither can open the other's answers
   early. Path steps use `pathDone/{step}/{role}` and `pathPublished/{step}`.
+- **Changing an open answer** (Dec 2026, Dave's ask): from the answers screen,
+  once you've talked, you can change your own answer and how much it matters.
+  One write moves your private copy and the open one
+  (`changeOpenAnswer` in `src/lib/session.ts`), so the score moves on both
+  phones at once. The rules allow it only on your own role's leaf, only while
+  the session holds an answer from **both** of you to that question, and only
+  if `changed/{qid}/{role}` is set with it, so it can never happen unseen. It
+  can't be used to share an answer early or to take an open one away.
+  Emulator-tested.
 - **Partner status** ("Judah hasn't started this part yet") reads only the
   shared `started` and `done` flags.
 - **Export and delete** include and purge the private space. When one of you

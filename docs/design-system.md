@@ -81,6 +81,7 @@ Only display numbers and names over 30px step outside them (the reveal's number,
 - Back (bottom left) steps through earlier questions and guesses with their answers still picked; any of them can be changed until the part is finished. An importance chosen on an earlier visit says so ("Your earlier answer").
 - A guess says whose answer it is in one line ("✦ Guess · What will Judah say?"); your own answer is marked softly in place ("You", dashed), so the guess is the only strong colour.
 - Starting a part you haven't begun, once your partner has joined: a sheet offers "Do it with Judah now" or "Answer on my own". Together sends Judah an in-app request (Start now / Not right now, open ten minutes) and a link to send when the app isn't open; Start now takes both of you straight into the part. Nothing else is synced: own pace, private answers, the same reveal.
+- Change my answer: on every card of the answers screen. A sheet opens on the answer you gave, says your partner will see the new one, and closes as you save. The card and the score move at once, and the card says who changed their answer.
 - Rank: tap the options in order; each takes the next number and the last is numbered for you. Tap a numbered one to take it out, or Start again.
 - Scale ends are short labels (at most 40 characters, no colon), the same kind of thing at both ends. Picking a point shows one plain line saying what it means, in a bubble sized to its words, pointing at the chosen orb.
 - Every screen opens at the top. Going back (closing a conversation, Back in You) returns to where you were.
@@ -122,7 +123,7 @@ Fast, quiet and for a reason: celebration and feedback only, never on private te
 
 - Short, warm, direct. "You" and the partner's name.
 - Questions in plain words anyone can follow and a translator can carry: no idioms ("take a back seat", "dropping by"), at most 100 characters. The plain-language pass of Oct 2026 rewrote the 91 that ran longer.
-- Scores always carry their count: "Based on 22 questions you both answered", "7 of 10 guesses right". Two exceptions: the reveal's result card, whose count sits on the answers screen it leads to, and Together's card, whose counts are on its back (tap Stats to turn it over).
+- Scores always carry their count: "Based on 22 questions you both answered", "7 of 10 guesses right". Two exceptions: the reveal's result card, whose count sits on the answers screen it leads to, and Together's card, whose counts are on its back (tap Stats to turn it over). With too few questions to say how far you agree, the answers screen shows the Known ring on its own, larger; never an empty Agree ring. On fewer than three guesses too, it shows no ring.
 - "Not a verdict: a place to start talking." on the answers screen that the reveal leads to, except at 100%. It is not on the result card.
 - Scripture is ESV, except Amos 3:3 (NKJV).
 

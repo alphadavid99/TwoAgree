@@ -77,6 +77,18 @@ describe("the reveal ceremony", () => {
     expect(screen.getByRole("button", { name: /Share your score/ })).toBeTruthy();
   });
 
+  it("keeps the score true to the counts when the other one changes an answer meanwhile", async () => {
+    const at = (d: DeckData) => (
+      <RevealScreen slug={SLUG} level={0} role="host" deck={d} questions={QS} myName="Sarah" partnerName="Judah" onDone={() => {}} />
+    );
+    const view = render(at(deckWith(1)));
+    const num = () => document.querySelector(".rc-num")!.textContent;
+    await skipToCard();
+    expect(num()).not.toContain("100");
+    view.rerender(at(deckWith(0)));
+    expect(num()).toContain("100");
+  });
+
   it("shows the real score, the counts and both names, with the count on the answers screen", async () => {
     const deck = deckWith(2);
     const pct = overall(QS, deck, "host");
@@ -146,11 +158,11 @@ describe("a part with too few questions to say how far you agree", () => {
   const bank = topicsFor(DEFAULT_AUD).flatMap((s) => lvlQs(s, 0, DEFAULT_AUD));
   const guessy = bank.filter((q) => !q.matters && q.guessable && q.type === "scale").slice(0, 3);
   const counting = bank.filter(countable);
-  const show = (n: number, guesses: boolean) => {
+  const show = (n: number, guesses: boolean, made = guessy.length) => {
     const qs = [...counting.slice(0, n), ...guessy];
     const deck: DeckData = {
       answers: Object.fromEntries(qs.map((q) => [q.id, pairFor(q, false)])),
-      guesses: guesses ? Object.fromEntries(guessy.map((q, i) => [q.id, { host: i ? 1 : 5 }])) : {},
+      guesses: guesses ? Object.fromEntries(guessy.slice(0, made).map((q, i) => [q.id, { host: i ? 1 : 5 }])) : {},
     };
     render(
       <RevealScreen slug={SLUG} level={0} role="host" deck={deck} questions={qs} title="A few" myName="Sarah"
@@ -182,12 +194,33 @@ describe("a part with too few questions to say how far you agree", () => {
     expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();
   });
 
-  it("shows no Agree percentage on the answers screen either", async () => {
-    const { qs } = show(MIN_BASIS - 1, true);
+  it("shows Known on its own on the answers screen, with no empty Agree ring", async () => {
+    const { qs, deck } = show(MIN_BASIS - 1, true);
     await skipToCard();
     await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
     expect(document.querySelectorAll(".qc")).toHaveLength(qs.length);
-    const agree = [...document.querySelectorAll(".sring")].find((r) => r.querySelector(".sring-name")?.textContent === "Agree");
-    expect(agree?.textContent ?? "").not.toMatch(/%/);
+    expect([...document.querySelectorAll(".sring-name")].map((n) => n.textContent)).toEqual(["Known"]);
+    expect(document.querySelector(".sring svg")!.getAttribute("aria-label")).toContain(`${knowScore(qs, deck, "host").pct}%`);
+    expect(document.querySelector(".sring-none")).toBeNull();
+    // "How scores work" says why, and doesn't explain a score that isn't there.
+    await userEvent.click(screen.getByRole("button", { name: "How scores work" }));
+    const how = screen.getByRole("dialog").textContent!;
+    expect(how).toContain("There isn’t an Agree score here");
+    expect(how).not.toContain("The same answer counts fully");
+  });
+
+  it("shows no ring at all on fewer than three guesses, and keeps the filters", () => {
+    show(MIN_BASIS - 1, true, MIN_BASIS - 1);
+    expect(document.querySelector(".sring")).toBeNull();
+    expect(screen.queryByText(/%/)).toBeNull();
+    expect(screen.getByRole("button", { name: /^Agreed/ })).toBeTruthy();
+    expect(document.querySelectorAll(".qc").length).toBeGreaterThan(0);
+  });
+
+  it("shows both rings once there are enough to say", async () => {
+    show(MIN_BASIS, true);
+    await skipToCard();
+    await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
+    expect([...document.querySelectorAll(".sring-name")].map((n) => n.textContent)).toEqual(["Agree", "Known"]);
   });
 });

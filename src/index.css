@@ -1361,9 +1361,34 @@ textarea.input {
   color: var(--app-amber);
   line-height: 1.4;
 }
+/* What became of an answer that was changed after it opened. */
+.qc-changed {
+  margin: 12px 0 0;
+}
+.qc-saved {
+  color: var(--app-mauve-deep);
+  font-size: var(--t-small);
+  line-height: 1.25rem;
+}
+.qc-saved:not(:empty) {
+  margin-top: 12px;
+}
+.qc .savefail {
+  margin: 12px 0 0;
+}
+/* The change sheet: what you answer with, then how much it matters. */
+.chg-imp {
+  margin-top: 16px;
+}
+.sheet .chg-note {
+  margin: 16px 0 12px;
+}
 .qc-talk {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
   margin-top: 6px;
   border-top: 1px dashed var(--ta-line);
   padding-top: 2px;

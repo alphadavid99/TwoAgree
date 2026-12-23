@@ -11,6 +11,9 @@ import { scrollerOf } from "../lib/scroll";
 // at the top with whatever sits under it (the review's filters), so the score
 // is always in view. Used by "Your answers, side by side" and Together.
 //
+// Too few questions to say how far you agree (Dave, Dec 2026): Known stands on
+// its own, a little larger. Never an empty Agree ring.
+//
 // The slim bar follows the scroll rather than snapping in (feedback 25): the
 // rings ease down and fade as they leave, and the bar slides in over the same
 // stretch, so it reads as the rings minimising. The bar is fixed to the phone
@@ -28,6 +31,7 @@ export function ScoreRings({
   foot,
   children,
 }: {
+  /** null: too few questions to say, so only Known is shown. */
   agree: number | null;
   basis: number;
   known: number | null;
@@ -42,6 +46,7 @@ export function ScoreRings({
   children?: ReactNode;
 }) {
   const t = useT();
+  const solo = agree == null;
   const [how, setHow] = useState(false);
   // 0 while the rings are in view, 1 once they've scrolled away.
   const [p, setP] = useState(0);
@@ -88,7 +93,7 @@ export function ScoreRings({
       {pct == null ? (
         <div className="sring-none" aria-hidden="true">—</div>
       ) : (
-        <PctRing pct={pct} size={108} color={colour} label="" ink={ink} track={track} />
+        <PctRing pct={pct} size={solo ? 136 : 108} color={colour} label="" ink={ink} track={track} />
       )}
       <div className="sring-name">{name}</div>
       <div className="sring-count">{count}</div>
@@ -111,11 +116,13 @@ export function ScoreRings({
       style={{ "--p": p, pointerEvents: p > 0.5 ? "auto" : "none" } as CSSProperties}
     >
       <div className="sbarslim-card">
-        <span className="sbarslim-item">
-          <PctRing pct={agree ?? 0} size={26} color="var(--app-honey)" label="" />
-          <b>{agree == null ? "—" : `${agree}%`}</b>
-          <i>{t("Agree", "D’accord")}</i>
-        </span>
+        {!solo && (
+          <span className="sbarslim-item">
+            <PctRing pct={agree} size={26} color="var(--app-honey)" label="" />
+            <b>{agree}%</b>
+            <i>{t("Agree", "D’accord")}</i>
+          </span>
+        )}
         <span className="sbarslim-item">
           <PctRing pct={known ?? 0} size={26} color="var(--app-mauve)" label="" />
           <b>{known == null ? "—" : `${known}%`}</b>
@@ -132,9 +139,13 @@ export function ScoreRings({
           className={`srings${claret ? " on-claret" : ""}`}
           style={{ "--q": Math.min(1, p * 1.4) } as CSSProperties}
         >
-          {ring(agree, agreeColour, t("Agree", "D’accord"), agree == null
-              ? t("too few questions to say", "trop peu de questions pour le dire")
-              : t(`based on ${basis} question${basis === 1 ? "" : "s"}`, `sur ${basis} question${basis === 1 ? "" : "s"}`))}
+          {!solo &&
+            ring(
+              agree,
+              agreeColour,
+              t("Agree", "D’accord"),
+              t(`based on ${basis} question${basis === 1 ? "" : "s"}`, `sur ${basis} question${basis === 1 ? "" : "s"}`),
+            )}
           {ring(
             known,
             knownColour,

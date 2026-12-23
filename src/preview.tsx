@@ -469,7 +469,6 @@ function Preview() {
   // Targets are approximate — scoring is importance-weighted, so the rendered
   // percentage lands a little under the share of matching answers.
   const LADDER: Record<string, number> = {
-    "reveal-first": 84,
     "reveal-t0": 34, // ~27% — no celebration
     "reveal-t1": 72, // ~65% — the room turns, no petals
     "reveal-t2": 84, // ~78% — petals join
@@ -492,7 +491,6 @@ function Preview() {
       partnerName="Judah"
       questions={isReview ? lvlQs(slugB, 0) : tuned?.qs}
       review={isReview}
-      firstEver={view === "reveal-first"}
       code={isReview ? "ABCD" : undefined}
       onDone={noop}
     />

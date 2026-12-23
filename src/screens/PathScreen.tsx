@@ -435,6 +435,8 @@ function Lookout({
         counts
         myName={myName}
         partnerName={partnerName}
+        myPhoto={session.members?.[role]?.photo}
+        partnerPhoto={session.members?.[role === "host" ? "guest" : "host"]?.photo}
         code={code}
         review
         onDone={() => setReview(false)}

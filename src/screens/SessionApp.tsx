@@ -676,6 +676,8 @@ function SessionScreens({
           deck={deck}
           myName={myName}
           partnerName={partnerName}
+          myPhoto={session.members?.[role]?.photo}
+          partnerPhoto={session.members?.[other(role)]?.photo}
           questions={revealedQs(slug, deck, role, aud)}
           review
           code={code}
@@ -736,7 +738,6 @@ function SessionScreens({
             partnerName={partnerName}
             myPhoto={session.members?.[role]?.photo}
             partnerPhoto={session.members?.[other(role)]?.photo}
-            firstEver={seen.length === 0}
             code={code}
             onDone={exitFlow}
           />

@@ -200,6 +200,7 @@ describe("the Lookout", () => {
     const total = PATHS[st].reduce((sum, s, i) => sum + (s.key === "sharing" ? 0 : counting(st, i).length), 0);
     expect(screen.getByText(`You agreed on ${total - 1} of ${total} questions`)).toBeTruthy();
     await userEvent.click(screen.getByRole("button", { name: "Look back over your answers" }));
+    await userEvent.click(screen.getByRole("button", { name: /See all the questions/ }));
     const filters = screen.getByRole("group", { name: "Show" });
     expect(within(filters).getByRole("button", { name: /^Agreed/ }).textContent).toBe(`Agreed${total - 1}`);
     expect(within(filters).getByRole("button", { name: /^Different/ }).textContent).toBe("Different1");

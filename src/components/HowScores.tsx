@@ -15,6 +15,8 @@ export function HowScores({
   onClose: () => void;
 }) {
   const t = useT();
+  // No Agree score: say why, and leave out how it would be worked out.
+  const none = agree.pct == null;
   return (
     <Sheet title={t("How scores work", "Comment fonctionnent les scores")} onClose={onClose}>
         <div className="kcard">
@@ -23,32 +25,39 @@ export function HowScores({
             {agree.pct != null && <span className="kcard-num">{agree.pct}%</span>}
           </div>
           <p>
-            {t(
-              `How close your answers are, on the ${agree.basis} question${agree.basis === 1 ? "" : "s"} you’ve both answered where it matters that you agree.`,
-              `À quel point vos réponses sont proches, sur ${agree.basis} question${agree.basis === 1 ? "" : "s"} auxquelles vous avez tous deux répondu et où il compte que vous soyez d’accord.`,
-            )}
+            {none
+              ? t(
+                  "There isn’t an Agree score here, because too few of the questions you’ve both answered count towards it.",
+                  "Il n’y a pas de score d’accord ici, car trop peu des questions auxquelles vous avez tous deux répondu y comptent.",
+                )
+              : t(
+                  `How close your answers are, on the ${agree.basis} question${agree.basis === 1 ? "" : "s"} you’ve both answered where it matters that you agree.`,
+                  `À quel point vos réponses sont proches, sur ${agree.basis} question${agree.basis === 1 ? "" : "s"} auxquelles vous avez tous deux répondu et où il compte que vous soyez d’accord.`,
+                )}
           </p>
-          <ul>
-            <li>{t("The same answer counts fully.", "La même réponse compte entièrement.")}</li>
-            <li>
-              {t(
-                "On a 1–5 scale, close answers count partly: one point apart counts ¾, two apart counts half.",
-                "Sur une échelle de 1 à 5, des réponses proches comptent en partie : un point d’écart compte ¾, deux points la moitié.",
-              )}
-            </li>
-            <li>
-              {t(
-                "On rankings, the closer your orders, the more it counts.",
-                "Pour les classements, plus vos ordres sont proches, plus cela compte.",
-              )}
-            </li>
-            <li>
-              {t(
-                "Deeper questions count more. A question either of you marks as important counts more too.",
-                "Les questions plus profondes comptent davantage. Une question que l’un de vous juge importante aussi.",
-              )}
-            </li>
-          </ul>
+          {!none && (
+            <ul>
+              <li>{t("The same answer counts fully.", "La même réponse compte entièrement.")}</li>
+              <li>
+                {t(
+                  "On a 1–5 scale, close answers count partly: one point apart counts ¾, two apart counts half.",
+                  "Sur une échelle de 1 à 5, des réponses proches comptent en partie : un point d’écart compte ¾, deux points la moitié.",
+                )}
+              </li>
+              <li>
+                {t(
+                  "On rankings, the closer your orders, the more it counts.",
+                  "Pour les classements, plus vos ordres sont proches, plus cela compte.",
+                )}
+              </li>
+              <li>
+                {t(
+                  "Deeper questions count more. A question either of you marks as important counts more too.",
+                  "Les questions plus profondes comptent davantage. Une question que l’un de vous juge importante aussi.",
+                )}
+              </li>
+            </ul>
+          )}
         </div>
 
         <div className="kcard">

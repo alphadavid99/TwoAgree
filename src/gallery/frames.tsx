@@ -20,6 +20,7 @@ import { PATHS } from '../data/path.generated'
 import { mergePrivate } from '../lib/privacy'
 import { stepMeta } from '../lib/path'
 import { levelList, lvlQs, partName } from '../lib/leveling'
+import { deckName } from '../lib/questions.fr'
 import { revealKey } from '../lib/progress'
 import { NOT_YET, asksImportance } from '../lib/scoring'
 import { PathScene, SCENE_KEYS } from '../components/PathScene'
@@ -573,6 +574,18 @@ export const FRAMES: FrameDef[] = [
     steps: [{ wait: 500 }, { scrollToText: /Not yet/ }],
   }),
   inSession({ id: 'reveal-answers', flow: 'reveal', title: 'Every answer, side by side (review)', session: (c) => sessionOf(seat(c), { decks: { [FULL]: fakeDeck(FULL, nLevels(FULL)) } }), openSlug: FULL, steps: [{ wait: 500 }] }),
+  {
+    id: 'reveal-known', flow: 'reveal', title: 'Too few questions to agree on: Known on its own', note: 'About a third of parts. No empty Agree ring.',
+    db: dbWith((c) => sessionOf(seat(c))),
+    render: (c) => {
+      const all = TOPICS.flatMap((sl) => levelList(sl, AUD).map((l) => ({ sl, l, qs: lvlQs(sl, l, AUD) })))
+      const { sl, l, qs } = all.find((x) => !x.qs.some((q) => q.matters) && x.qs.filter((q) => q.guessable && q.type !== 'rank').length >= 4)!
+      return (
+        <RevealScreen slug={sl} level={l} role="host" deck={fakeDeck(sl, nLevels(sl))} myName="Sarah" partnerName="Judah"
+          questions={qs} title={`${deckName(sl, 'en')} · ${partName(sl, l)}`} review code={c.code} onDone={() => {}} />
+      )
+    },
+  },
   {
     id: 'reveal-flags', flow: 'reveal', title: 'Worth a closer look, inside the card', note: 'The reason sits in the card. No banner.',
     db: dbWith((c) => sessionOf(seat(c))),

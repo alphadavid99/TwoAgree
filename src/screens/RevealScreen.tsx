@@ -181,6 +181,9 @@ export default function RevealScreen({
   // questions to say, how well you guessed each other.
   const byAgree = pct != null && basis >= MIN_BASIS;
   const big = unscored ? null : byAgree ? pct : know.pct != null && know.made >= MIN_BASIS ? know.pct : null;
+  // The answers screen follows the same rule: Known alone where there's no Agree
+  // score, and no rings at all on too few guesses (one lucky one reads as 100%).
+  const rings = !unscored && !countsOnly && big != null;
   const ceremony = !review && big != null;
   const [phase, setPhase] = useState<"ceremony" | "answers">(
     ceremony ? "ceremony" : "answers",
@@ -380,9 +383,7 @@ export default function RevealScreen({
           )}
         </div>
       )}
-      {countsOnly ? (
-        filters
-      ) : hasScore && !unscored ? (
+      {rings ? (
         <ScoreRings
           agree={byAgree ? pct : null}
           basis={basis}
@@ -391,7 +392,9 @@ export default function RevealScreen({
           made={know.made}
           sticky={filters}
         />
-      ) : null}
+      ) : (
+        filters && <div style={{ marginTop: 12 }}>{filters}</div>
+      )}
 
       <div className="qbreak" style={{ marginTop: 12 }}>
         {shown.map(({ q, r, talk }, i) => {

@@ -69,13 +69,14 @@ describe("discoveries", () => {
     expect(discoveries({ [SLUG]: deck }, "host", REL).map((d) => d.q.id)).toEqual([mc.id]);
   });
 
-  it("drops a guess about an answer they've since changed", () => {
-    const decks = revealed({
+  it("reads a guess against the answer they've since changed to", () => {
+    const at = (guess: number) => revealed({
       answers: { [mc.id]: { host: 0, guest: 1 } },
-      guesses: { [mc.id]: { host: 0 } },
+      guesses: { [mc.id]: { host: guess } },
       changed: { [mc.id]: { guest: true } },
     });
-    expect(discoveries(decks, "host", REL)).toEqual([]);
+    expect(discoveries(at(0), "host", REL).map((d) => d.theirAnswer)).toEqual([1]);
+    expect(discoveries(at(1), "host", REL)).toEqual([]);
   });
 
   it("drops a guess that can't be shown as words (sentinel or retired option)", () => {

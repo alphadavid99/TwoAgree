@@ -272,7 +272,7 @@ describe("changing your answer once you've both seen it", () => {
     expect(page().textContent).toContain("You both chose");
     expect(pct()).not.toBe(was);
     expect(page().textContent).toContain(`Saved. You now agree ${pct()}.`);
-    expect(page().textContent).toContain("You’ve changed your answer");
+    expect(page().textContent).not.toContain("You changed your answer"); // "Saved" just said it
   });
 
   it("stays on the question you changed, in the order you opened it in", async () => {
@@ -304,7 +304,7 @@ describe("changing your answer once you've both seen it", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("tells you when your partner changed theirs, and stops counting your guess about it", async () => {
+  it("tells you when your partner changed theirs, and still counts your guess", async () => {
     const data = deck();
     const q = QS.find((x) => x.type === "scale" && data.guesses![x.id])!;
     show({ ...data, changed: { [q.id]: { guest: true } } });
@@ -313,8 +313,8 @@ describe("changing your answer once you've both seen it", () => {
     cleanup();
     render(<Live data={{ ...data, changed: { [q.id]: { guest: true } } }} />);
     const p = await turnTo(q);
-    expect(p.textContent).toContain("Judah has changed this answer, so your guess isn’t counted.");
-    expect(p.textContent).not.toMatch(/you guessed/i);
+    expect(p.textContent).toContain("Judah changed this answer");
+    expect(p.textContent).toMatch(/you guessed/i);
   });
 
   it("lets you change something you shared, with no word about a score", async () => {

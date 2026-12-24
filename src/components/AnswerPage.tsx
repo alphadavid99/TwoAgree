@@ -24,10 +24,10 @@ export interface Person {
 const line = (size: number) => ({ size, strokeWidth: iconLine(size), absoluteStrokeWidth: true, "aria-hidden": true }) as const;
 
 /** One small line under the answers. */
-export function Note({ icon, children }: { icon?: "check" | "spark"; children: ReactNode }) {
+export function Note({ icon, children }: { icon?: "check" | "spark" | "pencil"; children: ReactNode }) {
   return (
     <p className="rv-note">
-      {icon === "check" ? <Check {...line(16)} /> : icon === "spark" ? <Sparkle {...line(16)} /> : null}
+      {icon === "check" ? <Check {...line(16)} /> : icon === "spark" ? <Sparkle {...line(16)} /> : icon === "pencil" ? <Pencil {...line(16)} /> : null}
       <span>{children}</span>
     </p>
   );

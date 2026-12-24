@@ -199,25 +199,22 @@ export default function RevealScreen({
     );
   };
 
-  // What became of an answer changed since it opened. A guess about one isn't
-  // counted, and it says so.
+  // Who has changed their answer since it opened. Guesses are held against the
+  // answer as it stands now.
   const changedNote = (q: Question) => {
     const mine = !!data.changed?.[q.id]?.[role];
     const theirs = !!data.changed?.[q.id]?.[other(role)];
     if (!code || (!mine && !theirs)) return null;
     const them = firstName(partnerName);
-    const guesses = kindOf(q) === "share" ? undefined : data.guesses?.[q.id];
+    // "Saved" has just said it.
+    if (mine && !theirs && changes[q.id]) return null;
     return (
-      <Note>
+      <Note icon="pencil">
         {mine && theirs
-          ? t("You’ve both changed your answers since this opened.", "Vous avez tous deux changé votre réponse depuis.")
+          ? t("You’ve both changed your answers", "Vous avez tous deux changé votre réponse")
           : mine
-            ? guesses?.[other(role)] != null
-              ? t(`You’ve changed your answer, so ${them}’s guess isn’t counted.`, `Vous avez changé votre réponse : l’intuition de ${them} n’est plus comptée.`)
-              : t("You’ve changed your answer since this opened.", "Vous avez changé votre réponse depuis.")
-            : guesses?.[role] != null
-              ? t(`${them} has changed this answer, so your guess isn’t counted.`, `${them} a changé sa réponse : votre intuition n’est plus comptée.`)
-              : t(`${them} has changed this answer since it opened.`, `${them} a changé sa réponse depuis.`)}
+            ? t("You changed your answer", "Vous avez changé votre réponse")
+            : t(`${them} changed this answer`, `${them} a changé sa réponse`)}
       </Note>
     );
   };

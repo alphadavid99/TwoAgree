@@ -1,5 +1,5 @@
 {
-  "screens": 139,
+  "screens": 143,
   "results": [
     {
       "id": "kit-sheet",
@@ -709,13 +709,6 @@
       "type": []
     },
     {
-      "id": "reveal-first",
-      "small": [],
-      "taps": [],
-      "contrast": [],
-      "type": []
-    },
-    {
       "id": "reveal-notyet",
       "small": [],
       "taps": [],
@@ -730,7 +723,42 @@
       "type": []
     },
     {
+      "id": "reveal-known",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
       "id": "reveal-flags",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "reveal-longest",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "reveal-list",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "reveal-change",
+      "small": [],
+      "taps": [],
+      "contrast": [],
+      "type": []
+    },
+    {
+      "id": "reveal-changed",
       "small": [],
       "taps": [],
       "contrast": [],

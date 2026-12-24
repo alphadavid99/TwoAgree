@@ -1217,32 +1217,6 @@ textarea.input {
     animation: none;
   }
 }
-
-/* ---- reveal: airy question cards with per-type bodies ---- */
-.qbreak {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.qc {
-  background: var(--ta-white);
-  border: none;
-  border-radius: var(--r-sm);
-  box-shadow: 0 4px 14px rgba(62, 26, 46, 0.07);
-  padding: 15px 16px;
-}
-.qc-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-.qc-q {
-  font-weight: 600;
-  font-size: var(--t-body);
-  line-height: 1.35;
-  color: var(--ink);
-}
 /* Verdict = a quiet dot + word, not a bordered pill (approved revamp). */
 .qc-badge {
   flex: 0 0 auto;
@@ -1262,82 +1236,13 @@ textarea.input {
   border-radius: 50%;
   background: currentColor;
 }
-.qc-note {
-  font-size: var(--t-small);
-  color: var(--sub);
-  font-style: italic;
-  margin-top: 10px;
-}
-.qc-note.ok {
-  color: var(--sage);
-  font-style: normal;
-  font-weight: 600;
-}
-.qc-note.comp {
-  color: var(--app-complement);
-}
-
-/* scale → the answer track (item 13): five steps, each of you an avatar on
-   your step, then your answers in words. */
-.atrack-steps {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 16px 0 6px;
-  height: 34px;
-}
-.atrack-steps::before {
-  content: "";
-  position: absolute;
-  left: 15px;
-  right: 15px;
-  top: 50%;
-  height: 2px;
-  background: var(--ta-line);
-}
-.atrack-step {
-  position: relative;
-  width: 30px;
-  display: grid;
-  place-items: center;
-}
-.atrack-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid var(--ta-line);
-  background: var(--ta-white);
-}
-/* You both landed here: one claret circle with the gold mark (gold sits on
-   claret only, brand rule 1). */
-.atrack-both {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--ta-claret);
-  box-shadow: 0 0 0 3px var(--app-honey-bg);
-  animation: atrack-pop 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
 @keyframes atrack-pop {
   from {
     transform: scale(0.6);
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .atrack-both {
-    animation: none;
-  }
-}
 /* Side by side, never overlapping (design system: Avatar). */
-.atrack-pair {
-  display: inline-flex;
-  flex: 0 0 auto;
-  gap: 3px;
-}
 .ansrow {
   display: flex;
   align-items: center;
@@ -1353,75 +1258,12 @@ textarea.input {
 .ansrow.both {
   background: var(--app-honey-bg);
 }
-.qc-look {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: var(--t-small);
-  color: var(--app-amber);
-  line-height: 1.4;
-}
-/* What became of an answer that was changed after it opened. */
-.qc-changed {
-  margin: 12px 0 0;
-}
-.qc-saved {
-  color: var(--app-mauve-deep);
-  font-size: var(--t-small);
-  line-height: 1.25rem;
-}
-.qc-saved:not(:empty) {
-  margin-top: 12px;
-}
-.qc .savefail {
-  margin: 12px 0 0;
-}
 /* The change sheet: what you answer with, then how much it matters. */
 .chg-imp {
   margin-top: 16px;
 }
 .sheet .chg-note {
   margin: 16px 0 12px;
-}
-.qc-talk {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: 12px;
-  margin-top: 6px;
-  border-top: 1px dashed var(--ta-line);
-  padding-top: 2px;
-}
-.talklink {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 4px;
-  border: none;
-  background: none;
-  color: var(--ta-claret);
-  font: inherit;
-  font-size: var(--t-small);
-  font-weight: 600;
-  cursor: pointer;
-}
-.talkchip {
-  display: inline-block;
-  margin: 8px 0;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--app-honey-bg);
-  color: var(--app-amber);
-  font-size: var(--t-small);
-  font-weight: 600;
-}
-.sbar-ends {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: var(--t-small); /* 12px: the label floor (design system) */
-  color: var(--sub);
 }
 /* Results: two colour-coded chips */
 .mcchip {
@@ -1451,51 +1293,7 @@ textarea.input {
   font-weight: 600;
 }
 
-/* rank → paired ordered lists, matching positions highlighted */
-.rank2 {
-  display: flex;
-  gap: 16px;
-  margin-top: 8px;
-}
-.rank2-col {
-  flex: 1;
-  min-width: 0;
-}
-.rank2-h {
-  font-size: var(--t-small);
-  font-weight: var(--tag-weight);
-  margin-bottom: 4px;
-}
-.rank2-h.s {
-  color: var(--berry);
-}
-.rank2-h.j {
-  color: var(--amber);
-}
-.rank2 ol {
-  margin: 0;
-  padding-left: 18px;
-  font-size: var(--t-small);
-  color: var(--ink);
-  line-height: 1.55;
-}
-.rank2 ol li.rmatch {
-  color: var(--sage);
-  font-weight: 600;
-}
-
 /* open → quoted blocks with avatars */
-.openq {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 10px;
-}
-.oq {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
 .oav {
   width: 26px;
   height: 26px;
@@ -1514,42 +1312,6 @@ textarea.input {
 .oav.j {
   background: var(--honeyD);
   color: var(--app-honey-ink);
-}
-.oq-who {
-  display: block;
-  font-size: var(--t-small);
-  font-weight: var(--tag-weight);
-  color: var(--sub);
-}
-.oq-text {
-  font-size: var(--t-small);
-  color: var(--ink);
-  line-height: 1.5;
-  margin-top: 2px;
-  overflow-wrap: anywhere;
-}
-
-/* ---- reveal: per-question guess reveal (predict-your-partner payoff) ---- */
-.guessrow {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 4px;
-}
-.gtag {
-  font-size: var(--t-small);
-  color: var(--mut);
-  line-height: 1.4;
-}
-.gtag b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.gtag.gok {
-  color: var(--app-guess-ok);
-}
-.gtag.gok b {
-  color: var(--app-guess-ok);
 }
 
 /* ---- play: live scale label under the selected orb ---- */
@@ -4098,14 +3860,6 @@ textarea.input {
   color: var(--ce-gold);
 }
 
-/* The verse anchor on a difference — neutral ground to start from. */
-.qc-ref {
-  font-size: var(--t-small);
-  font-weight: var(--tag-weight);
-  color: var(--amber);
-  margin-top: 8px;
-}
-
 /* ============================================================
    The talk list — the couple's agenda on the Together tab.
    ============================================================ */
@@ -5530,39 +5284,6 @@ a.btn {
     display: none;
   }
 }
-/* "Not yet" in the review: shown, unscored. */
-.nycard {
-  border-left-color: var(--ta-line);
-}
-.ny-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 12px;
-}
-.ny-side {
-  border-radius: 14px;
-  padding: 10px 12px;
-  background: var(--kit-sel-bg);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.ny-side b {
-  font-weight: 600;
-  color: var(--ta-ink);
-}
-.ny-wait {
-  background: var(--ta-white);
-  border: 2px dashed var(--app-banner-line);
-}
-.ny-wait b {
-  color: var(--app-amber);
-}
-.ny-name {
-  font-size: var(--t-small);
-  color: var(--ta-grey);
-}
 /* Share your score: the preview, and the names switch. Its own name, not
    .sharepreview: that is the Together card's image, and its 9:16 box and
    height cap landed on this wrapper and stretched the picture inside. */
@@ -5644,111 +5365,10 @@ a.btn {
 }
 
 /* ---- Score rings (Review, Together): two separate rings with counts ---- */
-.srings {
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-  margin: 12px 0 4px;
-}
-.sring {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.sring-none {
-  width: 108px;
-  height: 108px;
-  border-radius: 50%;
-  border: 12px solid var(--track);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ta-grey);
-  font-size: var(--t-question);
-}
-.sring-name {
-  margin-top: 8px;
-  font-size: var(--t-small);
-  font-weight: 600;
-  color: var(--ta-ink);
-}
-.sring-count {
-  font-size: var(--t-small);
-  color: var(--ta-grey);
-}
-.srings.on-claret .sring-name {
-  color: var(--ta-honey);
-}
-.srings.on-claret .sring-count {
-  color: var(--ta-blush);
-}
 .howlink.on-claret {
   color: var(--ta-blush);
 }
-/* As the rings scroll away they ease down and fade (--q runs 0 to 1); the
-   unscaled .srings-zone around them is what gets measured... */
-.srings {
-  transform-origin: 50% 0;
-  transform: scale(calc(1 - 0.18 * var(--q, 0)));
-  opacity: calc(1 - 0.7 * var(--q, 0));
-}
-/* ...while the slim bar slides in over the same stretch (--p, 0 to 1). It is
-   fixed to the top of the phone column and never takes part in layout, so
-   nothing below jumps and nothing can widen the page (feedback 25). */
-.sbarslim {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  z-index: 6;
-  width: min(100%, 440px);
-  padding: calc(env(safe-area-inset-top, 0px) + 8px) 20px 8px;
-  background: var(--app-ground-top);
-  box-shadow: 0 10px 14px -14px rgba(62, 26, 46, 0.4);
-  transform: translate(-50%, calc((var(--p, 0) - 1) * 110%));
-  opacity: var(--p, 0);
-  will-change: transform, opacity;
-}
-.sbarslim-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-  padding: 6px 14px;
-  background: var(--ta-white);
-  border: 2px solid var(--kit-card-edge);
-  border-bottom-width: 4px;
-  border-bottom-color: var(--kit-card-base);
-  border-radius: 999px;
-}
-.sbarslim svg text {
-  display: none;
-}
-.sbarslim-item {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 6px;
-}
-.sbarslim-item b {
-  font-family: var(--font-ui);
-  font-size: var(--t-body);
-  color: var(--ta-ink);
-}
-.sbarslim-item i {
-  font-style: normal;
-  font-size: var(--t-small);
-  color: var(--ta-grey);
-}
 /* The filters ride under the slim bar; `top` follows it in (set inline). */
-.sbarwrap {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  margin: 0 -4px;
-  padding: 8px 4px 6px;
-  background: var(--app-ground-top);
-}
 .fpills {
   display: flex;
   gap: 4px;
@@ -5794,20 +5414,6 @@ a.btn {
   line-height: 1.3;
   text-align: center;
   color: var(--ta-ink);
-}
-.srings-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin-top: 12px;
-  border-top: 1px solid var(--kit-card-edge);
-}
-.srings-foot .howlink {
-  margin: 0;
-  padding: 0;
-  font-size: var(--t-small);
 }
 .tg-foot {
   font-size: var(--t-small);
@@ -7963,7 +7569,6 @@ body {
    the older component rules above. The gallery audit checks every screen.
    ========================================================================== */
 /* SMALL is regular: labels, meta, tags. */
-html .sring-name,
 html label,
 html .avchip i,
 html .slabels span,
@@ -7978,7 +7583,6 @@ html .youtag,
 html .readycard-eyebrow,
 html .pstep-chips li,
 html .helper b,
-html .gtag b,
 html .daytxt b,
 html .capline b,
 html .orbsay-text,
@@ -8006,7 +7610,6 @@ html a.link {
   text-underline-offset: 2px;
 }
 /* STRONG: buttons and tappable words, whatever their old size. */
-html .talklink,
 html .fpill,
 html .impseg button,
 html .stagechip,
@@ -8056,7 +7659,6 @@ html body .btn.btn {
   font-size: var(--t-body) !important;
   font-weight: 600 !important;
 }
-html .rank2 ol li.rmatch,
 html .youtag.youtag,
 html .badge.badge,
 html .pstep-verse cite,
@@ -9440,7 +9042,6 @@ html .fy-act.fy-act-ghost {
    ========================================================================== */
 html .kcard,
 html .qcard,
-html .sbarslim-card,
 html .tg-more-q,
 html .tg-tile,
 html .hpath,
@@ -9637,21 +9238,9 @@ html .pfull .qstones i.half.cur::after {
 }
 
 /* ---- Answers, softened (Dave, Nov 2026) ---- */
-/* The same point on a scale: a light disc with a mauve edge and the mark in
-   one ink, not a solid claret disc. */
-html .atrack-both {
-  width: 36px;
-  height: 36px;
-  background: var(--ta-white);
-  box-shadow: inset 0 0 0 1.5px var(--app-mauve), 0 0 0 3px var(--app-mauve-tint), 0 4px 10px var(--glass-shadow);
-}
 /* Where you landed together: a mauve tint, not honey. */
 html .ansrow.both {
   background: var(--app-mauve-tint);
-}
-/* Open answers: the soft avatar beside the words. */
-.oq .avatar-disc {
-  flex: 0 0 auto;
 }
 
 /* ============================================================================
@@ -10247,37 +9836,6 @@ html .rc .topbar-title {
   color: var(--ce-gold);
 }
 
-/* The words that used to sit on the reveal, now on the answers screen. */
-.rc-words {
-  margin: 12px 0 0;
-  text-align: center;
-}
-.rc-words p {
-  margin: 0 0 6px;
-}
-.rc-words-line {
-  font-family: var(--font-display);
-  font-size: var(--t-question);
-  font-weight: 600;
-  color: var(--ta-ink);
-  text-wrap: balance;
-}
-.rc-words-verse {
-  font-size: var(--t-body);
-  font-style: italic;
-  color: var(--ta-ink);
-}
-.rc-words-verse span {
-  display: block;
-  font-size: var(--t-small);
-  font-style: normal;
-  color: var(--ta-grey);
-}
-.rc-words-note {
-  font-size: var(--t-small);
-  color: var(--ta-grey);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .rc-dawn {
     transition: none;
@@ -10514,4 +10072,411 @@ html .tgrows dd {
 }
 .tgback .tg-how {
   margin: auto auto 0;
+}
+
+/* ---- Your answers, one question at a time (Dave, Dec 2026) ----
+   Exactly the phone's height, like the question screens: the score and the
+   talk-about bookmark on top, one thin step per question, Back and Next at
+   the bottom. Only the middle scrolls, and only when a question is too long. */
+.rv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+}
+.rv-gap {
+  flex: 0 0 44px;
+}
+.rv-top > .pcircle {
+  flex: none;
+}
+html .rv-title {
+  margin: 0;
+  min-width: 0;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ta-ink);
+}
+.rv-score {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass-strong);
+  box-shadow: 0 4px 14px var(--glass-shadow);
+  font: inherit;
+  font-size: var(--t-body);
+  color: var(--ta-grey);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rv-score b {
+  font-weight: 600;
+  color: var(--ta-ink);
+}
+.rv-mark[aria-pressed="true"] {
+  background: var(--app-mauve-tint);
+  color: var(--app-mauve-deep);
+}
+.rv-mark[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+/* A thin line to look at, a full-height target to tap (opens the list). */
+.rv-prog {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 -4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.rv-steps {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+.rv-steps i {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--glass-strong);
+  box-shadow: inset 0 0 0 1px var(--kit-card-edge);
+}
+.rv-steps i.on {
+  background: var(--app-mauve);
+  box-shadow: none;
+}
+.rv-steps b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--app-mauve);
+}
+.rv-count {
+  font-size: var(--t-small);
+  color: var(--ta-grey);
+}
+.rv-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for the shadows, which the scroller would otherwise cut. */
+  margin: 0 -20px;
+  padding: 0 20px;
+  touch-action: pan-y;
+}
+.rv-body.more {
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 56px), transparent);
+  mask-image: linear-gradient(to bottom, black calc(100% - 56px), transparent);
+}
+.rv .morebelow {
+  bottom: calc(100% - 4px);
+}
+.rv-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.rv-card {
+  flex: none;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--ta-white);
+  box-shadow: 0 8px 24px var(--glass-shadow);
+}
+html .rv-q {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-title);
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--ta-ink);
+}
+html .rv-q.long {
+  font-size: var(--t-question);
+}
+.rv-ref {
+  margin: 12px 0 0;
+  font-size: var(--t-small);
+  color: var(--ta-grey);
+}
+.rv-line {
+  padding-top: 40px;
+}
+.rv-rail {
+  position: relative;
+  height: 2px;
+  margin: 0 22px;
+  background: var(--app-mauve-tint);
+}
+.rv-rail > * {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.rv-rail i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--app-mauve-tint);
+}
+/* On the same step you overlap, side by side around it. */
+.rv-rail.together span {
+  margin-left: -12px;
+}
+.rv-rail.together span:last-child {
+  margin-left: 12px;
+}
+.rv-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  font-size: var(--t-small);
+  line-height: 1.3;
+  color: var(--ta-grey);
+}
+.rv-ends span:last-child {
+  text-align: right;
+}
+.rv-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: auto 0;
+  padding: 16px 0;
+}
+.rv-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 88%;
+}
+.rv-row:has(> .avatar-disc) {
+  max-width: 100%;
+}
+.rv-row.own {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+.rv-row > .avatar-disc {
+  flex: none;
+}
+.rv-bubble {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 16px 12px;
+  border-radius: 22px 22px 22px 6px;
+  background: var(--ta-white);
+  box-shadow: 0 4px 14px var(--glass-shadow);
+  color: var(--ta-ink);
+}
+.own > .rv-bubble {
+  padding-right: 8px;
+  border-radius: 22px 22px 6px 22px;
+}
+.rv-bubble.host {
+  background: var(--app-mauve-deep);
+  color: var(--ta-white);
+}
+.rv-said {
+  min-width: 0;
+}
+.rv-who {
+  display: block;
+  font-size: var(--t-small);
+  color: var(--ta-ink);
+}
+.rv-bubble.guest .rv-who {
+  color: var(--app-amber);
+}
+.rv-bubble.host .rv-who {
+  color: var(--app-mauve-tint);
+}
+.rv-text {
+  display: block;
+  font-size: var(--t-body);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.rv-pen {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px;
+  padding: 0;
+  /* 44px to tap, 36px to look at. */
+  border: 4px solid transparent;
+  border-radius: 50%;
+  background: var(--app-mauve-tint) padding-box;
+  color: var(--app-mauve-deep);
+  cursor: pointer;
+}
+.host .rv-pen {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--ta-white);
+}
+.rv-same {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 24px;
+  border-radius: 26px;
+  background: var(--ta-white);
+  box-shadow: 0 4px 14px var(--glass-shadow);
+  text-align: center;
+}
+.rv-same .rv-text {
+  margin-top: 2px;
+  font-size: var(--t-heading);
+  font-weight: 600;
+  color: var(--ta-ink);
+}
+.rv-same .rv-pen {
+  margin-top: 8px;
+}
+.rv-both {
+  font-size: var(--t-body);
+  color: var(--ta-grey);
+}
+.rv-pair {
+  display: flex;
+  margin-bottom: 14px;
+}
+.rv-pair > :last-child {
+  margin-left: -16px;
+}
+.rv-ranks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.rv-rank {
+  padding: 12px;
+  border-radius: 22px;
+  background: var(--ta-white);
+  box-shadow: 0 4px 14px var(--glass-shadow);
+}
+.rv-rank-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+.rv-rank-top .rv-pen {
+  margin: -4px -4px -4px auto;
+}
+.rv-rank ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  font-size: var(--t-body);
+  line-height: 1.35;
+  color: var(--ta-ink);
+}
+.rv-rank li + li {
+  margin-top: 8px;
+}
+.rv-rank li.match {
+  font-weight: 600;
+}
+.rv-notes {
+  flex: none;
+}
+.rv-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 0;
+  font-size: var(--t-small);
+  line-height: 1.35;
+  color: var(--ta-grey);
+}
+.rv-note span {
+  text-wrap: balance;
+}
+.rv-note:not(:has(svg)) {
+  text-align: center;
+}
+.rv-note svg {
+  flex: none;
+}
+.rv .playfoot {
+  position: relative;
+  padding-top: 16px;
+}
+.rv .playfoot-row {
+  gap: 12px;
+}
+.rv .playfoot-row > .btn {
+  min-height: 56px;
+}
+.rv .playfoot-row > .btn.backsq {
+  flex: 0 0 56px;
+  width: 56px;
+  min-width: 56px;
+  border-radius: 50%;
+}
+.rv-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* The list of questions, in its sheet. */
+.rv-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rv-list li + li {
+  border-top: 1px solid var(--ta-line);
+}
+.rv-list button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rv-list button[aria-current] {
+  background: var(--app-mauve-tint);
+}
+.rv-list-q {
+  display: block;
+  font-size: var(--t-body);
+  line-height: 1.35;
+  color: var(--ta-ink);
+}
+.rv-list-s {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--t-small);
+  color: var(--ta-grey);
 }

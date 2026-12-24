@@ -105,15 +105,17 @@ describe("the reveal ceremony", () => {
     expect(card.textContent).toContain(`${basis - 2} agreed · 2 to talk about`);
     expect(card.className).toContain("milk");
     await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
-    expect(screen.getByText(`Based on ${basis} questions you both answered`)).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: /How scores work/ }));
+    expect(screen.getByRole("dialog").textContent).toContain(`on the ${basis} questions you’ve both answered`);
   });
 
-  it("keeps 'Not a verdict' off the card and puts it on the answers screen", async () => {
+  it("keeps 'a place to start talking' off the card, and says it behind the score", async () => {
     open(deckWith(2));
     await skipToCard();
-    expect(screen.queryByText(/Not a verdict/)).toBeNull();
+    expect(screen.queryByText(/a place to start talking/)).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
-    expect(screen.getByText(/Not a verdict: a place to start talking\./)).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: /How scores work/ }));
+    expect(screen.getByText(/They’re a place to start talking\./)).toBeTruthy();
   });
 
   it("gives 100% the gold-line card; the choice of three changes only the shared image", async () => {
@@ -191,36 +193,36 @@ describe("a part with too few questions to say how far you agree", () => {
   it("has no ceremony when there are too few guesses as well", () => {
     show(MIN_BASIS - 1, false);
     expect(document.querySelector(".rc")).toBeNull();
-    expect(screen.getByRole("button", { name: "Done" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Next" })).toBeTruthy();
   });
 
-  it("shows Known on its own on the answers screen, with no empty Agree ring", async () => {
+  it("shows Known on its own on the answers screen, with no empty Agree score", async () => {
     const { qs, deck } = show(MIN_BASIS - 1, true);
     await skipToCard();
     await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
-    expect(document.querySelectorAll(".qc")).toHaveLength(qs.length);
-    expect([...document.querySelectorAll(".sring-name")].map((n) => n.textContent)).toEqual(["Known"]);
-    expect(document.querySelector(".sring svg")!.getAttribute("aria-label")).toContain(`${knowScore(qs, deck, "host").pct}%`);
-    expect(document.querySelector(".sring-none")).toBeNull();
+    const score = document.querySelector(".rv-score")!.textContent!;
+    expect(score).toContain(`${knowScore(qs, deck, "host").pct}% Known`);
+    expect(score).not.toContain("Agree");
     // "How scores work" says why, and doesn't explain a score that isn't there.
-    await userEvent.click(screen.getByRole("button", { name: "How scores work" }));
+    await userEvent.click(screen.getByRole("button", { name: /How scores work/ }));
     const how = screen.getByRole("dialog").textContent!;
     expect(how).toContain("There isn’t an Agree score here");
     expect(how).not.toContain("The same answer counts fully");
   });
 
-  it("shows no ring at all on fewer than three guesses, and keeps the filters", () => {
+  it("shows no score at all on fewer than three guesses, and keeps the filters", async () => {
     show(MIN_BASIS - 1, true, MIN_BASIS - 1);
-    expect(document.querySelector(".sring")).toBeNull();
+    expect(document.querySelector(".rv-score")).toBeNull();
     expect(screen.queryByText(/%/)).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: /See all the questions/ }));
     expect(screen.getByRole("button", { name: /^Agreed/ })).toBeTruthy();
-    expect(document.querySelectorAll(".qc").length).toBeGreaterThan(0);
+    expect(document.querySelectorAll(".rv-list li").length).toBeGreaterThan(0);
   });
 
-  it("shows both rings once there are enough to say", async () => {
+  it("shows both once there are enough to say", async () => {
     show(MIN_BASIS, true);
     await skipToCard();
     await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
-    expect([...document.querySelectorAll(".sring-name")].map((n) => n.textContent)).toEqual(["Agree", "Known"]);
+    expect(document.querySelector(".rv-score")!.textContent).toMatch(/\d+% Agree\d+% Known/);
   });
 });

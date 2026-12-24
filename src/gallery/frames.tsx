@@ -256,7 +256,7 @@ const fakePhoto = (hue: number): string => {
   return cv.toDataURL('image/jpeg', 0.82)
 }
 
-const revealTier = (id: string, title: string, hit: number, note: string, firstEver = false, more: Step[] = [], photos = false): FrameDef => {
+const revealTier = (id: string, title: string, hit: number, note: string, more: Step[] = [], photos = false): FrameDef => {
   const tuned = tunedReveal('work-money', hit)
   return {
     id, flow: 'reveal', title, note,
@@ -266,7 +266,7 @@ const revealTier = (id: string, title: string, hit: number, note: string, firstE
     steps: [{ wait: 600 }, { sel: '.rc' }, { wait: 300 }, { sel: '.rc' }, { wait: 2600 }, ...more],
     render: (c) => (
       <RevealScreen slug="work-money" level={0} role="host" deck={tuned.deck} myName="Sarah"
-        partnerName="Judah" questions={tuned.qs} firstEver={firstEver} code={c.code} pick={{ line: 0, verse: 0 }} onDone={() => {}}
+        partnerName="Judah" questions={tuned.qs} code={c.code} pick={{ line: 0, verse: 0 }} onDone={() => {}}
         myPhoto={photos ? fakePhoto(330) : undefined} partnerPhoto={photos ? fakePhoto(30) : undefined} />
     ),
   }
@@ -557,10 +557,9 @@ export const FRAMES: FrameDef[] = [
   revealTier('reveal-t2', 'Reveal: 61–80%, daybreak', 77, 'Rays, confetti and the first fireworks, all behind the card.'),
   revealTier('reveal-t3', 'Reveal: 81–99%, lift-off', 95, 'From 90% the face-down card rockets in before it flips.'),
   revealTier('reveal-t4', 'Reveal: 100%, glory', 100, 'The gold-line card, dawn and the long finale. Sharing offers three cards.'),
-  revealTier('reveal-share', 'Share your score: the preview', 77, 'Names are off until switched on.', false, [{ click: /Share your score/ }, { wait: 600 }]),
-  revealTier('reveal-share-names', 'Share your score: names on', 77, '', false, [{ click: /Share your score/ }, { wait: 300 }, { click: /Include our names/ }, { wait: 600 }]),
-  revealTier('reveal-photos', 'Reveal: with both of your photos', 77, 'Each circle shows that person’s photo when they have one.', false, [], true),
-  revealTier('reveal-first', 'Reveal: the couple’s first ever', 77, 'Adds the first-reveal line', true),
+  revealTier('reveal-share', 'Share your score: the preview', 77, 'Names are off until switched on.', [{ click: /Share your score/ }, { wait: 600 }]),
+  revealTier('reveal-share-names', 'Share your score: names on', 77, '', [{ click: /Share your score/ }, { wait: 300 }, { click: /Include our names/ }, { wait: 600 }]),
+  revealTier('reveal-photos', 'Reveal: with both of your photos', 77, 'Each circle shows that person’s photo when they have one.', [], true),
   inSession({
     id: 'reveal-notyet', flow: 'reveal', title: 'A “Not yet” answer, shown and unscored',
     session: (c) => {
@@ -571,9 +570,9 @@ export const FRAMES: FrameDef[] = [
       return sessionOf(seat(c), { decks: { [slug]: deck } })
     },
     openSlug: TOPICS.find((sl) => levelList(sl, AUD).some((l) => lvlQs(sl, l, AUD).some((q) => q.notYet))),
-    steps: [{ wait: 500 }, { scrollToText: /Not yet/ }],
+    steps: [{ wait: 500 }, { click: /See all the questions/ }, { wait: 400 }, { click: /Not yet$/ }, { wait: 700 }],
   }),
-  inSession({ id: 'reveal-answers', flow: 'reveal', title: 'Every answer, side by side (review)', session: (c) => sessionOf(seat(c), { decks: { [FULL]: fakeDeck(FULL, nLevels(FULL)) } }), openSlug: FULL, steps: [{ wait: 500 }] }),
+  inSession({ id: 'reveal-answers', flow: 'reveal', title: 'Your answers, one question at a time (review)', session: (c) => sessionOf(seat(c), { decks: { [FULL]: fakeDeck(FULL, nLevels(FULL)) } }), openSlug: FULL, steps: [{ wait: 500 }] }),
   {
     id: 'reveal-known', flow: 'reveal', title: 'Too few questions to agree on: Known on its own', note: 'About a third of parts. No empty Agree ring.',
     db: dbWith((c) => sessionOf(seat(c))),
@@ -587,7 +586,7 @@ export const FRAMES: FrameDef[] = [
     },
   },
   {
-    id: 'reveal-flags', flow: 'reveal', title: 'Worth a closer look, inside the card', note: 'The reason sits in the card. No banner.',
+    id: 'reveal-flags', flow: 'reveal', title: 'Your answers: why one is worth a closer look', note: 'One small line under your two answers.',
     db: dbWith((c) => sessionOf(seat(c))),
     render: (c) => (
       <RevealScreen slug={FULL} level={0} role="host" deck={flagDeck(FULL)} myName="Sarah" partnerName="Judah"
@@ -595,6 +594,46 @@ export const FRAMES: FrameDef[] = [
     ),
   },
 
+  {
+    id: 'reveal-longest', flow: 'reveal', title: 'Your answers: the longest questions, seen by the one who joined', note: 'A line, a choice, a ranking, the same point and written answers, at their longest, with photos.',
+    db: dbWith((c) => sessionOf(seat(c))),
+    render: (c) => {
+      const all = TOPICS.flatMap((sl) => levelList(sl, AUD).flatMap((l) => lvlQs(sl, l, AUD)))
+      const size = (q: Question) => q.q.length + Math.max(...(q.steps ?? q.opts ?? ['']).map((x) => x.length))
+      const longest = (type: string, want: (q: Question) => boolean = () => true) =>
+        all.filter((q) => q.type === type && want(q)).sort((a, b) => size(b) - size(a))[0]
+      const scale = longest('scale', (q) => !!q.steps && !!q.guessable)
+      const same = longest('scale', (q) => !!q.steps && q.id !== scale.id)
+      const mc = longest('mc', (q) => !q.who)
+      const rank = longest('rank')
+      const open = longest('open')
+      const by = (q: Question) => q.opts!.map((_, i) => ({ i, n: q.opts![i].length })).sort((a, b) => b.n - a.n).map((x) => x.i)
+      const order = rank.opts!.map((_, i) => i)
+      const words = 'I would love us to keep one evening a week for the two of us, even when work is busy and the days get away from us.'
+      return (
+        <RevealScreen slug={deckOf(scale.id)!} level={0} role="guest" myName="Judah" partnerName="Sarah" questions={[scale, mc, rank, same, open]}
+          deck={{
+            answers: {
+              [scale.id]: { host: 5, guest: 2 }, [mc.id]: { host: by(mc)[0], guest: by(mc)[1] },
+              [rank.id]: { host: order.join(','), guest: [...order].reverse().join(',') },
+              [same.id]: { host: 5, guest: 5 }, [open.id]: { host: words, guest: words },
+            },
+            guesses: { [scale.id]: { host: 4, guest: 1 }, [mc.id]: { host: by(mc)[0], guest: by(mc)[1] } },
+            talks: { [mc.id]: { pinned: { host: true } } },
+          }}
+          myPhoto={fakePhoto(30)} partnerPhoto={fakePhoto(330)} review code={c.code} onDone={() => {}} />
+      )
+    },
+  },
+  {
+    id: 'reveal-list', flow: 'reveal', title: 'Your answers: all the questions, to jump to one', note: 'Tap the thin line at the top. The filters live here.',
+    db: dbWith((c) => sessionOf(seat(c))),
+    steps: [{ wait: 300 }, { click: /See all the questions/ }, { wait: 500 }],
+    render: (c) => (
+      <RevealScreen slug={FULL} level={0} role="host" deck={{ ...flagDeck(FULL), talks: { [lvlQs(FULL, 0, AUD)[1].id]: { pinned: { host: true } } } }}
+        myName="Sarah" partnerName="Judah" questions={lvlQs(FULL, 0, AUD)} review code={c.code} onDone={() => {}} />
+    ),
+  },
   {
     id: 'reveal-change', flow: 'reveal', title: 'Change my answer, once you’ve both seen it', note: 'Opens on the answer you gave, and says Judah will see the new one. A deeper question asks how much it matters too.',
     db: dbWith((c) => sessionOf(seat(c))),

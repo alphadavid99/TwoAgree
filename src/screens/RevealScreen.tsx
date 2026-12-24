@@ -1,6 +1,6 @@
-import { useRef, useState, type ReactNode } from "react";
-import { Mark } from "../brand/Mark";
-import { lvlQs, nLevels, partNo } from "../lib/leveling";
+import { useEffect, useRef, useState } from "react";
+import { Bookmark, ChevronLeft, ChevronRight } from "lucide-react";
+import { lvlQs, nLevels, partName, partNo } from "../lib/leveling";
 import { useAud } from "../lib/audContext";
 import {
   overall,
@@ -11,35 +11,29 @@ import {
   isNotYet,
   other,
   scoreQ,
-  inMyFrame,
-  isMirror,
   jointQuestions,
   type DeckData,
   type Role,
   type Verdict,
-  type AnswerValue,
-  type ScoreResult,
 } from "../lib/scoring";
-import { type Question } from "../lib/questions";
+import { deckOf, type Question } from "../lib/questions";
 import { celebrationTier } from "../lib/celebrate";
 import { defaultFinish, shareFinishes } from "../lib/ceremony";
+import { iconLine } from "../lib/iconLine";
 import { RevealCeremony, type CeremonyRow } from "./RevealCeremony";
 import { revealWords, type Pick } from "../lib/reveal";
 import { ScoreShare } from "../components/ScoreShare";
 import { shareTopic } from "../lib/shareTopic";
-import { talkStateOf, type TalkState } from "../lib/talks";
-import { useEdgeFade } from "../hooks/useEdgeFade";
-import { ScoreRings } from "../components/ScoreRings";
-import { scaleText, scaleWord } from "../lib/answerWords";
-import { partName } from "../lib/leveling";
-import { answerText } from "../lib/discoveries";
-import { deckOf } from "../lib/questions";
+import { isPinned, talkStateOf } from "../lib/talks";
 import { changeOpenAnswer, writeTalkPin } from "../lib/session";
 import { deckName, localizeQuestion } from "../lib/questions.fr";
-import { asTheirs, optText, withNames } from "../lib/who";
+import { firstName, withNames } from "../lib/who";
+import { AnswerList, AnswerNotes, AnswerPage, Note, type Filter, type Kind } from "../components/AnswerPage";
 import { ChangeAnswer, type Change } from "../components/ChangeAnswer";
-import { TopBar } from "../components/TopBar";
-import { Avatar, toneFor } from "../components/Avatar";
+import { HowScores } from "../components/HowScores";
+import { IconClose } from "../components/icons";
+import { MoreBelow, useMoreBelow } from "../components/MoreBelow";
+import { toneFor } from "../components/Avatar";
 import { useT, useLang } from "../lib/i18n";
 
 // Display labels for each verdict when the language is French.
@@ -51,16 +45,8 @@ const VERDICT_FR: Record<Verdict, string> = {
   Shared: "Partagé",
 };
 
-// The kit's badge for each verdict: words in brand colours (item 13/16).
-const VERDICT_BADGE: Record<Verdict, string> = {
-  Agreed: "agreed",
-  Close: "close",
-  "Worth a chat": "chat",
-  Complementary: "comp",
-  Shared: "shared",
-};
-
-type Filter = "all" | "different" | "agreed" | "talk";
+/** Up to this many questions get a step each; more share one bar. */
+const MAX_STEPS = 12;
 
 /** An answer you've just changed here: how the save went, what to try again,
  *  and the score as it was, so the card can say when it moved. */
@@ -84,7 +70,6 @@ export default function RevealScreen({
   partnerPhoto,
   questions,
   review = false,
-  firstEver = false,
   code,
   talkFirst = false,
   title,
@@ -115,9 +100,6 @@ export default function RevealScreen({
   // reopened to see the full per-question breakdown (what each of you answered).
   questions?: Question[];
   review?: boolean;
-  // The couple's very first reveal. It's the moment they decide the core loop
-  // is worth it, so it earns one line the hundredth reveal doesn't get.
-  firstEver?: boolean;
   // The session code enables the talk loop on each card. Omitted where there's
   // no session to write to (the onboarding preview reveal).
   code?: string;
@@ -130,7 +112,6 @@ export default function RevealScreen({
 }) {
   const t = useT();
   const lang = useLang();
-  const fadePills = useEdgeFade<HTMLDivElement>();
   const aud = useAud();
   const qs = questions ?? lvlQs(slug, level, aud);
   const data = deck ?? {};
@@ -146,29 +127,34 @@ export default function RevealScreen({
   // Only questions where agreement matters count, or read as a difference.
   // On the rest, a different answer is just something to know.
   const counted = new Set(unscored ? [] : agreeQuestions(qs, data).map((q) => q.id));
-  const jointRaw = jointQuestions(qs, data);
+  const joint = jointQuestions(qs, data);
   // Both answered, at least one with "Not yet": shown, never scored.
   const notYet = qs.filter((q) => {
     const a = data.answers?.[q.id];
     return a?.host != null && a?.guest != null && (isNotYet(a.host) || isNotYet(a.guest));
   });
-  const VERDICT_ORDER: Record<Verdict, number> = {
-    "Worth a chat": 0,
-    Close: 1,
-    Complementary: 2,
-    Agreed: 3,
-    Shared: 4,
-  };
-  const rank = (q: Question) => (counted.has(q.id) ? VERDICT_ORDER[scoreQ(q, data, role).verdict] : 5);
-  // The order you opened it in: a card you change stays where it is.
-  const [firstRank] = useState(() => new Map(jointRaw.map((q) => [q.id, rank(q)])));
-  const at = (q: Question) => firstRank.get(q.id) ?? rank(q);
-  const joint = talkFirst ? [...jointRaw].sort((a, b) => at(a) - at(b)) : jointRaw;
+  // One page each, in the order asked; from Together, where you differ first.
+  // The order is the one you opened it in: one you change stays where it is.
+  const VERDICT_ORDER: Record<Verdict, number> = { "Worth a chat": 0, Close: 1, Complementary: 2, Agreed: 3, Shared: 4 };
+  const here = new Set([...joint, ...notYet].map((q) => q.id));
+  const [firstRank] = useState(
+    () => new Map(qs.map((q) => [q.id, counted.has(q.id) ? VERDICT_ORDER[scoreQ(q, data, role).verdict] : 5])),
+  );
+  const asked = qs.filter((q) => here.has(q.id));
+  const pages = talkFirst ? [...asked].sort((a, b) => (firstRank.get(a.id) ?? 5) - (firstRank.get(b.id) ?? 5)) : asked;
+  const [cur, setCur] = useState(() => pages[0]?.id);
+  const [dir, setDir] = useState<"on" | "back">("on");
+  const [listing, setListing] = useState(false);
+  const [how, setHow] = useState(false);
+  const [flash, setFlash] = useState<string | null>(null);
+  const flashTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(flashTimer.current), []);
+  const body = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   // A custom question list (review or Path) is single-part, so never touch the
   // deck-leveling helpers with a slug that may not be a real deck.
   const multi = questions ? false : nLevels(slug, aud) > 1;
   const hasScore = counted.size > 0 || know.made > 0;
-  // Filters open on All (item 13).
   const [filter, setFilter] = useState<Filter>("all");
 
   // ---- The Level-Up moment (fresh reveals only) ----
@@ -188,6 +174,7 @@ export default function RevealScreen({
   const [phase, setPhase] = useState<"ceremony" | "answers">(
     ceremony ? "ceremony" : "answers",
   );
+  const below = useMoreBelow(body, `${phase}-${cur}`);
   const tier = celebrationTier(pct ?? 0);
   // The same line and verse for both of you (picked when the part opened).
   const words = revealWords(pct ?? 0, pick, `${code ?? ""}|${slug}|${level}`);
@@ -209,6 +196,29 @@ export default function RevealScreen({
     changeOpenAnswer(code, qid, role, change.value, change.moved, change.imp).then(
       () => land("saved"),
       () => land("failed"),
+    );
+  };
+
+  // What became of an answer changed since it opened. A guess about one isn't
+  // counted, and it says so.
+  const changedNote = (q: Question) => {
+    const mine = !!data.changed?.[q.id]?.[role];
+    const theirs = !!data.changed?.[q.id]?.[other(role)];
+    if (!code || (!mine && !theirs)) return null;
+    const them = firstName(partnerName);
+    const guesses = kindOf(q) === "share" ? undefined : data.guesses?.[q.id];
+    return (
+      <Note>
+        {mine && theirs
+          ? t("You’ve both changed your answers since this opened.", "Vous avez tous deux changé votre réponse depuis.")
+          : mine
+            ? guesses?.[other(role)] != null
+              ? t(`You’ve changed your answer, so ${them}’s guess isn’t counted.`, `Vous avez changé votre réponse : l’intuition de ${them} n’est plus comptée.`)
+              : t("You’ve changed your answer since this opened.", "Vous avez changé votre réponse depuis.")
+            : guesses?.[role] != null
+              ? t(`${them} has changed this answer, so your guess isn’t counted.`, `${them} a changé sa réponse : votre intuition n’est plus comptée.`)
+              : t(`${them} has changed this answer since it opened.`, `${them} a changé sa réponse depuis.`)}
+      </Note>
     );
   };
 
@@ -280,177 +290,268 @@ export default function RevealScreen({
     );
   }
 
-  // ---- Your answers, side by side (item 13) ----
-  // Filters open on All. "Different" is everything you didn't agree on (Close
-  // and Worth a chat); "To talk" is what either of you has put on the list.
-  const scored = joint.map((q) => ({ q, r: scoreQ(q, data, role), talk: code ? talkStateOf(deckOf(q.id) ?? slug, q, data, role) : undefined }));
-  const onList = (x: { talk?: TalkState }) => !!x.talk && (x.talk.pinnedByMe || x.talk.pinnedByThem) && !x.talk.closed;
-  const isAgreed = (x: { q: Question; r: ScoreResult }) => counted.has(x.q.id) && (x.r.verdict === "Agreed" || x.r.verdict === "Complementary");
-  const isDifferent = (x: { q: Question; r: ScoreResult }) => counted.has(x.q.id) && !isAgreed(x);
-  const counts = {
-    all: scored.length + notYet.length,
-    different: scored.filter(isDifferent).length,
-    agreed: scored.filter(isAgreed).length,
-    talk: scored.filter(onList).length,
-  };
-  // One you've just changed stays put, so you see what became of it.
-  const shown = scored.filter((x) =>
-    filter === "all" || changes[x.q.id] ? true : filter === "different" ? isDifferent(x) : filter === "agreed" ? isAgreed(x) : onList(x),
-  );
-  const kindOf = (q: Question) => (unscored || q.disclosure ? "share" : counted.has(q.id) ? "agree" : "know");
+  // ---- Your answers, one question at a time (Dave, Dec 2026) ----
+  const person = (r: Role) => ({ name: names[r], photo: r === role ? myPhoto : partnerPhoto, role: r });
+  const kindOf = (q: Question): Kind => (unscored || q.disclosure ? "share" : counted.has(q.id) ? "agree" : "know");
   const score = byAgree && !countsOnly && !unscored ? pct : null;
-  const foot = (q: Question, talk?: TalkState) =>
-    code ? (
-      <CardFoot
-        t={t}
-        talk={talk}
-        onPin={(on) => void writeTalkPin(code, q.id, role, on)}
-        onChange={() => setChanging(q.id)}
-        partnerName={partnerName}
-        mine={!!data.changed?.[q.id]?.[role]}
-        theirs={!!data.changed?.[q.id]?.[other(role)]}
-        guessed={{
-          me: kindOf(q) !== "share" && data.guesses?.[q.id]?.[role] != null,
-          them: kindOf(q) !== "share" && data.guesses?.[q.id]?.[other(role)] != null,
-        }}
-        just={changes[q.id]}
-        score={score}
-        onRetry={() => saveChange(q.id, changes[q.id].change, changes[q.id].from)}
-      />
-    ) : null;
+  const waiting = new Set(notYet.map((q) => q.id));
+  const talkOf = (q: Question) => (code ? talkStateOf(deckOf(q.id) ?? slug, q, data, role) : undefined);
+  const items = pages.map((q) => {
+    const r = scoreQ(q, data, role);
+    const talk = talkOf(q);
+    const counts = counted.has(q.id);
+    const agreed = counts && (r.verdict === "Agreed" || r.verdict === "Complementary");
+    return {
+      q,
+      agreed,
+      different: counts && !agreed,
+      onList: !!talk && isPinned(talk) && !talk.closed,
+      state: waiting.has(q.id)
+        ? t("Not yet", "Pas encore")
+        : q.type === "open" || kindOf(q) === "share"
+          ? undefined
+          : agreed
+            ? t("Agreed", "D’accord")
+            : !counts && r.score === 1
+              ? t("The same", "Pareil")
+              : t("Different", "Différent"),
+    };
+  });
+  const inFilter = (k: Filter) =>
+    items.filter((x) => (k === "all" ? true : k === "different" ? x.different : k === "agreed" ? x.agreed : x.onList));
+  const FILTERS: [Filter, string][] = [
+    ["all", t("All", "Tout")],
+    ["different", t("Different", "Différent")],
+    ["agreed", t("Agreed", "D’accord")],
+    ["talk", t("To talk", "À aborder")],
+  ];
+
+  const at = Math.max(0, pages.findIndex((q) => q.id === cur));
+  const q = pages[at] as Question | undefined;
+  const go = (to: number) => {
+    const next = pages[to];
+    if (!next) return;
+    setDir(to < at ? "back" : "on");
+    setCur(next.id);
+    setFlash(null);
+    body.current?.scrollTo?.({ top: 0 });
+  };
+  const talk = q && talkOf(q);
+  const saved = !!talk && isPinned(talk);
+  const say = (text: string) => {
+    clearTimeout(flashTimer.current);
+    setFlash(text);
+    flashTimer.current = setTimeout(() => setFlash(null), 3000);
+  };
+  // The list is shared, so it reads the same whoever added it; only the person
+  // who added it can take it off again.
+  const pin = () => {
+    if (!q || !code || !talk) return;
+    if (saved && !talk.pinnedByMe) {
+      const them = firstName(partnerName);
+      return say(t(`${them} added this to your talk list`, `${them} l’a ajouté à votre liste`));
+    }
+    void writeTalkPin(code, q.id, role, !talk.pinnedByMe);
+    say(talk.pinnedByMe ? t("Taken off your talk list", "Retiré de votre liste") : t("Added to your talk list", "Ajouté à votre liste à aborder"));
+  };
   const editing = changing ? qs.find((q) => q.id === changing) : undefined;
   const editingMine = editing && data.answers?.[editing.id]?.[role];
   const partLabel = [title ?? deckName(slug, lang), !review && multi ? partName(slug, level) : ""]
     .filter(Boolean)
     .join(" · ");
-  const FILTERS: [Filter, string, string][] = [
-    ["all", "All", "Tout"],
-    ["different", "Different", "Différent"],
-    ["agreed", "Agreed", "D’accord"],
-    ["talk", "To talk", "À aborder"],
-  ];
-  const pickFilter = (k: Filter) => {
-    setFilter(k);
-    // What was held in place goes where it belongs now, unless it still needs you.
-    setChanges((c) => Object.fromEntries(Object.entries(c).filter(([, x]) => x.state !== "saved")));
-  };
-  const filters = counted.size ? (
-    <div ref={fadePills} className="fpills" role="group" aria-label={t("Show", "Afficher")}>
-      {FILTERS.map(([k, en, fr]) => (
-        <button key={k} type="button" className="fpill" aria-pressed={filter === k} onClick={() => pickFilter(k)}>
-          {t(en, fr)}
-          <span className="n">{counts[k]}</span>
-        </button>
-      ))}
-    </div>
-  ) : null;
+  const heading = hasScore && !unscored ? t("Your answers, side by side", "Vos réponses, face à face") : t("What you each said", "Ce que chacun a dit");
+  const place = t(`Question ${at + 1} of ${pages.length}`, `Question ${at + 1} sur ${pages.length}`);
+  const just = q && changes[q.id];
+  const last = at >= pages.length - 1;
 
   return (
-    <section>
-      <TopBar onExit={onDone} />
-      <div className="eyebrow center" style={{ marginTop: 10 }}>
-        {partLabel}
-      </div>
-      <h1 className="h1 center" style={{ margin: "4px 0 0" }}>
-        {hasScore && !unscored ? t("Your answers, side by side", "Vos réponses, face à face") : t("What you each said", "Ce que chacun a dit")}
-      </h1>
-      {/* Fresh from the ceremony: the range's line and verse, the first-reveal
-          line, and the reminder that used to sit on the reveal itself. */}
-      {ceremony && byAgree && (
-        <div className="rc-words">
-          <p className="rc-words-line">{words.line}</p>
-          <p className="rc-words-verse">
-            “{words.verse.text}” <span>{words.verse.ref}</span>
-          </p>
-          {firstEver && (
-            <p className="rc-words-note">
-              {t(
-                "Your first reveal: this is where the two of you meet.",
-                "Votre première révélation, c’est ici que vous vous retrouvez.",
-              )}
-            </p>
+    <section className="playscreen pfix rv">
+      <div className="phead">
+        <div className="rv-top">
+          <button className="pcircle" type="button" onClick={onDone} aria-label={t("Close and go home", "Fermer et revenir à l’accueil")}>
+            <IconClose size={20} />
+          </button>
+          {rings ? (
+            <>
+              <h1 className="sr-only">{heading}</h1>
+              <button className="rv-score" type="button" onClick={() => setHow(true)}>
+                {byAgree && (
+                  <span>
+                    <b>{pct}%</b> {t("Agree", "D’accord")}
+                  </span>
+                )}
+                {know.pct != null && (
+                  <span>
+                    <b>{know.pct}%</b> {t("Known", "Connus")}
+                  </span>
+                )}
+                <span className="sr-only">{t("How scores work", "Comment fonctionnent les scores")}</span>
+              </button>
+            </>
+          ) : (
+            <h1 className="rv-title">
+              {unscored ? heading : partLabel}
+              {!unscored && <span className="sr-only">: {heading}</span>}
+            </h1>
           )}
-          <p className="rc-words-note">
-            {t(
-              `Based on ${basis} question${basis === 1 ? "" : "s"} you both answered`,
-              `Sur ${basis} question${basis === 1 ? "" : "s"} auxquelles vous avez tous deux répondu`,
-            )}
-          </p>
-          {pct != null && pct < 100 && (
-            <p className="rc-words-note">
-              {t("Not a verdict: a place to start talking.", "Pas un verdict, un point de départ pour discuter.")}
-            </p>
+          {talk ? (
+            <button
+              className="pcircle rv-mark"
+              type="button"
+              aria-pressed={saved}
+              aria-label={t("Talk about this", "En parler")}
+              onClick={pin}
+            >
+              <Bookmark size={20} strokeWidth={iconLine(20)} absoluteStrokeWidth aria-hidden="true" />
+            </button>
+          ) : (
+            <span className="rv-gap" />
           )}
         </div>
-      )}
-      {rings ? (
-        <ScoreRings
-          agree={byAgree ? pct : null}
-          basis={basis}
-          known={know.pct}
-          right={know.right}
-          made={know.made}
-          sticky={filters}
-        />
-      ) : (
-        filters && <div style={{ marginTop: 12 }}>{filters}</div>
-      )}
+        {pages.length > 1 && (
+          <button className="rv-prog" type="button" onClick={() => setListing(true)}>
+            {pages.length <= MAX_STEPS ? (
+              <span className="rv-steps" aria-hidden="true">
+                {pages.map((p, i) => (
+                  <i key={p.id} className={i <= at ? "on" : ""} />
+                ))}
+              </span>
+            ) : (
+              <>
+                <span className="rv-steps" aria-hidden="true">
+                  <i>
+                    <b style={{ width: `${((at + 1) / pages.length) * 100}%` }} />
+                  </i>
+                </span>
+                <span className="rv-count" aria-hidden="true">
+                  {t(`${at + 1} of ${pages.length}`, `${at + 1} sur ${pages.length}`)}
+                </span>
+              </>
+            )}
+            <span className="sr-only">
+              {place}. {t("See all the questions", "Voir toutes les questions")}
+            </span>
+          </button>
+        )}
+        <span className="sr-only" role="status">{pages.length > 1 && q ? place : ""}</span>
+      </div>
 
-      <div className="qbreak" style={{ marginTop: 12 }}>
-        {shown.map(({ q, r, talk }, i) => {
-          const lq = withNames(localizeQuestion(q, lang), names);
-          return (
-            <QCard
-              key={q.id}
-              q={lq}
-              r={r}
-              t={t}
-              myName={myName}
-              partnerName={partnerName}
-              role={role}
+      <div
+        ref={body}
+        className={`rv-body${below.hidden ? " more" : ""}`}
+        onTouchStart={(e) => {
+          swipe.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        }}
+        onTouchEnd={(e) => {
+          const from = swipe.current;
+          swipe.current = null;
+          if (!from) return;
+          const dx = e.changedTouches[0].clientX - from.x;
+          const dy = e.changedTouches[0].clientY - from.y;
+          if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.8) go(at + (dx < 0 ? 1 : -1));
+        }}
+      >
+        {q ? (
+          <div key={q.id} className={`rv-page glide-in${dir === "back" ? " from-left" : ""}`} data-q={q.id}>
+            <AnswerPage
+              q={withNames(localizeQuestion(q, lang), names)}
+              mine={data.answers?.[q.id]?.[role]}
+              theirs={data.answers?.[q.id]?.[other(role)]}
+              r={scoreQ(q, data, role)}
+              me={person(role)}
+              them={person(other(role))}
               kind={kindOf(q)}
-              delay={Math.min(i * 50, 500)}
-              foot={foot(q, talk)}
+              onChange={code ? () => setChanging(q.id) : undefined}
             />
-          );
-        })}
-        {/* "Not yet" is shown, unscored (item 12): your partner sees it was
-            set aside, and it can still be talked about. */}
-        {notYet
-          .filter((q) => filter === "all" || changes[q.id])
-          .map((q) => {
-            const lq = withNames(localizeQuestion(q, lang), names);
-            const talkSlug = deckOf(q.id) ?? slug;
-            return (
-              <NotYetCard
-                key={q.id}
-                q={lq}
-                mine={data.answers?.[q.id]?.[role]}
-                theirs={data.answers?.[q.id]?.[other(role)]}
-                myName={myName}
-                partnerName={partnerName}
-                t={t}
-                foot={foot(q, talkStateOf(talkSlug, q, data, role))}
-              />
-            );
-          })}
-        {shown.length === 0 && !(filter === "all" && notYet.length) && (
-          <div className="qc" style={{ borderLeftColor: "var(--sub)" }}>
-            <div className="helper">
-              {filter === "all"
-                ? t(
-                    "Nothing opened here. You can still talk about any of it.",
-                    "Rien ne s’est ouvert ici. Vous pouvez quand même en parler.",
-                  )
-                : t("Nothing here yet.", "Rien ici pour l’instant.")}
+            <div className="rv-notes">
+              <div role="status">
+                {flash ? (
+                  <Note icon="check">{flash}</Note>
+                ) : just?.state === "saving" ? (
+                  <Note>{t("Saving…", "Enregistrement…")}</Note>
+                ) : just?.state === "saved" ? (
+                  <Note icon="check">
+                    {just.from != null && score != null && just.from !== score
+                      ? t(`Saved. You now agree ${score}%.`, `Enregistré. Vous êtes maintenant d’accord à ${score} %.`)
+                      : t("Saved", "Enregistré")}
+                  </Note>
+                ) : null}
+              </div>
+              {just?.state === "failed" && (
+                <div className="savefail" role="alert">
+                  <span>{t("Your new answer didn’t save.", "Votre nouvelle réponse n’a pas été enregistrée.")}</span>
+                  <button className="btn out" type="button" onClick={() => saveChange(q.id, just.change, just.from)}>
+                    {t("Try again", "Réessayer")}
+                  </button>
+                </div>
+              )}
+              {!flash && (
+                <>
+                  {changedNote(q)}
+                  {waiting.has(q.id) ? (
+                    <Note>{t("“Not yet” isn’t scored. You can still talk about it.", "« Pas encore » n’est pas compté. Vous pouvez en parler.")}</Note>
+                  ) : (
+                    <AnswerNotes q={withNames(localizeQuestion(q, lang), names)} r={scoreQ(q, data, role)} kind={kindOf(q)} partnerName={partnerName} />
+                  )}
+                </>
+              )}
             </div>
           </div>
+        ) : (
+          <p className="helper center">
+            {t("Nothing opened here. You can still talk about any of it.", "Rien ne s’est ouvert ici. Vous pouvez quand même en parler.")}
+          </p>
         )}
       </div>
 
-      <button className="btn pill" type="button" onClick={onDone}>
-        {t("Done", "Terminé")}
-      </button>
+      <div className="playfoot">
+        <MoreBelow below={below} />
+        <div className="playfoot-row">
+          {at > 0 && (
+            <button className="btn out backsq" type="button" onClick={() => go(at - 1)} aria-label={t("Back to the previous question", "Revenir à la question précédente")}>
+              <ChevronLeft size={22} strokeWidth={iconLine(22)} absoluteStrokeWidth aria-hidden="true" />
+            </button>
+          )}
+          <button className="btn" type="button" onClick={last ? onDone : () => go(at + 1)}>
+            {last ? (
+              t("Done", "Terminé")
+            ) : (
+              <span className="rv-next">
+                {t("Next", "Suivant")}
+                <ChevronRight size={20} strokeWidth={iconLine(20)} absoluteStrokeWidth aria-hidden="true" />
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {how && (
+        <HowScores
+          agree={{ pct: byAgree ? pct : null, basis }}
+          known={{ pct: know.pct, right: know.right, made: know.made }}
+          onClose={() => setHow(false)}
+        />
+      )}
+      {listing && (
+        <AnswerList
+          where={partLabel}
+          rows={inFilter(filter).map((x) => ({
+            id: x.q.id,
+            text: withNames(localizeQuestion(x.q, lang), names).q,
+            state: x.state,
+            onList: x.onList,
+          }))}
+          current={q?.id}
+          filters={counted.size ? FILTERS.map(([key, label]) => ({ key, label, n: inFilter(key).length })) : []}
+          filter={filter}
+          onFilter={setFilter}
+          onPick={(id) => {
+            setListing(false);
+            go(pages.findIndex((x) => x.id === id));
+          }}
+          onClose={() => setListing(false)}
+        />
+      )}
       {editing && editingMine != null && (
         <ChangeAnswer
           key={editing.id}
@@ -474,502 +575,3 @@ export default function RevealScreen({
     </section>
   );
 }
-
-const firstOf = (n: string) => n.trim().split(/\s+/)[0] || n;
-
-// Why a card is worth a closer look (item 13): said inside the card, with its
-// reason, never as a banner. Null when nothing stands out.
-function closerLook(r: ScoreResult, partnerName: string, t: (en: string, fr: string) => string): string | null {
-  const agreed = r.verdict === "Agreed" || r.verdict === "Complementary";
-  if (r.flags.includes("risk"))
-    return t("you both chose this, and it is worth talking about", "vous l’avez choisi tous les deux, et cela mérite d’en parler");
-  if (!agreed && (r.impMe ?? 0) >= 4 && (r.impTh ?? 0) >= 4)
-    return t("you both said this matters a lot", "vous avez tous deux dit que cela compte beaucoup");
-  if (r.flags.includes("unevenStakes")) {
-    return (r.impMe ?? 0) > (r.impTh ?? 0)
-      ? t("it matters a lot more to you", "cela compte bien plus pour vous")
-      : t(`it matters a lot more to ${firstOf(partnerName)}`, `cela compte bien plus pour ${firstOf(partnerName)}`);
-  }
-  if (r.flags.includes("blindSpot")) {
-    const iMissed = !!r.guessed && !r.guessRight;
-    const theyMissed = !!r.theyGuessed && !r.theyGuessRight;
-    if (iMissed && theyMissed) return t("neither of you saw this coming", "aucun de vous ne s’y attendait");
-    if (iMissed) return t("you didn’t see this coming", "vous ne vous y attendiez pas");
-    return t(`${firstOf(partnerName)} didn’t see this coming`, `${firstOf(partnerName)} ne s’y attendait pas`);
-  }
-  return null;
-}
-
-// A guess in words, from the answer itself (scale → "Strongly", choice → its
-// text), so a bad stored value is never shown as a number.
-function guessWords(q: Question, v: AnswerValue | undefined, t: (en: string, fr: string) => string): string {
-  if (v == null) return "—";
-  if (q.type === "scale") return scaleWord(v, t);
-  return optText(q, v) ?? "—";
-}
-
-// One card per question (item 13): the badge in brand colours, the answers as
-// the question screen showed them (an answer track for a scale, named rows for
-// a choice), "Worth a closer look" with its reason, guesses in words and a
-// quiet "+ Add to talk about".
-function QCard({
-  q,
-  r,
-  t,
-  myName,
-  partnerName,
-  role,
-  kind,
-  delay,
-  foot,
-}: {
-  /** "agree": agreement matters and counts. "know": the same or different is
-   *  just something to know. "share": what you each said, nothing more. */
-  kind: "agree" | "know" | "share";
-  q: Question;
-  r: ScoreResult;
-  t: (en: string, fr: string) => string;
-  myName: string;
-  partnerName: string;
-  role: Role;
-  delay: number;
-  // What you can do with it (CardFoot). Absent in contexts with no session to
-  // write to (the onboarding preview reveal), where the card is read-only.
-  foot?: ReactNode;
-}) {
-  const me = { name: myName, tone: toneFor(role) };
-  const them = { name: partnerName, tone: toneFor(other(role)) };
-  const look = q.type === "open" || kind !== "agree" ? null : closerLook(r, partnerName, t);
-  const pName = firstOf(partnerName);
-  return (
-    <div className="qc row-rise" style={{ animationDelay: `${delay}ms` }}>
-      <div className="qc-head">
-        <div className="qc-q">{q.q}</div>
-        {q.type !== "open" && kind === "agree" && (
-          <span className={`kbadge ${VERDICT_BADGE[r.verdict]}`}>
-            {t(r.verdict, VERDICT_FR[r.verdict])}
-          </span>
-        )}
-        {q.type !== "open" && kind === "know" && (
-          <span className="kbadge shared">{r.score === 1 ? t("The same", "Pareil") : t("Different", "Différent")}</span>
-        )}
-      </div>
-
-      {look && (
-        <div className="qc-look">
-          <span aria-hidden="true">✦</span>
-          <span>
-            {t("Worth a closer look", "À regarder de plus près")}: {look}
-          </span>
-        </div>
-      )}
-
-      {q.type === "scale" && <AnswerTrack q={q} r={r} t={t} me={me} them={them} />}
-
-      {q.type === "mc" && <McBody q={q} r={r} t={t} me={me} them={them} />}
-
-      {q.type === "rank" && r.A && r.B && (
-        <RankBody q={q} r={r} t={t} myName={myName} partnerName={partnerName} />
-      )}
-
-      {q.type === "open" && (
-        <div className="openq">
-          <Quote name={myName} tone={me.tone === "berry" ? "s" : "j"} text={String(r.me ?? "—")} />
-          <Quote name={partnerName} tone={them.tone === "berry" ? "s" : "j"} text={String(r.th ?? "—")} />
-        </div>
-      )}
-
-      {r.verdict === "Complementary" && kind === "agree" && (
-        <div className="qc-note comp">
-          {t("Different, and that works well together.", "Différent, et cela se complète bien.")}
-        </div>
-      )}
-
-      {/* 110 questions carry a verse anchor: on a difference, shared ground
-          to start from. */}
-      {q.ref && kind === "agree" && r.verdict === "Worth a chat" && <div className="qc-ref">{q.ref}</div>}
-
-      {kind !== "share" && (r.guessed || r.theyGuessed) && (
-        <div className="guessrow">
-          {r.guessRight && r.theyGuessRight ? (
-            <span className="gtag gok">✓ {t("You both guessed right", "Vous avez tous deux deviné juste")}</span>
-          ) : (
-            <>
-              {/* ○ for a miss, not ✗: a surprise about the person you love,
-                  not a mark against you. */}
-              {r.guessed &&
-                (r.guessRight ? (
-                  <span className="gtag gok">✓ {t("You guessed right", "Vous avez deviné juste")}</span>
-                ) : (
-                  <span className="gtag">
-                    ○ {t("You guessed", "Vous pensiez")} <b>{guessWords(asTheirs(q), r.guess, t)}</b>
-                  </span>
-                ))}
-              {r.theyGuessed &&
-                (r.theyGuessRight ? (
-                  <span className="gtag gok">
-                    ✓ {t(`${pName} guessed right`, `${pName} a deviné juste`)}
-                  </span>
-                ) : (
-                  <span className="gtag">
-                    ○ {t(`${pName} guessed`, `${pName} pensait`)} <b>{guessWords(q, r.theirGuess, t)}</b>
-                  </span>
-                ))}
-            </>
-          )}
-        </div>
-      )}
-
-      {foot}
-    </div>
-  );
-}
-
-// The foot of a card: what became of an answer that was changed, then the two
-// quiet links, "Change my answer" and "+ Add to talk about".
-function CardFoot({
-  t,
-  talk,
-  onPin,
-  onChange,
-  partnerName,
-  mine,
-  theirs,
-  guessed,
-  just,
-  score,
-  onRetry,
-}: {
-  t: (en: string, fr: string) => string;
-  talk?: TalkState;
-  onPin: (on: boolean) => void;
-  onChange: () => void;
-  partnerName: string;
-  /** Whose answer has been changed since it opened. */
-  mine: boolean;
-  theirs: boolean;
-  /** Who had guessed: a guess about an answer since changed isn't counted. */
-  guessed: { me: boolean; them: boolean };
-  /** You've changed it just now. */
-  just?: Changed;
-  /** Your Agree score as it stands, where this screen shows one. */
-  score: number | null;
-  onRetry: () => void;
-}) {
-  const them = firstOf(partnerName);
-  const note =
-    mine && theirs
-      ? t("You’ve both changed your answers since this opened.", "Vous avez tous deux changé votre réponse depuis.")
-      : mine
-        ? guessed.them
-          ? t(`You’ve changed your answer, so ${them}’s guess isn’t counted.`, `Vous avez changé votre réponse : l’intuition de ${them} n’est plus comptée.`)
-          : t("You’ve changed your answer since this opened.", "Vous avez changé votre réponse depuis.")
-        : theirs
-          ? guessed.me
-            ? t(`${them} has changed this answer, so your guess isn’t counted.`, `${them} a changé sa réponse : votre intuition n’est plus comptée.`)
-            : t(`${them} has changed this answer since it opened.`, `${them} a changé sa réponse depuis.`)
-          : null;
-  return (
-    <>
-      {note && <p className="helper qc-changed">{note}</p>}
-      <div className="qc-saved" role="status">
-        {just?.state === "saving"
-          ? t("Saving…", "Enregistrement…")
-          : just?.state === "saved"
-            ? just.from != null && score != null && just.from !== score
-              ? t(`✓ Saved. You now agree ${score}%.`, `✓ Enregistré. Vous êtes maintenant d’accord à ${score} %.`)
-              : t("✓ Saved", "✓ Enregistré")
-            : null}
-      </div>
-      {just?.state === "failed" && (
-        <div className="savefail" role="alert">
-          <span>
-            {t("Your new answer didn’t save.", "Votre nouvelle réponse n’a pas été enregistrée.")}
-          </span>
-          <button className="btn out" type="button" onClick={onRetry}>
-            {t("Try again", "Réessayer")}
-          </button>
-        </div>
-      )}
-      <div className="qc-talk">
-        <button type="button" className="talklink" onClick={onChange}>
-          {t("Change my answer", "Changer ma réponse")}
-        </button>
-        {talk && <TalkLink talk={talk} onPin={onPin} t={t} />}
-      </div>
-    </>
-  );
-}
-
-// "+ Add to talk about" as a quiet link; once on the couple's list, a chip.
-// The list is shared, so it reads the same whoever added it; only the person
-// who added it can take it off again.
-function TalkLink({
-  talk,
-  onPin,
-  t,
-}: {
-  talk: TalkState;
-  onPin: (on: boolean) => void;
-  t: (en: string, fr: string) => string;
-}) {
-  const on = talk.pinnedByMe || talk.pinnedByThem;
-  const label = on
-    ? `✓ ${t("On your list to talk about", "Sur votre liste à aborder")}`
-    : `+ ${t("Add to talk about", "Ajouter à aborder")}`;
-  return on && !talk.pinnedByMe ? (
-    <span className="talkchip">{label}</span>
-  ) : (
-    <button type="button" className="talklink" aria-pressed={on} onClick={() => onPin(!talk.pinnedByMe)}>
-      {on ? <span className="talkchip">{label}</span> : label}
-    </button>
-  );
-}
-
-type Who = { name: string; tone: "berry" | "honey" };
-
-// The scale as an answer track (item 13): the same five steps as the question
-// screen, each of you as an avatar on your step, then your answers in words.
-function AnswerTrack({
-  q,
-  r,
-  t,
-  me,
-  them,
-}: {
-  q: Question;
-  r: ScoreResult;
-  t: (en: string, fr: string) => string;
-  me: Who;
-  them: Who;
-}) {
-  const mv = Number(r.me);
-  const tv = Number(r.th);
-  // On a mirrored scale the partner's dot sits where their answer lands from
-  // your side; the rows below still quote each of you in your own words.
-  const tvHere = inMyFrame(q, r.th);
-  // Their answer in their own words ("I'd choose Sarah for life"); one shared
-  // line only when you both said the same thing in the same words.
-  const theirs = asTheirs(q);
-  const same = mv === tv && !isMirror(q) && scaleText(q, mv, t) === scaleText(theirs, tv, t);
-  return (
-    <div className="atrack">
-      <div className="atrack-steps" role="img" aria-label={`${me.name}: ${scaleText(q, mv, t)}. ${them.name}: ${scaleText(theirs, tv, t)}.`}>
-        {[1, 2, 3, 4, 5].map((n) => {
-          const here = [n === mv ? me : null, n === tvHere ? them : null].filter((x): x is Who => !!x);
-          return (
-            <span key={n} className="atrack-step">
-              {here.length === 2 ? (
-                // The same point: one circle wearing the mark, not two
-                // avatars jostling for one step (feedback 24).
-                <span className="atrack-both">
-                  {/* On a light disc the mark is one ink, claret (gold only
-                      ever sits on claret: TWOAGREE-MARK.md rule 2). */}
-                  <Mark height={16} colour="var(--ta-claret)" />
-                </span>
-              ) : here.length ? (
-                <span className="atrack-pair">
-                  {here.map((w) => (
-                    <Avatar key={w.tone} name={w.name} tone={w.tone} size={30} ring={false} />
-                  ))}
-                </span>
-              ) : (
-                <span className="atrack-dot" />
-              )}
-            </span>
-          );
-        })}
-      </div>
-      <div className="sbar-ends">
-        <span>{q.lo}</span>
-        <span>{q.hi}</span>
-      </div>
-      {same ? (
-        <div className="ansrow both">
-          <span className="atrack-pair">
-            <Avatar name={me.name} tone={me.tone} size={30} ring={false} />
-            <Avatar name={them.name} tone={them.tone} size={30} ring={false} />
-          </span>
-          <span>
-            {t("You both said", "Vous avez tous deux dit")} {scaleText(q, mv, t)}
-          </span>
-        </div>
-      ) : (
-        <>
-          <AnswerRow who={me} text={scaleText(q, mv, t)} />
-          <AnswerRow who={them} text={scaleText(theirs, tv, t)} />
-        </>
-      )}
-    </div>
-  );
-}
-
-function AnswerRow({ who, text }: { who: Who; text: string }) {
-  return (
-    <div className="ansrow">
-      <Avatar name={who.name} tone={who.tone} size={30} ring={false} />
-      <span>{text}</span>
-    </div>
-  );
-}
-
-// A choice: "You both chose …" on one line when you match, two named rows when
-// you don't.
-function McBody({
-  q,
-  r,
-  t,
-  me,
-  them,
-}: {
-  q: Question;
-  r: ScoreResult;
-  t: (en: string, fr: string) => string;
-  me: Who;
-  them: Who;
-}) {
-  const text = (v: AnswerValue | undefined, as = q) => (v == null ? "—" : (optText(as, v) ?? "—"));
-  const theirs = asTheirs(q);
-  if (r.me === r.th && text(r.me) === text(r.th, theirs)) {
-    return (
-      <div className="ansrow both">
-        <span className="atrack-pair">
-          <Avatar name={me.name} tone={me.tone} size={30} ring={false} />
-          <Avatar name={them.name} tone={them.tone} size={30} ring={false} />
-        </span>
-        <span>
-          {t("You both chose", "Vous avez tous deux choisi")} {text(r.me)}
-        </span>
-      </div>
-    );
-  }
-  return (
-    <>
-      <AnswerRow who={me} text={text(r.me)} />
-      <AnswerRow who={them} text={text(r.th, theirs)} />
-    </>
-  );
-}
-
-function RankBody({
-  q,
-  r,
-  t,
-  myName,
-  partnerName,
-}: {
-  q: Question;
-  r: ScoreResult;
-  t: (en: string, fr: string) => string;
-  myName: string;
-  partnerName: string;
-}) {
-  const A = r.A ?? [];
-  const B = r.B ?? [];
-  return (
-    <>
-      <div className="rank2">
-        <div className="rank2-col">
-          <div className="rank2-h s">{myName}</div>
-          <ol>
-            {A.map((idx, k) => (
-              <li key={k} className={B[k] === idx ? "rmatch" : ""}>
-                {q.opts?.[idx] ?? idx}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="rank2-col">
-          <div className="rank2-h j">{partnerName}</div>
-          <ol>
-            {B.map((idx, k) => (
-              <li key={k} className={A[k] === idx ? "rmatch" : ""}>
-                {q.opts?.[idx] ?? idx}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-      {A[0] != null && A[0] === B[0] && (
-        <div className="qc-note ok">
-          ✓ {t("You agree on your top priority", "Vous êtes d’accord sur votre priorité n°1")}
-        </div>
-      )}
-    </>
-  );
-}
-
-// An open answer: who said it (the same soft avatar as everywhere, with
-// their photo when they have one), then what they wrote.
-function Quote({ name, tone, text, photo }: { name: string; tone: "s" | "j"; text: string; photo?: string }) {
-  return (
-    <div className="oq">
-      <Avatar name={name} photo={photo} tone={tone === "s" ? "berry" : "honey"} size={30} ring={false} />
-      <div>
-        <span className="oq-who">{name}</span>
-        <div className="oq-text">{text}</div>
-      </div>
-    </div>
-  );
-}
-
-// A question one of you answered "Not yet" (item 12): shown, unscored, open to
-// talk about. Never a verdict or a badge colour, just the plain fact.
-function NotYetCard({
-  q,
-  mine,
-  theirs,
-  myName,
-  partnerName,
-  t,
-  foot,
-}: {
-  q: Question;
-  mine: AnswerValue | undefined;
-  theirs: AnswerValue | undefined;
-  myName: string;
-  partnerName: string;
-  t: (en: string, fr: string) => string;
-  foot?: ReactNode;
-}) {
-  const first = (n: string) => n.trim().split(/\s+/)[0] || n;
-  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
-  const side = (name: string, v: AnswerValue | undefined, as = q) =>
-    isNotYet(v) ? (
-      <div className="ny-side ny-wait">
-        <span className="ny-name">{first(name)}</span>
-        <b>{t("Not yet", "Pas encore")}</b>
-      </div>
-    ) : (
-      <div className="ny-side">
-        <span className="ny-name">{first(name)}</span>
-        <b>{v == null ? "—" : cap(answerText(as, v))}</b>
-      </div>
-    );
-  const who = isNotYet(mine) && isNotYet(theirs) ? null : isNotYet(theirs) ? first(partnerName) : first(myName);
-  return (
-    <div className="qc row-rise nycard">
-      <div className="qc-head">
-        <div className="qc-q">{q.q}</div>
-        <span className="kbadge shared">{t("Not yet", "Pas encore")}</span>
-      </div>
-      <div className="ny-pair">
-        {side(myName, mine)}
-        {side(partnerName, theirs, asTheirs(q))}
-      </div>
-      <p className="helper" style={{ margin: "10px 0 0" }}>
-        {who
-          ? t(
-              `${who} chose “Not yet” for this one. It isn’t scored. You can ask about it when you talk.`,
-              `${who} a choisi « Pas encore » pour celle-ci. Elle n’est pas comptée. Vous pourrez en parler ensemble.`,
-            )
-          : t(
-              "You both chose “Not yet” for this one. It isn’t scored.",
-              "Vous avez tous deux choisi « Pas encore ». Elle n’est pas comptée.",
-            )}
-      </p>
-      {foot}
-    </div>
-  );
-}
-

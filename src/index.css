@@ -10009,7 +10009,7 @@ html .tgflip .tgcard .bignum {
 /* Turn it over: a quiet chip top left, 44px to tap. */
 .tgflip-btn {
   position: absolute;
-  top: 9px;
+  top: 8px;
   left: 10px;
   z-index: 2;
   display: flex;
@@ -10475,4 +10475,9 @@ html .rv-q.long {
   margin-top: 2px;
   font-size: var(--t-small);
   color: var(--ta-grey);
+}
+/* The two chips on Together's card are a pair: one colour (Dave, Dec 2026). */
+html .tgcard .revcard-pill,
+html .tgcard .revcard-pill svg {
+  color: var(--app-mauve-deep);
 }

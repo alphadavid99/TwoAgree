@@ -118,7 +118,7 @@ export const DECKS: Record<string, Deck> = {
           "FUN-025",
           "FUN-026",
           "FUN-027",
-          "FUN-028",
+          "NEW-266",
           "NEW-192"
         ]
       },
@@ -141,7 +141,7 @@ export const DECKS: Record<string, Deck> = {
           "FUN-033",
           "FUN-034",
           "FUN-032",
-          "FUN-036",
+          "NEW-267",
           "FUN-037",
           "NEW-193",
           "FUN-038"
@@ -301,19 +301,17 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FUN-028",
+        "id": "NEW-266",
         "q": "How do you feel about surprises from {P}?",
         "type": "mc",
         "depth": 1,
-        "store": "fun-icebreakers",
         "qGuess": "How does {P} feel about surprises from you?",
         "guessable": true,
         "opts": [
           "I love being surprised",
           "I like small surprises, but not big ones",
           "I like surprises if {P} knows it's something I'll enjoy",
-          "I'd usually rather know what's happening",
-          "It depends on the situation"
+          "I'd usually rather know what's happening"
         ]
       },
       {
@@ -518,18 +516,16 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FUN-036",
+        "id": "NEW-267",
         "q": "If we wanted to do different things with our free time, what would you usually prefer?",
         "type": "mc",
         "depth": 1,
-        "store": "fun-icebreakers",
         "guessable": true,
         "opts": [
           "Take turns choosing",
           "Find something we both enjoy",
           "Let whoever cares more choose",
-          "Do separate things and enjoy our own interests",
-          "Decide depending on the situation"
+          "Do separate things and enjoy our own interests"
         ]
       },
       {
@@ -1866,8 +1862,8 @@ export const DECKS: Record<string, Deck> = {
           "FAITH-015",
           "FAITH-028",
           "FAITH-042",
-          "FAITH-041",
-          "FAITH-043",
+          "NEW-255",
+          "NEW-256",
           "FAITH-033",
           "FAITH-040"
         ]
@@ -1878,7 +1874,7 @@ export const DECKS: Record<string, Deck> = {
           "FAITH-022",
           "FAITH-049",
           "FAITH-048",
-          "FAITH-050",
+          "NEW-258",
           "FAITH-024",
           "FAITH-018",
           "FAITH-047"
@@ -1890,7 +1886,7 @@ export const DECKS: Record<string, Deck> = {
           "FAITH-012",
           "FAITH-046",
           "NEW-052",
-          "FAITH-045",
+          "NEW-257",
           "NEW-055",
           "FAITH-025",
           "FAITH-030"
@@ -2274,11 +2270,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FAITH-041",
+        "id": "NEW-255",
         "q": "When Scripture challenges something you currently believe or want, what are you most likely to do?",
         "type": "mc",
         "depth": 2,
-        "store": "faith-worship-practice",
         "ref": "James 1:22",
         "guessable": true,
         "matters": true,
@@ -2287,23 +2282,20 @@ export const DECKS: Record<string, Deck> = {
           "Change my view to align with Scripture",
           "Work through it carefully before changing my view",
           "Question whether I've understood the passage correctly",
-          "Hold my current position unless I'm convinced otherwise",
           "I'm unsure"
         ]
       },
       {
-        "id": "FAITH-043",
+        "id": "NEW-256",
         "q": "Would you follow your faith even when it goes against what most people do?",
         "type": "mc",
         "depth": 2,
-        "store": "faith-worship-practice",
         "ref": "Romans 12:2",
         "guessable": true,
         "matters": true,
         "opts": [
           "I would usually do what most people do",
           "I would think about my faith, but it wouldn't always decide",
-          "It would depend on the situation",
           "I would usually follow my faith",
           "My faith would come first, every time"
         ]
@@ -2398,11 +2390,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FAITH-050",
+        "id": "NEW-258",
         "q": "If you and your partner disagreed about something related to faith, how would you want to handle it?",
         "type": "mc",
         "depth": 2,
-        "store": "faith-worship-practice",
         "ref": "Romans 14:1",
         "matters": true,
         "stages": [
@@ -2414,8 +2405,7 @@ export const DECKS: Record<string, Deck> = {
           "Talk it through: keep discussing it until we understand each other",
           "Study it together: look at Scripture and learn together",
           "Respect the difference: accept that we may not agree on everything",
-          "Seek guidance: talk to a pastor or trusted Christian mentor",
-          "Agree to disagree: leave the disagreement alone if it isn't something we need to resolve"
+          "Seek guidance: talk to a pastor or trusted Christian mentor"
         ]
       },
       {
@@ -2520,18 +2510,16 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FAITH-045",
+        "id": "NEW-257",
         "q": "When you've been through a difficult season, what has it most often done to your faith?",
         "type": "mc",
         "depth": 2,
-        "store": "faith-worship-practice",
         "ref": "Romans 5:3-4",
         "guessable": true,
         "opts": [
           "Strengthened it: I've come out trusting God more",
           "Deepened it: I've understood God and my faith differently",
           "Tested it: I've had doubts or questions, but kept believing",
-          "Made me more dependent on God: I've learned to rely on Him more",
           "It's been difficult to see what God was doing: I still have unanswered questions"
         ]
       },
@@ -2619,7 +2607,7 @@ export const DECKS: Record<string, Deck> = {
         "name": "Communion, baptism and leaders",
         "qids": [
           "NEW-061",
-          "THEO-019",
+          "NEW-244",
           "THEO-020",
           "THEO-021",
           "THEO-022",
@@ -2639,11 +2627,11 @@ export const DECKS: Record<string, Deck> = {
       {
         "name": "Spiritual gifts",
         "qids": [
-          "THEO-026",
+          "NEW-245",
           "THEO-028",
           "NEW-084",
           "NEW-066",
-          "NEW-068",
+          "NEW-246",
           "THEO-027"
         ]
       },
@@ -2951,11 +2939,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "THEO-019",
+        "id": "NEW-244",
         "q": "What would you want Communion to look like in our life together?",
         "type": "mc",
         "depth": 2,
-        "store": "theology-beliefs",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -2967,8 +2954,6 @@ export const DECKS: Record<string, Deck> = {
           "Mainly take it together when our church offers it",
           "Attend church Communion regularly and sometimes take it together at home",
           "Make taking Communion together at home a regular part of our faith",
-          "Take it together occasionally during meaningful spiritual moments",
-          "I wouldn't feel a need for us to take Communion privately as a couple",
           "I'm not sure yet"
         ]
       },
@@ -3121,16 +3106,14 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "THEO-026",
+        "id": "NEW-245",
         "q": "Do you believe miraculous gifts like tongues, prophecy and healing still happen today?",
         "type": "mc",
         "depth": 5,
-        "store": "theology-beliefs",
         "guessable": true,
         "matters": true,
         "opts": [
           "Yes: all the gifts in the New Testament continue today",
-          "Yes: but they should be used carefully and tested",
           "Some may continue, but I'm careful about them",
           "No: these miraculous gifts ended with the apostles",
           "I'm still working it out"
@@ -3182,7 +3165,7 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "NEW-068",
+        "id": "NEW-246",
         "q": "How would you feel about praying in tongues when the two of us pray together?",
         "type": "mc",
         "depth": 5,
@@ -3197,8 +3180,7 @@ export const DECKS: Record<string, Deck> = {
           "I would want us to",
           "Fine, if it comes naturally",
           "Only in the way Scripture sets out, with interpretation",
-          "I would rather we did not",
-          "It would make me uncomfortable"
+          "I would rather we did not"
         ]
       },
       {
@@ -3398,7 +3380,7 @@ export const DECKS: Record<string, Deck> = {
         "qids": [
           "INLAW-012",
           "NEW-085",
-          "INLAW-025",
+          "NEW-261",
           "INLAW-009",
           "INLAW-020",
           "INLAW-021",
@@ -3409,10 +3391,10 @@ export const DECKS: Record<string, Deck> = {
         "name": "Leaving and cleaving",
         "qids": [
           "INLAW-023",
-          "INLAW-024",
+          "NEW-260",
           "INLAW-027",
-          "INLAW-028",
-          "INLAW-029",
+          "NEW-262",
+          "NEW-263",
           "DEAL-026",
           "US-088"
         ]
@@ -3424,7 +3406,7 @@ export const DECKS: Record<string, Deck> = {
           "PAST-014",
           "PAST-015",
           "PAST-018",
-          "PAST-027",
+          "NEW-259",
           "PAST-026"
         ]
       }
@@ -3840,11 +3822,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "INLAW-025",
+        "id": "NEW-261",
         "q": "After we're married, how much influence should our parents have over our major decisions?",
         "type": "mc",
         "depth": 2,
-        "store": "in-laws-extended-family",
         "guessable": true,
         "matters": true,
         "stageWording": {
@@ -3856,8 +3837,7 @@ export const DECKS: Record<string, Deck> = {
           "Decisions should be ours; involve parents only if we choose",
           "Seek their advice, but make the decision ourselves",
           "Seek their advice and give it significant weight",
-          "For major decisions, I'd want their blessing before we move forward",
-          "It depends on the decision"
+          "For major decisions, I'd want their blessing before we move forward"
         ]
       },
       {
@@ -3967,19 +3947,17 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "INLAW-024",
+        "id": "NEW-260",
         "q": "If you loved your family but your spouse never became close to them, how would you feel?",
         "type": "mc",
         "depth": 2,
-        "store": "in-laws-extended-family",
         "guessable": true,
         "matters": true,
         "opts": [
           "Completely fine, as long as everyone is respectful",
           "A little disappointed, but I could accept it",
           "It would bother me a lot",
-          "I would see it as a serious problem in our relationship",
-          "It would depend on why"
+          "I would see it as a serious problem in our relationship"
         ]
       },
       {
@@ -4002,11 +3980,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "INLAW-028",
+        "id": "NEW-262",
         "q": "If one of our families was crossing a boundary in our marriage, who should normally address it?",
         "type": "mc",
         "depth": 3,
-        "store": "in-laws-extended-family",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -4018,16 +3995,14 @@ export const DECKS: Record<string, Deck> = {
           "The person whose family it is",
           "We should address it together",
           "Either of us should feel free to address it directly",
-          "The husband should normally take the lead in protecting the marriage",
-          "It depends on the situation"
+          "The husband should normally take the lead in protecting the marriage"
         ]
       },
       {
-        "id": "INLAW-029",
+        "id": "NEW-263",
         "q": "If one of your parents kept disrespecting your spouse, how far would you go to protect our marriage?",
         "type": "mc",
         "depth": 5,
-        "store": "in-laws-extended-family",
         "guessable": true,
         "matters": true,
         "core": true,
@@ -4041,8 +4016,7 @@ export const DECKS: Record<string, Deck> = {
           "Set clear boundaries with my parent",
           "See them less if it continues",
           "Stop contact for a time if needed",
-          "My spouse should accept it, because they're still my parent",
-          "It depends on how serious it is"
+          "My spouse should accept it, because they're still my parent"
         ]
       },
       {
@@ -4137,18 +4111,15 @@ export const DECKS: Record<string, Deck> = {
         "disclosure": true
       },
       {
-        "id": "PAST-027",
+        "id": "NEW-259",
         "q": "If a parent seriously wronged you and later apologised, what do you believe forgiveness should mean?",
         "type": "mc",
         "depth": 4,
-        "store": "past-baggage",
         "guessable": true,
         "matters": true,
         "opts": [
           "Forgive them and fully restore the relationship",
           "Forgive them, but rebuild trust gradually",
-          "Forgive them, while keeping firm boundaries if necessary",
-          "Reconciliation should only happen if there is real repentance and change",
           "I don't believe forgiveness always requires restoring the relationship"
         ]
       },
@@ -5286,15 +5257,15 @@ export const DECKS: Record<string, Deck> = {
           "ROLE-021",
           "NEW-097",
           "ROLE-020",
-          "ROLE-023",
-          "ROLE-024"
+          "NEW-224",
+          "NEW-225"
         ]
       },
       {
         "name": "Who decides at home",
         "qids": [
           "CAREER-004",
-          "FAITH-037",
+          "NEW-220",
           "FAITH-038",
           "ROLE-015",
           "ROLE-025",
@@ -5311,7 +5282,7 @@ export const DECKS: Record<string, Deck> = {
           "US-109",
           "US-108",
           "US-107",
-          "US-113"
+          "NEW-219"
         ]
       }
     ],
@@ -5957,38 +5928,33 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "ROLE-023",
+        "id": "NEW-224",
         "q": "What do you believe the husband's headship in marriage should mean in practice?",
         "type": "mc",
         "depth": 4,
-        "store": "roles-responsibilities",
         "guessable": true,
         "matters": true,
         "notYet": true,
         "core": true,
         "opts": [
-          "He has final responsibility for leading the family",
-          "He leads, while actively seeking and valuing his wife's input",
-          "He leads mainly through service, sacrifice and protection rather than authority",
-          "Husband and wife should share leadership equally",
-          "I don't believe husbands have a distinct leadership role",
+          "He has the final say when husband and wife can't agree",
+          "He takes the lead, but big decisions are made together",
+          "He has a special duty to serve and sacrifice, but not to be in charge",
+          "I don't believe husbands have a distinct role: husband and wife lead as equals",
           "I'm still working this out"
         ]
       },
       {
-        "id": "ROLE-024",
+        "id": "NEW-225",
         "q": "How strongly do you believe a wife should submit to her husband's leadership in marriage?",
         "type": "mc",
         "depth": 4,
-        "store": "roles-responsibilities",
         "guessable": true,
         "matters": true,
         "opts": [
-          "I don't believe a wife has a distinct duty to submit to her husband",
-          "I see submission mainly as mutual between husband and wife",
+          "I see submission as mutual between husband and wife, with no distinct duty for the wife",
           "I believe wives should respect their husband's leadership, but decisions remain shared",
-          "I believe a wife should normally follow her husband's leadership",
-          "I strongly believe biblical marriage includes a wife's submission to her husband"
+          "I believe biblical marriage includes a wife's submission to her husband"
         ]
       },
       {
@@ -6020,20 +5986,18 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FAITH-037",
+        "id": "NEW-220",
         "q": "How do you think spiritual leadership should work in the home?",
         "type": "mc",
         "depth": 4,
-        "store": "faith-worship-practice",
         "ref": "Joshua 24:15",
         "guessable": true,
         "matters": true,
         "opts": [
           "The husband should take the lead",
           "The wife should take the lead",
-          "Leadership should be shared equally",
-          "It should depend on the situation",
-          "We should lead together rather than one person taking the lead"
+          "The responsibility should be shared",
+          "Each should lead in their own areas, such as one in prayer and the other in teaching"
         ]
       },
       {
@@ -6258,16 +6222,14 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "US-113",
+        "id": "NEW-219",
         "q": "If you no longer felt in love, and there was no abuse, adultery or abandonment, what should you do?",
         "type": "mc",
         "depth": 4,
-        "store": "us-compatibility",
         "guessable": true,
         "matters": true,
         "opts": [
           "Stay married and work to rebuild love",
-          "Stay married, because our vows don't depend on feelings",
           "Get counselling and try everything before thinking of separating",
           "Separate if the relationship stayed emotionally dead long enough",
           "Divorce should be an option if love is really gone"
@@ -6301,10 +6263,10 @@ export const DECKS: Record<string, Deck> = {
         "name": "Faith and family around them",
         "qids": [
           "NEW-120",
-          "FAM-023",
+          "NEW-207",
           "FAM-024",
-          "FAM-025",
-          "FAM-026"
+          "NEW-208",
+          "NEW-209"
         ]
       },
       {
@@ -6314,9 +6276,9 @@ export const DECKS: Record<string, Deck> = {
           "NEW-115",
           "PAR-011",
           "PAR-012",
-          "PAR-013",
+          "NEW-212",
           "PAR-014",
-          "PAR-015",
+          "NEW-211",
           "PAR-016"
         ]
       },
@@ -6328,9 +6290,9 @@ export const DECKS: Record<string, Deck> = {
           "NEW-126",
           "PAR-017",
           "PAR-021",
-          "PAR-018",
+          "NEW-216",
           "PAR-019",
-          "PAR-020"
+          "NEW-215"
         ]
       },
       {
@@ -6340,7 +6302,7 @@ export const DECKS: Record<string, Deck> = {
           "FAM-004",
           "NEW-116",
           "NEW-117",
-          "FAM-022"
+          "NEW-214"
         ]
       },
       {
@@ -6348,7 +6310,7 @@ export const DECKS: Record<string, Deck> = {
         "qids": [
           "FAM-016",
           "FAM-020",
-          "FAM-021",
+          "NEW-217",
           "FAM-017",
           "FAM-018",
           "FAM-019"
@@ -6358,10 +6320,11 @@ export const DECKS: Record<string, Deck> = {
         "name": "Teenagers, faith and identity",
         "qids": [
           "NEW-125",
-          "PAR-023",
-          "PAR-024",
-          "PAR-026",
-          "PAR-025",
+          "NEW-203",
+          "NEW-204",
+          "NEW-213",
+          "NEW-205",
+          "NEW-206",
           "PAR-027",
           "PAR-028"
         ]
@@ -6525,22 +6488,20 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FAM-023",
-        "q": "How actively should parents guide their children's faith?",
+        "id": "NEW-207",
+        "q": "How should parents bring up their children in the faith?",
         "type": "mc",
         "depth": 2,
-        "store": "family-children",
         "ref": "Proverbs 22:6",
         "guessable": true,
         "matters": true,
         "notYet": true,
         "core": true,
         "opts": [
-          "Give them freedom: let them explore and decide what they believe",
-          "Introduce them to the faith: but avoid strongly directing them",
-          "Teach them the faith: while encouraging questions and personal choice",
-          "Actively guide them: make faith an important part of their upbringing",
-          "Make faith central: intentionally disciple them at home and through church"
+          "Teach the faith, with church required while living at home",
+          "Teach the faith, then let them decide for themselves as teens",
+          "Introduce different beliefs openly and let them choose their own path",
+          "Keep things neutral and only explore faith if they ask about it"
         ]
       },
       {
@@ -6568,11 +6529,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FAM-025",
-        "q": "How involved would you want grandparents to be in the day-to-day raising of our children?",
+        "id": "NEW-208",
+        "q": "How often would you want grandparents to look after our children?",
         "type": "mc",
         "depth": 2,
-        "store": "family-children",
         "guessable": true,
         "matters": true,
         "notYet": true,
@@ -6582,27 +6542,24 @@ export const DECKS: Record<string, Deck> = {
           "married"
         ],
         "opts": [
-          "Limited involvement: loving relationship, but we handle the parenting",
-          "Occasional involvement: help or advice from time to time",
-          "Regular support: involved often, but we make the parenting decisions",
-          "Very involved: regularly helping with care and family life",
-          "A major role: closely involved in helping us raise the children"
+          "Rarely: visits, but no childcare",
+          "Sometimes, when we need help",
+          "Regularly: a set day or more each week",
+          "Most days: they help raise them"
         ]
       },
       {
-        "id": "FAM-026",
+        "id": "NEW-209",
         "q": "When it comes to parenting decisions, how much say should grandparents have?",
         "type": "mc",
         "depth": 2,
-        "store": "family-children",
         "guessable": true,
         "matters": true,
         "opts": [
-          "None: decisions are ours",
+          "None: we would not want their advice",
           "They can offer advice when asked",
-          "Their views should be considered",
-          "They should have meaningful input",
-          "They should be closely involved in major decisions"
+          "They can offer advice freely, but the decisions are ours",
+          "They should have a real say in major decisions"
         ]
       },
       {
@@ -6659,11 +6616,10 @@ export const DECKS: Record<string, Deck> = {
         "store": "parenting-style"
       },
       {
-        "id": "PAR-013",
-        "q": "When our child repeatedly disobeys, what should our normal approach to discipline be?",
+        "id": "NEW-212",
+        "q": "Our 6-year-old has ignored the same instruction three times. What should happen next?",
         "type": "mc",
         "depth": 2,
-        "store": "parenting-style",
         "guessable": true,
         "matters": true,
         "notYet": true,
@@ -6673,11 +6629,10 @@ export const DECKS: Record<string, Deck> = {
           "married"
         ],
         "opts": [
-          "Clear rules with consistent consequences",
-          "Firm correction, explanation and restoration",
-          "Natural or logical consequences wherever possible",
-          "Mainly conversation and coaching, with punishment used rarely",
-          "Adjust our approach depending on the child and situation"
+          "The consequence we warned them about, with no more chances",
+          "Time out to calm down, then a talk",
+          "A talk about why it matters, with no punishment",
+          "Let them feel the result of their choice, without stepping in"
         ]
       },
       {
@@ -6704,33 +6659,23 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "PAR-015",
+        "id": "NEW-211",
         "q": "Do you believe physical discipline, such as spanking, should ever be used with our children?",
         "type": "mc",
         "depth": 2,
-        "store": "parenting-style",
         "ref": "Proverbs 13:24",
         "guessable": true,
         "matters": true,
         "core": true,
         "stageWording": {
           "friends": {
-            "q": "Do you believe physical discipline, such as spanking, should ever be used with children?",
-            "opts": [
-              "Yes: it can be a normal part of discipline",
-              "Yes: but only rarely or for serious/repeated disobedience",
-              "Possibly: but I'd want to be very cautious about it",
-              "No: I wouldn't want to use physical discipline",
-              "I'm unsure"
-            ]
+            "q": "Do you believe physical discipline, such as spanking, should ever be used with children?"
           }
         },
         "opts": [
-          "Yes: it can be a normal part of discipline",
-          "Yes: but only rarely or for serious/repeated disobedience",
-          "Possibly: but I'd want us to be very cautious about it",
-          "No: I wouldn't want us to use physical discipline",
-          "I'm unsure"
+          "Yes, as a normal part of discipline",
+          "Only rarely, for something serious",
+          "No, never"
         ]
       },
       {
@@ -6861,11 +6806,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "PAR-018",
+        "id": "NEW-216",
         "q": "How would you ideally want us to educate our children?",
         "type": "mc",
         "depth": 2,
-        "store": "parenting-style",
         "ref": "Deuteronomy 6:7",
         "guessable": true,
         "matters": true,
@@ -6879,8 +6823,7 @@ export const DECKS: Record<string, Deck> = {
           "Homeschool",
           "Christian or faith-based school",
           "Public/state school",
-          "Private school without a particular faith basis",
-          "Decide separately based on what suits each child"
+          "Private school without a particular faith basis"
         ]
       },
       {
@@ -6907,11 +6850,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "PAR-020",
+        "id": "NEW-215",
         "q": "If our child's school kept teaching against the Bible on sex, gender or morality, what should we do?",
         "type": "mc",
         "depth": 2,
-        "store": "parenting-style",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -6923,8 +6865,7 @@ export const DECKS: Record<string, Deck> = {
           "Keep them there and teach our beliefs clearly at home",
           "Challenge it, or take them out of those lessons where we can",
           "Move them to another school",
-          "Homeschool or choose a Christian school",
-          "Decide based on the child's age and situation"
+          "Homeschool or choose a Christian school"
         ]
       },
       {
@@ -6976,11 +6917,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FAM-022",
+        "id": "NEW-214",
         "q": "If one of us wanted another child and the other didn't, how should we handle it?",
         "type": "mc",
         "depth": 4,
-        "store": "family-children",
         "guessable": true,
         "matters": true,
         "notYet": true,
@@ -6992,10 +6932,9 @@ export const DECKS: Record<string, Deck> = {
         ],
         "opts": [
           "We shouldn't have another child unless we both agree",
-          "Keep talking until we reach a decision together",
-          "Pause the decision and revisit it later",
-          "Seek advice or counselling to help us decide",
-          "I'm not sure how we should handle it"
+          "The wife should have the final say",
+          "The husband should have the final say",
+          "I'm not sure"
         ]
       },
       {
@@ -7038,28 +6977,19 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "FAM-021",
+        "id": "NEW-217",
         "q": "Would you consider adoption even if we were able to have biological children?",
         "type": "mc",
         "depth": 2,
-        "store": "family-children",
         "guessable": true,
         "matters": true,
         "stageWording": {
           "friends": {
-            "q": "Would you consider adoption even if you were able to have biological children?",
-            "opts": [
-              "Yes, I would still want to consider it",
-              "Maybe, depending on the circumstances",
-              "Mainly if biological children weren't possible",
-              "No, adoption probably wouldn't be for me",
-              "I'm unsure"
-            ]
+            "q": "Would you consider adoption even if you were able to have biological children?"
           }
         },
         "opts": [
           "Yes, I would still want to consider it",
-          "Maybe, depending on our circumstances",
           "Mainly if biological children weren't possible",
           "No, adoption probably wouldn't be for me",
           "I'm unsure"
@@ -7139,11 +7069,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "PAR-023",
-        "q": "How would you want our teenagers to approach dating?",
+        "id": "NEW-203",
+        "q": "How much freedom should our teenagers have to date?",
         "type": "mc",
         "depth": 3,
-        "store": "parenting-style",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -7152,19 +7081,38 @@ export const DECKS: Record<string, Deck> = {
           "married"
         ],
         "opts": [
-          "No dating until they're older or ready for marriage",
-          "Intentional courtship with strong parental involvement",
-          "Dating is fine with clear Christian boundaries and our involvement",
-          "Let them date normally while teaching them our values",
-          "Decide based on the individual child"
+          "No dating while they live at home",
+          "Group outings only, never alone as a couple",
+          "Dating alone, but only someone we have met and approve of",
+          "Dating alone, their own choice, with a curfew",
+          "Their own choice, with no rules from us"
         ]
       },
       {
-        "id": "PAR-024",
+        "id": "NEW-204",
+        "q": "At what age should our children be allowed to start dating?",
+        "type": "mc",
+        "depth": 3,
+        "guessable": true,
+        "matters": true,
+        "stages": [
+          "relationship",
+          "engaged",
+          "married"
+        ],
+        "opts": [
+          "Under 15",
+          "15 to 18",
+          "19 to 21",
+          "Over 21",
+          "Only when they are ready to marry"
+        ]
+      },
+      {
+        "id": "NEW-213",
         "q": "Who should take primary responsibility for teaching our children about sex and relationships?",
         "type": "mc",
         "depth": 3,
-        "store": "parenting-style",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -7175,17 +7123,16 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "Both parents together",
           "Primarily the parent of the same sex",
-          "Parents should lead, with church teaching supporting us",
-          "School education is fine, with us discussing it at home",
-          "Use a mixture of parents, church and school"
+          "Whichever parent the child is closer to",
+          "Mainly the school, with us discussing it at home",
+          "Mainly the church, with us discussing it at home"
         ]
       },
       {
-        "id": "PAR-026",
-        "q": "If our teenage child said they no longer wanted to attend church, what should we do?",
+        "id": "NEW-205",
+        "q": "If our 15-year-old said they no longer wanted to go to church, what should we do?",
         "type": "mc",
         "depth": 4,
-        "store": "parenting-style",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -7194,19 +7141,17 @@ export const DECKS: Record<string, Deck> = {
           "married"
         ],
         "opts": [
-          "Require them to attend while they're living at home",
-          "Expect attendance but make room for discussion and questions",
-          "Strongly encourage them, but don't force them",
-          "Let them decide whether they attend",
-          "It would depend on their age and circumstances"
+          "They must come every week while they live with us",
+          "They must come until a later age we agree on, then it is their choice",
+          "It is their choice now, but we keep inviting them",
+          "Let them decide and leave it to God"
         ]
       },
       {
-        "id": "PAR-025",
-        "q": "If our child seriously doubted or rejected the faith, how much should we keep guiding them?",
+        "id": "NEW-206",
+        "q": "If our teenager said they no longer believed, how should we respond?",
         "type": "mc",
         "depth": 4,
-        "store": "parenting-style",
         "ref": "Deuteronomy 6:6-7",
         "guessable": true,
         "matters": true,
@@ -7216,11 +7161,11 @@ export const DECKS: Record<string, Deck> = {
           "married"
         ],
         "opts": [
-          "Let them decide for themselves, without pressure",
-          "Mostly give them space, but stay available",
-          "Keep talking about faith and encouraging it, without forcing it",
-          "Actively guide them and involve trusted Christian mentors",
-          "Keep clear Christian rules at home and actively teach them the faith"
+          "Keep everything as before: church, prayer and Bible time with the family",
+          "Keep them coming to church, and keep talking and guiding them",
+          "Make church their choice, but keep talking and guiding them",
+          "Pray for them and leave it with God, without pressing them",
+          "Accept it: their faith is their own choice"
         ]
       },
       {
@@ -7340,7 +7285,7 @@ export const DECKS: Record<string, Deck> = {
           "NEW-035",
           "NEW-030",
           "CONF-058",
-          "CONF-059"
+          "NEW-264"
         ]
       },
       {
@@ -7399,7 +7344,7 @@ export const DECKS: Record<string, Deck> = {
           "PAST-028",
           "PAST-029",
           "PAST-009",
-          "PAST-030"
+          "NEW-265"
         ]
       },
       {
@@ -7802,11 +7747,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "CONF-059",
+        "id": "NEW-264",
         "q": "When {P} sees something in you that you cannot see, how should {P} tell you?",
         "type": "mc",
         "depth": 2,
-        "store": "conflict-communication",
         "qGuess": "{P} was asked how you should tell them about something they cannot see. What did {P} say?",
         "guessable": true,
         "stages": [
@@ -7818,8 +7762,7 @@ export const DECKS: Record<string, Deck> = {
           "Tell me plainly, even if it is uncomfortable",
           "Be gentle and choose a good moment",
           "Ask me questions so that I see it myself",
-          "Wait until I ask",
-          "It depends on the situation"
+          "Wait until I ask"
         ]
       },
       {
@@ -8350,11 +8293,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "PAST-030",
+        "id": "NEW-265",
         "q": "If your past began to seriously affect our marriage, who would you be most willing to ask for help?",
         "type": "mc",
         "depth": 3,
-        "store": "past-baggage",
         "guessable": true,
         "stages": [
           "relationship",
@@ -8366,8 +8308,7 @@ export const DECKS: Record<string, Deck> = {
           "A Christian counsellor",
           "A counsellor or therapist",
           "A mature Christian couple or mentor",
-          "Work through it privately, just us",
-          "I'd strongly prefer not to involve anyone else"
+          "Work through it privately, just us"
         ]
       },
       {
@@ -8482,7 +8423,7 @@ export const DECKS: Record<string, Deck> = {
       {
         "name": "Friends and our own lives",
         "qids": [
-          "US-081",
+          "NEW-221",
           "US-084",
           "US-083",
           "CONF-037",
@@ -8545,7 +8486,7 @@ export const DECKS: Record<string, Deck> = {
         "qids": [
           "US-104",
           "NEW-179",
-          "US-106",
+          "NEW-218",
           "US-060",
           "DEAL-019",
           "DEAL-017",
@@ -8699,11 +8640,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "US-081",
+        "id": "NEW-221",
         "q": "How involved would you want your partner to be with your closest friends?",
         "type": "mc",
         "depth": 2,
-        "store": "us-compatibility",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -8712,10 +8652,8 @@ export const DECKS: Record<string, Deck> = {
           "married"
         ],
         "opts": [
-          "I would want us to become one close social circle",
           "I'd want my partner to be genuinely close with them",
           "I'd want everyone to get along, but separate friendships are fine",
-          "Respectful but fairly separate is enough",
           "My friendships and relationship can remain largely separate"
         ]
       },
@@ -9388,11 +9326,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "US-106",
+        "id": "NEW-218",
         "q": "If caring for our children kept pushing our marriage into the background, what should we do?",
         "type": "mc",
         "depth": 4,
-        "store": "us-compatibility",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -9403,7 +9340,6 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "Make our marriage the priority again, under God",
           "Keep the children as the main priority while they're young",
-          "Accept that marriage comes second in some parenting seasons",
           "Protect both equally, even if other parts of life suffer",
           "I haven't thought about it"
         ]
@@ -9525,9 +9461,9 @@ export const DECKS: Record<string, Deck> = {
         "qids": [
           "DEAL-003",
           "NEW-155",
-          "DEAL-008",
+          "NEW-223",
           "DEAL-006",
-          "DEAL-007",
+          "NEW-222",
           "DEAL-004",
           "DEAL-021"
         ]
@@ -9780,11 +9716,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "DEAL-008",
+        "id": "NEW-223",
         "q": "Would a criminal record be a deal-breaker for you?",
         "type": "mc",
         "depth": 5,
-        "store": "deal-breakers",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -9795,7 +9730,6 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "Yes, any kind",
           "It depends what it was",
-          "Only violent crimes",
           "No, people can change"
         ]
       },
@@ -9816,11 +9750,10 @@ export const DECKS: Record<string, Deck> = {
         "hi": "An absolute deal-breaker"
       },
       {
-        "id": "DEAL-007",
+        "id": "NEW-222",
         "q": "Could you marry someone who never wants children, when you do?",
         "type": "mc",
         "depth": 5,
-        "store": "deal-breakers",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -9831,8 +9764,7 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "No, it's a deal-breaker",
           "We'd have to find a compromise",
-          "I could let it go",
-          "I'm flexible on kids"
+          "I could let it go"
         ]
       },
       {
@@ -9899,7 +9831,7 @@ export const DECKS: Record<string, Deck> = {
           "VAL-013",
           "NEW-127",
           "VAL-015",
-          "VAL-016",
+          "NEW-247",
           "NEW-128",
           "NEW-129",
           "NEW-130"
@@ -9909,23 +9841,23 @@ export const DECKS: Record<string, Deck> = {
         "name": "Life, death and medicine",
         "qids": [
           "VAL-024",
-          "VAL-025",
+          "NEW-250",
           "NEW-189",
-          "VAL-022",
+          "NEW-249",
           "VAL-023",
-          "VAL-020",
+          "NEW-248",
           "VAL-021"
         ]
       },
       {
         "name": "Sex, gender and marriage",
         "qids": [
-          "VAL-039",
+          "NEW-254",
           "VAL-040",
           "VAL-026",
           "VAL-027",
           "VAL-028",
-          "VAL-029",
+          "NEW-251",
           "VAL-030",
           "VAL-031"
         ]
@@ -9933,8 +9865,8 @@ export const DECKS: Record<string, Deck> = {
       {
         "name": "Birth control and divorce",
         "qids": [
-          "VAL-033",
-          "VAL-034",
+          "NEW-252",
+          "NEW-253",
           "VAL-035",
           "VAL-036",
           "VAL-037",
@@ -10098,11 +10030,10 @@ export const DECKS: Record<string, Deck> = {
         "hi": "Progressive"
       },
       {
-        "id": "VAL-016",
+        "id": "NEW-247",
         "q": "If we regularly voted for different political parties or candidates, how would that affect you?",
         "type": "mc",
         "depth": 5,
-        "store": "values-convictions",
         "guessable": true,
         "matters": true,
         "stageWording": {
@@ -10114,7 +10045,6 @@ export const DECKS: Record<string, Deck> = {
           "It wouldn't bother me",
           "I'd prefer political agreement, but could comfortably accept the difference",
           "It would create real tension for me",
-          "I would find it very difficult to marry someone whose politics were very different from mine",
           "Shared political convictions are important enough that major disagreement could be a deal-breaker"
         ]
       },
@@ -10175,11 +10105,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "VAL-025",
+        "id": "NEW-250",
         "q": "If we strongly disagreed about giving our child a vaccine, how should we decide?",
         "type": "mc",
         "depth": 3,
-        "store": "values-convictions",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -10190,7 +10119,6 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "Follow our child's doctor's advice",
           "Get several medical opinions first",
-          "The more cautious parent can say no",
           "We both must agree before the child has it",
           "I'm unsure"
         ]
@@ -10210,16 +10138,14 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "VAL-022",
+        "id": "NEW-249",
         "q": "When, if ever, do you believe assisted suicide or euthanasia is morally acceptable?",
         "type": "mc",
         "depth": 5,
-        "store": "values-convictions",
         "guessable": true,
         "matters": true,
         "opts": [
           "Never: intentionally ending an innocent human life is morally wrong",
-          "I oppose it generally, including in terminal illness",
           "Only in exceptional cases involving terminal illness and extreme suffering",
           "Competent adults should have the right to choose it under strict safeguards",
           "Adults should generally have the right to choose the timing of their death",
@@ -10248,17 +10174,15 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "VAL-020",
+        "id": "NEW-248",
         "q": "When, if ever, do you believe abortion can be morally acceptable?",
         "type": "mc",
         "depth": 5,
-        "store": "values-convictions",
         "guessable": true,
         "matters": true,
         "core": true,
         "opts": [
           "Never, except where treatment is necessary to save the mother's life and the baby's death cannot be avoided",
-          "Only when the mother's life is seriously at risk",
           "In cases such as rape, incest or severe medical circumstances",
           "I believe abortion can be morally acceptable in some other circumstances, especially early in pregnancy",
           "I believe the decision should ultimately belong to the pregnant woman",
@@ -10287,11 +10211,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "VAL-039",
+        "id": "NEW-254",
         "q": "Do you believe an unmarried Christian couple should live together before marriage?",
         "type": "mc",
         "depth": 5,
-        "store": "values-convictions",
         "ref": "1 Corinthians 6:18",
         "guessable": true,
         "matters": true,
@@ -10302,7 +10225,6 @@ export const DECKS: Record<string, Deck> = {
         ],
         "opts": [
           "No: I believe living together should wait until marriage",
-          "Generally no, even if engaged",
           "I would be comfortable once formally engaged and preparing to marry",
           "I would be comfortable if the relationship was serious and committed",
           "Yes: I don't see living together before marriage as morally wrong",
@@ -10382,17 +10304,14 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "VAL-029",
+        "id": "NEW-251",
         "q": "Should a Christian affirm someone who identifies as a different gender from their biological sex?",
         "type": "mc",
         "depth": 5,
-        "store": "values-convictions",
         "guessable": true,
         "matters": true,
         "opts": [
           "No: Christians should affirm biological sex as given by God",
-          "Treat them with love and respect, but don't affirm the new identity",
-          "It depends on the situation",
           "Yes: affirming their gender identity fits with Christian faith",
           "I'm still working it out"
         ]
@@ -10435,40 +10354,25 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "VAL-033",
+        "id": "NEW-252",
         "q": "What is your overall conviction about using birth control in marriage?",
         "type": "mc",
         "depth": 5,
-        "store": "values-convictions",
         "guessable": true,
         "matters": true,
-        "stageWording": {
-          "friends": {
-            "opts": [
-              "I believe a couple should avoid artificial contraception and remain open to children",
-              "I would prefer natural family planning or fertility-awareness methods only",
-              "I am comfortable with contraception, but would have moral concerns about some methods",
-              "I am comfortable with most forms of contraception",
-              "I believe the choice is entirely personal and don't have a moral concern about contraception",
-              "I'm unsure"
-            ]
-          }
-        },
         "opts": [
           "I believe we should avoid artificial contraception and remain open to children",
           "I would prefer natural family planning or fertility-awareness methods only",
           "I am comfortable with contraception, but would have moral concerns about some methods",
-          "I am comfortable with most forms of contraception",
           "I believe the choice is entirely personal and don't have a moral concern about contraception",
           "I'm unsure"
         ]
       },
       {
-        "id": "VAL-034",
+        "id": "NEW-253",
         "q": "How should we decide how many children to have or whether to delay pregnancy?",
         "type": "mc",
         "depth": 5,
-        "store": "values-convictions",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -10480,7 +10384,6 @@ export const DECKS: Record<string, Deck> = {
           "Remain open to however many children God gives us",
           "Use natural family planning to space pregnancies",
           "Intentionally plan our family using contraception",
-          "Make the decision mainly around health, finances and family circumstances",
           "I'm unsure"
         ]
       },
@@ -10598,7 +10501,7 @@ export const DECKS: Record<string, Deck> = {
           "US-030",
           "LOYAL-021",
           "LOYAL-022",
-          "US-082",
+          "NEW-243",
           "NEW-184",
           "US-092"
         ]
@@ -10606,13 +10509,13 @@ export const DECKS: Record<string, Deck> = {
       {
         "name": "Dating",
         "qids": [
-          "US-064",
+          "NEW-240",
           "NEW-157",
-          "US-065",
+          "NEW-241",
           "NEW-159",
           "US-073",
           "US-069",
-          "US-072",
+          "NEW-242",
           "US-066"
         ]
       },
@@ -10626,7 +10529,7 @@ export const DECKS: Record<string, Deck> = {
           "INT-025",
           "INT-019",
           "INT-017",
-          "INT-018"
+          "NEW-231"
         ]
       },
       {
@@ -10669,7 +10572,7 @@ export const DECKS: Record<string, Deck> = {
         "qids": [
           "NEW-136",
           "LOYAL-011",
-          "LOYAL-024",
+          "NEW-226",
           "LOYAL-023",
           "NEW-134"
         ]
@@ -10682,7 +10585,7 @@ export const DECKS: Record<string, Deck> = {
           "NEW-135",
           "DEAL-012",
           "DEAL-014",
-          "DEAL-027"
+          "NEW-230"
         ]
       },
       {
@@ -10690,7 +10593,7 @@ export const DECKS: Record<string, Deck> = {
         "qids": [
           "INT-016",
           "INT-001",
-          "INT-026",
+          "NEW-232",
           "INT-027",
           "NEW-141",
           "NEW-145",
@@ -10704,8 +10607,8 @@ export const DECKS: Record<string, Deck> = {
           "INT-029",
           "INT-030",
           "INT-032",
-          "INT-031",
-          "INT-033",
+          "NEW-233",
+          "NEW-234",
           "INT-028"
         ]
       },
@@ -10715,9 +10618,9 @@ export const DECKS: Record<string, Deck> = {
           "INT-014",
           "INT-013",
           "INT-008",
-          "INT-037",
+          "NEW-235",
           "INT-036",
-          "INT-038"
+          "NEW-236"
         ]
       },
       {
@@ -10725,23 +10628,23 @@ export const DECKS: Record<string, Deck> = {
         "qids": [
           "INT-034",
           "NEW-143",
-          "INT-040",
+          "NEW-237",
           "INT-039",
           "INT-020",
           "INT-035",
           "INT-021",
-          "INT-041",
-          "INT-042"
+          "NEW-238",
+          "NEW-239"
         ]
       },
       {
         "name": "Porn and temptation",
         "qids": [
-          "LOYAL-025",
-          "LOYAL-026",
+          "NEW-227",
+          "NEW-228",
           "NEW-146",
           "LOYAL-028",
-          "LOYAL-027",
+          "NEW-229",
           "LOYAL-029"
         ]
       }
@@ -10978,18 +10881,15 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "US-082",
+        "id": "NEW-243",
         "q": "If your closest friend and your partner really didn't like each other, what would you expect?",
         "type": "mc",
         "depth": 2,
-        "store": "us-compatibility",
         "guessable": true,
         "matters": true,
         "opts": [
           "My partner should come first, and I would distance myself from the friendship if necessary",
-          "I would expect my friend to respect my relationship even if they disliked my partner",
           "I would try hard to preserve both relationships",
-          "I would keep the friendship separate from my relationship",
           "If my friend had serious concerns, I would give their view significant weight"
         ]
       },
@@ -11024,11 +10924,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "US-064",
+        "id": "NEW-240",
         "q": "Do you believe Christians should date someone they already know they could not realistically marry?",
         "type": "mc",
         "depth": 1,
-        "store": "us-compatibility",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -11037,7 +10936,6 @@ export const DECKS: Record<string, Deck> = {
         ],
         "opts": [
           "No: dating should only be pursued where marriage is realistically possible",
-          "Generally no, because dating should be intentional towards marriage",
           "Possibly, if you're still genuinely discerning compatibility",
           "Yes: dating can be worthwhile even if marriage isn't currently the goal",
           "Yes: dating does not need to be connected to marriage at all"
@@ -11061,11 +10959,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "US-065",
+        "id": "NEW-241",
         "q": "How soon into dating do you think a relationship should become exclusive?",
         "type": "mc",
         "depth": 2,
-        "store": "us-compatibility",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -11075,7 +10972,6 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "From the beginning: if we're dating, we shouldn't date other people",
           "After a few dates once there's clear mutual interest",
-          "Once we've had an explicit conversation about exclusivity",
           "Only once the relationship becomes serious",
           "Dating multiple people is fine until there's a formal commitment"
         ]
@@ -11151,11 +11047,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "US-072",
+        "id": "NEW-242",
         "q": "Before engagement, how emotionally invested do you think a couple should become?",
         "type": "mc",
         "depth": 3,
-        "store": "us-compatibility",
         "ref": "Proverbs 4:23",
         "guessable": true,
         "matters": true,
@@ -11167,7 +11062,6 @@ export const DECKS: Record<string, Deck> = {
           "Keep strong emotional boundaries until there is a formal commitment",
           "Grow emotionally close gradually while still guarding against acting married before marriage",
           "Become deeply emotionally invested once the relationship is exclusive and serious",
-          "Become fully emotionally invested once both people are intentionally pursuing marriage",
           "I don't think engagement should determine how emotionally close a couple becomes"
         ]
       },
@@ -11319,11 +11213,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "INT-018",
+        "id": "NEW-231",
         "q": "Is it ever okay to hold back physical affection to make a point?",
         "type": "mc",
         "depth": 5,
-        "store": "intimacy-physical",
         "ref": "1 Corinthians 7:5",
         "guessable": true,
         "matters": true,
@@ -11335,8 +11228,7 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "Never",
           "Only if I'm genuinely hurt",
-          "Sometimes, yes",
-          "It's a fair response"
+          "Yes, it's a fair response"
         ]
       },
       {
@@ -11676,17 +11568,15 @@ export const DECKS: Record<string, Deck> = {
         "hi": "Emotional is far worse"
       },
       {
-        "id": "LOYAL-024",
-        "q": "Is a secret emotional relationship with someone else cheating, even if nothing physical happens?",
+        "id": "NEW-226",
+        "q": "Is it cheating to become very close to someone else and hide it, even if nothing physical happens?",
         "type": "mc",
         "depth": 5,
-        "store": "faithfulness-loyalty",
         "guessable": true,
         "matters": true,
         "opts": [
           "Yes, definitely",
           "Usually yes",
-          "It would depend on the relationship",
           "No, not unless it became physical",
           "I'm unsure"
         ]
@@ -11789,17 +11679,15 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "DEAL-027",
+        "id": "NEW-230",
         "q": "If your partner was unfaithful, could you stay in the relationship?",
         "type": "mc",
         "depth": 5,
-        "store": "deal-breakers",
         "guessable": true,
         "matters": true,
         "core": true,
         "opts": [
           "No, that would be the end of the relationship",
-          "I would try to work through it",
           "It would depend on what happened",
           "I would forgive them and try to rebuild the relationship"
         ]
@@ -11829,16 +11717,14 @@ export const DECKS: Record<string, Deck> = {
         "hi": "Very important"
       },
       {
-        "id": "INT-026",
+        "id": "NEW-232",
         "q": "Do you believe sex should only take place within marriage?",
         "type": "mc",
         "depth": 5,
-        "store": "intimacy-physical",
         "guessable": true,
         "matters": true,
         "opts": [
           "Yes: sex belongs only within marriage",
-          "Yes as the Christian ideal, though I see more complexity around failure and past choices",
           "It depends on the commitment between the couple",
           "No: marriage isn't necessary for sex to be morally right",
           "I'm still working it out"
@@ -11986,11 +11872,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "INT-031",
+        "id": "NEW-233",
         "q": "What is your conviction about touching intimate parts of each other's bodies before marriage?",
         "type": "mc",
         "depth": 4,
-        "store": "intimacy-physical",
         "matters": true,
         "stages": [
           "relationship",
@@ -11998,18 +11883,16 @@ export const DECKS: Record<string, Deck> = {
         ],
         "opts": [
           "It should be completely reserved for marriage",
-          "We should avoid it, even over clothing",
           "Some touching is acceptable, but intimate sexual touching is not",
           "I don't believe it necessarily needs to wait until marriage",
           "I'm unsure"
         ]
       },
       {
-        "id": "INT-033",
+        "id": "NEW-234",
         "q": "What is your conviction about seeing each other naked before marriage?",
         "type": "mc",
         "depth": 4,
-        "store": "intimacy-physical",
         "matters": true,
         "stages": [
           "relationship",
@@ -12018,7 +11901,6 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "It should be completely reserved for marriage",
           "I would strongly prefer to avoid it",
-          "It depends on the situation",
           "I don't believe nudity itself needs to wait until marriage",
           "I'm unsure"
         ]
@@ -12109,11 +11991,10 @@ export const DECKS: Record<string, Deck> = {
         "hi": "Essential"
       },
       {
-        "id": "INT-037",
+        "id": "NEW-235",
         "q": "How much of our sexual history should we share with each other before marriage?",
         "type": "mc",
         "depth": 5,
-        "store": "intimacy-physical",
         "matters": true,
         "stages": [
           "relationship",
@@ -12123,7 +12004,6 @@ export const DECKS: Record<string, Deck> = {
           "Full disclosure, including previous partners and significant experiences",
           "Honest disclosure of the important facts, without unnecessary detail",
           "Only disclose things that could affect our marriage, health or trust",
-          "I believe some parts of the past can remain private",
           "I'm unsure"
         ]
       },
@@ -12147,11 +12027,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "INT-038",
+        "id": "NEW-236",
         "q": "How much detail about past sexual experiences would you actually want to hear?",
         "type": "mc",
         "depth": 5,
-        "store": "intimacy-physical",
         "matters": true,
         "stages": [
           "relationship",
@@ -12160,8 +12039,6 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "I would want to understand the significant details",
           "I would want the facts, but not graphic details",
-          "Only what directly affects our relationship",
-          "As little detail as possible",
           "I'd rather not discuss previous experiences unless necessary"
         ]
       },
@@ -12198,11 +12075,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "INT-040",
+        "id": "NEW-237",
         "q": "How would you ideally want sex to be initiated between us?",
         "type": "mc",
         "depth": 5,
-        "store": "intimacy-physical",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -12214,7 +12090,6 @@ export const DECKS: Record<string, Deck> = {
           "Either of us should initiate equally",
           "I'd naturally expect the husband to initiate more",
           "I'd naturally expect the wife to initiate more",
-          "Whoever wants intimacy should feel free to initiate",
           "I haven't really thought about it"
         ]
       },
@@ -12296,11 +12171,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "INT-041",
+        "id": "NEW-238",
         "q": "If one of us wanted sex significantly more often than the other, how should we handle it?",
         "type": "mc",
         "depth": 5,
-        "store": "intimacy-physical",
         "guessable": true,
         "matters": true,
         "stages": [
@@ -12311,17 +12185,14 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "Actively work together to find a rhythm that considers both people's needs",
           "The person with the lower desire should make a real effort to meet the other more often",
-          "The person with the higher desire should mainly adjust their expectations",
-          "Seek counselling or pastoral help if the difference becomes ongoing",
-          "It would depend on why our levels of desire were different"
+          "The person with the higher desire should mainly adjust their expectations"
         ]
       },
       {
-        "id": "INT-042",
+        "id": "NEW-239",
         "q": "How do you understand our responsibility to each other sexually within marriage?",
         "type": "mc",
         "depth": 5,
-        "store": "intimacy-physical",
         "matters": true,
         "stages": [
           "relationship",
@@ -12332,37 +12203,32 @@ export const DECKS: Record<string, Deck> = {
           "Sex should always be freely chosen, with no sense of marital obligation",
           "We should both intentionally prioritise each other's sexual needs, but never through pressure",
           "Spouses have a real mutual responsibility to maintain sexual intimacy, while still respecting when either person says no",
-          "Regularly withholding sex without good reason would be a serious marital problem",
           "I'm still working out what I believe"
         ]
       },
       {
-        "id": "LOYAL-025",
+        "id": "NEW-227",
         "q": "What is your conviction about pornography within marriage?",
         "type": "mc",
         "depth": 5,
-        "store": "faithfulness-loyalty",
         "matters": true,
         "core": true,
         "opts": [
           "It is sinful and should have no place in marriage",
-          "It is wrong and damaging to a marriage",
           "I dislike it, but wouldn't treat all use as a serious moral issue",
           "I think it can be acceptable if both spouses agree",
           "I'm unsure what I believe"
         ]
       },
       {
-        "id": "LOYAL-026",
+        "id": "NEW-228",
         "q": "Would you personally consider pornography use to be a form of sexual unfaithfulness?",
         "type": "mc",
         "depth": 5,
-        "store": "faithfulness-loyalty",
         "matters": true,
         "opts": [
           "Yes, definitely",
           "In most circumstances",
-          "It depends on the situation or frequency",
           "No, although it could still damage the marriage",
           "No, I don't see it as a major issue"
         ]
@@ -12402,11 +12268,10 @@ export const DECKS: Record<string, Deck> = {
         ]
       },
       {
-        "id": "LOYAL-027",
+        "id": "NEW-229",
         "q": "If one of us used pornography or was struggling with it, how much would you want disclosed?",
         "type": "mc",
         "depth": 5,
-        "store": "faithfulness-loyalty",
         "matters": true,
         "stages": [
           "relationship",
@@ -12416,9 +12281,8 @@ export const DECKS: Record<string, Deck> = {
         "opts": [
           "Tell each other immediately, even after one incident",
           "Tell each other if it becomes a repeated struggle",
-          "Tell the partner and also seek accountability",
           "Deal with it first through a pastor, mentor or accountability partner",
-          "I wouldn't expect every struggle to be disclosed",
+          "I wouldn't need to be told about it",
           "I'm unsure"
         ]
       },
@@ -13539,6 +13403,19 @@ export const RETIRED: Record<string, Question> = {
       "Depends on the feeling"
     ]
   },
+  "CONF-059": {
+    "id": "CONF-059",
+    "q": "When {P} sees something in you that you cannot see, how should {P} tell you?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Tell me plainly, even if it is uncomfortable",
+      "Be gentle and choose a good moment",
+      "Ask me questions so that I see it myself",
+      "Wait until I ask",
+      "It depends on the situation"
+    ]
+  },
   "FAITH-026": {
     "id": "FAITH-026",
     "q": "If we come from different churches, how should we decide where to attend together?",
@@ -13565,6 +13442,32 @@ export const RETIRED: Record<string, Question> = {
       "Making church an active part of family life"
     ]
   },
+  "FAITH-041": {
+    "id": "FAITH-041",
+    "q": "When Scripture challenges something you currently believe or want, what are you most likely to do?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Change my view to align with Scripture",
+      "Work through it carefully before changing my view",
+      "Question whether I've understood the passage correctly",
+      "Hold my current position unless I'm convinced otherwise",
+      "I'm unsure"
+    ]
+  },
+  "FAITH-043": {
+    "id": "FAITH-043",
+    "q": "Would you follow your faith even when it goes against what most people do?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "I would usually do what most people do",
+      "I would think about my faith, but it wouldn't always decide",
+      "It would depend on the situation",
+      "I would usually follow my faith",
+      "My faith would come first, every time"
+    ]
+  },
   "FAITH-044": {
     "id": "FAITH-044",
     "q": "Which area of faith do you find yourself wrestling with or questioning most?",
@@ -13578,6 +13481,32 @@ export const RETIRED: Record<string, Question> = {
       "Salvation, doubt or assurance",
       "God's plan or purpose for my life",
       "I don't currently have a major faith question"
+    ]
+  },
+  "FAITH-045": {
+    "id": "FAITH-045",
+    "q": "When you've been through a difficult season, what has it most often done to your faith?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Strengthened it: I've come out trusting God more",
+      "Deepened it: I've understood God and my faith differently",
+      "Tested it: I've had doubts or questions, but kept believing",
+      "Made me more dependent on God: I've learned to rely on Him more",
+      "It's been difficult to see what God was doing: I still have unanswered questions"
+    ]
+  },
+  "FAITH-050": {
+    "id": "FAITH-050",
+    "q": "If you and your partner disagreed about something related to faith, how would you want to handle it?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Talk it through: keep discussing it until we understand each other",
+      "Study it together: look at Scripture and learn together",
+      "Respect the difference: accept that we may not agree on everything",
+      "Seek guidance: talk to a pastor or trusted Christian mentor",
+      "Agree to disagree: leave the disagreement alone if it isn't something we need to resolve"
     ]
   },
   "THEO-015": {
@@ -13611,6 +13540,85 @@ export const RETIRED: Record<string, Question> = {
       "I'm not sure"
     ]
   },
+  "THEO-019": {
+    "id": "THEO-019",
+    "q": "What would you want Communion to look like in our life together?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Mainly take it together when our church offers it",
+      "Attend church Communion regularly and sometimes take it together at home",
+      "Make taking Communion together at home a regular part of our faith",
+      "Take it together occasionally during meaningful spiritual moments",
+      "I wouldn't feel a need for us to take Communion privately as a couple",
+      "I'm not sure yet"
+    ]
+  },
+  "THEO-026": {
+    "id": "THEO-026",
+    "q": "Do you believe miraculous gifts like tongues, prophecy and healing still happen today?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Yes: all the gifts in the New Testament continue today",
+      "Yes: but they should be used carefully and tested",
+      "Some may continue, but I'm careful about them",
+      "No: these miraculous gifts ended with the apostles",
+      "I'm still working it out"
+    ]
+  },
+  "NEW-068": {
+    "id": "NEW-068",
+    "q": "How would you feel about praying in tongues when the two of us pray together?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "I would want us to",
+      "Fine, if it comes naturally",
+      "Only in the way Scripture sets out, with interpretation",
+      "I would rather we did not",
+      "It would make me uncomfortable"
+    ]
+  },
+  "PAST-027": {
+    "id": "PAST-027",
+    "q": "If a parent seriously wronged you and later apologised, what do you believe forgiveness should mean?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "Forgive them and fully restore the relationship",
+      "Forgive them, but rebuild trust gradually",
+      "Forgive them, while keeping firm boundaries if necessary",
+      "Reconciliation should only happen if there is real repentance and change",
+      "I don't believe forgiveness always requires restoring the relationship"
+    ]
+  },
+  "INLAW-024": {
+    "id": "INLAW-024",
+    "q": "If you loved your family but your spouse never became close to them, how would you feel?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Completely fine, as long as everyone is respectful",
+      "A little disappointed, but I could accept it",
+      "It would bother me a lot",
+      "I would see it as a serious problem in our relationship",
+      "It would depend on why"
+    ]
+  },
+  "INLAW-025": {
+    "id": "INLAW-025",
+    "q": "After we're married, how much influence should our parents have over our major decisions?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Decisions should be ours; involve parents only if we choose",
+      "Seek their advice, but make the decision ourselves",
+      "Seek their advice and give it significant weight",
+      "For major decisions, I'd want their blessing before we move forward",
+      "It depends on the decision"
+    ]
+  },
   "INLAW-026": {
     "id": "INLAW-026",
     "q": "Which areas would you most value our parents' advice on? Rank them from most to least.",
@@ -13623,6 +13631,33 @@ export const RETIRED: Record<string, Question> = {
       "Career and where we live",
       "Faith and church decisions",
       "Caring for family members"
+    ]
+  },
+  "INLAW-028": {
+    "id": "INLAW-028",
+    "q": "If one of our families was crossing a boundary in our marriage, who should normally address it?",
+    "type": "mc",
+    "depth": 3,
+    "opts": [
+      "The person whose family it is",
+      "We should address it together",
+      "Either of us should feel free to address it directly",
+      "The husband should normally take the lead in protecting the marriage",
+      "It depends on the situation"
+    ]
+  },
+  "INLAW-029": {
+    "id": "INLAW-029",
+    "q": "If one of your parents kept disrespecting your spouse, how far would you go to protect our marriage?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Speak to my parent privately and ask them to stop",
+      "Set clear boundaries with my parent",
+      "See them less if it continues",
+      "Stop contact for a time if needed",
+      "My spouse should accept it, because they're still my parent",
+      "It depends on how serious it is"
     ]
   },
   "ROLE-022": {
@@ -13639,6 +13674,46 @@ export const RETIRED: Record<string, Question> = {
       "Creating stability and direction"
     ]
   },
+  "ROLE-023": {
+    "id": "ROLE-023",
+    "q": "What do you believe the husband's headship in marriage should mean in practice?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "He has final responsibility for leading the family",
+      "He leads, while actively seeking and valuing his wife's input",
+      "He leads mainly through service, sacrifice and protection rather than authority",
+      "Husband and wife should share leadership equally",
+      "I don't believe husbands have a distinct leadership role",
+      "I'm still working this out"
+    ]
+  },
+  "ROLE-024": {
+    "id": "ROLE-024",
+    "q": "How strongly do you believe a wife should submit to her husband's leadership in marriage?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "I don't believe a wife has a distinct duty to submit to her husband",
+      "I see submission mainly as mutual between husband and wife",
+      "I believe wives should respect their husband's leadership, but decisions remain shared",
+      "I believe a wife should normally follow her husband's leadership",
+      "I strongly believe biblical marriage includes a wife's submission to her husband"
+    ]
+  },
+  "FAITH-037": {
+    "id": "FAITH-037",
+    "q": "How do you think spiritual leadership should work in the home?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "The husband should take the lead",
+      "The wife should take the lead",
+      "Leadership should be shared equally",
+      "It should depend on the situation",
+      "We should lead together rather than one person taking the lead"
+    ]
+  },
   "HOME-014": {
     "id": "HOME-014",
     "q": "Which household jobs would you least like to do? Put your least favourite first.",
@@ -13653,6 +13728,71 @@ export const RETIRED: Record<string, Question> = {
       "Repairs and maintenance"
     ]
   },
+  "FAM-021": {
+    "id": "FAM-021",
+    "q": "Would you consider adoption even if we were able to have biological children?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Yes, I would still want to consider it",
+      "Maybe, depending on our circumstances",
+      "Mainly if biological children weren't possible",
+      "No, adoption probably wouldn't be for me",
+      "I'm unsure"
+    ]
+  },
+  "FAM-022": {
+    "id": "FAM-022",
+    "q": "If one of us wanted another child and the other didn't, how should we handle it?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "We shouldn't have another child unless we both agree",
+      "Keep talking until we reach a decision together",
+      "Pause the decision and revisit it later",
+      "Seek advice or counselling to help us decide",
+      "I'm not sure how we should handle it"
+    ]
+  },
+  "FAM-023": {
+    "id": "FAM-023",
+    "q": "How actively should parents guide their children's faith?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Give them freedom: let them explore and decide what they believe",
+      "Introduce them to the faith: but avoid strongly directing them",
+      "Teach them the faith: while encouraging questions and personal choice",
+      "Actively guide them: make faith an important part of their upbringing",
+      "Make faith central: intentionally disciple them at home and through church"
+    ]
+  },
+  "FAM-025": {
+    "id": "FAM-025",
+    "q": "How involved would you want grandparents to be in the day-to-day raising of our children?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Limited involvement: loving relationship, but we handle the parenting",
+      "Occasional involvement: help or advice from time to time",
+      "Regular support: involved often, but we make the parenting decisions",
+      "Very involved: regularly helping with care and family life",
+      "A major role: closely involved in helping us raise the children"
+    ]
+  },
+  "FAM-026": {
+    "id": "FAM-026",
+    "q": "When it comes to parenting decisions, how much say should grandparents have?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "None: decisions are ours",
+      "They can offer advice when asked",
+      "Their views should be considered",
+      "They should have meaningful input",
+      "They should be closely involved in major decisions"
+    ]
+  },
   "PAR-010": {
     "id": "PAR-010",
     "q": "What matters most to you in raising our children? Rank these from most important to least important.",
@@ -13665,6 +13805,123 @@ export const RETIRED: Record<string, Question> = {
       "Emotional security",
       "Independence and resilience",
       "Education and achievement"
+    ]
+  },
+  "PAR-013": {
+    "id": "PAR-013",
+    "q": "When our child repeatedly disobeys, what should our normal approach to discipline be?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Clear rules with consistent consequences",
+      "Firm correction, explanation and restoration",
+      "Natural or logical consequences wherever possible",
+      "Mainly conversation and coaching, with punishment used rarely",
+      "Adjust our approach depending on the child and situation"
+    ]
+  },
+  "PAR-015": {
+    "id": "PAR-015",
+    "q": "Do you believe physical discipline, such as spanking, should ever be used with our children?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Yes: it can be a normal part of discipline",
+      "Yes: but only rarely or for serious/repeated disobedience",
+      "Possibly: but I'd want us to be very cautious about it",
+      "No: I wouldn't want us to use physical discipline",
+      "I'm unsure"
+    ]
+  },
+  "PAR-018": {
+    "id": "PAR-018",
+    "q": "How would you ideally want us to educate our children?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Homeschool",
+      "Christian or faith-based school",
+      "Public/state school",
+      "Private school without a particular faith basis",
+      "Decide separately based on what suits each child"
+    ]
+  },
+  "PAR-020": {
+    "id": "PAR-020",
+    "q": "If our child's school kept teaching against the Bible on sex, gender or morality, what should we do?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "Keep them there and teach our beliefs clearly at home",
+      "Challenge it, or take them out of those lessons where we can",
+      "Move them to another school",
+      "Homeschool or choose a Christian school",
+      "Decide based on the child's age and situation"
+    ]
+  },
+  "PAR-023": {
+    "id": "PAR-023",
+    "q": "How would you want our teenagers to approach dating?",
+    "type": "mc",
+    "depth": 3,
+    "opts": [
+      "No dating until they're older or ready for marriage",
+      "Intentional courtship with strong parental involvement",
+      "Dating is fine with clear Christian boundaries and our involvement",
+      "Let them date normally while teaching them our values",
+      "Decide based on the individual child"
+    ]
+  },
+  "PAR-024": {
+    "id": "PAR-024",
+    "q": "Who should take primary responsibility for teaching our children about sex and relationships?",
+    "type": "mc",
+    "depth": 3,
+    "opts": [
+      "Both parents together",
+      "Primarily the parent of the same sex",
+      "Parents should lead, with church teaching supporting us",
+      "School education is fine, with us discussing it at home",
+      "Use a mixture of parents, church and school"
+    ]
+  },
+  "PAR-025": {
+    "id": "PAR-025",
+    "q": "If our child seriously doubted or rejected the faith, how much should we keep guiding them?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "Let them decide for themselves, without pressure",
+      "Mostly give them space, but stay available",
+      "Keep talking about faith and encouraging it, without forcing it",
+      "Actively guide them and involve trusted Christian mentors",
+      "Keep clear Christian rules at home and actively teach them the faith"
+    ]
+  },
+  "PAR-026": {
+    "id": "PAR-026",
+    "q": "If our teenage child said they no longer wanted to attend church, what should we do?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "Require them to attend while they're living at home",
+      "Expect attendance but make room for discussion and questions",
+      "Strongly encourage them, but don't force them",
+      "Let them decide whether they attend",
+      "It would depend on their age and circumstances"
+    ]
+  },
+  "VAL-016": {
+    "id": "VAL-016",
+    "q": "If we regularly voted for different political parties or candidates, how would that affect you?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "It wouldn't bother me",
+      "I'd prefer political agreement, but could comfortably accept the difference",
+      "It would create real tension for me",
+      "I would find it very difficult to marry someone whose politics were very different from mine",
+      "Shared political convictions are important enough that major disagreement could be a deal-breaker"
     ]
   },
   "VAL-017": {
@@ -13683,6 +13940,101 @@ export const RETIRED: Record<string, Question> = {
       "Role and size of government"
     ]
   },
+  "VAL-020": {
+    "id": "VAL-020",
+    "q": "When, if ever, do you believe abortion can be morally acceptable?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Never, except where treatment is necessary to save the mother's life and the baby's death cannot be avoided",
+      "Only when the mother's life is seriously at risk",
+      "In cases such as rape, incest or severe medical circumstances",
+      "I believe abortion can be morally acceptable in some other circumstances, especially early in pregnancy",
+      "I believe the decision should ultimately belong to the pregnant woman",
+      "I'm still working out what I believe"
+    ]
+  },
+  "VAL-022": {
+    "id": "VAL-022",
+    "q": "When, if ever, do you believe assisted suicide or euthanasia is morally acceptable?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Never: intentionally ending an innocent human life is morally wrong",
+      "I oppose it generally, including in terminal illness",
+      "Only in exceptional cases involving terminal illness and extreme suffering",
+      "Competent adults should have the right to choose it under strict safeguards",
+      "Adults should generally have the right to choose the timing of their death",
+      "I'm unsure"
+    ]
+  },
+  "VAL-025": {
+    "id": "VAL-025",
+    "q": "If we strongly disagreed about giving our child a vaccine, how should we decide?",
+    "type": "mc",
+    "depth": 3,
+    "opts": [
+      "Follow our child's doctor's advice",
+      "Get several medical opinions first",
+      "The more cautious parent can say no",
+      "We both must agree before the child has it",
+      "I'm unsure"
+    ]
+  },
+  "VAL-029": {
+    "id": "VAL-029",
+    "q": "Should a Christian affirm someone who identifies as a different gender from their biological sex?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "No: Christians should affirm biological sex as given by God",
+      "Treat them with love and respect, but don't affirm the new identity",
+      "It depends on the situation",
+      "Yes: affirming their gender identity fits with Christian faith",
+      "I'm still working it out"
+    ]
+  },
+  "VAL-033": {
+    "id": "VAL-033",
+    "q": "What is your overall conviction about using birth control in marriage?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "I believe we should avoid artificial contraception and remain open to children",
+      "I would prefer natural family planning or fertility-awareness methods only",
+      "I am comfortable with contraception, but would have moral concerns about some methods",
+      "I am comfortable with most forms of contraception",
+      "I believe the choice is entirely personal and don't have a moral concern about contraception",
+      "I'm unsure"
+    ]
+  },
+  "VAL-034": {
+    "id": "VAL-034",
+    "q": "How should we decide how many children to have or whether to delay pregnancy?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Remain open to however many children God gives us",
+      "Use natural family planning to space pregnancies",
+      "Intentionally plan our family using contraception",
+      "Make the decision mainly around health, finances and family circumstances",
+      "I'm unsure"
+    ]
+  },
+  "VAL-039": {
+    "id": "VAL-039",
+    "q": "Do you believe an unmarried Christian couple should live together before marriage?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "No: I believe living together should wait until marriage",
+      "Generally no, even if engaged",
+      "I would be comfortable once formally engaged and preparing to marry",
+      "I would be comfortable if the relationship was serious and committed",
+      "Yes: I don't see living together before marriage as morally wrong",
+      "I'm unsure"
+    ]
+  },
   "LOYAL-017": {
     "id": "LOYAL-017",
     "q": "Rank what would feel most like a betrayal.",
@@ -13697,6 +14049,71 @@ export const RETIRED: Record<string, Question> = {
       "Repeatedly lying about small things"
     ]
   },
+  "LOYAL-024": {
+    "id": "LOYAL-024",
+    "q": "Is a secret emotional relationship with someone else cheating, even if nothing physical happens?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Yes, definitely",
+      "Usually yes",
+      "It would depend on the relationship",
+      "No, not unless it became physical",
+      "I'm unsure"
+    ]
+  },
+  "LOYAL-025": {
+    "id": "LOYAL-025",
+    "q": "What is your conviction about pornography within marriage?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "It is sinful and should have no place in marriage",
+      "It is wrong and damaging to a marriage",
+      "I dislike it, but wouldn't treat all use as a serious moral issue",
+      "I think it can be acceptable if both spouses agree",
+      "I'm unsure what I believe"
+    ]
+  },
+  "LOYAL-026": {
+    "id": "LOYAL-026",
+    "q": "Would you personally consider pornography use to be a form of sexual unfaithfulness?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Yes, definitely",
+      "In most circumstances",
+      "It depends on the situation or frequency",
+      "No, although it could still damage the marriage",
+      "No, I don't see it as a major issue"
+    ]
+  },
+  "LOYAL-027": {
+    "id": "LOYAL-027",
+    "q": "If one of us used pornography or was struggling with it, how much would you want disclosed?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Tell each other immediately, even after one incident",
+      "Tell each other if it becomes a repeated struggle",
+      "Tell the partner and also seek accountability",
+      "Deal with it first through a pastor, mentor or accountability partner",
+      "I wouldn't expect every struggle to be disclosed",
+      "I'm unsure"
+    ]
+  },
+  "DEAL-027": {
+    "id": "DEAL-027",
+    "q": "If your partner was unfaithful, could you stay in the relationship?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "No, that would be the end of the relationship",
+      "I would try to work through it",
+      "It would depend on what happened",
+      "I would forgive them and try to rebuild the relationship"
+    ]
+  },
   "DEAL-020": {
     "id": "DEAL-020",
     "q": "Rank these from easiest to hardest to recover from.",
@@ -13709,6 +14126,122 @@ export const RETIRED: Record<string, Question> = {
       "A long depression",
       "Their family turning on us",
       "Slowly growing apart"
+    ]
+  },
+  "INT-018": {
+    "id": "INT-018",
+    "q": "Is it ever okay to hold back physical affection to make a point?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Never",
+      "Only if I'm genuinely hurt",
+      "Sometimes, yes",
+      "It's a fair response"
+    ]
+  },
+  "INT-026": {
+    "id": "INT-026",
+    "q": "Do you believe sex should only take place within marriage?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Yes: sex belongs only within marriage",
+      "Yes as the Christian ideal, though I see more complexity around failure and past choices",
+      "It depends on the commitment between the couple",
+      "No: marriage isn't necessary for sex to be morally right",
+      "I'm still working it out"
+    ]
+  },
+  "INT-031": {
+    "id": "INT-031",
+    "q": "What is your conviction about touching intimate parts of each other's bodies before marriage?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "It should be completely reserved for marriage",
+      "We should avoid it, even over clothing",
+      "Some touching is acceptable, but intimate sexual touching is not",
+      "I don't believe it necessarily needs to wait until marriage",
+      "I'm unsure"
+    ]
+  },
+  "INT-033": {
+    "id": "INT-033",
+    "q": "What is your conviction about seeing each other naked before marriage?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "It should be completely reserved for marriage",
+      "I would strongly prefer to avoid it",
+      "It depends on the situation",
+      "I don't believe nudity itself needs to wait until marriage",
+      "I'm unsure"
+    ]
+  },
+  "INT-037": {
+    "id": "INT-037",
+    "q": "How much of our sexual history should we share with each other before marriage?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Full disclosure, including previous partners and significant experiences",
+      "Honest disclosure of the important facts, without unnecessary detail",
+      "Only disclose things that could affect our marriage, health or trust",
+      "I believe some parts of the past can remain private",
+      "I'm unsure"
+    ]
+  },
+  "INT-038": {
+    "id": "INT-038",
+    "q": "How much detail about past sexual experiences would you actually want to hear?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "I would want to understand the significant details",
+      "I would want the facts, but not graphic details",
+      "Only what directly affects our relationship",
+      "As little detail as possible",
+      "I'd rather not discuss previous experiences unless necessary"
+    ]
+  },
+  "INT-040": {
+    "id": "INT-040",
+    "q": "How would you ideally want sex to be initiated between us?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Either of us should initiate equally",
+      "I'd naturally expect the husband to initiate more",
+      "I'd naturally expect the wife to initiate more",
+      "Whoever wants intimacy should feel free to initiate",
+      "I haven't really thought about it"
+    ]
+  },
+  "INT-041": {
+    "id": "INT-041",
+    "q": "If one of us wanted sex significantly more often than the other, how should we handle it?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Actively work together to find a rhythm that considers both people's needs",
+      "The person with the lower desire should make a real effort to meet the other more often",
+      "The person with the higher desire should mainly adjust their expectations",
+      "Seek counselling or pastoral help if the difference becomes ongoing",
+      "It would depend on why our levels of desire were different"
+    ]
+  },
+  "INT-042": {
+    "id": "INT-042",
+    "q": "How do you understand our responsibility to each other sexually within marriage?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Sex should always be freely chosen, with no sense of marital obligation",
+      "We should both intentionally prioritise each other's sexual needs, but never through pressure",
+      "Spouses have a real mutual responsibility to maintain sexual intimacy, while still respecting when either person says no",
+      "Regularly withholding sex without good reason would be a serious marital problem",
+      "I'm still working out what I believe"
     ]
   },
   "PAST-012": {
@@ -13772,6 +14305,20 @@ export const RETIRED: Record<string, Question> = {
       "I haven't had a serious previous relationship"
     ]
   },
+  "PAST-030": {
+    "id": "PAST-030",
+    "q": "If your past began to seriously affect our marriage, who would you be most willing to ask for help?",
+    "type": "mc",
+    "depth": 3,
+    "opts": [
+      "A pastor or church leader",
+      "A Christian counsellor",
+      "A counsellor or therapist",
+      "A mature Christian couple or mentor",
+      "Work through it privately, just us",
+      "I'd strongly prefer not to involve anyone else"
+    ]
+  },
   "PAST-032": {
     "id": "PAST-032",
     "q": "Which part of relationships do you think your past affects most?",
@@ -13801,6 +14348,45 @@ export const RETIRED: Record<string, Question> = {
       "Working through money and future plans",
       "Serving or being involved in church together",
       "Going through premarital counselling or mentoring"
+    ]
+  },
+  "US-064": {
+    "id": "US-064",
+    "q": "Do you believe Christians should date someone they already know they could not realistically marry?",
+    "type": "mc",
+    "depth": 1,
+    "opts": [
+      "No: dating should only be pursued where marriage is realistically possible",
+      "Generally no, because dating should be intentional towards marriage",
+      "Possibly, if you're still genuinely discerning compatibility",
+      "Yes: dating can be worthwhile even if marriage isn't currently the goal",
+      "Yes: dating does not need to be connected to marriage at all"
+    ]
+  },
+  "US-065": {
+    "id": "US-065",
+    "q": "How soon into dating do you think a relationship should become exclusive?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "From the beginning: if we're dating, we shouldn't date other people",
+      "After a few dates once there's clear mutual interest",
+      "Once we've had an explicit conversation about exclusivity",
+      "Only once the relationship becomes serious",
+      "Dating multiple people is fine until there's a formal commitment"
+    ]
+  },
+  "US-072": {
+    "id": "US-072",
+    "q": "Before engagement, how emotionally invested do you think a couple should become?",
+    "type": "mc",
+    "depth": 3,
+    "opts": [
+      "Keep strong emotional boundaries until there is a formal commitment",
+      "Grow emotionally close gradually while still guarding against acting married before marriage",
+      "Become deeply emotionally invested once the relationship is exclusive and serious",
+      "Become fully emotionally invested once both people are intentionally pursuing marriage",
+      "I don't think engagement should determine how emotionally close a couple becomes"
     ]
   },
   "US-059": {
@@ -13846,6 +14432,30 @@ export const RETIRED: Record<string, Question> = {
       "Lack of effort",
       "Lack of responsibility",
       "Poor communication"
+    ]
+  },
+  "DEAL-007": {
+    "id": "DEAL-007",
+    "q": "Could you marry someone who never wants children, when you do?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "No, it's a deal-breaker",
+      "We'd have to find a compromise",
+      "I could let it go",
+      "I'm flexible on kids"
+    ]
+  },
+  "DEAL-008": {
+    "id": "DEAL-008",
+    "q": "Would a criminal record be a deal-breaker for you?",
+    "type": "mc",
+    "depth": 5,
+    "opts": [
+      "Yes, any kind",
+      "It depends what it was",
+      "Only violent crimes",
+      "No, people can change"
     ]
   },
   "US-078": {
@@ -13999,6 +14609,32 @@ export const RETIRED: Record<string, Question> = {
       "How we relate to other people"
     ]
   },
+  "US-081": {
+    "id": "US-081",
+    "q": "How involved would you want your partner to be with your closest friends?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "I would want us to become one close social circle",
+      "I'd want my partner to be genuinely close with them",
+      "I'd want everyone to get along, but separate friendships are fine",
+      "Respectful but fairly separate is enough",
+      "My friendships and relationship can remain largely separate"
+    ]
+  },
+  "US-082": {
+    "id": "US-082",
+    "q": "If your closest friend and your partner really didn't like each other, what would you expect?",
+    "type": "mc",
+    "depth": 2,
+    "opts": [
+      "My partner should come first, and I would distance myself from the friendship if necessary",
+      "I would expect my friend to respect my relationship even if they disliked my partner",
+      "I would try hard to preserve both relationships",
+      "I would keep the friendship separate from my relationship",
+      "If my friend had serious concerns, I would give their view significant weight"
+    ]
+  },
   "US-087": {
     "id": "US-087",
     "q": "Whose opinion about our relationship would matter most to you?",
@@ -14135,6 +14771,19 @@ export const RETIRED: Record<string, Question> = {
       "They built a meaningful and successful life together"
     ]
   },
+  "US-106": {
+    "id": "US-106",
+    "q": "If caring for our children kept pushing our marriage into the background, what should we do?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "Make our marriage the priority again, under God",
+      "Keep the children as the main priority while they're young",
+      "Accept that marriage comes second in some parenting seasons",
+      "Protect both equally, even if other parts of life suffer",
+      "I haven't thought about it"
+    ]
+  },
   "US-111": {
     "id": "US-111",
     "q": "Rank these by the priority you believe they should normally have in our life together.",
@@ -14163,6 +14812,19 @@ export const RETIRED: Record<string, Question> = {
       "My money being mine"
     ]
   },
+  "US-113": {
+    "id": "US-113",
+    "q": "If you no longer felt in love, and there was no abuse, adultery or abandonment, what should you do?",
+    "type": "mc",
+    "depth": 4,
+    "opts": [
+      "Stay married and work to rebuild love",
+      "Stay married, because our vows don't depend on feelings",
+      "Get counselling and try everything before thinking of separating",
+      "Separate if the relationship stayed emotionally dead long enough",
+      "Divorce should be an option if love is really gone"
+    ]
+  },
   "DREAM-018": {
     "id": "DREAM-018",
     "q": "Which parts of married life would you most want us to get right?",
@@ -14189,6 +14851,32 @@ export const RETIRED: Record<string, Question> = {
       "Money or opportunities for future generations",
       "Meaningful work or something we built",
       "Memories of a happy life together"
+    ]
+  },
+  "FUN-036": {
+    "id": "FUN-036",
+    "q": "If we wanted to do different things with our free time, what would you usually prefer?",
+    "type": "mc",
+    "depth": 1,
+    "opts": [
+      "Take turns choosing",
+      "Find something we both enjoy",
+      "Let whoever cares more choose",
+      "Do separate things and enjoy our own interests",
+      "Decide depending on the situation"
+    ]
+  },
+  "FUN-028": {
+    "id": "FUN-028",
+    "q": "How do you feel about surprises from {P}?",
+    "type": "mc",
+    "depth": 1,
+    "opts": [
+      "I love being surprised",
+      "I like small surprises, but not big ones",
+      "I like surprises if {P} knows it's something I'll enjoy",
+      "I'd usually rather know what's happening",
+      "It depends on the situation"
     ]
   },
   "FUN-031": {

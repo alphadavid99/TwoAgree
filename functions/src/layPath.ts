@@ -3,7 +3,9 @@
  * stage, the same for every couple at that stage. Each step is seven questions
  * and an open bonus one, last. Which questions, and their order, come from the
  * bank (path.generated.ts); this only writes them out for one session, so a
- * later change to the bank never moves a path a couple are already on.
+ * later change to the bank never moves a path a couple are already on. The one
+ * exception: a question that is no longer asked is replaced in any step neither
+ * of them has finished (retiredSteps), or the step would be a question short.
  *
  * Pure, so it can be tested without the admin SDK.
  */
@@ -51,11 +53,27 @@ const PATH_NODES = ["path", "pathDone", "pathLamps", "pathPublished", "pathPick"
 
 type PathNodes = Partial<Record<(typeof PATH_NODES)[number], unknown>> & { pathBefore?: Record<string, unknown> };
 
+type LaidPath = { version?: number; stage?: string; steps?: Record<string, { key?: string; qids?: string[] } | null> };
+
+/** The steps still ahead of them both that hold a question no longer asked. */
+function retiredSteps(session: PathNodes): string[] {
+  const p = session.path as LaidPath | null | undefined;
+  const done = session.pathDone as Record<string, unknown> | null | undefined;
+  return Object.entries(p?.steps ?? {}).flatMap(([i, step]) =>
+    step && done?.[i] == null && step.qids?.some((qid) => !BANK[qid]) ? [i] : [],
+  );
+}
+
 /** Is there a path to lay: none yet, an older one, or one for another stage
- *  that neither of you has finished a step of (the stage was put right)? */
+ *  that neither of you has finished a step of (the stage was put right)? Or a
+ *  step ahead with a question that has been replaced? */
 export function needsPath(session: PathNodes, stage: PathStage): boolean {
   const p = session.path as { version?: number; stage?: string } | null | undefined;
-  return p?.version !== PATH_VERSION || (p.stage != null && p.stage !== stage && session.pathDone == null);
+  return (
+    p?.version !== PATH_VERSION ||
+    (p.stage != null && p.stage !== stage && session.pathDone == null) ||
+    retiredSteps(session).length > 0
+  );
 }
 
 /**
@@ -67,6 +85,17 @@ export function needsPath(session: PathNodes, stage: PathStage): boolean {
  */
 export function withPath<S extends PathNodes>(session: S, stage: PathStage, now: number): S | undefined {
   if (!needsPath(session, stage)) return undefined;
+  const laid = session.path as LaidPath | null | undefined;
+  // The path is right but for replaced questions: only those steps change.
+  if (laid?.version === PATH_VERSION && (laid.stage == null || laid.stage === stage || session.pathDone != null)) {
+    const specs = PATHS[(laid.stage as PathStage | undefined) ?? stage] ?? [];
+    const steps = { ...laid.steps };
+    for (const i of retiredSteps(session)) {
+      const spec = specs.find((x) => x.key === steps[i]?.key);
+      if (spec) steps[i] = { ...steps[i], qids: [...spec.qids, spec.bonus] };
+    }
+    return { ...session, path: { ...laid, steps } };
+  }
   const out: PathNodes = { ...session };
   if (session.path && (session.path as { version?: number }).version !== PATH_VERSION) {
     const before: Record<string, unknown> = {};

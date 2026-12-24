@@ -23,7 +23,7 @@
           "FUN-025",
           "FUN-026",
           "FUN-027",
-          "FUN-028",
+          "NEW-266",
           "NEW-192"
         ]
       },
@@ -46,7 +46,7 @@
           "FUN-033",
           "FUN-034",
           "FUN-032",
-          "FUN-036",
+          "NEW-267",
           "FUN-037",
           "NEW-193",
           "FUN-038"
@@ -241,8 +241,8 @@
           "FAITH-015",
           "FAITH-028",
           "FAITH-042",
-          "FAITH-041",
-          "FAITH-043",
+          "NEW-255",
+          "NEW-256",
           "FAITH-033",
           "FAITH-040"
         ]
@@ -253,7 +253,7 @@
           "FAITH-022",
           "FAITH-049",
           "FAITH-048",
-          "FAITH-050",
+          "NEW-258",
           "FAITH-024",
           "FAITH-018",
           "FAITH-047"
@@ -265,7 +265,7 @@
           "FAITH-012",
           "FAITH-046",
           "NEW-052",
-          "FAITH-045",
+          "NEW-257",
           "NEW-055",
           "FAITH-025",
           "FAITH-030"
@@ -318,7 +318,7 @@
         "name": "Communion, baptism and leaders",
         "qids": [
           "NEW-061",
-          "THEO-019",
+          "NEW-244",
           "THEO-020",
           "THEO-021",
           "THEO-022",
@@ -338,11 +338,11 @@
       {
         "name": "Spiritual gifts",
         "qids": [
-          "THEO-026",
+          "NEW-245",
           "THEO-028",
           "NEW-084",
           "NEW-066",
-          "NEW-068",
+          "NEW-246",
           "THEO-027"
         ]
       },
@@ -415,7 +415,7 @@
         "qids": [
           "INLAW-012",
           "NEW-085",
-          "INLAW-025",
+          "NEW-261",
           "INLAW-009",
           "INLAW-020",
           "INLAW-021",
@@ -426,10 +426,10 @@
         "name": "Leaving and cleaving",
         "qids": [
           "INLAW-023",
-          "INLAW-024",
+          "NEW-260",
           "INLAW-027",
-          "INLAW-028",
-          "INLAW-029",
+          "NEW-262",
+          "NEW-263",
           "DEAL-026",
           "US-088"
         ]
@@ -441,7 +441,7 @@
           "PAST-014",
           "PAST-015",
           "PAST-018",
-          "PAST-027",
+          "NEW-259",
           "PAST-026"
         ]
       }
@@ -613,15 +613,15 @@
           "ROLE-021",
           "NEW-097",
           "ROLE-020",
-          "ROLE-023",
-          "ROLE-024"
+          "NEW-224",
+          "NEW-225"
         ]
       },
       {
         "name": "Who decides at home",
         "qids": [
           "CAREER-004",
-          "FAITH-037",
+          "NEW-220",
           "FAITH-038",
           "ROLE-015",
           "ROLE-025",
@@ -638,7 +638,7 @@
           "US-109",
           "US-108",
           "US-107",
-          "US-113"
+          "NEW-219"
         ]
       }
     ]
@@ -667,10 +667,10 @@
         "name": "Faith and family around them",
         "qids": [
           "NEW-120",
-          "FAM-023",
+          "NEW-207",
           "FAM-024",
-          "FAM-025",
-          "FAM-026"
+          "NEW-208",
+          "NEW-209"
         ]
       },
       {
@@ -680,9 +680,9 @@
           "NEW-115",
           "PAR-011",
           "PAR-012",
-          "PAR-013",
+          "NEW-212",
           "PAR-014",
-          "PAR-015",
+          "NEW-211",
           "PAR-016"
         ]
       },
@@ -694,9 +694,9 @@
           "NEW-126",
           "PAR-017",
           "PAR-021",
-          "PAR-018",
+          "NEW-216",
           "PAR-019",
-          "PAR-020"
+          "NEW-215"
         ]
       },
       {
@@ -706,7 +706,7 @@
           "FAM-004",
           "NEW-116",
           "NEW-117",
-          "FAM-022"
+          "NEW-214"
         ]
       },
       {
@@ -714,7 +714,7 @@
         "qids": [
           "FAM-016",
           "FAM-020",
-          "FAM-021",
+          "NEW-217",
           "FAM-017",
           "FAM-018",
           "FAM-019"
@@ -724,10 +724,11 @@
         "name": "Teenagers, faith and identity",
         "qids": [
           "NEW-125",
-          "PAR-023",
-          "PAR-024",
-          "PAR-026",
-          "PAR-025",
+          "NEW-203",
+          "NEW-204",
+          "NEW-213",
+          "NEW-205",
+          "NEW-206",
           "PAR-027",
           "PAR-028"
         ]
@@ -792,7 +793,7 @@
           "NEW-035",
           "NEW-030",
           "CONF-058",
-          "CONF-059"
+          "NEW-264"
         ]
       },
       {
@@ -851,7 +852,7 @@
           "PAST-028",
           "PAST-029",
           "PAST-009",
-          "PAST-030"
+          "NEW-265"
         ]
       },
       {
@@ -889,7 +890,7 @@
       {
         "name": "Friends and our own lives",
         "qids": [
-          "US-081",
+          "NEW-221",
           "US-084",
           "US-083",
           "CONF-037",
@@ -952,7 +953,7 @@
         "qids": [
           "US-104",
           "NEW-179",
-          "US-106",
+          "NEW-218",
           "US-060",
           "DEAL-019",
           "DEAL-017",
@@ -996,9 +997,9 @@
         "qids": [
           "DEAL-003",
           "NEW-155",
-          "DEAL-008",
+          "NEW-223",
           "DEAL-006",
-          "DEAL-007",
+          "NEW-222",
           "DEAL-004",
           "DEAL-021"
         ]
@@ -1030,7 +1031,7 @@
           "VAL-013",
           "NEW-127",
           "VAL-015",
-          "VAL-016",
+          "NEW-247",
           "NEW-128",
           "NEW-129",
           "NEW-130"
@@ -1040,23 +1041,23 @@
         "name": "Life, death and medicine",
         "qids": [
           "VAL-024",
-          "VAL-025",
+          "NEW-250",
           "NEW-189",
-          "VAL-022",
+          "NEW-249",
           "VAL-023",
-          "VAL-020",
+          "NEW-248",
           "VAL-021"
         ]
       },
       {
         "name": "Sex, gender and marriage",
         "qids": [
-          "VAL-039",
+          "NEW-254",
           "VAL-040",
           "VAL-026",
           "VAL-027",
           "VAL-028",
-          "VAL-029",
+          "NEW-251",
           "VAL-030",
           "VAL-031"
         ]
@@ -1064,8 +1065,8 @@
       {
         "name": "Birth control and divorce",
         "qids": [
-          "VAL-033",
-          "VAL-034",
+          "NEW-252",
+          "NEW-253",
           "VAL-035",
           "VAL-036",
           "VAL-037",
@@ -1110,7 +1111,7 @@
           "US-030",
           "LOYAL-021",
           "LOYAL-022",
-          "US-082",
+          "NEW-243",
           "NEW-184",
           "US-092"
         ]
@@ -1118,13 +1119,13 @@
       {
         "name": "Dating",
         "qids": [
-          "US-064",
+          "NEW-240",
           "NEW-157",
-          "US-065",
+          "NEW-241",
           "NEW-159",
           "US-073",
           "US-069",
-          "US-072",
+          "NEW-242",
           "US-066"
         ]
       },
@@ -1138,7 +1139,7 @@
           "INT-025",
           "INT-019",
           "INT-017",
-          "INT-018"
+          "NEW-231"
         ]
       },
       {
@@ -1181,7 +1182,7 @@
         "qids": [
           "NEW-136",
           "LOYAL-011",
-          "LOYAL-024",
+          "NEW-226",
           "LOYAL-023",
           "NEW-134"
         ]
@@ -1194,7 +1195,7 @@
           "NEW-135",
           "DEAL-012",
           "DEAL-014",
-          "DEAL-027"
+          "NEW-230"
         ]
       },
       {
@@ -1202,7 +1203,7 @@
         "qids": [
           "INT-016",
           "INT-001",
-          "INT-026",
+          "NEW-232",
           "INT-027",
           "NEW-141",
           "NEW-145",
@@ -1216,8 +1217,8 @@
           "INT-029",
           "INT-030",
           "INT-032",
-          "INT-031",
-          "INT-033",
+          "NEW-233",
+          "NEW-234",
           "INT-028"
         ]
       },
@@ -1227,9 +1228,9 @@
           "INT-014",
           "INT-013",
           "INT-008",
-          "INT-037",
+          "NEW-235",
           "INT-036",
-          "INT-038"
+          "NEW-236"
         ]
       },
       {
@@ -1237,23 +1238,23 @@
         "qids": [
           "INT-034",
           "NEW-143",
-          "INT-040",
+          "NEW-237",
           "INT-039",
           "INT-020",
           "INT-035",
           "INT-021",
-          "INT-041",
-          "INT-042"
+          "NEW-238",
+          "NEW-239"
         ]
       },
       {
         "name": "Porn and temptation",
         "qids": [
-          "LOYAL-025",
-          "LOYAL-026",
+          "NEW-227",
+          "NEW-228",
           "NEW-146",
           "LOYAL-028",
-          "LOYAL-027",
+          "NEW-229",
           "LOYAL-029"
         ]
       }

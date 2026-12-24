@@ -24,11 +24,11 @@ const at = (a: Aud) => `${a.stage}${a.children ? " with children" : ""}`;
 const asked = (a: Aud): Question[] => ORDER.flatMap((s) => levelsOf(s, a).flat());
 
 describe("question bank integrity", () => {
-  it("has 16 topics, 692 live questions and 61 retired (Dec 2026 bank)", () => {
+  it("has 16 topics, 693 live questions and 124 retired (Dec 2026 bank)", () => {
     expect(ORDER).toHaveLength(16);
-    expect(LIVE).toHaveLength(692);
-    expect(Object.keys(RETIRED)).toHaveLength(61);
-    expect(BANK).toHaveLength(692 + 61);
+    expect(LIVE).toHaveLength(693);
+    expect(Object.keys(RETIRED)).toHaveLength(124);
+    expect(BANK).toHaveLength(693 + 124);
   });
 
   it("puts every live question in exactly one part, in its own topic", () => {

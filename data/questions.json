@@ -2298,6 +2298,8 @@
     "id": "CONF-059",
     "deck": "feelings-stress",
     "store": "conflict-communication",
+    "retired": true,
+    "replacedBy": "NEW-264",
     "type": "mc",
     "depth": 2,
     "q": "When {P} sees something in you that you cannot see, how should {P} tell you?",
@@ -2313,16 +2315,44 @@
       "know"
     ],
     "agreementMatters": false,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "relationship",
       "engaged",
       "married"
     ],
     "research": "Finding 7.",
-    "bankNote": "Names {P}. Same five choices, so answers already given still count. Was: When your partner notices something about you that you can't see, how should they tell you?",
+    "bankNote": "In testing, the choices could not be told apart. NEW-264 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-264",
+    "deck": "feelings-stress",
+    "type": "mc",
+    "depth": 2,
+    "q": "When {P} sees something in you that you cannot see, how should {P} tell you?",
+    "qGuess": "{P} was asked how you should tell them about something they cannot see. What did {P} say?",
+    "opts": [
+      "Tell me plainly, even if it is uncomfortable",
+      "Be gentle and choose a good moment",
+      "Ask me questions so that I see it myself",
+      "Wait until I ask"
+    ],
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces CONF-059. Finding 7.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "CONF-060",
@@ -3724,6 +3754,8 @@
     "id": "FAITH-041",
     "deck": "faith",
     "store": "faith-worship-practice",
+    "retired": true,
+    "replacedBy": "NEW-255",
     "type": "mc",
     "depth": 2,
     "q": "When Scripture challenges something you currently believe or want, what are you most likely to do?",
@@ -3740,7 +3772,7 @@
       "know"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
@@ -3748,9 +3780,39 @@
       "married"
     ],
     "research": "Spec: how conservatively each reads the Bible matters more than the label.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-255 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-255",
+    "deck": "faith",
+    "type": "mc",
+    "depth": 2,
+    "q": "When Scripture challenges something you currently believe or want, what are you most likely to do?",
+    "opts": [
+      "Change my view to align with Scripture",
+      "Work through it carefully before changing my view",
+      "Question whether I've understood the passage correctly",
+      "I'm unsure"
+    ],
+    "ref": "James 1:22",
+    "core": true,
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces FAITH-041. Spec: how conservatively each reads the Bible matters more than the label.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FAITH-042",
@@ -3788,6 +3850,8 @@
     "id": "FAITH-043",
     "deck": "faith",
     "store": "faith-worship-practice",
+    "retired": true,
+    "replacedBy": "NEW-256",
     "type": "mc",
     "depth": 2,
     "q": "Would you follow your faith even when it goes against what most people do?",
@@ -3803,7 +3867,7 @@
       "know"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
@@ -3811,9 +3875,38 @@
       "married"
     ],
     "research": "Rulebook: how committed each is.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-256 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-256",
+    "deck": "faith",
+    "type": "mc",
+    "depth": 2,
+    "q": "Would you follow your faith even when it goes against what most people do?",
+    "opts": [
+      "I would usually do what most people do",
+      "I would think about my faith, but it wouldn't always decide",
+      "I would usually follow my faith",
+      "My faith would come first, every time"
+    ],
+    "ref": "Romans 12:2",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces FAITH-043. Rulebook: how committed each is.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FAITH-012",
@@ -3882,6 +3975,8 @@
     "id": "FAITH-045",
     "deck": "faith",
     "store": "faith-worship-practice",
+    "retired": true,
+    "replacedBy": "NEW-257",
     "type": "mc",
     "depth": 2,
     "q": "When you've been through a difficult season, what has it most often done to your faith?",
@@ -3897,7 +3992,7 @@
       "know"
     ],
     "agreementMatters": false,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
@@ -3905,9 +4000,38 @@
       "married"
     ],
     "research": "Finding 7. Rulebook: talk about doubts.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-257 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-257",
+    "deck": "faith",
+    "type": "mc",
+    "depth": 2,
+    "q": "When you've been through a difficult season, what has it most often done to your faith?",
+    "opts": [
+      "Strengthened it: I've come out trusting God more",
+      "Deepened it: I've understood God and my faith differently",
+      "Tested it: I've had doubts or questions, but kept believing",
+      "It's been difficult to see what God was doing: I still have unanswered questions"
+    ],
+    "ref": "Romans 5:3-4",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces FAITH-045. Finding 7. Rulebook: talk about doubts.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FAITH-025",
@@ -4253,6 +4377,8 @@
     "id": "FAITH-050",
     "deck": "faith",
     "store": "faith-worship-practice",
+    "retired": true,
+    "replacedBy": "NEW-258",
     "type": "mc",
     "depth": 2,
     "q": "If you and your partner disagreed about something related to faith, how would you want to handle it?",
@@ -4275,9 +4401,37 @@
       "married"
     ],
     "research": "Finding 4.",
-    "bankNote": "Kept as it is. The choices do not run in one order, so only the same choice counts as agreeing.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-258 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-258",
+    "deck": "faith",
+    "type": "mc",
+    "depth": 2,
+    "q": "If you and your partner disagreed about something related to faith, how would you want to handle it?",
+    "opts": [
+      "Talk it through: keep discussing it until we understand each other",
+      "Study it together: look at Scripture and learn together",
+      "Respect the difference: accept that we may not agree on everything",
+      "Seek guidance: talk to a pastor or trusted Christian mentor"
+    ],
+    "ref": "Romans 14:1",
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces FAITH-050. Finding 4.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "NEW-045",
@@ -5037,6 +5191,8 @@
     "id": "THEO-019",
     "deck": "beliefs",
     "store": "theology-beliefs",
+    "retired": true,
+    "replacedBy": "NEW-244",
     "type": "mc",
     "depth": 2,
     "q": "What would you want Communion to look like in our life together?",
@@ -5046,6 +5202,33 @@
       "Make taking Communion together at home a regular part of our faith",
       "Take it together occasionally during meaningful spiritual moments",
       "I wouldn't feel a need for us to take Communion privately as a couple",
+      "I'm not sure yet"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 9: shared practice counts.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-244 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-244",
+    "deck": "beliefs",
+    "type": "mc",
+    "depth": 2,
+    "q": "What would you want Communion to look like in our life together?",
+    "opts": [
+      "Mainly take it together when our church offers it",
+      "Attend church Communion regularly and sometimes take it together at home",
+      "Make taking Communion together at home a regular part of our faith",
       "I'm not sure yet"
     ],
     "kinds": [
@@ -5068,10 +5251,10 @@
         "place": 6
       }
     },
-    "research": "Finding 9: shared practice counts.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces THEO-019. Finding 9: shared practice counts.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "THEO-020",
@@ -5281,12 +5464,42 @@
     "id": "THEO-026",
     "deck": "beliefs",
     "store": "theology-beliefs",
+    "retired": true,
+    "replacedBy": "NEW-245",
     "type": "mc",
     "depth": 5,
     "q": "Do you believe miraculous gifts like tongues, prophecy and healing still happen today?",
     "opts": [
       "Yes: all the gifts in the New Testament continue today",
       "Yes: but they should be used carefully and tested",
+      "Some may continue, but I'm careful about them",
+      "No: these miraculous gifts ended with the apostles",
+      "I'm still working it out"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Reference: worship and the gifts are one of the ways churches differ.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-245 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-245",
+    "deck": "beliefs",
+    "type": "mc",
+    "depth": 5,
+    "q": "Do you believe miraculous gifts like tongues, prophecy and healing still happen today?",
+    "opts": [
+      "Yes: all the gifts in the New Testament continue today",
       "Some may continue, but I'm careful about them",
       "No: these miraculous gifts ended with the apostles",
       "I'm still working it out"
@@ -5308,10 +5521,10 @@
         "place": 6
       }
     },
-    "research": "Reference: worship and the gifts are one of the ways churches differ.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces THEO-026. Reference: worship and the gifts are one of the ways churches differ.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "THEO-027",
@@ -5709,6 +5922,8 @@
   {
     "id": "NEW-068",
     "deck": "beliefs",
+    "retired": true,
+    "replacedBy": "NEW-246",
     "type": "mc",
     "depth": 5,
     "q": "How would you feel about praying in tongues when the two of us pray together?",
@@ -5723,16 +5938,43 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "relationship",
       "engaged",
       "married"
     ],
     "research": "Mine. Finding 9: shared practice counts.",
-    "bankNote": "Brings the belief into the couple's own prayer. Added from the options.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-246 asks it with choices that can.",
     "source": "Bank rebuild",
     "dateAdded": "2026-12-21"
+  },
+  {
+    "id": "NEW-246",
+    "deck": "beliefs",
+    "type": "mc",
+    "depth": 5,
+    "q": "How would you feel about praying in tongues when the two of us pray together?",
+    "opts": [
+      "I would want us to",
+      "Fine, if it comes naturally",
+      "Only in the way Scripture sets out, with interpretation",
+      "I would rather we did not"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces NEW-068. Mine. Finding 9: shared practice counts.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "NEW-084",
@@ -6277,6 +6519,8 @@
     "id": "PAST-027",
     "deck": "family",
     "store": "past-baggage",
+    "retired": true,
+    "replacedBy": "NEW-259",
     "type": "mc",
     "depth": 4,
     "q": "If a parent seriously wronged you and later apologised, what do you believe forgiveness should mean?",
@@ -6291,7 +6535,7 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
@@ -6299,9 +6543,36 @@
       "married"
     ],
     "research": "Reference: forgiveness and the family each grew up in.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-259 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-259",
+    "deck": "family",
+    "type": "mc",
+    "depth": 4,
+    "q": "If a parent seriously wronged you and later apologised, what do you believe forgiveness should mean?",
+    "opts": [
+      "Forgive them and fully restore the relationship",
+      "Forgive them, but rebuild trust gradually",
+      "I don't believe forgiveness always requires restoring the relationship"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces PAST-027. Reference: forgiveness and the family each grew up in.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "DEAL-026",
@@ -6466,6 +6737,8 @@
     "id": "INLAW-024",
     "deck": "family",
     "store": "in-laws-extended-family",
+    "retired": true,
+    "replacedBy": "NEW-260",
     "type": "mc",
     "depth": 2,
     "q": "If you loved your family but your spouse never became close to them, how would you feel?",
@@ -6475,6 +6748,34 @@
       "It would bother me a lot",
       "I would see it as a serious problem in our relationship",
       "It would depend on why"
+    ],
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 13: ties with each other's families, and seeing them differently, shape a marriage over the long run.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-260 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-260",
+    "deck": "family",
+    "type": "mc",
+    "depth": 2,
+    "q": "If you loved your family but your spouse never became close to them, how would you feel?",
+    "opts": [
+      "Completely fine, as long as everyone is respectful",
+      "A little disappointed, but I could accept it",
+      "It would bother me a lot",
+      "I would see it as a serious problem in our relationship"
     ],
     "kinds": [
       "know"
@@ -6493,10 +6794,10 @@
         "place": 1
       }
     },
-    "research": "Finding 13: ties with each other's families, and seeing them differently, shape a marriage over the long run.",
-    "bankNote": "Kept as it is. Opens the engaged step.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INLAW-024. Finding 13: ties with each other's families, and seeing them differently, shape a marriage over the long run.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INLAW-027",
@@ -6549,6 +6850,8 @@
     "id": "INLAW-025",
     "deck": "family",
     "store": "in-laws-extended-family",
+    "retired": true,
+    "replacedBy": "NEW-261",
     "type": "mc",
     "depth": 2,
     "q": "After we're married, how much influence should our parents have over our major decisions?",
@@ -6558,6 +6861,34 @@
       "Seek their advice and give it significant weight",
       "For major decisions, I'd want their blessing before we move forward",
       "It depends on the decision"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Reference: say plainly that the husband or wife comes first, which is its own model question.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-261 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-261",
+    "deck": "family",
+    "type": "mc",
+    "depth": 2,
+    "q": "After we're married, how much influence should our parents have over our major decisions?",
+    "opts": [
+      "Decisions should be ours; involve parents only if we choose",
+      "Seek their advice, but make the decision ourselves",
+      "Seek their advice and give it significant weight",
+      "For major decisions, I'd want their blessing before we move forward"
     ],
     "kinds": [
       "agree"
@@ -6581,10 +6912,10 @@
         "place": 4
       }
     },
-    "research": "Reference: say plainly that the husband or wife comes first, which is its own model question.",
-    "bankNote": "Kept as it is. Your note: friends wording added.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INLAW-025. Reference: say plainly that the husband or wife comes first, which is its own model question.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INLAW-026",
@@ -6622,6 +6953,8 @@
     "id": "INLAW-028",
     "deck": "family",
     "store": "in-laws-extended-family",
+    "retired": true,
+    "replacedBy": "NEW-262",
     "type": "mc",
     "depth": 3,
     "q": "If one of our families was crossing a boundary in our marriage, who should normally address it?",
@@ -6631,6 +6964,33 @@
       "Either of us should feel free to address it directly",
       "The husband should normally take the lead in protecting the marriage",
       "It depends on the situation"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Reference: say plainly that the husband or wife comes first, which is its own model question.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-262 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-262",
+    "deck": "family",
+    "type": "mc",
+    "depth": 3,
+    "q": "If one of our families was crossing a boundary in our marriage, who should normally address it?",
+    "opts": [
+      "The person whose family it is",
+      "We should address it together",
+      "Either of us should feel free to address it directly",
+      "The husband should normally take the lead in protecting the marriage"
     ],
     "kinds": [
       "agree"
@@ -6648,15 +7008,17 @@
         "place": 6
       }
     },
-    "research": "Reference: say plainly that the husband or wife comes first, which is its own model question.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INLAW-028. Reference: say plainly that the husband or wife comes first, which is its own model question.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INLAW-029",
     "deck": "family",
     "store": "in-laws-extended-family",
+    "retired": true,
+    "replacedBy": "NEW-263",
     "type": "mc",
     "depth": 5,
     "q": "If one of your parents kept disrespecting your spouse, how far would you go to protect our marriage?",
@@ -6667,6 +7029,36 @@
       "Stop contact for a time if needed",
       "My spouse should accept it, because they're still my parent",
       "It depends on how serious it is"
+    ],
+    "core": true,
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Reference: say plainly that the husband or wife comes first, which is its own model question.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-263 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-263",
+    "deck": "family",
+    "type": "mc",
+    "depth": 5,
+    "q": "If one of your parents kept disrespecting your spouse, how far would you go to protect our marriage?",
+    "opts": [
+      "Speak to my parent privately and ask them to stop",
+      "Set clear boundaries with my parent",
+      "See them less if it continues",
+      "Stop contact for a time if needed",
+      "My spouse should accept it, because they're still my parent"
     ],
     "core": true,
     "kinds": [
@@ -6691,10 +7083,10 @@
         "place": 7
       }
     },
-    "research": "Reference: say plainly that the husband or wife comes first, which is its own model question.",
-    "bankNote": "Kept as it is. Your note: friends wording added.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INLAW-029. Reference: say plainly that the husband or wife comes first, which is its own model question.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INLAW-015",
@@ -7591,6 +7983,8 @@
     "id": "ROLE-023",
     "deck": "marriage-roles",
     "store": "roles-responsibilities",
+    "retired": true,
+    "replacedBy": "NEW-224",
     "type": "mc",
     "depth": 4,
     "q": "What do you believe the husband's headship in marriage should mean in practice?",
@@ -7608,6 +8002,37 @@
       "agree"
     ],
     "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: headship and final say are among the few all-or-nothing subjects, and each choice should read the way its holder would say it. Spec: the choices must keep the main Christian positions apart, and these do.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-224 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-224",
+    "deck": "marriage-roles",
+    "type": "mc",
+    "depth": 4,
+    "q": "What do you believe the husband's headship in marriage should mean in practice?",
+    "opts": [
+      "He has the final say when husband and wife can't agree",
+      "He takes the lead, but big decisions are made together",
+      "He has a special duty to serve and sacrifice, but not to be in charge",
+      "I don't believe husbands have a distinct role: husband and wife lead as equals",
+      "I'm still working this out"
+    ],
+    "core": true,
+    "notYet": true,
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
     "guessable": true,
     "stages": [
       "friends",
@@ -7621,15 +8046,17 @@
         "place": 1
       }
     },
-    "research": "Rulebook: headship and final say are among the few all-or-nothing subjects, and each choice should read the way its holder would say it. Spec: the choices must keep the main Christian positions apart, and these do.",
-    "bankNote": "Kept as it is. Opens the engaged step.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces ROLE-023. Rulebook: headship and final say are among the few all-or-nothing subjects, and each choice should read the way its holder would say it. Spec: the choices must keep the main Christian positions apart, and these do.",
+    "bankNote": "Four positions that each rule out the others: the final say, taking the lead without it, a duty to serve without being in charge, and no distinct role. \"I'm still working this out\" stays.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "ROLE-024",
     "deck": "marriage-roles",
     "store": "roles-responsibilities",
+    "retired": true,
+    "replacedBy": "NEW-225",
     "type": "mc",
     "depth": 4,
     "q": "How strongly do you believe a wife should submit to her husband's leadership in marriage?",
@@ -7639,6 +8066,33 @@
       "I believe wives should respect their husband's leadership, but decisions remain shared",
       "I believe a wife should normally follow her husband's leadership",
       "I strongly believe biblical marriage includes a wife's submission to her husband"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: headship and final say are among the few all-or-nothing subjects, and each choice should read the way its holder would say it. Rulebook: a Bible word goes in the question or in none of the choices.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-225 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-225",
+    "deck": "marriage-roles",
+    "type": "mc",
+    "depth": 4,
+    "q": "How strongly do you believe a wife should submit to her husband's leadership in marriage?",
+    "opts": [
+      "I see submission as mutual between husband and wife, with no distinct duty for the wife",
+      "I believe wives should respect their husband's leadership, but decisions remain shared",
+      "I believe biblical marriage includes a wife's submission to her husband"
     ],
     "kinds": [
       "agree"
@@ -7661,10 +8115,10 @@
         "place": 2
       }
     },
-    "research": "Rulebook: headship and final say are among the few all-or-nothing subjects, and each choice should read the way its holder would say it. Rulebook: a Bible word goes in the question or in none of the choices.",
-    "bankNote": "Kept as it is. One thing to glance at: \"biblical marriage\" is in the last choice only.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces ROLE-024. Rulebook: headship and final say are among the few all-or-nothing subjects, and each choice should read the way its holder would say it. Rulebook: a Bible word goes in the question or in none of the choices.",
+    "bankNote": "The bank's question and, as far as possible, the bank's words. Three positions, not five.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "ROLE-025",
@@ -7723,6 +8177,8 @@
     "id": "FAITH-037",
     "deck": "marriage-roles",
     "store": "faith-worship-practice",
+    "retired": true,
+    "replacedBy": "NEW-220",
     "type": "mc",
     "depth": 4,
     "q": "How do you think spiritual leadership should work in the home?",
@@ -7732,6 +8188,35 @@
       "Leadership should be shared equally",
       "It should depend on the situation",
       "We should lead together rather than one person taking the lead"
+    ],
+    "ref": "Joshua 24:15",
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: headship and final say are among the few all-or-nothing subjects, and each choice should read the way its holder would say it. Finding 9: shared faith practice is what counts.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-220 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-220",
+    "deck": "marriage-roles",
+    "type": "mc",
+    "depth": 4,
+    "q": "How do you think spiritual leadership should work in the home?",
+    "opts": [
+      "The husband should take the lead",
+      "The wife should take the lead",
+      "The responsibility should be shared",
+      "Each should lead in their own areas, such as one in prayer and the other in teaching"
     ],
     "ref": "Joshua 24:15",
     "kinds": [
@@ -7751,10 +8236,10 @@
         "place": 4
       }
     },
-    "research": "Rulebook: headship and final say are among the few all-or-nothing subjects, and each choice should read the way its holder would say it. Finding 9: shared faith practice is what counts.",
-    "bankNote": "Kept as it is. Moved here from Faith.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces FAITH-037. Rulebook: headship and final say are among the few all-or-nothing subjects, and each choice should read the way its holder would say it. Finding 9: shared faith practice is what counts.",
+    "bankNote": "The bank's question. Three choices are the bank's own. The fourth keeps \"it depends\", because here it is a real view, and says on what, as ROLE-021 does.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FAITH-038",
@@ -10116,12 +10601,42 @@
     "id": "FAM-021",
     "deck": "children",
     "store": "family-children",
+    "retired": true,
+    "replacedBy": "NEW-217",
     "type": "mc",
     "depth": 2,
     "q": "Would you consider adoption even if we were able to have biological children?",
     "opts": [
       "Yes, I would still want to consider it",
       "Maybe, depending on our circumstances",
+      "Mainly if biological children weren't possible",
+      "No, adoption probably wouldn't be for me",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 3: whether to have children is the clearest all-or-nothing subject.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-217 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-217",
+    "deck": "children",
+    "type": "mc",
+    "depth": 2,
+    "q": "Would you consider adoption even if we were able to have biological children?",
+    "opts": [
+      "Yes, I would still want to consider it",
       "Mainly if biological children weren't possible",
       "No, adoption probably wouldn't be for me",
       "I'm unsure"
@@ -10139,20 +10654,13 @@
     ],
     "stageWording": {
       "friends": {
-        "q": "Would you consider adoption even if you were able to have biological children?",
-        "opts": [
-          "Yes, I would still want to consider it",
-          "Maybe, depending on the circumstances",
-          "Mainly if biological children weren't possible",
-          "No, adoption probably wouldn't be for me",
-          "I'm unsure"
-        ]
+        "q": "Would you consider adoption even if you were able to have biological children?"
       }
     },
-    "research": "Finding 3: whether to have children is the clearest all-or-nothing subject.",
-    "bankNote": "Kept as it is. Friends wording added, as the bank asks.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces FAM-021. Finding 3: whether to have children is the clearest all-or-nothing subject.",
+    "bankNote": "The bank's question and choices, without \"Maybe, depending on our circumstances\".",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FAM-004",
@@ -10184,6 +10692,8 @@
     "id": "FAM-022",
     "deck": "children",
     "store": "family-children",
+    "retired": true,
+    "replacedBy": "NEW-214",
     "type": "mc",
     "depth": 4,
     "q": "If one of us wanted another child and the other didn't, how should we handle it?",
@@ -10196,6 +10706,35 @@
     ],
     "notYet": true,
     "core": true,
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 3: whether to have children is the clearest all-or-nothing subject. Finding 4: most disagreements are never solved, so how a couple handles one matters.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-214 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-214",
+    "deck": "children",
+    "type": "mc",
+    "depth": 4,
+    "q": "If one of us wanted another child and the other didn't, how should we handle it?",
+    "opts": [
+      "We shouldn't have another child unless we both agree",
+      "The wife should have the final say",
+      "The husband should have the final say",
+      "I'm not sure"
+    ],
+    "core": true,
+    "notYet": true,
     "kinds": [
       "agree"
     ],
@@ -10216,15 +10755,17 @@
         "place": 3
       }
     },
-    "research": "Finding 3: whether to have children is the clearest all-or-nothing subject. Finding 4: most disagreements are never solved, so how a couple handles one matters.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces FAM-022. Finding 3: whether to have children is the clearest all-or-nothing subject. Finding 4: most disagreements are never solved, so how a couple handles one matters.",
+    "bankNote": "Whose wish should win, said the way a person would say it.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FAM-023",
     "deck": "children",
     "store": "family-children",
+    "retired": true,
+    "replacedBy": "NEW-207",
     "type": "mc",
     "depth": 2,
     "q": "How actively should parents guide their children's faith?",
@@ -10238,6 +10779,37 @@
     "notYet": true,
     "core": true,
     "ref": "Proverbs 22:6",
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 9: shared faith practice is what counts.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-207 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-207",
+    "deck": "children",
+    "type": "mc",
+    "depth": 2,
+    "q": "How should parents bring up their children in the faith?",
+    "opts": [
+      "Teach the faith, with church required while living at home",
+      "Teach the faith, then let them decide for themselves as teens",
+      "Introduce different beliefs openly and let them choose their own path",
+      "Keep things neutral and only explore faith if they ask about it"
+    ],
+    "ref": "Proverbs 22:6",
+    "core": true,
+    "notYet": true,
     "kinds": [
       "agree"
     ],
@@ -10259,10 +10831,10 @@
         "place": 6
       }
     },
-    "research": "Finding 9: shared faith practice is what counts.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces FAM-023. Finding 9: shared faith practice is what counts.",
+    "bankNote": "Four positions parents really hold, in your words.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FAM-024",
@@ -10300,6 +10872,8 @@
     "id": "FAM-025",
     "deck": "children",
     "store": "family-children",
+    "retired": true,
+    "replacedBy": "NEW-208",
     "type": "mc",
     "depth": 2,
     "q": "How involved would you want grandparents to be in the day-to-day raising of our children?",
@@ -10309,6 +10883,34 @@
       "Regular support: involved often, but we make the parenting decisions",
       "Very involved: regularly helping with care and family life",
       "A major role: closely involved in helping us raise the children"
+    ],
+    "notYet": true,
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 13: how close each is to family shapes the marriage for years.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-208 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-208",
+    "deck": "children",
+    "type": "mc",
+    "depth": 2,
+    "q": "How often would you want grandparents to look after our children?",
+    "opts": [
+      "Rarely: visits, but no childcare",
+      "Sometimes, when we need help",
+      "Regularly: a set day or more each week",
+      "Most days: they help raise them"
     ],
     "notYet": true,
     "kinds": [
@@ -10331,15 +10933,17 @@
         "place": 7
       }
     },
-    "research": "Finding 13: how close each is to family shapes the marriage for years.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces FAM-025. Finding 13: how close each is to family shapes the marriage for years.",
+    "bankNote": "How often is something a couple can picture, and can guess.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FAM-026",
     "deck": "children",
     "store": "family-children",
+    "retired": true,
+    "replacedBy": "NEW-209",
     "type": "mc",
     "depth": 2,
     "q": "When it comes to parenting decisions, how much say should grandparents have?",
@@ -10354,7 +10958,7 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
@@ -10362,9 +10966,37 @@
       "married"
     ],
     "research": "Finding 13: how close each is to family shapes the marriage for years.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-209 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-209",
+    "deck": "children",
+    "type": "mc",
+    "depth": 2,
+    "q": "When it comes to parenting decisions, how much say should grandparents have?",
+    "opts": [
+      "None: we would not want their advice",
+      "They can offer advice when asked",
+      "They can offer advice freely, but the decisions are ours",
+      "They should have a real say in major decisions"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces FAM-026. Finding 13: how close each is to family shapes the marriage for years.",
+    "bankNote": "The bank's question, with four steps that cannot overlap.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "NEW-114",
@@ -10688,6 +11320,8 @@
     "id": "PAR-013",
     "deck": "children",
     "store": "parenting-style",
+    "retired": true,
+    "replacedBy": "NEW-212",
     "type": "mc",
     "depth": 2,
     "q": "When our child repeatedly disobeys, what should our normal approach to discipline be?",
@@ -10697,6 +11331,34 @@
       "Natural or logical consequences wherever possible",
       "Mainly conversation and coaching, with punishment used rarely",
       "Adjust our approach depending on the child and situation"
+    ],
+    "notYet": true,
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: parenting is its own subject for engaged and married couples. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-212 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-212",
+    "deck": "children",
+    "type": "mc",
+    "depth": 2,
+    "q": "Our 6-year-old has ignored the same instruction three times. What should happen next?",
+    "opts": [
+      "The consequence we warned them about, with no more chances",
+      "Time out to calm down, then a talk",
+      "A talk about why it matters, with no punishment",
+      "Let them feel the result of their choice, without stepping in"
     ],
     "notYet": true,
     "kinds": [
@@ -10719,10 +11381,10 @@
         "place": 2
       }
     },
-    "research": "Rulebook: parenting is its own subject for engaged and married couples. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces PAR-013. Rulebook: parenting is its own subject for engaged and married couples. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "A single scene, with four things a parent can do next.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "PAR-014",
@@ -10765,6 +11427,8 @@
     "id": "PAR-015",
     "deck": "children",
     "store": "parenting-style",
+    "retired": true,
+    "replacedBy": "NEW-211",
     "type": "mc",
     "depth": 2,
     "q": "Do you believe physical discipline, such as spanking, should ever be used with our children?",
@@ -10781,6 +11445,35 @@
       "agree"
     ],
     "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: parenting is its own subject for engaged and married couples. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-211 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-211",
+    "deck": "children",
+    "type": "mc",
+    "depth": 2,
+    "q": "Do you believe physical discipline, such as spanking, should ever be used with our children?",
+    "opts": [
+      "Yes, as a normal part of discipline",
+      "Only rarely, for something serious",
+      "No, never"
+    ],
+    "ref": "Proverbs 13:24",
+    "core": true,
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
     "guessable": true,
     "stages": [
       "friends",
@@ -10790,14 +11483,7 @@
     ],
     "stageWording": {
       "friends": {
-        "q": "Do you believe physical discipline, such as spanking, should ever be used with children?",
-        "opts": [
-          "Yes: it can be a normal part of discipline",
-          "Yes: but only rarely or for serious/repeated disobedience",
-          "Possibly: but I'd want to be very cautious about it",
-          "No: I wouldn't want to use physical discipline",
-          "I'm unsure"
-        ]
+        "q": "Do you believe physical discipline, such as spanking, should ever be used with children?"
       }
     },
     "path": {
@@ -10810,10 +11496,10 @@
         "place": 4
       }
     },
-    "research": "Rulebook: parenting is its own subject for engaged and married couples. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
-    "bankNote": "Kept as it is. Friends wording added, as the bank asks.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces PAR-015. Rulebook: parenting is its own subject for engaged and married couples. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "Same question, three choices that cannot overlap. The note on the law still applies.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "PAR-016",
@@ -10891,6 +11577,8 @@
     "id": "PAR-018",
     "deck": "children",
     "store": "parenting-style",
+    "retired": true,
+    "replacedBy": "NEW-216",
     "type": "mc",
     "depth": 2,
     "q": "How would you ideally want us to educate our children?",
@@ -10903,6 +11591,36 @@
     ],
     "notYet": true,
     "ref": "Deuteronomy 6:7",
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: parenting is its own subject for engaged and married couples.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-216 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-216",
+    "deck": "children",
+    "type": "mc",
+    "depth": 2,
+    "q": "How would you ideally want us to educate our children?",
+    "opts": [
+      "Homeschool",
+      "Christian or faith-based school",
+      "Public/state school",
+      "Private school without a particular faith basis"
+    ],
+    "ref": "Deuteronomy 6:7",
+    "notYet": true,
     "kinds": [
       "agree"
     ],
@@ -10925,10 +11643,10 @@
         "place": 6
       }
     },
-    "research": "Rulebook: parenting is its own subject for engaged and married couples.",
-    "bankNote": "Kept as it is. Friends wording added, as the bank asks.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces PAR-018. Rulebook: parenting is its own subject for engaged and married couples.",
+    "bankNote": "Same question and the same four choices.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "PAR-019",
@@ -10971,6 +11689,8 @@
     "id": "PAR-020",
     "deck": "children",
     "store": "parenting-style",
+    "retired": true,
+    "replacedBy": "NEW-215",
     "type": "mc",
     "depth": 2,
     "q": "If our child's school kept teaching against the Bible on sex, gender or morality, what should we do?",
@@ -10980,6 +11700,33 @@
       "Move them to another school",
       "Homeschool or choose a Christian school",
       "Decide based on the child's age and situation"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 9: shared faith practice is what counts. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-215 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-215",
+    "deck": "children",
+    "type": "mc",
+    "depth": 2,
+    "q": "If our child's school kept teaching against the Bible on sex, gender or morality, what should we do?",
+    "opts": [
+      "Keep them there and teach our beliefs clearly at home",
+      "Challenge it, or take them out of those lessons where we can",
+      "Move them to another school",
+      "Homeschool or choose a Christian school"
     ],
     "kinds": [
       "agree"
@@ -10997,10 +11744,10 @@
         "place": 6
       }
     },
-    "research": "Finding 9: shared faith practice is what counts. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces PAR-020. Finding 9: shared faith practice is what counts. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "Same question and the same four actions.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "PAR-021",
@@ -11073,6 +11820,8 @@
     "id": "PAR-023",
     "deck": "children",
     "store": "parenting-style",
+    "retired": true,
+    "replacedBy": "NEW-203",
     "type": "mc",
     "depth": 3,
     "q": "How would you want our teenagers to approach dating?",
@@ -11087,21 +11836,79 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "relationship",
       "engaged",
       "married"
     ],
     "research": "Rulebook: parenting is its own subject for engaged and married couples.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-203 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-203",
+    "deck": "children",
+    "type": "mc",
+    "depth": 3,
+    "q": "How much freedom should our teenagers have to date?",
+    "opts": [
+      "No dating while they live at home",
+      "Group outings only, never alone as a couple",
+      "Dating alone, but only someone we have met and approve of",
+      "Dating alone, their own choice, with a curfew",
+      "Their own choice, with no rules from us"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces PAR-023. Rulebook: parenting is its own subject for engaged and married couples.",
+    "bankNote": "The one you tested. The choices run along one line: how much freedom a teenager has.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "NEW-204",
+    "deck": "children",
+    "type": "mc",
+    "depth": 3,
+    "q": "At what age should our children be allowed to start dating?",
+    "opts": [
+      "Under 15",
+      "15 to 18",
+      "19 to 21",
+      "Over 21",
+      "Only when they are ready to marry"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine. Rulebook: parenting is its own subject for engaged and married couples.",
+    "bankNote": "A second way to ask about dating. An age is easy to guess and easy to argue about.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "PAR-024",
     "deck": "children",
     "store": "parenting-style",
+    "retired": true,
+    "replacedBy": "NEW-213",
     "type": "mc",
     "depth": 3,
     "q": "Who should take primary responsibility for teaching our children about sex and relationships?",
@@ -11116,21 +11923,51 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "relationship",
       "engaged",
       "married"
     ],
     "research": "Rulebook: parenting is its own subject for engaged and married couples.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-213 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-213",
+    "deck": "children",
+    "type": "mc",
+    "depth": 3,
+    "q": "Who should take primary responsibility for teaching our children about sex and relationships?",
+    "opts": [
+      "Both parents together",
+      "Primarily the parent of the same sex",
+      "Whichever parent the child is closer to",
+      "Mainly the school, with us discussing it at home",
+      "Mainly the church, with us discussing it at home"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces PAR-024. Rulebook: parenting is its own subject for engaged and married couples.",
+    "bankNote": "The bank's question, with five choices that each name one answer.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "PAR-025",
     "deck": "children",
     "store": "parenting-style",
+    "retired": true,
+    "replacedBy": "NEW-206",
     "type": "mc",
     "depth": 4,
     "q": "If our child seriously doubted or rejected the faith, how much should we keep guiding them?",
@@ -11140,6 +11977,35 @@
       "Keep talking about faith and encouraging it, without forcing it",
       "Actively guide them and involve trusted Christian mentors",
       "Keep clear Christian rules at home and actively teach them the faith"
+    ],
+    "ref": "Deuteronomy 6:6-7",
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 9: shared faith practice is what counts. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-206 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-206",
+    "deck": "children",
+    "type": "mc",
+    "depth": 4,
+    "q": "If our teenager said they no longer believed, how should we respond?",
+    "opts": [
+      "Keep everything as before: church, prayer and Bible time with the family",
+      "Keep them coming to church, and keep talking and guiding them",
+      "Make church their choice, but keep talking and guiding them",
+      "Pray for them and leave it with God, without pressing them",
+      "Accept it: their faith is their own choice"
     ],
     "ref": "Deuteronomy 6:6-7",
     "kinds": [
@@ -11158,15 +12024,17 @@
         "place": 7
       }
     },
-    "research": "Finding 9: shared faith practice is what counts. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces PAR-025. Finding 9: shared faith practice is what counts. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "Five things parents really do. Church stays or becomes their choice, talking and guiding carries on or stops, and some leave it with God.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "PAR-026",
     "deck": "children",
     "store": "parenting-style",
+    "retired": true,
+    "replacedBy": "NEW-205",
     "type": "mc",
     "depth": 4,
     "q": "If our teenage child said they no longer wanted to attend church, what should we do?",
@@ -11181,16 +12049,43 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "relationship",
       "engaged",
       "married"
     ],
     "research": "Finding 9: shared faith practice is what counts.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-205 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-205",
+    "deck": "children",
+    "type": "mc",
+    "depth": 4,
+    "q": "If our 15-year-old said they no longer wanted to go to church, what should we do?",
+    "opts": [
+      "They must come every week while they live with us",
+      "They must come until a later age we agree on, then it is their choice",
+      "It is their choice now, but we keep inviting them",
+      "Let them decide and leave it to God"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces PAR-026. Finding 9: shared faith practice is what counts.",
+    "bankNote": "The age is in the question. Each choice says who decides, and from when.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "PAR-027",
@@ -11518,6 +12413,8 @@
     "id": "VAL-016",
     "deck": "big-issues",
     "store": "values-convictions",
+    "retired": true,
+    "replacedBy": "NEW-247",
     "type": "mc",
     "depth": 5,
     "q": "If we regularly voted for different political parties or candidates, how would that affect you?",
@@ -11526,6 +12423,34 @@
       "I'd prefer political agreement, but could comfortably accept the difference",
       "It would create real tension for me",
       "I would find it very difficult to marry someone whose politics were very different from mine",
+      "Shared political convictions are important enough that major disagreement could be a deal-breaker"
+    ],
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-247 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-247",
+    "deck": "big-issues",
+    "type": "mc",
+    "depth": 5,
+    "q": "If we regularly voted for different political parties or candidates, how would that affect you?",
+    "opts": [
+      "It wouldn't bother me",
+      "I'd prefer political agreement, but could comfortably accept the difference",
+      "It would create real tension for me",
       "Shared political convictions are important enough that major disagreement could be a deal-breaker"
     ],
     "kinds": [
@@ -11544,10 +12469,10 @@
         "q": "If you and the person you married voted for different political parties, how would that affect you?"
       }
     },
-    "research": "Finding 4: most disagreements are never solved, so knowing where each stands matters.",
-    "bankNote": "Kept as it is. Friends wording added, as the bank asks.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces VAL-016. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "VAL-017",
@@ -11654,12 +12579,44 @@
     "id": "VAL-020",
     "deck": "big-issues",
     "store": "values-convictions",
+    "retired": true,
+    "replacedBy": "NEW-248",
     "type": "mc",
     "depth": 5,
     "q": "When, if ever, do you believe abortion can be morally acceptable?",
     "opts": [
       "Never, except where treatment is necessary to save the mother's life and the baby's death cannot be avoided",
       "Only when the mother's life is seriously at risk",
+      "In cases such as rape, incest or severe medical circumstances",
+      "I believe abortion can be morally acceptable in some other circumstances, especially early in pregnancy",
+      "I believe the decision should ultimately belong to the pregnant woman",
+      "I'm still working out what I believe"
+    ],
+    "core": true,
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-248 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-248",
+    "deck": "big-issues",
+    "type": "mc",
+    "depth": 5,
+    "q": "When, if ever, do you believe abortion can be morally acceptable?",
+    "opts": [
+      "Never, except where treatment is necessary to save the mother's life and the baby's death cannot be avoided",
       "In cases such as rape, incest or severe medical circumstances",
       "I believe abortion can be morally acceptable in some other circumstances, especially early in pregnancy",
       "I believe the decision should ultimately belong to the pregnant woman",
@@ -11691,10 +12648,10 @@
         "place": 7
       }
     },
-    "research": "Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces VAL-020. Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "VAL-021",
@@ -11735,12 +12692,43 @@
     "id": "VAL-022",
     "deck": "big-issues",
     "store": "values-convictions",
+    "retired": true,
+    "replacedBy": "NEW-249",
     "type": "mc",
     "depth": 5,
     "q": "When, if ever, do you believe assisted suicide or euthanasia is morally acceptable?",
     "opts": [
       "Never: intentionally ending an innocent human life is morally wrong",
       "I oppose it generally, including in terminal illness",
+      "Only in exceptional cases involving terminal illness and extreme suffering",
+      "Competent adults should have the right to choose it under strict safeguards",
+      "Adults should generally have the right to choose the timing of their death",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-249 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-249",
+    "deck": "big-issues",
+    "type": "mc",
+    "depth": 5,
+    "q": "When, if ever, do you believe assisted suicide or euthanasia is morally acceptable?",
+    "opts": [
+      "Never: intentionally ending an innocent human life is morally wrong",
       "Only in exceptional cases involving terminal illness and extreme suffering",
       "Competent adults should have the right to choose it under strict safeguards",
       "Adults should generally have the right to choose the timing of their death",
@@ -11757,10 +12745,10 @@
       "engaged",
       "married"
     ],
-    "research": "Finding 4: most disagreements are never solved, so knowing where each stands matters.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces VAL-022. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "VAL-023",
@@ -11845,6 +12833,8 @@
     "id": "VAL-025",
     "deck": "big-issues",
     "store": "values-convictions",
+    "retired": true,
+    "replacedBy": "NEW-250",
     "type": "mc",
     "depth": 3,
     "q": "If we strongly disagreed about giving our child a vaccine, how should we decide?",
@@ -11852,6 +12842,33 @@
       "Follow our child's doctor's advice",
       "Get several medical opinions first",
       "The more cautious parent can say no",
+      "We both must agree before the child has it",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-250 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-250",
+    "deck": "big-issues",
+    "type": "mc",
+    "depth": 3,
+    "q": "If we strongly disagreed about giving our child a vaccine, how should we decide?",
+    "opts": [
+      "Follow our child's doctor's advice",
+      "Get several medical opinions first",
       "We both must agree before the child has it",
       "I'm unsure"
     ],
@@ -11871,10 +12888,10 @@
         "place": 6
       }
     },
-    "research": "Finding 4: most disagreements are never solved, so knowing where each stands matters.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces VAL-025. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "VAL-026",
@@ -11980,6 +12997,8 @@
     "id": "VAL-029",
     "deck": "big-issues",
     "store": "values-convictions",
+    "retired": true,
+    "replacedBy": "NEW-251",
     "type": "mc",
     "depth": 5,
     "q": "Should a Christian affirm someone who identifies as a different gender from their biological sex?",
@@ -11994,7 +13013,7 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
@@ -12002,9 +13021,36 @@
       "married"
     ],
     "research": "Finding 4: most disagreements are never solved, so knowing where each stands matters.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-251 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-251",
+    "deck": "big-issues",
+    "type": "mc",
+    "depth": 5,
+    "q": "Should a Christian affirm someone who identifies as a different gender from their biological sex?",
+    "opts": [
+      "No: Christians should affirm biological sex as given by God",
+      "Yes: affirming their gender identity fits with Christian faith",
+      "I'm still working it out"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces VAL-029. Finding 4: most disagreements are never solved, so knowing where each stands matters.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "VAL-030",
@@ -12106,6 +13152,8 @@
     "id": "VAL-033",
     "deck": "big-issues",
     "store": "values-convictions",
+    "retired": true,
+    "replacedBy": "NEW-252",
     "type": "mc",
     "depth": 5,
     "q": "What is your overall conviction about using birth control in marriage?",
@@ -12121,6 +13169,35 @@
       "agree"
     ],
     "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-252 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-252",
+    "deck": "big-issues",
+    "type": "mc",
+    "depth": 5,
+    "q": "What is your overall conviction about using birth control in marriage?",
+    "opts": [
+      "I believe we should avoid artificial contraception and remain open to children",
+      "I would prefer natural family planning or fertility-awareness methods only",
+      "I am comfortable with contraception, but would have moral concerns about some methods",
+      "I believe the choice is entirely personal and don't have a moral concern about contraception",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
     "guessable": true,
     "stages": [
       "friends",
@@ -12128,18 +13205,6 @@
       "engaged",
       "married"
     ],
-    "stageWording": {
-      "friends": {
-        "opts": [
-          "I believe a couple should avoid artificial contraception and remain open to children",
-          "I would prefer natural family planning or fertility-awareness methods only",
-          "I am comfortable with contraception, but would have moral concerns about some methods",
-          "I am comfortable with most forms of contraception",
-          "I believe the choice is entirely personal and don't have a moral concern about contraception",
-          "I'm unsure"
-        ]
-      }
-    },
     "path": {
       "relationship": {
         "step": "Big issues",
@@ -12150,15 +13215,17 @@
         "place": 4
       }
     },
-    "research": "Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
-    "bankNote": "Kept as it is. Friends wording added, as the bank asks.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces VAL-033. Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "VAL-034",
     "deck": "big-issues",
     "store": "values-convictions",
+    "retired": true,
+    "replacedBy": "NEW-253",
     "type": "mc",
     "depth": 5,
     "q": "How should we decide how many children to have or whether to delay pregnancy?",
@@ -12167,6 +13234,33 @@
       "Use natural family planning to space pregnancies",
       "Intentionally plan our family using contraception",
       "Make the decision mainly around health, finances and family circumstances",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-253 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-253",
+    "deck": "big-issues",
+    "type": "mc",
+    "depth": 5,
+    "q": "How should we decide how many children to have or whether to delay pregnancy?",
+    "opts": [
+      "Remain open to however many children God gives us",
+      "Use natural family planning to space pregnancies",
+      "Intentionally plan our family using contraception",
       "I'm unsure"
     ],
     "kinds": [
@@ -12189,10 +13283,10 @@
         "place": 3
       }
     },
-    "research": "Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces VAL-034. Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "VAL-035",
@@ -12349,12 +13443,43 @@
     "id": "VAL-039",
     "deck": "big-issues",
     "store": "values-convictions",
+    "retired": true,
+    "replacedBy": "NEW-254",
     "type": "mc",
     "depth": 5,
     "q": "Do you believe an unmarried Christian couple should live together before marriage?",
     "opts": [
       "No: I believe living together should wait until marriage",
       "Generally no, even if engaged",
+      "I would be comfortable once formally engaged and preparing to marry",
+      "I would be comfortable if the relationship was serious and committed",
+      "Yes: I don't see living together before marriage as morally wrong",
+      "I'm unsure"
+    ],
+    "ref": "1 Corinthians 6:18",
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ],
+    "research": "Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-254 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-254",
+    "deck": "big-issues",
+    "type": "mc",
+    "depth": 5,
+    "q": "Do you believe an unmarried Christian couple should live together before marriage?",
+    "opts": [
+      "No: I believe living together should wait until marriage",
       "I would be comfortable once formally engaged and preparing to marry",
       "I would be comfortable if the relationship was serious and committed",
       "Yes: I don't see living together before marriage as morally wrong",
@@ -12377,10 +13502,10 @@
         "place": 6
       }
     },
-    "research": "Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces VAL-039. Rulebook: abortion, divorce and its grounds, and contraception are among the few all-or-nothing subjects, and each choice should read the way its holder would say it.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "VAL-040",
@@ -13113,6 +14238,8 @@
     "id": "LOYAL-024",
     "deck": "love-sex",
     "store": "faithfulness-loyalty",
+    "retired": true,
+    "replacedBy": "NEW-226",
     "type": "mc",
     "depth": 5,
     "q": "Is a secret emotional relationship with someone else cheating, even if nothing physical happens?",
@@ -13120,6 +14247,34 @@
       "Yes, definitely",
       "Usually yes",
       "It would depend on the relationship",
+      "No, not unless it became physical",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 15: how committed each believes the other is shapes the marriage.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-226 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-226",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "Is it cheating to become very close to someone else and hide it, even if nothing physical happens?",
+    "opts": [
+      "Yes, definitely",
+      "Usually yes",
       "No, not unless it became physical",
       "I'm unsure"
     ],
@@ -13140,21 +14295,52 @@
         "place": 2
       }
     },
-    "research": "Finding 15: how committed each believes the other is shapes the marriage.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces LOYAL-024. Finding 15: how committed each believes the other is shapes the marriage.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "LOYAL-025",
     "deck": "love-sex",
     "store": "faithfulness-loyalty",
+    "retired": true,
+    "replacedBy": "NEW-227",
     "type": "mc",
     "depth": 5,
     "q": "What is your conviction about pornography within marriage?",
     "opts": [
       "It is sinful and should have no place in marriage",
       "It is wrong and damaging to a marriage",
+      "I dislike it, but wouldn't treat all use as a serious moral issue",
+      "I think it can be acceptable if both spouses agree",
+      "I'm unsure what I believe"
+    ],
+    "core": true,
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 11: porn does measurable harm. Rulebook: where a couple stands on porn, and what should be told, is scored. A guess at what someone does is an accusation.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-227 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-227",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "What is your conviction about pornography within marriage?",
+    "opts": [
+      "It is sinful and should have no place in marriage",
       "I dislike it, but wouldn't treat all use as a serious moral issue",
       "I think it can be acceptable if both spouses agree",
       "I'm unsure what I believe"
@@ -13181,15 +14367,17 @@
         "place": 5
       }
     },
-    "research": "Finding 11: porn does measurable harm. Rulebook: where a couple stands on porn, and what should be told, is scored. A guess at what someone does is an accusation.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces LOYAL-025. Finding 11: porn does measurable harm. Rulebook: where a couple stands on porn, and what should be told, is scored. A guess at what someone does is an accusation.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "LOYAL-026",
     "deck": "love-sex",
     "store": "faithfulness-loyalty",
+    "retired": true,
+    "replacedBy": "NEW-228",
     "type": "mc",
     "depth": 5,
     "q": "Would you personally consider pornography use to be a form of sexual unfaithfulness?",
@@ -13211,21 +14399,51 @@
       "engaged",
       "married"
     ],
+    "research": "Finding 11: porn does measurable harm. Rulebook: where a couple stands on porn, and what should be told, is scored. A guess at what someone does is an accusation.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-228 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-228",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "Would you personally consider pornography use to be a form of sexual unfaithfulness?",
+    "opts": [
+      "Yes, definitely",
+      "In most circumstances",
+      "No, although it could still damage the marriage",
+      "No, I don't see it as a major issue"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
     "path": {
       "married": {
         "step": "Trust",
         "place": 5
       }
     },
-    "research": "Finding 11: porn does measurable harm. Rulebook: where a couple stands on porn, and what should be told, is scored. A guess at what someone does is an accusation.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces LOYAL-026. Finding 11: porn does measurable harm. Rulebook: where a couple stands on porn, and what should be told, is scored. A guess at what someone does is an accusation.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "LOYAL-027",
     "deck": "love-sex",
     "store": "faithfulness-loyalty",
+    "retired": true,
+    "replacedBy": "NEW-229",
     "type": "mc",
     "depth": 5,
     "q": "If one of us used pornography or was struggling with it, how much would you want disclosed?",
@@ -13235,6 +14453,34 @@
       "Tell the partner and also seek accountability",
       "Deal with it first through a pastor, mentor or accountability partner",
       "I wouldn't expect every struggle to be disclosed",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: where a couple stands on porn, and what should be told, is scored. A guess at what someone does is an accusation.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-229 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-229",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "If one of us used pornography or was struggling with it, how much would you want disclosed?",
+    "opts": [
+      "Tell each other immediately, even after one incident",
+      "Tell each other if it becomes a repeated struggle",
+      "Deal with it first through a pastor, mentor or accountability partner",
+      "I wouldn't need to be told about it",
       "I'm unsure"
     ],
     "kinds": [
@@ -13257,10 +14503,10 @@
         "place": 6
       }
     },
-    "research": "Rulebook: where a couple stands on porn, and what should be told, is scored. A guess at what someone does is an accusation.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces LOYAL-027. Rulebook: where a couple stands on porn, and what should be told, is scored. A guess at what someone does is an accusation.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "LOYAL-028",
@@ -13339,12 +14585,42 @@
     "id": "DEAL-027",
     "deck": "love-sex",
     "store": "deal-breakers",
+    "retired": true,
+    "replacedBy": "NEW-230",
     "type": "mc",
     "depth": 5,
     "q": "If your partner was unfaithful, could you stay in the relationship?",
     "opts": [
       "No, that would be the end of the relationship",
       "I would try to work through it",
+      "It would depend on what happened",
+      "I would forgive them and try to rebuild the relationship"
+    ],
+    "core": true,
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 15: how committed each believes the other is shapes the marriage.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-230 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-230",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "If your partner was unfaithful, could you stay in the relationship?",
+    "opts": [
+      "No, that would be the end of the relationship",
       "It would depend on what happened",
       "I would forgive them and try to rebuild the relationship"
     ],
@@ -13366,10 +14642,10 @@
         "place": 7
       }
     },
-    "research": "Finding 15: how committed each believes the other is shapes the marriage.",
-    "bankNote": "Kept as it is. Moved here from Deal-breakers.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces DEAL-027. Finding 15: how committed each believes the other is shapes the marriage.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "DEAL-014",
@@ -13856,6 +15132,8 @@
     "id": "INT-018",
     "deck": "love-sex",
     "store": "intimacy-physical",
+    "retired": true,
+    "replacedBy": "NEW-231",
     "type": "mc",
     "depth": 5,
     "q": "Is it ever okay to hold back physical affection to make a point?",
@@ -13870,17 +15148,44 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "relationship",
       "engaged",
       "married"
     ],
     "research": "Finding 10: talking about sex matters more than how often.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-231 asks it with choices that can.",
     "note": "Names withholding intimacy as leverage directly rather than hedging it. Distinct from INT-011 (temptation protocol) and INT-001 (importance).",
     "source": "Nectar lovePrint",
     "dateAdded": ""
+  },
+  {
+    "id": "NEW-231",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "Is it ever okay to hold back physical affection to make a point?",
+    "opts": [
+      "Never",
+      "Only if I'm genuinely hurt",
+      "Yes, it's a fair response"
+    ],
+    "ref": "1 Corinthians 7:5",
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces INT-018. Finding 10: talking about sex matters more than how often.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INT-017",
@@ -13916,12 +15221,42 @@
     "id": "INT-026",
     "deck": "love-sex",
     "store": "intimacy-physical",
+    "retired": true,
+    "replacedBy": "NEW-232",
     "type": "mc",
     "depth": 5,
     "q": "Do you believe sex should only take place within marriage?",
     "opts": [
       "Yes: sex belongs only within marriage",
       "Yes as the Christian ideal, though I see more complexity around failure and past choices",
+      "It depends on the commitment between the couple",
+      "No: marriage isn't necessary for sex to be morally right",
+      "I'm still working it out"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Rulebook: sex before marriage is one of the few all-or-nothing subjects.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-232 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-232",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "Do you believe sex should only take place within marriage?",
+    "opts": [
+      "Yes: sex belongs only within marriage",
       "It depends on the commitment between the couple",
       "No: marriage isn't necessary for sex to be morally right",
       "I'm still working it out"
@@ -13943,10 +15278,10 @@
         "place": 2
       }
     },
-    "research": "Rulebook: sex before marriage is one of the few all-or-nothing subjects.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INT-026. Rulebook: sex before marriage is one of the few all-or-nothing subjects.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INT-027",
@@ -14086,6 +15421,8 @@
     "id": "INT-031",
     "deck": "love-sex",
     "store": "intimacy-physical",
+    "retired": true,
+    "replacedBy": "NEW-233",
     "type": "mc",
     "depth": 4,
     "q": "What is your conviction about touching intimate parts of each other's bodies before marriage?",
@@ -14105,16 +15442,42 @@
       "relationship",
       "engaged"
     ],
+    "research": "Finding 10: talking about sex matters more than how often.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-233 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-233",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 4,
+    "q": "What is your conviction about touching intimate parts of each other's bodies before marriage?",
+    "opts": [
+      "It should be completely reserved for marriage",
+      "Some touching is acceptable, but intimate sexual touching is not",
+      "I don't believe it necessarily needs to wait until marriage",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged"
+    ],
     "path": {
       "relationship": {
         "step": "Sex",
         "place": 4
       }
     },
-    "research": "Finding 10: talking about sex matters more than how often.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INT-031. Finding 10: talking about sex matters more than how often.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INT-032",
@@ -14154,6 +15517,8 @@
     "id": "INT-033",
     "deck": "love-sex",
     "store": "intimacy-physical",
+    "retired": true,
+    "replacedBy": "NEW-234",
     "type": "mc",
     "depth": 4,
     "q": "What is your conviction about seeing each other naked before marriage?",
@@ -14174,9 +15539,35 @@
       "engaged"
     ],
     "research": "Finding 10: talking about sex matters more than how often.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-234 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-234",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 4,
+    "q": "What is your conviction about seeing each other naked before marriage?",
+    "opts": [
+      "It should be completely reserved for marriage",
+      "I would strongly prefer to avoid it",
+      "I don't believe nudity itself needs to wait until marriage",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged"
+    ],
+    "research": "Replaces INT-033. Finding 10: talking about sex matters more than how often.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INT-013",
@@ -14303,6 +15694,8 @@
     "id": "INT-037",
     "deck": "love-sex",
     "store": "intimacy-physical",
+    "retired": true,
+    "replacedBy": "NEW-235",
     "type": "mc",
     "depth": 5,
     "q": "How much of our sexual history should we share with each other before marriage?",
@@ -14311,6 +15704,32 @@
       "Honest disclosure of the important facts, without unnecessary detail",
       "Only disclose things that could affect our marriage, health or trust",
       "I believe some parts of the past can remain private",
+      "I'm unsure"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged"
+    ],
+    "research": "Finding 12: studies on sexual history conflict, so the bank asks what each wants to know, not what happened. Rulebook: sexual history is never guessed.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-235 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-235",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "How much of our sexual history should we share with each other before marriage?",
+    "opts": [
+      "Full disclosure, including previous partners and significant experiences",
+      "Honest disclosure of the important facts, without unnecessary detail",
+      "Only disclose things that could affect our marriage, health or trust",
       "I'm unsure"
     ],
     "kinds": [
@@ -14332,15 +15751,17 @@
         "place": 6
       }
     },
-    "research": "Finding 12: studies on sexual history conflict, so the bank asks what each wants to know, not what happened. Rulebook: sexual history is never guessed.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INT-037. Finding 12: studies on sexual history conflict, so the bank asks what each wants to know, not what happened. Rulebook: sexual history is never guessed.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INT-038",
     "deck": "love-sex",
     "store": "intimacy-physical",
+    "retired": true,
+    "replacedBy": "NEW-236",
     "type": "mc",
     "depth": 5,
     "q": "How much detail about past sexual experiences would you actually want to hear?",
@@ -14361,9 +15782,34 @@
       "engaged"
     ],
     "research": "Finding 12: studies on sexual history conflict, so the bank asks what each wants to know, not what happened. Rulebook: sexual history is never guessed.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-236 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-236",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "How much detail about past sexual experiences would you actually want to hear?",
+    "opts": [
+      "I would want to understand the significant details",
+      "I would want the facts, but not graphic details",
+      "I'd rather not discuss previous experiences unless necessary"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged"
+    ],
+    "research": "Replaces INT-038. Finding 12: studies on sexual history conflict, so the bank asks what each wants to know, not what happened. Rulebook: sexual history is never guessed.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INT-034",
@@ -14524,6 +15970,8 @@
     "id": "INT-040",
     "deck": "love-sex",
     "store": "intimacy-physical",
+    "retired": true,
+    "replacedBy": "NEW-237",
     "type": "mc",
     "depth": 5,
     "q": "How would you ideally want sex to be initiated between us?",
@@ -14532,6 +15980,33 @@
       "I'd naturally expect the husband to initiate more",
       "I'd naturally expect the wife to initiate more",
       "Whoever wants intimacy should feel free to initiate",
+      "I haven't really thought about it"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 10: talking about sex matters more than how often.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-237 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-237",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "How would you ideally want sex to be initiated between us?",
+    "opts": [
+      "Either of us should initiate equally",
+      "I'd naturally expect the husband to initiate more",
+      "I'd naturally expect the wife to initiate more",
       "I haven't really thought about it"
     ],
     "kinds": [
@@ -14554,15 +16029,17 @@
         "place": 4
       }
     },
-    "research": "Finding 10: talking about sex matters more than how often.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INT-040. Finding 10: talking about sex matters more than how often.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INT-041",
     "deck": "love-sex",
     "store": "intimacy-physical",
+    "retired": true,
+    "replacedBy": "NEW-238",
     "type": "mc",
     "depth": 5,
     "q": "If one of us wanted sex significantly more often than the other, how should we handle it?",
@@ -14572,6 +16049,32 @@
       "The person with the higher desire should mainly adjust their expectations",
       "Seek counselling or pastoral help if the difference becomes ongoing",
       "It would depend on why our levels of desire were different"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 4: most disagreements are never solved, so how a couple handles one matters.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-238 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-238",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "If one of us wanted sex significantly more often than the other, how should we handle it?",
+    "opts": [
+      "Actively work together to find a rhythm that considers both people's needs",
+      "The person with the lower desire should make a real effort to meet the other more often",
+      "The person with the higher desire should mainly adjust their expectations"
     ],
     "kinds": [
       "agree"
@@ -14593,15 +16096,17 @@
         "place": 5
       }
     },
-    "research": "Finding 4: most disagreements are never solved, so how a couple handles one matters.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INT-041. Finding 4: most disagreements are never solved, so how a couple handles one matters.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INT-042",
     "deck": "love-sex",
     "store": "intimacy-physical",
+    "retired": true,
+    "replacedBy": "NEW-239",
     "type": "mc",
     "depth": 5,
     "q": "How do you understand our responsibility to each other sexually within marriage?",
@@ -14622,16 +16127,43 @@
       "engaged",
       "married"
     ],
+    "research": "Reference: sex treated as a duty is a known harm. The choices here cover the range of views, and two of them name the right to say no.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-239 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-239",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 5,
+    "q": "How do you understand our responsibility to each other sexually within marriage?",
+    "opts": [
+      "Sex should always be freely chosen, with no sense of marital obligation",
+      "We should both intentionally prioritise each other's sexual needs, but never through pressure",
+      "Spouses have a real mutual responsibility to maintain sexual intimacy, while still respecting when either person says no",
+      "I'm still working out what I believe"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
     "path": {
       "engaged": {
         "step": "Sex",
         "place": 5
       }
     },
-    "research": "Reference: sex treated as a duty is a known harm. The choices here cover the range of views, and two of them name the right to say no.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces INT-042. Reference: sex treated as a duty is a known harm. The choices here cover the range of views, and two of them name the right to say no.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "INT-020",
@@ -15358,6 +16890,8 @@
     "id": "PAST-030",
     "deck": "feelings-stress",
     "store": "past-baggage",
+    "retired": true,
+    "replacedBy": "NEW-265",
     "type": "mc",
     "depth": 3,
     "q": "If your past began to seriously affect our marriage, who would you be most willing to ask for help?",
@@ -15368,6 +16902,34 @@
       "A mature Christian couple or mentor",
       "Work through it privately, just us",
       "I'd strongly prefer not to involve anyone else"
+    ],
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": false,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 16: low mood, how someone copes, and alcohol all shape a marriage.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-265 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-265",
+    "deck": "feelings-stress",
+    "type": "mc",
+    "depth": 3,
+    "q": "If your past began to seriously affect our marriage, who would you be most willing to ask for help?",
+    "opts": [
+      "A pastor or church leader",
+      "A Christian counsellor",
+      "A counsellor or therapist",
+      "A mature Christian couple or mentor",
+      "Work through it privately, just us"
     ],
     "kinds": [
       "know"
@@ -15385,10 +16947,10 @@
         "place": 2
       }
     },
-    "research": "Finding 16: low mood, how someone copes, and alcohol all shape a marriage.",
-    "bankNote": "Kept as it is. Not counted towards Agree: it is in the married Things to share, where nothing is scored.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces PAST-030. Finding 16: low mood, how someone copes, and alcohol all shape a marriage.",
+    "bankNote": "Removal only. Every word that is left is the bank's own. Not counted towards Agree: it is in the married Things to share, where nothing is scored.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "PAST-031",
@@ -16142,6 +17704,8 @@
     "id": "US-064",
     "deck": "love-sex",
     "store": "us-compatibility",
+    "retired": true,
+    "replacedBy": "NEW-240",
     "type": "mc",
     "depth": 1,
     "q": "Do you believe Christians should date someone they already know they could not realistically marry?",
@@ -16156,20 +17720,48 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship"
     ],
     "research": "Finding 15: drifting into the next stage, without deciding, predicts trouble. So does each seeing the other's commitment differently.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-240 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-240",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 1,
+    "q": "Do you believe Christians should date someone they already know they could not realistically marry?",
+    "opts": [
+      "No: dating should only be pursued where marriage is realistically possible",
+      "Possibly, if you're still genuinely discerning compatibility",
+      "Yes: dating can be worthwhile even if marriage isn't currently the goal",
+      "Yes: dating does not need to be connected to marriage at all"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship"
+    ],
+    "research": "Replaces US-064. Finding 15: drifting into the next stage, without deciding, predicts trouble. So does each seeing the other's commitment differently.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "US-065",
     "deck": "love-sex",
     "store": "us-compatibility",
+    "retired": true,
+    "replacedBy": "NEW-241",
     "type": "mc",
     "depth": 2,
     "q": "How soon into dating do you think a relationship should become exclusive?",
@@ -16184,15 +17776,41 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship"
     ],
     "research": "Finding 15: drifting into the next stage, without deciding, predicts trouble. So does each seeing the other's commitment differently.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-241 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-241",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 2,
+    "q": "How soon into dating do you think a relationship should become exclusive?",
+    "opts": [
+      "From the beginning: if we're dating, we shouldn't date other people",
+      "After a few dates once there's clear mutual interest",
+      "Only once the relationship becomes serious",
+      "Dating multiple people is fine until there's a formal commitment"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship"
+    ],
+    "research": "Replaces US-065. Finding 15: drifting into the next stage, without deciding, predicts trouble. So does each seeing the other's commitment differently.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "US-066",
@@ -16256,6 +17874,8 @@
     "id": "US-072",
     "deck": "love-sex",
     "store": "us-compatibility",
+    "retired": true,
+    "replacedBy": "NEW-242",
     "type": "mc",
     "depth": 3,
     "q": "Before engagement, how emotionally invested do you think a couple should become?",
@@ -16271,15 +17891,42 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship"
     ],
     "research": "Finding 15: drifting into the next stage, without deciding, predicts trouble. So does each seeing the other's commitment differently.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-242 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-242",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 3,
+    "q": "Before engagement, how emotionally invested do you think a couple should become?",
+    "opts": [
+      "Keep strong emotional boundaries until there is a formal commitment",
+      "Grow emotionally close gradually while still guarding against acting married before marriage",
+      "Become deeply emotionally invested once the relationship is exclusive and serious",
+      "I don't think engagement should determine how emotionally close a couple becomes"
+    ],
+    "ref": "Proverbs 4:23",
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship"
+    ],
+    "research": "Replaces US-072. Finding 15: drifting into the next stage, without deciding, predicts trouble. So does each seeing the other's commitment differently.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "US-073",
@@ -16570,6 +18217,8 @@
     "id": "DEAL-007",
     "deck": "hopes",
     "store": "deal-breakers",
+    "retired": true,
+    "replacedBy": "NEW-222",
     "type": "mc",
     "depth": 5,
     "q": "Could you marry someone who never wants children, when you do?",
@@ -16584,17 +18233,44 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
       "engaged"
     ],
     "research": "Rulebook: a few subjects are all-or-nothing, and a couple should meet them before they commit. Finding 3: children are the clearest case.",
-    "bankNote": "Kept as it is. Moved here from Deal-breakers.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-222 asks it with choices that can.",
     "note": "The kids mismatch as a deal-breaker, distinct from family-size (FAM-001).",
     "source": "Thin-category fill",
     "dateAdded": "2026-06-25"
+  },
+  {
+    "id": "NEW-222",
+    "deck": "hopes",
+    "type": "mc",
+    "depth": 5,
+    "q": "Could you marry someone who never wants children, when you do?",
+    "opts": [
+      "No, it's a deal-breaker",
+      "We'd have to find a compromise",
+      "I could let it go"
+    ],
+    "kinds": [
+      "know",
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ],
+    "research": "Replaces DEAL-007. Rulebook: a few subjects are all-or-nothing, and a couple should meet them before they commit. Finding 3: children are the clearest case.",
+    "bankNote": "The bank's question and the bank's words. One of two matching choices is removed.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "DEAL-006",
@@ -16625,6 +18301,8 @@
     "id": "DEAL-008",
     "deck": "hopes",
     "store": "deal-breakers",
+    "retired": true,
+    "replacedBy": "NEW-223",
     "type": "mc",
     "depth": 5,
     "q": "Would a criminal record be a deal-breaker for you?",
@@ -16638,17 +18316,43 @@
       "know"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
       "engaged"
     ],
     "research": "Rulebook: a few subjects are all-or-nothing, and a couple should meet them before they commit.",
-    "bankNote": "Kept as it is. Moved here from Deal-breakers.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-223 asks it with choices that can.",
     "note": "A concrete past-history deal-breaker.",
     "source": "Thin-category fill",
     "dateAdded": "2026-06-25"
+  },
+  {
+    "id": "NEW-223",
+    "deck": "hopes",
+    "type": "mc",
+    "depth": 5,
+    "q": "Would a criminal record be a deal-breaker for you?",
+    "opts": [
+      "Yes, any kind",
+      "It depends what it was",
+      "No, people can change"
+    ],
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged"
+    ],
+    "research": "Replaces DEAL-008. Rulebook: a few subjects are all-or-nothing, and a couple should meet them before they commit.",
+    "bankNote": "The bank's question and the bank's words. One overlapping choice is removed.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "DEAL-021",
@@ -18465,6 +20169,8 @@
     "id": "US-081",
     "deck": "us",
     "store": "us-compatibility",
+    "retired": true,
+    "replacedBy": "NEW-221",
     "type": "mc",
     "depth": 2,
     "q": "How involved would you want your partner to be with your closest friends?",
@@ -18479,21 +20185,49 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "relationship",
       "engaged",
       "married"
     ],
     "research": "Finding 13: the people around a couple shape the marriage for years.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-221 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-221",
+    "deck": "us",
+    "type": "mc",
+    "depth": 2,
+    "q": "How involved would you want your partner to be with your closest friends?",
+    "opts": [
+      "I'd want my partner to be genuinely close with them",
+      "I'd want everyone to get along, but separate friendships are fine",
+      "My friendships and relationship can remain largely separate"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces US-081. Finding 13: the people around a couple shape the marriage for years.",
+    "bankNote": "The bank's question and the bank's words. One of two matching choices is removed.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "US-082",
     "deck": "love-sex",
     "store": "us-compatibility",
+    "retired": true,
+    "replacedBy": "NEW-243",
     "type": "mc",
     "depth": 2,
     "q": "If your closest friend and your partner really didn't like each other, what would you expect?",
@@ -18508,7 +20242,7 @@
       "know"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
@@ -18516,9 +20250,36 @@
       "married"
     ],
     "research": "Finding 13: the people around a couple shape the marriage for years.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-243 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-243",
+    "deck": "love-sex",
+    "type": "mc",
+    "depth": 2,
+    "q": "If your closest friend and your partner really didn't like each other, what would you expect?",
+    "opts": [
+      "My partner should come first, and I would distance myself from the friendship if necessary",
+      "I would try hard to preserve both relationships",
+      "If my friend had serious concerns, I would give their view significant weight"
+    ],
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces US-082. Finding 13: the people around a couple shape the marriage for years.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "US-083",
@@ -19174,6 +20935,8 @@
     "id": "US-106",
     "deck": "us",
     "store": "us-compatibility",
+    "retired": true,
+    "replacedBy": "NEW-218",
     "type": "mc",
     "depth": 4,
     "q": "If caring for our children kept pushing our marriage into the background, what should we do?",
@@ -19188,16 +20951,43 @@
       "agree"
     ],
     "agreementMatters": true,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "relationship",
       "engaged",
       "married"
     ],
     "research": "Finding 5: couples think they agree more than they do.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-218 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-218",
+    "deck": "us",
+    "type": "mc",
+    "depth": 4,
+    "q": "If caring for our children kept pushing our marriage into the background, what should we do?",
+    "opts": [
+      "Make our marriage the priority again, under God",
+      "Keep the children as the main priority while they're young",
+      "Protect both equally, even if other parts of life suffer",
+      "I haven't thought about it"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces US-106. Finding 5: couples think they agree more than they do.",
+    "bankNote": "The bank's question and the bank's words. One of two matching choices is removed.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "US-107",
@@ -19422,12 +21212,42 @@
     "id": "US-113",
     "deck": "marriage-roles",
     "store": "us-compatibility",
+    "retired": true,
+    "replacedBy": "NEW-219",
     "type": "mc",
     "depth": 4,
     "q": "If you no longer felt in love, and there was no abuse, adultery or abandonment, what should you do?",
     "opts": [
       "Stay married and work to rebuild love",
       "Stay married, because our vows don't depend on feelings",
+      "Get counselling and try everything before thinking of separating",
+      "Separate if the relationship stayed emotionally dead long enough",
+      "Divorce should be an option if love is really gone"
+    ],
+    "kinds": [
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": false,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Finding 15: how committed each believes the other is shapes the marriage.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-219 asks it with choices that can.",
+    "source": "Bank review",
+    "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-219",
+    "deck": "marriage-roles",
+    "type": "mc",
+    "depth": 4,
+    "q": "If you no longer felt in love, and there was no abuse, adultery or abandonment, what should you do?",
+    "opts": [
+      "Stay married and work to rebuild love",
       "Get counselling and try everything before thinking of separating",
       "Separate if the relationship stayed emotionally dead long enough",
       "Divorce should be an option if love is really gone"
@@ -19443,10 +21263,10 @@
       "engaged",
       "married"
     ],
-    "research": "Finding 15: how committed each believes the other is shapes the marriage.",
-    "bankNote": "Kept as it is.",
-    "source": "Bank review",
-    "dateAdded": "2026-10-25"
+    "research": "Replaces US-113. Finding 15: how committed each believes the other is shapes the marriage.",
+    "bankNote": "The bank's question and the bank's words. Four steps, from staying whatever happens to divorce being an option.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "NEW-166",
@@ -21585,6 +23405,8 @@
     "id": "FUN-036",
     "deck": "fun",
     "store": "fun-icebreakers",
+    "retired": true,
+    "replacedBy": "NEW-267",
     "type": "mc",
     "depth": 1,
     "q": "If we wanted to do different things with our free time, what would you usually prefer?",
@@ -21599,7 +23421,7 @@
       "know"
     ],
     "agreementMatters": false,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
@@ -21607,9 +23429,37 @@
       "married"
     ],
     "research": "Finding 19: friendship grows from time together, real talk and humour.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-267 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-267",
+    "deck": "fun",
+    "type": "mc",
+    "depth": 1,
+    "q": "If we wanted to do different things with our free time, what would you usually prefer?",
+    "opts": [
+      "Take turns choosing",
+      "Find something we both enjoy",
+      "Let whoever cares more choose",
+      "Do separate things and enjoy our own interests"
+    ],
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces FUN-036. Finding 19: friendship grows from time together, real talk and humour.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FUN-037",
@@ -21847,6 +23697,8 @@
     "id": "FUN-028",
     "deck": "fun",
     "store": "fun-icebreakers",
+    "retired": true,
+    "replacedBy": "NEW-266",
     "type": "mc",
     "depth": 1,
     "q": "How do you feel about surprises from {P}?",
@@ -21862,7 +23714,7 @@
       "know"
     ],
     "agreementMatters": false,
-    "guessable": true,
+    "guessable": false,
     "stages": [
       "friends",
       "relationship",
@@ -21870,9 +23722,38 @@
       "married"
     ],
     "research": "Finding 6: people are more sure than they should be that they know the other.",
-    "bankNote": "Kept as it is.",
+    "bankNote": "In testing, the choices could not be told apart. NEW-266 asks it with choices that can.",
     "source": "Bank review",
     "dateAdded": "2026-10-25"
+  },
+  {
+    "id": "NEW-266",
+    "deck": "fun",
+    "type": "mc",
+    "depth": 1,
+    "q": "How do you feel about surprises from {P}?",
+    "qGuess": "How does {P} feel about surprises from you?",
+    "opts": [
+      "I love being surprised",
+      "I like small surprises, but not big ones",
+      "I like surprises if {P} knows it's something I'll enjoy",
+      "I'd usually rather know what's happening"
+    ],
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Replaces FUN-028. Finding 6: people are more sure than they should be that they know the other.",
+    "bankNote": "Removal only. Every word that is left is the bank's own.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-24"
   },
   {
     "id": "FUN-007",

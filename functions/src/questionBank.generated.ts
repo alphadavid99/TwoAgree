@@ -501,8 +501,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "CONF-059": {
-    "store": "conflict-communication",
+  "NEW-264": {
+    "store": "feelings-stress",
     "stages": [
       "relationship",
       "engaged",
@@ -869,8 +869,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FAITH-041": {
-    "store": "faith-worship-practice",
+  "NEW-255": {
+    "store": "faith",
     "stages": [
       "friends",
       "relationship",
@@ -887,8 +887,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FAITH-043": {
-    "store": "faith-worship-practice",
+  "NEW-256": {
+    "store": "faith",
     "stages": [
       "friends",
       "relationship",
@@ -905,8 +905,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FAITH-045": {
-    "store": "faith-worship-practice",
+  "NEW-257": {
+    "store": "faith",
     "stages": [
       "friends",
       "relationship",
@@ -1000,8 +1000,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FAITH-050": {
-    "store": "faith-worship-practice",
+  "NEW-258": {
+    "store": "faith",
     "stages": [
       "relationship",
       "engaged",
@@ -1175,8 +1175,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "THEO-019": {
-    "store": "theology-beliefs",
+  "NEW-244": {
+    "store": "beliefs",
     "stages": [
       "relationship",
       "engaged",
@@ -1236,8 +1236,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "THEO-026": {
-    "store": "theology-beliefs",
+  "NEW-245": {
+    "store": "beliefs",
     "stages": [
       "friends",
       "relationship",
@@ -1348,7 +1348,7 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "NEW-068": {
+  "NEW-246": {
     "store": "beliefs",
     "stages": [
       "relationship",
@@ -1526,8 +1526,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "PAST-027": {
-    "store": "past-baggage",
+  "NEW-259": {
+    "store": "family",
     "stages": [
       "friends",
       "relationship",
@@ -1576,8 +1576,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "INLAW-024": {
-    "store": "in-laws-extended-family",
+  "NEW-260": {
+    "store": "family",
     "stages": [
       "friends",
       "relationship",
@@ -1594,8 +1594,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "INLAW-025": {
-    "store": "in-laws-extended-family",
+  "NEW-261": {
+    "store": "family",
     "stages": [
       "friends",
       "relationship",
@@ -1603,16 +1603,16 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "INLAW-028": {
-    "store": "in-laws-extended-family",
+  "NEW-262": {
+    "store": "family",
     "stages": [
       "relationship",
       "engaged",
       "married"
     ]
   },
-  "INLAW-029": {
-    "store": "in-laws-extended-family",
+  "NEW-263": {
+    "store": "family",
     "stages": [
       "friends",
       "relationship",
@@ -1832,8 +1832,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "ROLE-023": {
-    "store": "roles-responsibilities",
+  "NEW-224": {
+    "store": "marriage-roles",
     "stages": [
       "friends",
       "relationship",
@@ -1841,8 +1841,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "ROLE-024": {
-    "store": "roles-responsibilities",
+  "NEW-225": {
+    "store": "marriage-roles",
     "stages": [
       "friends",
       "relationship",
@@ -1859,8 +1859,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FAITH-037": {
-    "store": "faith-worship-practice",
+  "NEW-220": {
+    "store": "marriage-roles",
     "stages": [
       "friends",
       "relationship",
@@ -2439,8 +2439,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FAM-021": {
-    "store": "family-children",
+  "NEW-217": {
+    "store": "children",
     "stages": [
       "friends",
       "relationship",
@@ -2456,16 +2456,16 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FAM-022": {
-    "store": "family-children",
+  "NEW-214": {
+    "store": "children",
     "stages": [
       "relationship",
       "engaged",
       "married"
     ]
   },
-  "FAM-023": {
-    "store": "family-children",
+  "NEW-207": {
+    "store": "children",
     "stages": [
       "friends",
       "relationship",
@@ -2481,16 +2481,16 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FAM-025": {
-    "store": "family-children",
+  "NEW-208": {
+    "store": "children",
     "stages": [
       "relationship",
       "engaged",
       "married"
     ]
   },
-  "FAM-026": {
-    "store": "family-children",
+  "NEW-209": {
+    "store": "children",
     "stages": [
       "friends",
       "relationship",
@@ -2571,8 +2571,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "PAR-013": {
-    "store": "parenting-style",
+  "NEW-212": {
+    "store": "children",
     "stages": [
       "relationship",
       "engaged",
@@ -2587,8 +2587,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "PAR-015": {
-    "store": "parenting-style",
+  "NEW-211": {
+    "store": "children",
     "stages": [
       "friends",
       "relationship",
@@ -2612,8 +2612,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "PAR-018": {
-    "store": "parenting-style",
+  "NEW-216": {
+    "store": "children",
     "stages": [
       "friends",
       "relationship",
@@ -2630,8 +2630,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "PAR-020": {
-    "store": "parenting-style",
+  "NEW-215": {
+    "store": "children",
     "stages": [
       "relationship",
       "engaged",
@@ -2655,32 +2655,40 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "PAR-023": {
-    "store": "parenting-style",
+  "NEW-203": {
+    "store": "children",
     "stages": [
       "relationship",
       "engaged",
       "married"
     ]
   },
-  "PAR-024": {
-    "store": "parenting-style",
+  "NEW-204": {
+    "store": "children",
     "stages": [
       "relationship",
       "engaged",
       "married"
     ]
   },
-  "PAR-025": {
-    "store": "parenting-style",
+  "NEW-213": {
+    "store": "children",
     "stages": [
       "relationship",
       "engaged",
       "married"
     ]
   },
-  "PAR-026": {
-    "store": "parenting-style",
+  "NEW-206": {
+    "store": "children",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-205": {
+    "store": "children",
     "stages": [
       "relationship",
       "engaged",
@@ -2776,8 +2784,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "VAL-016": {
-    "store": "values-convictions",
+  "NEW-247": {
+    "store": "big-issues",
     "stages": [
       "friends",
       "relationship",
@@ -2802,8 +2810,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "VAL-020": {
-    "store": "values-convictions",
+  "NEW-248": {
+    "store": "big-issues",
     "stages": [
       "friends",
       "relationship",
@@ -2819,8 +2827,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "VAL-022": {
-    "store": "values-convictions",
+  "NEW-249": {
+    "store": "big-issues",
     "stages": [
       "friends",
       "relationship",
@@ -2845,8 +2853,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "VAL-025": {
-    "store": "values-convictions",
+  "NEW-250": {
+    "store": "big-issues",
     "stages": [
       "relationship",
       "engaged",
@@ -2879,8 +2887,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "VAL-029": {
-    "store": "values-convictions",
+  "NEW-251": {
+    "store": "big-issues",
     "stages": [
       "friends",
       "relationship",
@@ -2914,8 +2922,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "VAL-033": {
-    "store": "values-convictions",
+  "NEW-252": {
+    "store": "big-issues",
     "stages": [
       "friends",
       "relationship",
@@ -2923,8 +2931,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "VAL-034": {
-    "store": "values-convictions",
+  "NEW-253": {
+    "store": "big-issues",
     "stages": [
       "relationship",
       "engaged",
@@ -2966,8 +2974,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "VAL-039": {
-    "store": "values-convictions",
+  "NEW-254": {
+    "store": "big-issues",
     "stages": [
       "friends",
       "relationship",
@@ -3159,8 +3167,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "LOYAL-024": {
-    "store": "faithfulness-loyalty",
+  "NEW-226": {
+    "store": "love-sex",
     "stages": [
       "friends",
       "relationship",
@@ -3168,8 +3176,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "LOYAL-025": {
-    "store": "faithfulness-loyalty",
+  "NEW-227": {
+    "store": "love-sex",
     "stages": [
       "friends",
       "relationship",
@@ -3177,8 +3185,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "LOYAL-026": {
-    "store": "faithfulness-loyalty",
+  "NEW-228": {
+    "store": "love-sex",
     "stages": [
       "friends",
       "relationship",
@@ -3186,8 +3194,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "LOYAL-027": {
-    "store": "faithfulness-loyalty",
+  "NEW-229": {
+    "store": "love-sex",
     "stages": [
       "relationship",
       "engaged",
@@ -3210,8 +3218,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "DEAL-027": {
-    "store": "deal-breakers",
+  "NEW-230": {
+    "store": "love-sex",
     "stages": [
       "friends",
       "relationship",
@@ -3346,8 +3354,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "INT-018": {
-    "store": "intimacy-physical",
+  "NEW-231": {
+    "store": "love-sex",
     "stages": [
       "relationship",
       "engaged",
@@ -3362,8 +3370,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "INT-026": {
-    "store": "intimacy-physical",
+  "NEW-232": {
+    "store": "love-sex",
     "stages": [
       "friends",
       "relationship",
@@ -3403,8 +3411,8 @@ export const BANK: Record<string, BankEntry> = {
       "engaged"
     ]
   },
-  "INT-031": {
-    "store": "intimacy-physical",
+  "NEW-233": {
+    "store": "love-sex",
     "stages": [
       "relationship",
       "engaged"
@@ -3417,8 +3425,8 @@ export const BANK: Record<string, BankEntry> = {
       "engaged"
     ]
   },
-  "INT-033": {
-    "store": "intimacy-physical",
+  "NEW-234": {
+    "store": "love-sex",
     "stages": [
       "relationship",
       "engaged"
@@ -3455,15 +3463,15 @@ export const BANK: Record<string, BankEntry> = {
       "engaged"
     ]
   },
-  "INT-037": {
-    "store": "intimacy-physical",
+  "NEW-235": {
+    "store": "love-sex",
     "stages": [
       "relationship",
       "engaged"
     ]
   },
-  "INT-038": {
-    "store": "intimacy-physical",
+  "NEW-236": {
+    "store": "love-sex",
     "stages": [
       "relationship",
       "engaged"
@@ -3502,24 +3510,24 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "INT-040": {
-    "store": "intimacy-physical",
+  "NEW-237": {
+    "store": "love-sex",
     "stages": [
       "relationship",
       "engaged",
       "married"
     ]
   },
-  "INT-041": {
-    "store": "intimacy-physical",
+  "NEW-238": {
+    "store": "love-sex",
     "stages": [
       "relationship",
       "engaged",
       "married"
     ]
   },
-  "INT-042": {
-    "store": "intimacy-physical",
+  "NEW-239": {
+    "store": "love-sex",
     "stages": [
       "relationship",
       "engaged",
@@ -3681,8 +3689,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "PAST-030": {
-    "store": "past-baggage",
+  "NEW-265": {
+    "store": "feelings-stress",
     "stages": [
       "relationship",
       "engaged",
@@ -3850,15 +3858,15 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "US-064": {
-    "store": "us-compatibility",
+  "NEW-240": {
+    "store": "love-sex",
     "stages": [
       "friends",
       "relationship"
     ]
   },
-  "US-065": {
-    "store": "us-compatibility",
+  "NEW-241": {
+    "store": "love-sex",
     "stages": [
       "friends",
       "relationship"
@@ -3878,8 +3886,8 @@ export const BANK: Record<string, BankEntry> = {
       "relationship"
     ]
   },
-  "US-072": {
-    "store": "us-compatibility",
+  "NEW-242": {
+    "store": "love-sex",
     "stages": [
       "friends",
       "relationship"
@@ -3935,8 +3943,8 @@ export const BANK: Record<string, BankEntry> = {
       "engaged"
     ]
   },
-  "DEAL-007": {
-    "store": "deal-breakers",
+  "NEW-222": {
+    "store": "hopes",
     "stages": [
       "friends",
       "relationship",
@@ -3951,8 +3959,8 @@ export const BANK: Record<string, BankEntry> = {
       "engaged"
     ]
   },
-  "DEAL-008": {
-    "store": "deal-breakers",
+  "NEW-223": {
+    "store": "hopes",
     "stages": [
       "friends",
       "relationship",
@@ -4361,16 +4369,16 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "US-081": {
-    "store": "us-compatibility",
+  "NEW-221": {
+    "store": "us",
     "stages": [
       "relationship",
       "engaged",
       "married"
     ]
   },
-  "US-082": {
-    "store": "us-compatibility",
+  "NEW-243": {
+    "store": "love-sex",
     "stages": [
       "friends",
       "relationship",
@@ -4470,8 +4478,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "US-106": {
-    "store": "us-compatibility",
+  "NEW-218": {
+    "store": "us",
     "stages": [
       "relationship",
       "engaged",
@@ -4514,8 +4522,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "US-113": {
-    "store": "us-compatibility",
+  "NEW-219": {
+    "store": "marriage-roles",
     "stages": [
       "friends",
       "relationship",
@@ -5102,8 +5110,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FUN-036": {
-    "store": "fun-icebreakers",
+  "NEW-267": {
+    "store": "fun",
     "stages": [
       "friends",
       "relationship",
@@ -5179,8 +5187,8 @@ export const BANK: Record<string, BankEntry> = {
       "married"
     ]
   },
-  "FUN-028": {
-    "store": "fun-icebreakers",
+  "NEW-266": {
+    "store": "fun",
     "stages": [
       "friends",
       "relationship",
@@ -5866,7 +5874,7 @@ export const LEVELS: Record<string, string[][]> = {
       "FUN-025",
       "FUN-026",
       "FUN-027",
-      "FUN-028",
+      "NEW-266",
       "NEW-192"
     ],
     [
@@ -5883,7 +5891,7 @@ export const LEVELS: Record<string, string[][]> = {
       "FUN-033",
       "FUN-034",
       "FUN-032",
-      "FUN-036",
+      "NEW-267",
       "FUN-037",
       "NEW-193",
       "FUN-038"
@@ -6015,8 +6023,8 @@ export const LEVELS: Record<string, string[][]> = {
       "FAITH-015",
       "FAITH-028",
       "FAITH-042",
-      "FAITH-041",
-      "FAITH-043",
+      "NEW-255",
+      "NEW-256",
       "FAITH-033",
       "FAITH-040"
     ],
@@ -6024,7 +6032,7 @@ export const LEVELS: Record<string, string[][]> = {
       "FAITH-022",
       "FAITH-049",
       "FAITH-048",
-      "FAITH-050",
+      "NEW-258",
       "FAITH-024",
       "FAITH-018",
       "FAITH-047"
@@ -6033,7 +6041,7 @@ export const LEVELS: Record<string, string[][]> = {
       "FAITH-012",
       "FAITH-046",
       "NEW-052",
-      "FAITH-045",
+      "NEW-257",
       "NEW-055",
       "FAITH-025",
       "FAITH-030"
@@ -6067,7 +6075,7 @@ export const LEVELS: Record<string, string[][]> = {
     ],
     [
       "NEW-061",
-      "THEO-019",
+      "NEW-244",
       "THEO-020",
       "THEO-021",
       "THEO-022",
@@ -6081,11 +6089,11 @@ export const LEVELS: Record<string, string[][]> = {
       "THEO-029"
     ],
     [
-      "THEO-026",
+      "NEW-245",
       "THEO-028",
       "NEW-084",
       "NEW-066",
-      "NEW-068",
+      "NEW-246",
       "THEO-027"
     ],
     [
@@ -6133,7 +6141,7 @@ export const LEVELS: Record<string, string[][]> = {
     [
       "INLAW-012",
       "NEW-085",
-      "INLAW-025",
+      "NEW-261",
       "INLAW-009",
       "INLAW-020",
       "INLAW-021",
@@ -6141,10 +6149,10 @@ export const LEVELS: Record<string, string[][]> = {
     ],
     [
       "INLAW-023",
-      "INLAW-024",
+      "NEW-260",
       "INLAW-027",
-      "INLAW-028",
-      "INLAW-029",
+      "NEW-262",
+      "NEW-263",
       "DEAL-026",
       "US-088"
     ],
@@ -6153,7 +6161,7 @@ export const LEVELS: Record<string, string[][]> = {
       "PAST-014",
       "PAST-015",
       "PAST-018",
-      "PAST-027",
+      "NEW-259",
       "PAST-026"
     ]
   ],
@@ -6272,12 +6280,12 @@ export const LEVELS: Record<string, string[][]> = {
       "ROLE-021",
       "NEW-097",
       "ROLE-020",
-      "ROLE-023",
-      "ROLE-024"
+      "NEW-224",
+      "NEW-225"
     ],
     [
       "CAREER-004",
-      "FAITH-037",
+      "NEW-220",
       "FAITH-038",
       "ROLE-015",
       "ROLE-025",
@@ -6291,7 +6299,7 @@ export const LEVELS: Record<string, string[][]> = {
       "US-109",
       "US-108",
       "US-107",
-      "US-113"
+      "NEW-219"
     ]
   ],
   "children": [
@@ -6307,19 +6315,19 @@ export const LEVELS: Record<string, string[][]> = {
     ],
     [
       "NEW-120",
-      "FAM-023",
+      "NEW-207",
       "FAM-024",
-      "FAM-025",
-      "FAM-026"
+      "NEW-208",
+      "NEW-209"
     ],
     [
       "PAR-008",
       "NEW-115",
       "PAR-011",
       "PAR-012",
-      "PAR-013",
+      "NEW-212",
       "PAR-014",
-      "PAR-015",
+      "NEW-211",
       "PAR-016"
     ],
     [
@@ -6328,31 +6336,32 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-126",
       "PAR-017",
       "PAR-021",
-      "PAR-018",
+      "NEW-216",
       "PAR-019",
-      "PAR-020"
+      "NEW-215"
     ],
     [
       "NEW-121",
       "FAM-004",
       "NEW-116",
       "NEW-117",
-      "FAM-022"
+      "NEW-214"
     ],
     [
       "FAM-016",
       "FAM-020",
-      "FAM-021",
+      "NEW-217",
       "FAM-017",
       "FAM-018",
       "FAM-019"
     ],
     [
       "NEW-125",
-      "PAR-023",
-      "PAR-024",
-      "PAR-026",
-      "PAR-025",
+      "NEW-203",
+      "NEW-204",
+      "NEW-213",
+      "NEW-205",
+      "NEW-206",
       "PAR-027",
       "PAR-028"
     ],
@@ -6395,7 +6404,7 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-035",
       "NEW-030",
       "CONF-058",
-      "CONF-059"
+      "NEW-264"
     ],
     [
       "CONF-016",
@@ -6439,7 +6448,7 @@ export const LEVELS: Record<string, string[][]> = {
       "PAST-028",
       "PAST-029",
       "PAST-009",
-      "PAST-030"
+      "NEW-265"
     ],
     [
       "PAST-001",
@@ -6461,7 +6470,7 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-168"
     ],
     [
-      "US-081",
+      "NEW-221",
       "US-084",
       "US-083",
       "CONF-037",
@@ -6509,7 +6518,7 @@ export const LEVELS: Record<string, string[][]> = {
     [
       "US-104",
       "NEW-179",
-      "US-106",
+      "NEW-218",
       "US-060",
       "DEAL-019",
       "DEAL-017",
@@ -6537,9 +6546,9 @@ export const LEVELS: Record<string, string[][]> = {
     [
       "DEAL-003",
       "NEW-155",
-      "DEAL-008",
+      "NEW-223",
       "DEAL-006",
-      "DEAL-007",
+      "NEW-222",
       "DEAL-004",
       "DEAL-021"
     ]
@@ -6558,33 +6567,33 @@ export const LEVELS: Record<string, string[][]> = {
       "VAL-013",
       "NEW-127",
       "VAL-015",
-      "VAL-016",
+      "NEW-247",
       "NEW-128",
       "NEW-129",
       "NEW-130"
     ],
     [
       "VAL-024",
-      "VAL-025",
+      "NEW-250",
       "NEW-189",
-      "VAL-022",
+      "NEW-249",
       "VAL-023",
-      "VAL-020",
+      "NEW-248",
       "VAL-021"
     ],
     [
-      "VAL-039",
+      "NEW-254",
       "VAL-040",
       "VAL-026",
       "VAL-027",
       "VAL-028",
-      "VAL-029",
+      "NEW-251",
       "VAL-030",
       "VAL-031"
     ],
     [
-      "VAL-033",
-      "VAL-034",
+      "NEW-252",
+      "NEW-253",
       "VAL-035",
       "VAL-036",
       "VAL-037",
@@ -6613,18 +6622,18 @@ export const LEVELS: Record<string, string[][]> = {
       "US-030",
       "LOYAL-021",
       "LOYAL-022",
-      "US-082",
+      "NEW-243",
       "NEW-184",
       "US-092"
     ],
     [
-      "US-064",
+      "NEW-240",
       "NEW-157",
-      "US-065",
+      "NEW-241",
       "NEW-159",
       "US-073",
       "US-069",
-      "US-072",
+      "NEW-242",
       "US-066"
     ],
     [
@@ -6635,7 +6644,7 @@ export const LEVELS: Record<string, string[][]> = {
       "INT-025",
       "INT-019",
       "INT-017",
-      "INT-018"
+      "NEW-231"
     ],
     [
       "LOYAL-009",
@@ -6666,7 +6675,7 @@ export const LEVELS: Record<string, string[][]> = {
     [
       "NEW-136",
       "LOYAL-011",
-      "LOYAL-024",
+      "NEW-226",
       "LOYAL-023",
       "NEW-134"
     ],
@@ -6676,12 +6685,12 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-135",
       "DEAL-012",
       "DEAL-014",
-      "DEAL-027"
+      "NEW-230"
     ],
     [
       "INT-016",
       "INT-001",
-      "INT-026",
+      "NEW-232",
       "INT-027",
       "NEW-141",
       "NEW-145",
@@ -6692,35 +6701,35 @@ export const LEVELS: Record<string, string[][]> = {
       "INT-029",
       "INT-030",
       "INT-032",
-      "INT-031",
-      "INT-033",
+      "NEW-233",
+      "NEW-234",
       "INT-028"
     ],
     [
       "INT-014",
       "INT-013",
       "INT-008",
-      "INT-037",
+      "NEW-235",
       "INT-036",
-      "INT-038"
+      "NEW-236"
     ],
     [
       "INT-034",
       "NEW-143",
-      "INT-040",
+      "NEW-237",
       "INT-039",
       "INT-020",
       "INT-035",
       "INT-021",
-      "INT-041",
-      "INT-042"
+      "NEW-238",
+      "NEW-239"
     ],
     [
-      "LOYAL-025",
-      "LOYAL-026",
+      "NEW-227",
+      "NEW-228",
       "NEW-146",
       "LOYAL-028",
-      "LOYAL-027",
+      "NEW-229",
       "LOYAL-029"
     ]
   ],

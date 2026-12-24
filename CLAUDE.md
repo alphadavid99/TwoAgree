@@ -146,13 +146,13 @@ Dave is not a lawyer; flag legal specifics for him to confirm, don't invent them
 
 **Single source of truth: `data/questions.json`** (+ `data/decks.json` for the topics and their parts, `data/path.json` for the path's steps). There is exactly one bank and it lives in the repo; anything under `legacy/` is a frozen snapshot. `data/README.md` lists every field. Decisions behind it are in `docs/split/DECISIONS.md`.
 
-**The Dec 2026 bank:** 753 questions, 692 asked and 61 retired, in 16 topics. Four stages (friends, relationship, engaged, married; stored on the session).
+**The Dec 2026 bank:** 817 questions, 693 asked and 124 retired, in 16 topics. Four stages (friends, relationship, engaged, married; stored on the session).
 
 - **IDs and choices never move.** Answers are stored by question ID and choice position, under `store` (the deck an older question was in), so a question can change topic or wording and keep its answers. Read them through `src/lib/questions.ts` (`storeOf`, `questionOf`) and `mergePrivate`, never by topic slug.
 - **Each question is asked in the couple's stage's words** (`stageWording`: same choices, same order). Library functions take an `Aud` (`src/lib/aud.ts`); screens get it from `useAud()`. Topics and parts with nothing to ask at a stage don't show.
 - **Agree counts only `agreementMatters` questions**, and shows no percentage below 3 of them (`MIN_BASIS`). On the rest, a different answer is only "Different". Disclosures are never scored or guessed.
 - **The stage** is chosen by the one who starts and confirmed by the one who joins (`StageCheck`). The server puts it right (`generatePath({ stage })`) until either has finished a path step.
-- **The path** is fixed per stage: 12 steps in a relationship, 14 engaged, 15 married, seven questions each, then one open bonus question that is never scored. Friends have none. The server lays it (`functions/src/layPath.ts`).
+- **The path** is fixed per stage: 12 steps in a relationship, 14 engaged, 15 married, seven questions each, then one open bonus question that is never scored. Friends have none. The server lays it (`functions/src/layPath.ts`). A question retired later is replaced by the server in steps neither of you has finished; finished steps and parts stay as they were.
 - **A question is asked once.** Answered on the path, it comes up in Conversations as "keep or change", and the other way round.
 - **An open answer can be changed** from the answers screen ("Change my answer", Dec 2026), because talking can change your mind. It moves for both of you at once, the score follows, the card says it was changed, and guesses are always held against the answer as it stands now, so Known can go up or down.
 - **`showIf` questions** (only NEW-119, for couples who have children) sit in a part of their own, so they can be reached whenever the answer changes.

@@ -60,7 +60,7 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "THEO-016",
         "THEO-020",
         "THEO-022",
-        "THEO-026",
+        "NEW-245",
         "NEW-060"
       ],
       "bonus": "NEW-063"
@@ -71,10 +71,10 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "INLAW-006",
         "INLAW-023",
         "INLAW-027",
-        "INLAW-025",
+        "NEW-261",
         "INLAW-012",
         "INLAW-021",
-        "INLAW-029"
+        "NEW-263"
       ],
       "bonus": "NEW-089"
     },
@@ -97,7 +97,7 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "FAITH-051",
         "ROLE-020",
         "ROLE-021",
-        "ROLE-024",
+        "NEW-225",
         "ROLE-026",
         "ROLE-027",
         "ROLE-017"
@@ -113,7 +113,7 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "FAM-016",
         "FAM-020",
         "FAM-017",
-        "FAM-023"
+        "NEW-207"
       ],
       "bonus": "NEW-115"
     },
@@ -121,11 +121,11 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
       "key": "big-issues",
       "qids": [
         "VAL-015",
-        "VAL-020",
+        "NEW-248",
         "VAL-026",
         "VAL-036",
-        "VAL-033",
-        "VAL-039",
+        "NEW-252",
+        "NEW-254",
         "VAL-019"
       ],
       "bonus": "NEW-128"
@@ -138,8 +138,8 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "LOYAL-011",
         "LOYAL-022",
         "LOYAL-005",
-        "LOYAL-025",
-        "DEAL-027"
+        "NEW-227",
+        "NEW-230"
       ],
       "bonus": "NEW-136"
     },
@@ -147,11 +147,11 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
       "key": "sex",
       "qids": [
         "INT-012",
-        "INT-026",
+        "NEW-232",
         "INT-029",
-        "INT-031",
+        "NEW-233",
         "INT-032",
-        "INT-037",
+        "NEW-235",
         "INT-034"
       ],
       "bonus": "NEW-141"
@@ -205,7 +205,7 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "THEO-017",
         "THEO-021",
         "THEO-027",
-        "THEO-019",
+        "NEW-244",
         "THEO-014"
       ],
       "bonus": "NEW-064"
@@ -213,12 +213,12 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
     {
       "key": "family",
       "qids": [
-        "INLAW-024",
+        "NEW-260",
         "INLAW-010",
         "INLAW-017",
         "INLAW-016",
         "INLAW-009",
-        "INLAW-028",
+        "NEW-262",
         "INLAW-027"
       ],
       "bonus": "NEW-090"
@@ -239,10 +239,10 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
     {
       "key": "roles",
       "qids": [
-        "ROLE-023",
-        "ROLE-024",
+        "NEW-224",
+        "NEW-225",
         "ROLE-025",
-        "FAITH-037",
+        "NEW-220",
         "ROLE-013",
         "CAREER-012",
         "ROLE-015"
@@ -270,8 +270,8 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "FAM-016",
         "FAM-017",
         "FAM-018",
-        "FAM-022",
-        "FAM-025"
+        "NEW-214",
+        "NEW-208"
       ],
       "bonus": "NEW-116"
     },
@@ -281,9 +281,9 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "PAR-008",
         "NEW-120",
         "PAR-011",
-        "PAR-013",
-        "PAR-015",
-        "PAR-018",
+        "NEW-212",
+        "NEW-211",
+        "NEW-216",
         "PAR-017"
       ],
       "bonus": "PAR-012"
@@ -294,9 +294,9 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "VAL-036",
         "VAL-037",
         "VAL-038",
-        "VAL-033",
-        "VAL-034",
-        "VAL-020",
+        "NEW-252",
+        "NEW-253",
+        "NEW-248",
         "VAL-021"
       ],
       "bonus": "NEW-129"
@@ -305,11 +305,11 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
       "key": "trust",
       "qids": [
         "LOYAL-023",
-        "LOYAL-024",
+        "NEW-226",
         "LOYAL-019",
         "LOYAL-005",
-        "LOYAL-025",
-        "LOYAL-027",
+        "NEW-227",
+        "NEW-229",
         "LOYAL-029"
       ],
       "bonus": "NEW-137"
@@ -319,10 +319,10 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
       "qids": [
         "INT-001",
         "INT-039",
-        "INT-040",
-        "INT-041",
-        "INT-042",
-        "INT-037",
+        "NEW-237",
+        "NEW-238",
+        "NEW-239",
+        "NEW-235",
         "INT-034"
       ],
       "bonus": "NEW-142"
@@ -402,7 +402,7 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "THEO-021",
         "THEO-022",
         "THEO-027",
-        "THEO-019",
+        "NEW-244",
         "THEO-017"
       ],
       "bonus": "NEW-065"
@@ -464,11 +464,11 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
       "qids": [
         "NEW-114",
         "FAM-001",
-        "FAM-022",
+        "NEW-214",
         "FAM-017",
         "FAM-020",
-        "FAM-023",
-        "FAM-025"
+        "NEW-207",
+        "NEW-208"
       ],
       "bonus": "NEW-117"
     },
@@ -476,12 +476,12 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
       "key": "raising",
       "qids": [
         "PAR-008",
-        "PAR-013",
+        "NEW-212",
         "PAR-014",
-        "PAR-015",
+        "NEW-211",
         "PAR-017",
-        "PAR-020",
-        "PAR-025"
+        "NEW-215",
+        "NEW-206"
       ],
       "bonus": "NEW-121"
     },
@@ -490,11 +490,11 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
       "qids": [
         "VAL-015",
         "VAL-036",
-        "VAL-034",
+        "NEW-253",
         "VAL-027",
         "VAL-023",
-        "VAL-025",
-        "VAL-020"
+        "NEW-250",
+        "NEW-248"
       ],
       "bonus": "NEW-130"
     },
@@ -505,8 +505,8 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "LOYAL-022",
         "LOYAL-005",
         "LOYAL-020",
-        "LOYAL-026",
-        "LOYAL-027",
+        "NEW-228",
+        "NEW-229",
         "LOYAL-028"
       ],
       "bonus": "NEW-138"
@@ -517,8 +517,8 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
         "INT-023",
         "INT-019",
         "INT-039",
-        "INT-040",
-        "INT-041",
+        "NEW-237",
+        "NEW-238",
         "INT-034",
         "INT-035"
       ],
@@ -528,7 +528,7 @@ export const PATHS: Record<PathStage, PathStepSpec[]> = {
       "key": "sharing",
       "qids": [
         "PAST-031",
-        "PAST-030",
+        "NEW-265",
         "PAST-022",
         "HEALTH-005",
         "HEALTH-006",

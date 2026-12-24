@@ -4,7 +4,8 @@ import { get, ref } from "firebase/database";
 import { db } from "../firebase";
 import type { Role } from "../lib/scoring";
 import type { Session } from "../types";
-import { journeyDeck, journeyStats, orderedSteps, pathReady, stepMeta, LOOKOUT, type Waypoint } from "../lib/path";
+import { journeyDeck, journeyStats, orderedSteps, pathReady,
+  pathStale, stepMeta, LOOKOUT, type Waypoint } from "../lib/path";
 import { PATHS, INTAKE, type IntakeQuestion } from "../data/path.generated";
 import { audOf } from "../lib/aud";
 import { writeIntake } from "../lib/session";
@@ -53,6 +54,7 @@ export default function PathScreen({
   const [met, setMet] = useState<boolean | null>(() => (seenPathIntro(user.uid) ? true : null));
   const [asking, setAsking] = useState(false);
   const ready = pathReady(session);
+  const stale = pathStale(session);
   const staged = !!session.stage;
 
   // My own answers there are author-only (rules), so I read them directly, not
@@ -68,10 +70,11 @@ export default function PathScreen({
     };
   }, [met, user.uid]);
 
-  // Either of you landing here lays the path; asking twice changes nothing.
+  // Either of you landing here lays the path, or has a replaced question put
+  // right in it; asking twice changes nothing.
   useEffect(() => {
-    if (staged && !ready) void generatePath({ code }).catch(() => {});
-  }, [staged, ready, code]);
+    if (staged && (!ready || stale)) void generatePath({ code }).catch(() => {});
+  }, [staged, ready, stale, code]);
 
   if (!staged) {
     return (

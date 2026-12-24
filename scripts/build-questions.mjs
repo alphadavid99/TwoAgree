@@ -67,7 +67,7 @@ if (errors.length) fail(`deck metadata problems:\n  - ${errors.join("\n  - ")}`)
 // A question may arrive with a `deck` but no `id`: it takes the next free
 // NEW-number, counting past the ones that were removed (never reused).
 // (--check refuses to mutate; a missing id there is a validation error below.)
-const REMOVED_IDS = new Set(["NEW-015", "NEW-058", "NEW-067", "NEW-105", "NEW-122", "NEW-123", "NEW-188"]);
+const REMOVED_IDS = new Set(["NEW-015", "NEW-058", "NEW-067", "NEW-105", "NEW-122", "NEW-123", "NEW-188", "NEW-210"]);
 if (!CHECK && !VALIDATE_ONLY) {
   let next = 1 + Math.max(0, ...questions.map((q) => Number(/^NEW-(\d+)$/.exec(q.id ?? "")?.[1] ?? 0)));
   let allocated = 0;

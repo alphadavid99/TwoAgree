@@ -219,6 +219,15 @@ describe("a part with too few questions to say how far you agree", () => {
     expect(document.querySelectorAll(".rv-list li").length).toBeGreaterThan(0);
   });
 
+  it("shows Agree on its own when nobody guessed, never an empty Known", async () => {
+    show(MIN_BASIS, false);
+    await skipToCard();
+    await userEvent.click(screen.getByRole("button", { name: /See your answers/ }));
+    const score = document.querySelector(".rv-score")!.textContent!;
+    expect(score).toMatch(/\d+% Agree/);
+    expect(score).not.toContain("Known");
+  });
+
   it("shows both once there are enough to say", async () => {
     show(MIN_BASIS, true);
     await skipToCard();

@@ -101,8 +101,8 @@ export const Q_FR: Record<string, QFr> = {
   // --- Deal-breakers ---
   "DEAL-004": { q: "Pourrais-tu épouser quelqu’un qui ne partage pas ta foi ?", opts: ["Non, jamais", "Seulement s’il y était ouvert", "Oui, si on se respectait", "La foi n’est pas essentielle pour moi"] },
   "DEAL-006": { q: "À quel point une addiction grave serait-elle rédhibitoire pour toi ?", lo: "Je pourrais le surmonter", hi: "Absolument rédhibitoire" },
-  "DEAL-007": { q: "Pourrais-tu épouser quelqu’un qui ne veut jamais d’enfants, alors que toi si ?", opts: ["Non, c’est rédhibitoire", "Il faudrait trouver un compromis", "Je pourrais y renoncer", "Je suis flexible sur les enfants"] },
-  "DEAL-008": { q: "Un casier judiciaire serait-il rédhibitoire pour toi ?", opts: ["Oui, quel qu’il soit", "Ça dépend de quoi il s’agit", "Seulement les crimes violents", "Non, les gens peuvent changer"] },
+  "NEW-222": { q: "Pourrais-tu épouser quelqu’un qui ne veut jamais d’enfants, alors que toi si ?", opts: ["Non, c’est rédhibitoire", "Il faudrait trouver un compromis", "Je pourrais y renoncer"] },
+  "NEW-223": { q: "Un casier judiciaire serait-il rédhibitoire pour toi ?", opts: ["Oui, quel qu’il soit", "Ça dépend de quoi il s’agit", "Non, les gens peuvent changer"] },
 
   // --- Health & Lifestyle ---
   "HEALTH-009": { q: "Es-tu couche-tard ou lève-tôt ?", lo: "Lève-tôt", hi: "Couche-tard" },

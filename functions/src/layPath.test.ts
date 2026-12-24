@@ -48,6 +48,36 @@ describe("withPath", () => {
   });
 });
 
+describe("a question replaced after the path was laid", () => {
+  // PAR-015 became NEW-211 in Raising children (Dec 2026).
+  const raising = Object.entries(layPath("engaged").steps).find(([, s]) => s.key === "raising")!;
+  const i = Number(raising[0]);
+  const laid = (extra: object = {}) => {
+    const p = layPath("engaged");
+    p.steps[i] = { ...p.steps[i], qids: p.steps[i].qids.map((q) => (q === "NEW-211" ? "PAR-015" : q)) };
+    return { path: { generatedAt: 1, ...p }, ...extra };
+  };
+  const qidsOf = (s: { path?: unknown }) => (s.path as { steps: Record<number, { qids: string[] }> }).steps[i].qids;
+  it("takes its place in a step neither has finished, and nothing else moves", () => {
+    const old = laid({ pathDone: { 0: { host: true, guest: true } } });
+    expect(needsPath(old, "engaged")).toBe(true);
+    const s = withPath(old, "engaged", 9)!;
+    expect(s.path).toEqual({ generatedAt: 1, ...layPath("engaged") });
+    expect(s.pathDone).toEqual(old.pathDone);
+    expect(needsPath(s, "engaged")).toBe(false);
+  });
+  it("leaves a step either of them has finished as it was", () => {
+    const old = laid({ pathDone: { [i]: { guest: true } } });
+    expect(needsPath(old, "engaged")).toBe(false);
+    expect(qidsOf(old)).toContain("PAR-015");
+  });
+  it("reads the steps and flags as the database's arrays", () => {
+    const old = laid();
+    const s = withPath({ path: { ...old.path, steps: Object.values(old.path.steps) }, pathDone: [{ host: true }] }, "engaged", 9)!;
+    expect(qidsOf(s)).toContain("NEW-211");
+  });
+});
+
 describe("putting the stage right", () => {
   const laid = withPath({}, "married", 1)!;
   it("lays the right path while nobody has finished a step", () => {

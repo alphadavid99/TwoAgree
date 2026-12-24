@@ -6,6 +6,7 @@
 //
 // The steps the couple are on come from their session (sessions/{code}/path,
 // laid by generatePath), so a change to the bank never moves a path under them.
+// Only a question no longer asked is replaced, in steps neither has finished.
 import { questionOf, deckOf, type Question } from "./questions";
 import type { DeckData, Role } from "./scoring";
 import { agreeQuestions, knowScore, scoreQ, isNotYet, type Verdict } from "./scoring";
@@ -30,6 +31,13 @@ export const pathReady = (session: Session | null): boolean =>
   // The stage was put right before either of you had finished a step: the
   // server lays the right one (functions/src/layPath.ts needsPath).
   (session.path.stage === undefined || session.path.stage === audOf(session).stage || !!session.pathDone);
+
+/** A step ahead of you both holds a question that has been replaced: the server
+ *  puts the new one in (functions/src/layPath.ts). */
+export const pathStale = (session: Session | null): boolean =>
+  !!session &&
+  pathReady(session) &&
+  orderedSteps(session).some(({ index, data }) => !session.pathDone?.[String(index)] && data.qids.some((id) => !questionOf(id)));
 
 // Step display metadata (name, glyph, verse, what it's about), keyed by key.
 export const stepMeta = (key: string): PathStepMeta | undefined => PATH_STEPS.find((s) => s.key === key);

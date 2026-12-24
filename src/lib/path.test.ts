@@ -11,6 +11,7 @@ import {
   orderedSteps,
   pathKeys,
   pathReady,
+  pathStale,
   stepDeckData,
   stepMeta,
   stepQuestions,
@@ -283,5 +284,28 @@ describe("stepDeckData", () => {
     const d = stepDeckData(s, step);
     expect(d.answers).toEqual({ [moved]: { host: 1, guest: 2 }, [mine]: { host: 0 } });
     expect(d.via).toEqual({ [mine]: "path" });
+  });
+});
+
+describe("a question replaced after the path was laid", () => {
+  // PAR-015 became NEW-211 in Raising children (Dec 2026).
+  const at = PATHS.engaged.findIndex((s) => s.qids.includes("NEW-211"));
+  const laid = (qid: string, extra: Partial<Session> = {}) =>
+    ({
+      stage: "engaged",
+      path: {
+        version: PATH_VERSION,
+        stage: "engaged",
+        steps: Object.fromEntries(
+          PATHS.engaged.map((s, i) => [i, { key: s.key, mechanic: "guess", qids: [...s.qids, s.bonus].map((q) => (q === "NEW-211" ? qid : q)) }]),
+        ),
+      },
+      ...extra,
+    }) as unknown as Session;
+  it("is put right in a step ahead of you both, and only there", () => {
+    expect(pathStale(laid("PAR-015"))).toBe(true);
+    expect(pathStale(laid("NEW-211"))).toBe(false);
+    expect(pathStale(laid("PAR-015", { pathDone: { [at]: { host: true } } } as Partial<Session>))).toBe(false);
+    expect(pathStale(null)).toBe(false);
   });
 });

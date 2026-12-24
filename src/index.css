@@ -10403,25 +10403,21 @@ html .rv-q.long {
 .rv-notes {
   flex: none;
 }
+/* Every line is centred over the buttons, and the icon travels with the first
+   word, so one line or two sit the same. */
 .rv-note {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  text-align: center;
+  text-wrap: balance;
   margin: 0;
   padding: 2px 0;
   font-size: var(--t-small);
   line-height: 1.35;
   color: var(--ta-grey);
 }
-.rv-note span {
-  text-wrap: balance;
-}
-.rv-note:not(:has(svg)) {
-  text-align: center;
-}
 .rv-note svg {
-  flex: none;
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: -3px;
 }
 .rv .playfoot {
   position: relative;

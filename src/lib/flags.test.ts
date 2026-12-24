@@ -67,15 +67,16 @@ describe("blindSpot flag (§4a)", () => {
     expect(r.flags).toEqual([]);
   });
 
-  it("doesn't count a guess about an answer that has since changed", () => {
-    const d: DeckData = {
+  it("holds a guess against a changed answer as it stands now, right or wrong", () => {
+    const at = (guess: number): DeckData => ({
       answers: { M: { host: 0, guest: 1 } },
-      guesses: { M: { host: 0 } },
+      guesses: { M: { host: guess } },
       changed: { M: { guest: true } },
-    };
-    const r = scoreQ(mc(), d, "host");
-    expect(r.guessed).toBe(false);
-    expect(r.flags).not.toContain("blindSpot");
+    });
+    expect(scoreQ(mc(), at(1), "host")).toMatchObject({ guessed: true, guessRight: true, flags: [] });
+    expect(scoreQ(mc(), at(0), "host")).toMatchObject({ guessed: true, guessRight: false, flags: ["blindSpot"] });
+    // The same from the side of the one who changed it.
+    expect(scoreQ(mc(), at(1), "guest").theyGuessRight).toBe(true);
   });
 
   it("excludes open and rank", () => {

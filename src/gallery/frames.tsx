@@ -647,7 +647,7 @@ export const FRAMES: FrameDef[] = [
     },
   },
   {
-    id: 'reveal-changed', flow: 'reveal', title: 'After an answer was changed, by each of you', note: 'A guess about the old answer stops counting, and the card says so.',
+    id: 'reveal-changed', flow: 'reveal', title: 'After an answer was changed, by each of you', note: 'Guesses are held against the answer as it stands now.',
     db: dbWith((c) => sessionOf(seat(c))),
     render: (c) => {
       const deck = fakeDeck(FULL, nLevels(FULL))

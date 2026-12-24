@@ -80,8 +80,8 @@ export function HowScores({
 
         <p className="sheet-note">
           {t(
-            "Left out: questions that are only there to get to know each other, written answers, things you share about your past, questions only one of you answered, anything marked “Not yet”, and a guess about an answer that has since been changed.",
-            "Non comptés : les questions qui servent seulement à mieux vous connaître, les réponses écrites, ce que vous partagez sur votre passé, les questions auxquelles un seul de vous a répondu, tout ce qui est marqué « Pas encore », et une intuition sur une réponse changée depuis.",
+            "Left out: questions that are only there to get to know each other, written answers, things you share about your past, questions only one of you answered, and anything marked “Not yet”. If one of you changes an answer, both scores follow, guesses included.",
+            "Non comptés : les questions qui servent seulement à mieux vous connaître, les réponses écrites, ce que vous partagez sur votre passé, les questions auxquelles un seul de vous a répondu et tout ce qui est marqué « Pas encore ». Si l’un de vous change une réponse, les deux scores suivent, intuitions comprises.",
           )}
         </p>
         <p className="sheet-close-line">

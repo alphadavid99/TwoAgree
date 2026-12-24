@@ -215,13 +215,13 @@ export function scoreQ(q: Question, deck: DeckData, role: Role): ScoreResult {
     verdict = me === th ? "Agreed" : "Complementary";
   }
 
-  // A guess was made about the answer your partner gave then. If they've since
-  // changed it, the guess says nothing about the new one, so it isn't counted.
-  const moved = deck.changed?.[q.id];
-  const g = moved?.[other(role)] ? undefined : deck.guesses?.[q.id]?.[role];
+  // A guess is held against the answer as it stands now, changed or not (Dave,
+  // Dec 2026): someone may misread a question, then put right what their
+  // partner had guessed all along.
+  const g = deck.guesses?.[q.id]?.[role];
   const guessed = g != null;
   const guessRight = guessed && g === th;
-  const tg = moved?.[role] ? undefined : deck.guesses?.[q.id]?.[other(role)];
+  const tg = deck.guesses?.[q.id]?.[other(role)];
   const theyGuessed = tg != null;
   const theyGuessRight = theyGuessed && tg === me;
 

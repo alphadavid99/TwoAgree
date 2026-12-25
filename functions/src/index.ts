@@ -54,6 +54,7 @@ interface SessionNode {
     {
       answers?: Record<string, Record<string, unknown>>;
       guesses?: Record<string, Record<string, unknown>>;
+      expects?: Record<string, Record<string, unknown>>;
       done?: Record<string, Record<string, unknown>>;
       started?: Record<string, Record<string, unknown>>;
       importance?: Record<string, Record<string, unknown>>;
@@ -177,6 +178,8 @@ export const deleteMyAccount = onCall(async (request) => {
           updates[`sessions/${code}/decks/${slug}/guesses/${qid}/${role}`] = null;
         for (const qid of Object.keys(deck.importance ?? {}))
           updates[`sessions/${code}/decks/${slug}/importance/${qid}/${role}`] = null;
+        for (const qid of Object.keys(deck.expects ?? {}))
+          updates[`sessions/${code}/decks/${slug}/expects/${qid}/${role}`] = null;
         for (const qid of Object.keys(deck.changed ?? {}))
           updates[`sessions/${code}/decks/${slug}/changed/${qid}/${role}`] = null;
         for (const lvl of Object.keys(deck.done ?? {}))

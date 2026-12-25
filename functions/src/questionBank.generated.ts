@@ -5856,6 +5856,408 @@ export const BANK: Record<string, BankEntry> = {
       "engaged",
       "married"
     ]
+  },
+  "NEW-268": {
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-269": {
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-270": {
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-271": {
+    "store": "everyday-life",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-272": {
+    "store": "everyday-life",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-273": {
+    "store": "everyday-life",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-274": {
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-275": {
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-276": {
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-277": {
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-278": {
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-279": {
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-280": {
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-281": {
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-282": {
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-283": {
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-284": {
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-285": {
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-286": {
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-287": {
+    "store": "hopes",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-288": {
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-290": {
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-291": {
+    "store": "big-issues",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-292": {
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-293": {
+    "store": "getting-married",
+    "stages": [
+      "relationship",
+      "engaged"
+    ]
+  },
+  "NEW-294": {
+    "store": "right-now",
+    "checkIn": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-295": {
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-296": {
+    "store": "feelings-stress",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-297": {
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-298": {
+    "store": "character",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-299": {
+    "store": "everyday-life",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-300": {
+    "store": "everyday-life",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-301": {
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-302": {
+    "store": "fun",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-303": {
+    "store": "work-money",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-304": {
+    "store": "faith",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-305": {
+    "store": "beliefs",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-306": {
+    "store": "family",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-307": {
+    "store": "marriage-roles",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-308": {
+    "store": "children",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-309": {
+    "store": "big-issues",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-310": {
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-311": {
+    "store": "love-sex",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-312": {
+    "store": "hopes",
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ]
+  },
+  "NEW-313": {
+    "store": "us",
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ]
   }
 };
 
@@ -5905,6 +6307,13 @@ export const LEVELS: Record<string, string[][]> = {
       "FUN-014",
       "FUN-013",
       "FUN-015"
+    ],
+    [
+      "NEW-268",
+      "NEW-269",
+      "NEW-270",
+      "NEW-301",
+      "NEW-302"
     ]
   ],
   "everyday-life": [
@@ -5951,6 +6360,13 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-113",
       "NEW-109",
       "NEW-110"
+    ],
+    [
+      "NEW-271",
+      "NEW-272",
+      "NEW-273",
+      "NEW-299",
+      "NEW-300"
     ]
   ],
   "character": [
@@ -5988,6 +6404,16 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-201",
       "SELF-026",
       "SELF-039"
+    ],
+    [
+      "NEW-274",
+      "NEW-275",
+      "NEW-276",
+      "NEW-277",
+      "NEW-278",
+      "NEW-279",
+      "NEW-297",
+      "NEW-298"
     ]
   ],
   "faith": [
@@ -5999,7 +6425,8 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-046",
       "NEW-050",
       "NEW-051",
-      "FAITH-010"
+      "FAITH-010",
+      "NEW-288"
     ],
     [
       "NEW-053",
@@ -6016,7 +6443,8 @@ export const LEVELS: Record<string, string[][]> = {
       "FAITH-031",
       "FAITH-003",
       "NEW-048",
-      "NEW-049"
+      "NEW-049",
+      "NEW-304"
     ],
     [
       "FAITH-020",
@@ -6062,7 +6490,8 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-081",
       "NEW-083",
       "THEO-013",
-      "NEW-076"
+      "NEW-076",
+      "NEW-305"
     ],
     [
       "NEW-072",
@@ -6113,7 +6542,8 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-088",
       "NEW-094",
       "NEW-093",
-      "NEW-089"
+      "NEW-089",
+      "NEW-306"
     ],
     [
       "INLAW-013",
@@ -6186,7 +6616,9 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-022",
       "NEW-021",
       "FIN-025",
-      "FIN-011"
+      "FIN-011",
+      "NEW-286",
+      "NEW-303"
     ],
     [
       "NEW-016",
@@ -6264,7 +6696,8 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-096",
       "ROLE-014",
       "ROLE-026",
-      "ROLE-027"
+      "ROLE-027",
+      "NEW-290"
     ],
     [
       "ROLE-017",
@@ -6299,7 +6732,8 @@ export const LEVELS: Record<string, string[][]> = {
       "US-109",
       "US-108",
       "US-107",
-      "NEW-219"
+      "NEW-219",
+      "NEW-307"
     ]
   ],
   "children": [
@@ -6328,7 +6762,8 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-212",
       "PAR-014",
       "NEW-211",
-      "PAR-016"
+      "PAR-016",
+      "NEW-308"
     ],
     [
       "NEW-124",
@@ -6457,6 +6892,16 @@ export const LEVELS: Record<string, string[][]> = {
       "PAST-033",
       "PAST-034",
       "PAST-035"
+    ],
+    [
+      "NEW-280",
+      "NEW-281",
+      "NEW-282",
+      "NEW-283",
+      "NEW-284",
+      "NEW-285",
+      "NEW-295",
+      "NEW-296"
     ]
   ],
   "us": [
@@ -6467,7 +6912,8 @@ export const LEVELS: Record<string, string[][]> = {
       "US-102",
       "NEW-180",
       "NEW-167",
-      "NEW-168"
+      "NEW-168",
+      "NEW-313"
     ],
     [
       "NEW-221",
@@ -6541,7 +6987,9 @@ export const LEVELS: Record<string, string[][]> = {
       "DREAM-003",
       "DREAM-017",
       "DREAM-001",
-      "DREAM-004"
+      "DREAM-004",
+      "NEW-287",
+      "NEW-312"
     ],
     [
       "DEAL-003",
@@ -6560,7 +7008,9 @@ export const LEVELS: Record<string, string[][]> = {
       "VAL-032",
       "VAL-018",
       "NEW-133",
-      "VAL-019"
+      "VAL-019",
+      "NEW-291",
+      "NEW-309"
     ],
     [
       "VAL-014",
@@ -6607,7 +7057,8 @@ export const LEVELS: Record<string, string[][]> = {
       "CONF-040",
       "CONF-043",
       "US-035",
-      "US-038"
+      "US-038",
+      "NEW-311"
     ],
     [
       "US-008",
@@ -6616,7 +7067,8 @@ export const LEVELS: Record<string, string[][]> = {
       "NEW-171",
       "NEW-170",
       "US-058",
-      "US-016"
+      "US-016",
+      "NEW-310"
     ],
     [
       "US-030",
@@ -6644,7 +7096,8 @@ export const LEVELS: Record<string, string[][]> = {
       "INT-025",
       "INT-019",
       "INT-017",
-      "NEW-231"
+      "NEW-231",
+      "NEW-292"
     ],
     [
       "LOYAL-009",
@@ -6739,7 +7192,8 @@ export const LEVELS: Record<string, string[][]> = {
       "US-080",
       "US-076",
       "US-077",
-      "US-004"
+      "US-004",
+      "NEW-293"
     ],
     [
       "US-089",
@@ -6763,7 +7217,8 @@ export const LEVELS: Record<string, string[][]> = {
       "NOW-027",
       "NOW-022",
       "NOW-002",
-      "NOW-001"
+      "NOW-001",
+      "NEW-294"
     ],
     [
       "NOW-021",

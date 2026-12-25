@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { writeAnswer, keepAnswer, leaveAnswer, withdrawAnswer, writeGuess, writeImportance, clearImportance } from "../lib/session";
+import { writeAnswer, keepAnswer, leaveAnswer, withdrawAnswer, writeGuess, writeExpect, writeImportance, clearImportance } from "../lib/session";
 import { firstName, forGuess, fromPick, toPick, withNames, type Names } from "../lib/who";
 import { type Question } from "../lib/questions";
 import { localizeQuestion } from "../lib/questions.fr";
@@ -63,7 +63,9 @@ function useSaveQueue() {
 /** An answer as it was before this visit touched it. */
 type Prior = { a: AnswerValue | null; imp: number | null; via?: Via };
 
-type Phase = "keep" | "answer" | "guess";
+// "expect" is the third step of a two-ended scale or a rating (a `format`):
+// about you, about your partner (the guess), then how your partner sees you.
+type Phase = "keep" | "answer" | "guess" | "expect";
 
 // The answering flow for one part of a conversation or one step of the path
 // (items 12, 15, 17): the top of the screen (bar, stones, "3 of 6", the
@@ -125,7 +127,7 @@ export default function PlayFlow({
   // What was given in this visit, so stepping back and forth never depends on
   // a save having landed yet. Falls back to what's already in the session.
   const given = useRef(
-    new Map<string, { a?: AnswerValue | null; imp?: number | null; g?: AnswerValue; met?: boolean; prior?: Prior }>(),
+    new Map<string, { a?: AnswerValue | null; imp?: number | null; g?: AnswerValue; e?: AnswerValue; met?: boolean; prior?: Prior }>(),
   );
   const was = (q: Question) => {
     const v = given.current.get(q.id) ?? {};
@@ -134,9 +136,10 @@ export default function PlayFlow({
       // 0 is a rating you took off again (lib/privacy.ts).
       imp: v.imp !== undefined ? v.imp : (deck?.mineImportance?.[q.id] ?? deck?.importance?.[q.id]?.[role] ?? null) || null,
       g: v.g ?? deck?.guesses?.[q.id]?.[role] ?? null,
+      e: v.e ?? deck?.expects?.[q.id]?.[role] ?? null,
     };
   };
-  const remember = (q: Question, v: { a?: AnswerValue | null; imp?: number | null; g?: AnswerValue }) =>
+  const remember = (q: Question, v: { a?: AnswerValue | null; imp?: number | null; g?: AnswerValue; e?: AnswerValue }) =>
     given.current.set(q.id, {
       // What was there before you touched it in this visit, for pass().
       prior: { a: was(q).a, imp: was(q).imp, via: deck?.via?.[q.id] },
@@ -150,6 +153,8 @@ export default function PlayFlow({
   // Once your partner's answer is open to you there's nothing left to guess.
   const guesses = (q: Question) =>
     !share && !!q.guessable && q.type !== "open" && deck?.answers?.[q.id]?.[other(role)] == null;
+  // Three steps: only while there's still a guess to make.
+  const threeStep = (q: Question) => !!q.format && guesses(q);
   // Start at the first question you haven't been through here. Leaving between
   // banking an answer and locking the guess used to forfeit that guess for
   // good, so if the question just before is answered but unguessed, resume
@@ -161,6 +166,8 @@ export default function PlayFlow({
     const a = prev ? was(prev).a : null;
     if (prev && a != null && !isNotYet(a) && guesses(prev) && was(prev).g == null)
       return { at: i === -1 ? at : i - 1, phase: "guess" };
+    if (prev && a != null && !isNotYet(a) && threeStep(prev) && was(prev).e == null)
+      return { at: i === -1 ? at : i - 1, phase: "expect" };
     return { at, phase: qs[at] && toKeep(qs[at]) ? "keep" : "answer" };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -169,6 +176,7 @@ export default function PlayFlow({
   const [idx, setIdx] = useState(start.at);
   const [phase, setPhase] = useState<Phase>(start.phase);
   const guessPhase = phase === "guess";
+  const expectPhase = phase === "expect";
   // Which way the last step went, so Back glides in from the left and Next
   // from the right: you can tell where you are without reading the count.
   const [dir, setDir] = useState<"fwd" | "back">("fwd");
@@ -177,6 +185,7 @@ export default function PlayFlow({
   // The importance shown came from an earlier visit, not a tap just now.
   const [impEarlier, setImpEarlier] = useState(() => !!first && was(first).imp != null);
   const [pendGuess, setPendGuess] = useState<AnswerValue | null>(null);
+  const [pendExpect, setPendExpect] = useState<AnswerValue | null>(null);
   const [finishing, setFinishing] = useState(false);
 
   // Open question `i`, on its answer or its guess, with what was given before.
@@ -190,6 +199,7 @@ export default function PlayFlow({
     setPendImp(w.imp);
     setImpEarlier(w.imp != null);
     setPendGuess(toPick(q, w.g));
+    setPendExpect(w.e);
   };
 
   // Closed while the last answers were still saving (offline, say): the part is
@@ -229,9 +239,13 @@ export default function PlayFlow({
 
   // Back: from a guess to its own answer; from an answer to the screen before
   // it, which is the previous question's guess when it had one.
-  const canBack = guessPhase || idx > 0;
+  const canBack = guessPhase || expectPhase || idx > 0;
   const back = () => {
     setDir("back");
+    if (expectPhase) {
+      setPhase("guess");
+      return;
+    }
     if (guessPhase) {
       setPhase("answer");
       return;
@@ -239,7 +253,10 @@ export default function PlayFlow({
     if (idx === 0) return;
     const p = qs[idx - 1];
     const a = was(p).a;
-    open(idx - 1, guesses(p) && a != null && !isNotYet(a) ? "guess" : undefined, "back");
+    const answered = a != null && !isNotYet(a);
+    // Its last screen: where your partner would put you, if you got that far.
+    const to: Phase | undefined = !answered || !guesses(p) ? undefined : threeStep(p) && was(p).g != null ? "expect" : "guess";
+    open(idx - 1, to, "back");
   };
 
   const screen = useRef<HTMLElement>(null);
@@ -291,6 +308,10 @@ export default function PlayFlow({
       setDir("fwd");
       setPhase("guess");
       setPendGuess(toPick(q, was(q).g));
+    } else if (threeStep(q) && !isNotYet(answer) && was(q).g != null && was(q).e == null) {
+      setDir("fwd");
+      setPhase("expect");
+      setPendExpect(null);
     } else {
       advance(idx);
     }
@@ -359,6 +380,17 @@ export default function PlayFlow({
     const value = stored(pendGuess);
     saves.run(() => writeGuess(code, q.id, value), `${q.id} guess`);
     remember(q, { g: value });
+    if (!threeStep(q)) return advance(idx);
+    setDir("fwd");
+    setPhase("expect");
+    setPendExpect(was(q).e);
+  };
+
+  const lockExpect = () => {
+    if (pendExpect == null) return;
+    const value = pendExpect;
+    saves.run(() => writeExpect(code, q.id, value), `${q.id} expect`);
+    remember(q, { e: value });
     advance(idx);
   };
 
@@ -412,7 +444,7 @@ export default function PlayFlow({
         {qs.map((_, i) => (
           <i
             key={i}
-            className={i < idx ? "full" : i === idx ? (guessPhase ? "half cur" : "cur") : ""}
+            className={i < idx ? "full" : i === idx ? (guessPhase || expectPhase ? "half cur" : "cur") : ""}
           />
         ))}
       </div>
@@ -482,6 +514,51 @@ export default function PlayFlow({
     );
   }
 
+  // A two-ended scale or a rating says which of its three steps you're on.
+  const stepChip = (n: number, about: string) => (
+    <div className="stephead">
+      <span className="stepchip">{t(`${n} of 3 · ${about}`, `${n} sur 3 · ${about}`)}</span>
+    </div>
+  );
+
+  if (expectPhase) {
+    // What your partner is asked about you, in their words, with your name.
+    const myFirst = names?.me ? firstName(names[names.me]) : "";
+    const asked = myFirst && localized.qGuess ? localized.qGuess.split("{P}").join(myFirst) : "";
+    const ask =
+      q.format === "rating"
+        ? t(`How would ${partnerFirst} rate you?`, `Quelle note ${partnerFirst} vous donnerait ?`)
+        : t(`Where would ${partnerFirst} put you?`, `Où ${partnerFirst} vous placerait ?`);
+    return (
+      <section ref={screen} className="playscreen pfix pfull">
+        {header(skipBtn(t("Skip", "Passer"), () => advance(idx)))}
+        <div key={`${q.id}-expect`} className={`qcard qframe ${dir === "back" ? "glide-in from-left" : "pane-in"}${compact ? " compact" : ""}`}>
+          <div className="qhead">
+            {stepChip(3, t(`How ${partnerFirst} sees you`, `Comment ${partnerFirst} vous voit`))}
+            <div className="qtext">{ask}</div>
+            <p className="stepsub">
+              {asked
+                ? t(`${partnerFirst} is asked: ${asked}`, `${partnerFirst} reçoit la question : ${asked}`)
+                : t(`${partnerFirst} answers this about you: ${q.q}`, `${partnerFirst} répond à ceci sur vous : ${q.q}`)}
+            </p>
+          </div>
+          <div ref={body} className={bodyClass(below)}>
+            <QuestionInput q={q} value={pendExpect} guess mine={pendAns} onPick={setPendExpect} />
+          </div>
+          <MoreBelow below={below} />
+        </div>
+        <div className="playfoot">
+          <div className="playfoot-row">
+            {backBtn}
+            <button className="btn pill" type="button" disabled={pendExpect == null || finishing} onClick={lockExpect}>
+              {finishing ? t("Saving your answers…", "Enregistrement de vos réponses…") : last ? finishLabel : t("Next →", "Suivant →")}
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (guessPhase) {
     // The question about your partner where it names them (qGuess), with the
     // choices in their words; otherwise the question as they were asked it.
@@ -494,29 +571,32 @@ export default function PlayFlow({
         {header(skipBtn(t("Skip", "Passer"), () => advance(idx)))}
         <div key={`${q.id}-guess`} className={`qcard qframe ${dir === "back" ? "glide-in from-left" : "pane-in"} guesscard${compact ? " compact" : ""}`}>
           <div className="qhead">
-            <div className="guesshead">
-              <span className="badge honey">&#10022; {t("Guess", "Devinez")}</span>
-              <span>
-                {q.qGuess ? (
-                  <>
-                    {t("Guess ", "Devinez la réponse de ")}
-                    <span className="guessname">{partnerFirst}</span>
-                    {t("’s answer", "")}
-                  </>
-                ) : (
-                  <>
-                    <span className="guessname">{partnerFirst}</span>
-                    {t(" was asked:", " a reçu la question :")}
-                  </>
-                )}
-              </span>
-            </div>
+            {q.format && stepChip(2, t(`About ${partnerFirst}`, `À propos de ${partnerFirst}`))}
+            {!(q.format && q.qGuess) && (
+              <div className="guesshead">
+                {!q.format && <span className="badge honey">&#10022; {t("Guess", "Devinez")}</span>}
+                <span>
+                  {q.qGuess ? (
+                    <>
+                      {t("Guess ", "Devinez la réponse de ")}
+                      <span className="guessname">{partnerFirst}</span>
+                      {t("’s answer", "")}
+                    </>
+                  ) : (
+                    <>
+                      <span className="guessname">{partnerFirst}</span>
+                      {t(" was asked:", " a reçu la question :")}
+                    </>
+                  )}
+                </span>
+              </div>
+            )}
             <div className={qtextClass(gq.q)}>{gq.q}</div>
           </div>
           {/* Your own answer is marked in place ("You"), so the guess is made
               beside it; Back changes it. */}
           <div ref={body} className={bodyClass(below)}>
-            <QuestionInput q={gq} value={pendGuess} guess mine={sameWords ? pendAns : null} onPick={setPendGuess} />
+            <QuestionInput q={gq} value={pendGuess} guess mine={sameWords && !q.format ? pendAns : null} onPick={setPendGuess} />
           </div>
           <MoreBelow below={below} />
         </div>
@@ -524,7 +604,7 @@ export default function PlayFlow({
           <div className="playfoot-row">
             {backBtn}
             <button className="btn pill" type="button" disabled={pendGuess == null} onClick={lockGuess}>
-              {t("That’s my guess →", "Je valide →")}
+              {q.format ? t("Next →", "Suivant →") : t("That’s my guess →", "Je valide →")}
             </button>
           </div>
         </div>
@@ -542,6 +622,7 @@ export default function PlayFlow({
               {t("Just to talk about. It is never scored.", "Juste pour en parler. Elle n’est jamais comptée.")}
             </p>
           )}
+          {threeStep(q) && stepChip(1, t("About you", "À propos de vous"))}
           <div className={qtextClass(q.q)}>{q.q}</div>
         </div>
         <div ref={body} className={bodyClass(below)}>

@@ -104,7 +104,8 @@ describe("the review screen", () => {
     expect(screen.getByRole("heading", { name: "Your answers, side by side" })).toBeTruthy();
     for (const q of QS) {
       expect(container.textContent).not.toMatch(/\d\s*\/\s*5|♥|[✓○✦]|Worth a chat/);
-      expect(page().querySelectorAll(".avatar-disc")).toHaveLength(2);
+      // A two-ended scale or a rating shows three marks for one of you instead.
+      if (!q.format) expect(page().querySelectorAll(".avatar-disc")).toHaveLength(2);
       if (q !== QS.at(-1)) await next();
     }
   });

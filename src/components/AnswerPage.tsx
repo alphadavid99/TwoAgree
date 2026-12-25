@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Check, Pencil, Sparkle } from "lucide-react";
 import { Avatar, toneFor } from "./Avatar";
 import { Sheet } from "./Sheet";
@@ -46,12 +46,16 @@ export function AnswerPage({
   me,
   them,
   kind,
+  steps,
   onChange,
 }: {
   /** With both names filled in (lib/who.ts withNames). */
   q: Question;
   mine: AnswerValue | undefined;
   theirs: AnswerValue | undefined;
+  /** A two-ended scale or a rating: what you each said about the other, and
+   *  where you each expected to be put. */
+  steps?: Steps;
   r: ScoreResult;
   me: Person;
   them: Person;
@@ -82,6 +86,8 @@ export function AnswerPage({
     </button>
   );
   const face = (p: Person, size: number) => <Avatar name={p.name} photo={p.photo} tone={toneFor(p.role)} size={size} />;
+  if (q.format && steps && !waiting && mine != null && theirs != null)
+    return <ThreeStep q={q} tq={tq} mine={mine} theirs={theirs} steps={steps} me={me} them={them} face={face} pen={pen} say={say} />;
   const bubble = (p: Person, text: string, own: boolean) => (
     <div className={`rv-row${own ? " own" : ""}`}>
       {!track && face(p, 40)}
@@ -127,6 +133,122 @@ export function AnswerPage({
             {bubble(them, theirSay, false)}
           </>
         )}
+      </div>
+    </>
+  );
+}
+
+export interface Steps {
+  /** What you said about your partner, and they about you. */
+  myGuess?: AnswerValue;
+  theirGuess?: AnswerValue;
+  /** Where you expected your partner to put you, and they you. */
+  myExpect?: AnswerValue;
+  theirExpect?: AnswerValue;
+}
+
+// A two-ended scale or a rating (Dave, Dec 2026): one of you at a time, on the
+// same five circles as the question. Three marks: what you said about
+// yourself, what the other said about you, and what you expected them to say.
+// No totals, and never the two of you side by side.
+function ThreeStep({
+  q,
+  tq,
+  mine,
+  theirs,
+  steps,
+  me,
+  them,
+  face,
+  pen,
+  say,
+}: {
+  q: Question;
+  tq: Question;
+  mine: AnswerValue;
+  theirs: AnswerValue;
+  steps: Steps;
+  me: Person;
+  them: Person;
+  face: (p: Person, size: number) => ReactNode;
+  pen: ReactNode;
+  say: (as: Question, v: AnswerValue | undefined) => string;
+}) {
+  const t = useT();
+  const [about, setAbout] = useState<"me" | "them">("me");
+  const their = firstName(them.name);
+  const mineTab = about === "me";
+  // Whose circles these are, who else marked them, and the three marks.
+  const subject = mineTab ? me : them;
+  const viewer = mineTab ? them : me;
+  const words = mineTab ? q : tq;
+  const self = mineTab ? mine : theirs;
+  const seen = mineTab ? steps.theirGuess : steps.myGuess;
+  const expected = mineTab ? steps.myExpect : steps.theirExpect;
+  const rows: { key: string; who: ReactNode; label: string; value: string; pen?: ReactNode }[] = [
+    { key: "self", who: face(subject, 32), label: mineTab ? t("You said", "Vous avez dit") : t(`${their} said`, `${their} a dit`), value: say(words, self), pen: mineTab ? pen : null },
+    ...(seen != null
+      ? [{ key: "seen", who: face(viewer, 32), label: mineTab ? t(`${their} said about you`, `${their} a dit de vous`) : t(`You said about ${their}`, `Vous avez dit de ${their}`), value: say(words, seen) }]
+      : []),
+    ...(expected != null
+      ? [
+          {
+            key: "expected",
+            who: <span className="ts-exp">{face(subject, 28)}</span>,
+            label: mineTab ? t(`You expected ${their} to say`, `Vous pensiez que ${their} dirait`) : t(`${their} expected you to say`, `${their} pensait que vous diriez`),
+            value: say(words, expected),
+          },
+        ]
+      : []),
+  ];
+  const marks = (n: number) => [
+    ...(Number(self) === n ? [<span key="self">{face(subject, 26)}</span>] : []),
+    ...(Number(seen) === n ? [<span key="seen">{face(viewer, 26)}</span>] : []),
+    ...(Number(expected) === n ? [<span key="expected" className="ts-exp">{face(subject, 22)}</span>] : []),
+  ];
+  const tab = (key: "me" | "them", label: string) => (
+    <button type="button" role="tab" aria-selected={about === key} onClick={() => setAbout(key)}>
+      {label}
+    </button>
+  );
+  return (
+    <>
+      <div className="rv-card">
+        <h2 className={q.q.length > 60 ? "rv-q long" : "rv-q"}>{q.q}</h2>
+      </div>
+      <div className="rv-answers ts">
+        <div className="ts-tabs" role="tablist">
+          {tab("me", t("About you", "À propos de vous"))}
+          {tab("them", t(`About ${their}`, `À propos de ${their}`))}
+        </div>
+        <div className="ts-card" role="tabpanel">
+          <div className="ts-rings" role="img" aria-label={rows.map((r) => `${r.label}: ${r.value}.`).join(" ")}>
+            {[1, 2, 3, 4, 5].map((n) => {
+              const here = marks(n);
+              return (
+                <span key={n} className={here.length ? "on" : ""}>
+                  {here}
+                </span>
+              );
+            })}
+          </div>
+          <div className="rv-ends">
+            <span>{words.lo}</span>
+            <span>{words.hi}</span>
+          </div>
+          <ul className="ts-rows">
+            {rows.map((r) => (
+              <li key={r.key}>
+                <span className="ts-who">{r.who}</span>
+                <span className="ts-said">
+                  <span className="ts-label">{r.label}</span>
+                  <span className="ts-value">{r.value}</span>
+                </span>
+                {r.pen}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </>
   );
@@ -238,7 +360,7 @@ export function AnswerNotes({ q, r, kind, partnerName }: { q: Question; r: Score
             : null;
   // In words from the answer itself (scale → "Strongly", choice → its text),
   // so a bad stored value is never shown as a number.
-  const words = (as: Question, v: AnswerValue | undefined) => (as.type === "scale" ? scaleWord(v, t) : (optText(as, v) ?? "—"));
+  const words = (as: Question, v: AnswerValue | undefined) => (as.format === "rating" ? scaleText(as, v, t) : as.type === "scale" ? scaleWord(v, t) : (optText(as, v) ?? "—"));
   const missedMine = !!r.guessed && !r.guessRight;
   const missedTheirs = !!r.theyGuessed && !r.theyGuessRight;
   return (

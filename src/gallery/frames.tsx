@@ -181,11 +181,13 @@ function playAt(pred: (q: Question) => boolean): { slug: string; level: number; 
       // on this one rather than resuming into a half-finished guess.
       const answers: NonNullable<DeckData['answers']> = {}
       const guesses: NonNullable<DeckData['guesses']> = {}
+      const expects: NonNullable<DeckData['expects']> = {}
       qs.slice(0, i).forEach((q, n) => {
         answers[q.id] = { host: answerFor(q, 'host', n) }
         if (q.guessable && q.type !== 'open') guesses[q.id] = { host: answerFor(q, 'guest', n) }
+        if (q.format) expects[q.id] = { host: 3 }
       })
-      return { slug, level, deck: { answers, guesses } }
+      return { slug, level, deck: { answers, guesses, expects } }
     }
   return null
 }
@@ -532,6 +534,12 @@ export const FRAMES: FrameDef[] = [
   playFrame('play-importance', 'Answer + importance (tier-3 / deal-breaker)', playAt(asksImportance), [{ sel: '.opt', nth: 0 }]),
   playFrame('play-long-scale', 'A long question: short ends, the full words under the pick', playAt((q) => q.id === 'FAITH-047'), [{ sel: '.orb', nth: 3 }], 'The ends show the part before the colon; picking shows what that point means. Importance glides up into view.'),
   playFrame('play-more-below', 'More answers below the button', playAt((q) => q.type === 'mc' && (q.opts?.length ?? 0) >= 5 && q.q.length > 90), [], '“More below” says the card runs on under the pinned button.'),
+  // Two-ended scales and ratings (Dec 2026): three steps, five rings all alike.
+  playFrame('play-spectrum-1', 'Two-ended scale, 1 of 3: about you', playAt((q) => q.id === 'NEW-268'), [{ sel: '.orb', nth: 1 }]),
+  playFrame('play-spectrum-2', 'Two-ended scale, 2 of 3: about Judah', playAt((q) => q.id === 'NEW-268'), [{ sel: '.orb', nth: 1 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 3 }]),
+  playFrame('play-spectrum-3', 'Two-ended scale, 3 of 3: how Judah sees you', playAt((q) => q.id === 'NEW-268'), [{ sel: '.orb', nth: 1 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 3 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 2 }], 'Your own answer is marked softly, so you can see where you put yourself.'),
+  playFrame('play-rating-1', 'Rating, 1 of 3: about you', playAt((q) => q.format === 'rating'), [{ sel: '.orb', nth: 3 }]),
+  playFrame('play-rating-3', 'Rating, 3 of 3: how Judah would rate you', playAt((q) => q.format === 'rating'), [{ sel: '.orb', nth: 3 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 4 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 2 }]),
   playFrame('play-scale-end', 'Scale: short ends, the bubble sized to its words', playAt((q) => q.id === 'US-029'), [{ sel: '.orb', nth: 0 }]),
   playFrame('play-scale-say', 'Scale: one line for the chosen point', playAt((q) => q.id === 'ROLE-015'), [{ sel: '.orb', nth: 0 }]),
   playFrame('play-back', 'Back: the previous question with its answer still picked', playAt((q) => q.type === 'mc' && !q.who && !asksImportance(q) && !q.guessable), [{ sel: '.opt', nth: 1 }, { click: /Next/ }, { wait: 300 }, { click: /Back to the previous question/ }, { wait: 300 }]),
@@ -625,6 +633,23 @@ export const FRAMES: FrameDef[] = [
       )
     },
   },
+  ...(['spectrum', 'rating'] as const).flatMap((format) =>
+    (['me', 'them'] as const).map((about): FrameDef => ({
+      id: `reveal-${format}-${about}`, flow: 'reveal',
+      title: `Your answers: a ${format === 'spectrum' ? 'two-ended scale' : 'rating'}, about ${about === 'me' ? 'you' : 'Judah'}`,
+      note: 'One of you at a time. What you said, what the other said about you, and what you expected. No totals.',
+      db: dbWith((c) => sessionOf(seat(c))),
+      steps: about === 'them' ? [{ wait: 300 }, { click: /About Judah/ }, { wait: 200 }] : [{ wait: 300 }],
+      render: (c) => {
+        const q = TOPICS.flatMap((sl) => levelList(sl, AUD).flatMap((l) => lvlQs(sl, l, AUD))).find((x) => x.format === format && !!x.qGuess)!
+        return (
+          <RevealScreen slug={deckOf(q.id)!} level={0} role="host" myName="Sarah" partnerName="Judah" questions={[q]}
+            deck={{ answers: { [q.id]: { host: 2, guest: 4 } }, guesses: { [q.id]: { host: 5, guest: 3 } }, expects: { [q.id]: { host: 2, guest: 5 } } }}
+            myPhoto={fakePhoto(30)} partnerPhoto={fakePhoto(330)} review code={c.code} onDone={() => {}} />
+        )
+      },
+    })),
+  ),
   {
     id: 'reveal-list', flow: 'reveal', title: 'Your answers: all the questions, to jump to one', note: 'Tap the thin line at the top. The filters live here.',
     db: dbWith((c) => sessionOf(seat(c))),

@@ -18,7 +18,7 @@ import { other } from "./scoring";
 import { DECKS, deckOf } from "./questions";
 import type { Session } from "../types";
 
-export const PRIVATE_KINDS = ["answers", "guesses", "importance"] as const;
+export const PRIVATE_KINDS = ["answers", "guesses", "expects", "importance"] as const;
 export type PrivateKind = (typeof PRIVATE_KINDS)[number];
 export type Via = "path" | "talk" | "both";
 
@@ -41,7 +41,7 @@ const bothDone = (flags: Partial<Record<Role, boolean>> | undefined) =>
   flags?.host === true && flags?.guest === true;
 
 // Kept per question, under the deck it is stored in.
-const BY_QUESTION = ["answers", "guesses", "importance", "talks", "changed"] as const;
+const BY_QUESTION = ["answers", "guesses", "expects", "importance", "talks", "changed"] as const;
 // Kept per part, under the topic.
 const BY_PART = ["done", "started", "published", "pick", "publishedAt"] as const;
 

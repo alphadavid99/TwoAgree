@@ -10481,3 +10481,145 @@ html .tgcard .revcard-pill,
 html .tgcard .revcard-pill svg {
   color: var(--app-mauve-deep);
 }
+
+/* ---- Two-ended scales and ratings (Dave, Dec 2026) ----
+   Answered in three steps: about you, about your partner, how your partner
+   sees you. Five rings all alike, on the same grid as every scale; a rating's
+   carry their numbers. */
+.stephead {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.stepchip {
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: var(--app-mauve-tint);
+  font-size: var(--t-small);
+  color: var(--ta-ink);
+}
+.stepsub {
+  margin: 12px 0 0;
+  font-size: var(--t-body);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ta-grey);
+}
+.pfull .scale.even .orb:not(.sel):not(.mine) {
+  border-color: var(--app-mauve);
+}
+.pfull .scale.rating .orb {
+  font-family: var(--font-ui);
+  font-size: var(--t-heading);
+  font-weight: 600;
+}
+.pfull .scale.rating .orb:not(.sel) {
+  color: var(--ta-ink);
+}
+
+/* The answers: one of you at a time, your marks in the same five rings. */
+.rv-answers.ts {
+  gap: 12px;
+}
+.ts-tabs {
+  display: flex;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+}
+.ts-tabs button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  font: inherit;
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--app-mauve-deep);
+  cursor: pointer;
+}
+.ts-tabs button[aria-selected="true"] {
+  background: var(--app-mauve-tint);
+  color: var(--ta-ink);
+}
+.ts-card {
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--ta-white);
+  box-shadow: 0 8px 24px var(--glass-shadow);
+}
+.ts-rings {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ts-rings > span {
+  flex: 1;
+  max-width: 62px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--app-mauve-tint);
+  background: var(--ta-white);
+}
+.ts-rings > span.on {
+  border-color: var(--app-mauve);
+}
+.ts-rings > span > span + span {
+  margin-left: -8px;
+}
+.ts-card .rv-ends {
+  margin-top: 10px;
+}
+/* Where you expected to be put: the same face, in a dashed ring. */
+.ts-exp {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--app-mauve-deep);
+  background: var(--ta-white);
+}
+.ts-rows {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+}
+.ts-rows li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ts-who {
+  flex: none;
+  width: 36px;
+  display: flex;
+  justify-content: center;
+}
+.ts-said {
+  flex: 1;
+  min-width: 0;
+}
+.ts-label {
+  display: block;
+  font-size: var(--t-small);
+  color: var(--ta-grey);
+}
+.ts-value {
+  display: block;
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--ta-ink);
+}
+/* A rating's number is on the ring itself: no line of words under it. */
+.scale.rating ~ .orbsay {
+  display: none;
+}

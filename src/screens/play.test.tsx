@@ -36,6 +36,7 @@ const writes = vi.hoisted(() => ({
   withdrawAnswer: vi.fn(),
   leaveAnswer: vi.fn(),
   writeGuess: vi.fn(),
+  writeExpect: vi.fn(),
   writeImportance: vi.fn(),
   clearImportance: vi.fn(),
   markLevelDone: vi.fn(),
@@ -68,7 +69,7 @@ const play = (at: At, onFinish = () => {}, deck?: DeckData) =>
       partnerName="Judah" names={names} onFinish={onFinish} onExit={() => {}} />,
   );
 
-const GUESS = /was asked:|’s answer/;
+const GUESS = /was asked:|’s answer|^2 of 3 ·/;
 // Give the question on screen any answer.
 async function pick(q: Question) {
   if (q.type === "open") return userEvent.type(screen.getByRole("textbox"), "x");
@@ -222,6 +223,92 @@ describe("importance and the last question", () => {
     expect(writes.markLevelDone).toHaveBeenCalledTimes(1);
     expect(writes.writeAnswer.mock.invocationCallOrder[0]).toBeLessThan(writes.markLevelDone.mock.invocationCallOrder[0]);
     expect(onFinish).toHaveBeenCalled();
+  });
+});
+
+describe("a two-ended scale or a rating: three steps", () => {
+  const orbs = () => Array.from(document.querySelectorAll<HTMLElement>(".scale .orb"));
+  const next = () => userEvent.click(screen.getByRole("button", { name: /Next|Finish part/ }));
+
+  it("asks about you, about Judah, then how Judah sees you, and saves each", async () => {
+    const at = find((q) => q.format === "spectrum" && !!q.qGuess);
+    const q = partQs(at)[0];
+    play(at);
+    expect(screen.getByText("1 of 3 · About you")).toBeTruthy();
+    expect(orbs()).toHaveLength(5);
+    await userEvent.click(orbs()[1]);
+    await next();
+    // About Judah: the question names them, and your own answer isn't marked.
+    expect(screen.getByText("2 of 3 · About Judah")).toBeTruthy();
+    expect(screen.getByText(q.qGuess!.replace(/\{P\}/g, "Judah"))).toBeTruthy();
+    expect(document.querySelector(".orb.mine")).toBeNull();
+    await userEvent.click(orbs()[3]);
+    await next();
+    // How Judah sees you: what Judah is asked, with your name; yours is marked.
+    expect(screen.getByText("3 of 3 · How Judah sees you")).toBeTruthy();
+    expect(screen.getByText("Where would Judah put you?")).toBeTruthy();
+    expect(screen.getByText(`Judah is asked: ${q.qGuess!.replace(/\{P\}/g, "Sarah")}`)).toBeTruthy();
+    expect(document.querySelector(".orb.mine")).toBe(orbs()[1]);
+    expect(screen.getByRole("button", { name: /Next|Finish part/ })).toHaveProperty("disabled", true);
+    await userEvent.click(orbs()[2]);
+    await next();
+    expect(writes.writeAnswer.mock.calls[0].slice(1, 4)).toEqual([q.id, "host", 2]);
+    expect(writes.writeGuess).toHaveBeenCalledWith("ABCD", q.id, 4);
+    expect(writes.writeExpect).toHaveBeenCalledWith("ABCD", q.id, 3);
+    expect(screen.queryByText(/of 3 ·/) === null || screen.getByText("1 of 3 · About you")).toBeTruthy();
+  });
+
+  it("a rating shows its numbers, and asks how Judah would rate you", async () => {
+    // Wherever the first rating is, with everything before it answered.
+    const at = part((qs) => qs.some((q) => q.format === "rating"));
+    const before = partQs(at).slice(0, partQs(at).findIndex((q) => q.format === "rating"));
+    play(at, () => {}, {
+      answers: Object.fromEntries(before.map((q) => [q.id, { host: "__not_yet__" }])),
+    });
+    expect(orbs().map((o) => o.textContent)).toEqual(["1", "2", "3", "4", "5"]);
+    await userEvent.click(orbs()[3]);
+    await next();
+    await userEvent.click(orbs()[4]);
+    await next();
+    expect(screen.getByText("How would Judah rate you?")).toBeTruthy();
+  });
+
+  it("Back goes from the third step to the second, then the first, with each still picked", async () => {
+    const at = find((q) => q.format === "spectrum" && !!q.qGuess);
+    play(at);
+    await userEvent.click(orbs()[0]);
+    await next();
+    await userEvent.click(orbs()[4]);
+    await next();
+    const back = () => userEvent.click(screen.getByRole("button", { name: /Back to the previous question/ }));
+    await back();
+    expect(screen.getByText("2 of 3 · About Judah")).toBeTruthy();
+    expect(orbs()[4].getAttribute("aria-pressed")).toBe("true");
+    await back();
+    expect(screen.getByText("1 of 3 · About you")).toBeTruthy();
+    expect(orbs()[0].getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("comes back to the third step when you left before it", async () => {
+    const at = find((q) => q.format === "spectrum" && !!q.qGuess);
+    const q = partQs(at)[0];
+    play(at, () => {}, { answers: { [q.id]: { host: 2 } }, guesses: { [q.id]: { host: 4 } } });
+    expect(screen.getByText("3 of 3 · How Judah sees you")).toBeTruthy();
+  });
+
+  it("is stored in your own space, like a guess", async () => {
+    await realWrites();
+    const at = find((q) => q.format === "spectrum" && !!q.qGuess);
+    const q = partQs(at)[0];
+    play(at);
+    await userEvent.click(orbs()[1]);
+    await next();
+    await userEvent.click(orbs()[3]);
+    await next();
+    await userEvent.click(orbs()[2]);
+    await next();
+    expect(sent).toContainEqual([`private/u1/ABCD/decks/${q.store ?? deckOf(q.id)}/expects/${q.id}`, 3]);
+    expect(shared().some(([p]) => p.includes("expects"))).toBe(false);
   });
 });
 

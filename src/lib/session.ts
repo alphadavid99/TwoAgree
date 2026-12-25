@@ -215,6 +215,12 @@ export function writeGuess(code: string, qid: string, value: AnswerValue): Promi
   return update(ref(db), { [mineAt(code, "guesses", qid)]: value });
 }
 
+/** The third step of a two-ended scale or a rating: where you expect your
+ *  partner put you. Kept and opened like a guess; never scored. */
+export function writeExpect(code: string, qid: string, value: AnswerValue): Promise<void> {
+  return update(ref(db), { [mineAt(code, "expects", qid)]: value });
+}
+
 // Importance rating (1..5) for the weighting layer. Asked only on the deeper
 // questions that count towards agreement (brief §2b).
 export function writeImportance(code: string, qid: string, value: number): Promise<void> {

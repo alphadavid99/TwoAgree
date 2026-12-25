@@ -23,6 +23,7 @@ type RoleKeyed = Record<string, unknown>;
 export interface RawDeck {
   answers?: Record<string, RoleKeyed>;
   guesses?: Record<string, RoleKeyed>;
+  expects?: Record<string, RoleKeyed>;
   importance?: Record<string, RoleKeyed>;
   changed?: Record<string, RoleKeyed>;
   started?: Record<string, RoleKeyed>;
@@ -67,6 +68,7 @@ export interface RedactedSession {
     {
       answers?: Record<string, unknown>;
       guesses?: Record<string, unknown>;
+      expects?: Record<string, unknown>;
       importance?: Record<string, unknown>;
       /** Where you answered each question: your path, a conversation, or both. */
       via?: Record<string, unknown>;
@@ -119,6 +121,8 @@ export function redactSessionForSubject(s: RawSession, uid: string): RedactedSes
       const d = mine(deck.done, role);
       if (a) entry.answers = a;
       if (g) entry.guesses = g;
+      const e = mine(deck.expects, role);
+      if (e) entry.expects = e;
       if (i) entry.importance = i;
       if (d) entry.done = d;
       const c = mine(deck.changed, role);
@@ -186,7 +190,7 @@ export function withUnpublished(
   const decks = { ...r.decks };
   for (const [slug, kinds] of Object.entries(space?.decks ?? {})) {
     const entry = { ...(decks[slug] ?? {}) };
-    for (const kind of ["answers", "guesses", "importance", "via"] as const) {
+    for (const kind of ["answers", "guesses", "expects", "importance", "via"] as const) {
       const own = kinds?.[kind];
       if (own && Object.keys(own).length) entry[kind] = { ...(entry[kind] ?? {}), ...own };
     }

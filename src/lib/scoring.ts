@@ -12,6 +12,8 @@ export type RoleMap<T> = Partial<Record<Role, T>>;
 export interface DeckData {
   answers?: Record<string, RoleMap<AnswerValue>>;
   guesses?: Record<string, RoleMap<AnswerValue>>;
+  /** Three-step questions (a `format`): what you expect your partner said about you. Never scored. */
+  expects?: Record<string, RoleMap<AnswerValue>>;
   done?: Record<string, RoleMap<boolean>>;
   // Shared partner status (recommendation 5): who has begun a part, and which
   // parts the server has published. Answers themselves stay in each author's

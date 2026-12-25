@@ -52,6 +52,15 @@ describe("publishUpdates", () => {
     });
   });
 
+  it("opens where each expected to be put, and it stands once open", () => {
+    const u = publishUpdates("ABCD", slots, {
+      host: priv({ [store]: { answers: { [q]: 2 }, expects: { [q]: 4 } } }),
+      guest: priv({ [store]: { answers: { [q]: 3 }, expects: { [q]: 1 } } }),
+    }, { [store]: { expects: { [q]: { guest: 5 } } } } as never, "talk");
+    expect(u[`${at}/expects/${q}/host`]).toBe(4);
+    expect(u).not.toHaveProperty([`${at}/expects/${q}/guest`]);
+  });
+
   it("never copies answers from another part", () => {
     const o = l1[0];
     const u = publishUpdates("ABCD", slots, {

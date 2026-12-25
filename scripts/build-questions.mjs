@@ -138,6 +138,13 @@ for (const q of questions) {
   if (q.followsId && !liveIds.has(q.followsId)) bad(`followsId "${q.followsId}" is not a live question`);
   if ("showIf" in q && q.showIf !== "hasChildren") bad(`showIf "${q.showIf}" is not a known condition`);
   if ("checkIn" in q && q.checkIn !== true) bad("checkIn must be true or absent");
+  // The three-step formats (Dec 2026): about you, about your partner, how your
+  // partner sees you. Both are guessed scales that no stage words its own way.
+  if ("format" in q) {
+    if (q.format !== "spectrum" && q.format !== "rating") bad(`format "${q.format}" must be spectrum or rating`);
+    if (q.type !== "scale" || q.guessable !== true || q.mirror || q.stageWording || q.steps)
+      bad("a format question is a guessed scale, with no mirror, steps or stage wording");
+  }
   if ("riskOpts" in q && (q.type !== "mc" || !Array.isArray(q.riskOpts) || q.riskOpts.some((i) => !Number.isInteger(i) || !q.opts?.[i])))
     bad("riskOpts must be positions of an mc question's options");
   for (const [stage, w] of Object.entries(q.stageWording ?? {})) {
@@ -274,6 +281,7 @@ function runtimeQuestion(q) {
   if (q.kinds.includes("disclosure")) o.disclosure = true;
   if (q.complement === true) o.complement = true;
   if (q.mirror === true) o.mirror = true;
+  if (q.format) o.format = q.format;
   if (q.who === true) o.who = true;
   if (q.notYet === true) o.notYet = true;
   if (q.core === true) o.core = true;
@@ -368,6 +376,8 @@ export interface Question {
   complement?: boolean;
   /** A scale about the two of you ("I give more" … "you give more"): one partner's answer is flipped before comparing. */
   mirror?: boolean;
+  /** Answered in three steps: about you, about your partner, how your partner sees you. "spectrum" has two ends; "rating" runs 1 to 5. */
+  format?: "spectrum" | "rating";
   /** "Which of you": opts[0]/[1] are {A} (host) and {B} (guest); answered as "host"/"guest". */
   who?: boolean;
   /** Offers a first-class, unscored "Not yet" answer (brief §7). */

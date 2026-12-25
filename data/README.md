@@ -41,6 +41,7 @@ the bank through `src/lib/questions.ts`, which just re-exports the generated fil
   "riskOpts": [3],             // both choosing this is still worth talking about
   "notYet": true,              // offers "Not yet", which is never scored
   "who": true,                 // mc only: opts[0]/[1] are "{A}"/"{B}", your two names
+  "format": "spectrum",        // scale only: answered in three steps (you, your partner, how your partner sees you). "spectrum" has two ends; "rating" runs 1 to 5
   "mirror": true,              // scale only: the ends are the two of you
   "followsId": "FIN-020",      // a follow-up, asked straight after this question
   "path": { "relationship": { "step": "Money", "place": 3 } }, // 1-7, or "bonus" (open, unscored, last)

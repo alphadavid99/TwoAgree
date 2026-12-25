@@ -9579,6 +9579,7 @@
     "q": "Are you a night owl or an early bird?",
     "lo": "Early bird",
     "hi": "Night owl",
+    "format": "spectrum",
     "core": true,
     "kinds": [
       "know"
@@ -24028,6 +24029,7 @@
     "q": "How much alone time do you need to feel like yourself again?",
     "lo": "I recharge around people",
     "hi": "I need lots of solitude",
+    "format": "spectrum",
     "core": true,
     "kinds": [
       "know"
@@ -24055,6 +24057,7 @@
     "q": "How easily do you open up to someone?",
     "lo": "Guarded",
     "hi": "Very open",
+    "format": "spectrum",
     "kinds": [
       "know"
     ],
@@ -24474,6 +24477,7 @@
     "q": "How well do you manage your time and responsibilities?",
     "lo": "Often disorganized",
     "hi": "Very organized and on top of it",
+    "format": "spectrum",
     "ref": "Ephesians 5:16",
     "kinds": [
       "know"
@@ -24501,6 +24505,7 @@
     "q": "How much do you take initiative rather than waiting to be led?",
     "lo": "I tend to wait and follow",
     "hi": "I take charge and initiate",
+    "format": "spectrum",
     "kinds": [
       "know"
     ],
@@ -26105,5 +26110,1177 @@
     "bankNote": "NOW-031 with the same wording and five items. Family joins friends.",
     "source": "Bank rebuild",
     "dateAdded": "2026-12-21"
+  },
+  {
+    "id": "NEW-268",
+    "deck": "fun",
+    "type": "scale",
+    "depth": 2,
+    "q": "On holiday, would you rather have adventure or rest?",
+    "qGuess": "On holiday, would {P} rather have adventure or rest?",
+    "lo": "All adventure",
+    "hi": "All rest",
+    "format": "spectrum",
+    "kinds": [
+      "know",
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list. Scored, because a holiday is shared. FUN-033 asks the kind of trip.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-269",
+    "deck": "fun",
+    "type": "scale",
+    "depth": 2,
+    "q": "To relax, would you rather go out or stay at home?",
+    "qGuess": "To relax, would {P} rather go out or stay at home?",
+    "lo": "Go out",
+    "hi": "Stay at home",
+    "format": "spectrum",
+    "kinds": [
+      "know",
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list. Scored, because free time is shared.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-270",
+    "deck": "fun",
+    "type": "scale",
+    "depth": 2,
+    "q": "Do you joke a lot, or are you more serious?",
+    "qGuess": "Does {P} joke a lot, or is {P} more serious?",
+    "lo": "I joke a lot",
+    "hi": "I am mostly serious",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-271",
+    "deck": "everyday-life",
+    "type": "scale",
+    "depth": 2,
+    "q": "At home, do you like the TV on or off?",
+    "qGuess": "At home, does {P} like the TV on or off?",
+    "lo": "On most of the time",
+    "hi": "Off most of the time",
+    "format": "spectrum",
+    "kinds": [
+      "know",
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list. Scored, because a home is shared.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-272",
+    "deck": "everyday-life",
+    "type": "scale",
+    "depth": 2,
+    "q": "Do you like music playing all the time or only at certain times?",
+    "qGuess": "Does {P} like music playing all the time or only at certain times?",
+    "lo": "All the time",
+    "hi": "Only at certain times",
+    "format": "spectrum",
+    "kinds": [
+      "know",
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list. Scored, because a home is shared.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-273",
+    "deck": "everyday-life",
+    "type": "scale",
+    "depth": 2,
+    "q": "Are you usually early or late?",
+    "qGuess": "Is {P} usually early or late?",
+    "lo": "Always early",
+    "hi": "Always late",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-274",
+    "deck": "character",
+    "type": "scale",
+    "depth": 2,
+    "q": "When you make decisions, are you impulsive or cautious?",
+    "qGuess": "When {P} makes decisions, is {P} impulsive or cautious?",
+    "lo": "Impulsive",
+    "hi": "Cautious",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-275",
+    "deck": "character",
+    "type": "scale",
+    "depth": 2,
+    "q": "How do you feel about change?",
+    "qGuess": "How does {P} feel about change?",
+    "lo": "I resist it",
+    "hi": "I enjoy it",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-276",
+    "deck": "character",
+    "type": "scale",
+    "depth": 2,
+    "q": "Do you make plans and keep to them, or stay flexible?",
+    "qGuess": "Does {P} make plans and keep to them, or stay flexible?",
+    "lo": "Plan and keep to it",
+    "hi": "Stay flexible",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-277",
+    "deck": "character",
+    "type": "scale",
+    "depth": 2,
+    "q": "Are you more talkative or more quiet?",
+    "qGuess": "Is {P} more talkative or more quiet?",
+    "lo": "Very quiet",
+    "hi": "Very talkative",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-278",
+    "deck": "character",
+    "type": "scale",
+    "depth": 2,
+    "q": "Would you rather have a few close friends or a wide circle?",
+    "qGuess": "Would {P} rather have a few close friends or a wide circle?",
+    "lo": "A few close friends",
+    "hi": "A wide circle",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-279",
+    "deck": "character",
+    "type": "scale",
+    "depth": 2,
+    "q": "What comes first for you: getting things done or time with people?",
+    "qGuess": "What comes first for {P}: getting things done or time with people?",
+    "lo": "Getting things done",
+    "hi": "Time with people",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list, as \"goal focused or relationship focused\". Said in plain words.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-280",
+    "deck": "feelings-stress",
+    "type": "scale",
+    "depth": 2,
+    "q": "When you want something, do you hint or ask directly?",
+    "qGuess": "When {P} wants something, does {P} hint or ask directly?",
+    "lo": "I hint",
+    "hi": "I ask directly",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list: indirect or direct.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-281",
+    "deck": "feelings-stress",
+    "type": "scale",
+    "depth": 2,
+    "q": "When you explain something, do you keep it general or give every detail?",
+    "qGuess": "When {P} explains something, is it general or in every detail?",
+    "lo": "I keep it general",
+    "hi": "I give every detail",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list: vague or specific.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-282",
+    "deck": "feelings-stress",
+    "type": "scale",
+    "depth": 2,
+    "q": "How loud are you when you talk?",
+    "qGuess": "How loud is {P} when talking?",
+    "lo": "Very quiet",
+    "hi": "Very loud",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-283",
+    "deck": "feelings-stress",
+    "type": "scale",
+    "depth": 2,
+    "q": "In a conversation, do you wait your turn or tend to interrupt?",
+    "qGuess": "In a conversation, does {P} wait for a turn or tend to interrupt?",
+    "lo": "I wait my turn",
+    "hi": "I tend to interrupt",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-284",
+    "deck": "feelings-stress",
+    "type": "scale",
+    "depth": 2,
+    "q": "When a conversation gets serious, do you stay relaxed or get tense?",
+    "qGuess": "When a conversation gets serious, does {P} stay relaxed or get tense?",
+    "lo": "I stay relaxed",
+    "hi": "I get tense",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list: relaxed or stressful.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-285",
+    "deck": "feelings-stress",
+    "type": "scale",
+    "depth": 2,
+    "q": "When you disagree with someone, do you say so or stay quiet?",
+    "qGuess": "When {P} disagrees with someone, does {P} say so or stay quiet?",
+    "lo": "I say so",
+    "hi": "I stay quiet",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "From your list: arguing or keeping the peace, in plain words. CONF-002 asks how soon; this asks whether.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-286",
+    "deck": "work-money",
+    "type": "scale",
+    "depth": 2,
+    "q": "With money, do you hold on to it or give it away freely?",
+    "qGuess": "With money, does {P} hold on to it or give it away freely?",
+    "lo": "I hold on to it",
+    "hi": "I give it away freely",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine. Spender or saver is already in the bank; this is the other money habit couples argue over.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-287",
+    "deck": "hopes",
+    "type": "scale",
+    "depth": 2,
+    "q": "Do you plan your future or see where life leads?",
+    "qGuess": "Does {P} plan the future or see where life leads?",
+    "lo": "I plan it",
+    "hi": "I see where life leads",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-288",
+    "deck": "faith",
+    "type": "scale",
+    "depth": 2,
+    "q": "In worship, are you more still and quiet or loud and lively?",
+    "qGuess": "In worship, is {P} more still and quiet or loud and lively?",
+    "lo": "Still and quiet",
+    "hi": "Loud and lively",
+    "format": "spectrum",
+    "kinds": [
+      "know",
+      "agree"
+    ],
+    "agreementMatters": true,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine. Scored, because the two of you choose one church.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-290",
+    "deck": "marriage-roles",
+    "type": "scale",
+    "depth": 2,
+    "q": "At home, do you see what needs doing or wait to be asked?",
+    "qGuess": "At home, does {P} see what needs doing or wait to be asked?",
+    "lo": "I see it and do it",
+    "hi": "I wait to be asked",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 14: one partner often carries the planning.",
+    "bankNote": "Mine.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-291",
+    "deck": "big-issues",
+    "type": "scale",
+    "depth": 2,
+    "q": "Do you keep every rule, or break the small ones?",
+    "qGuess": "Does {P} keep every rule, or break the small ones?",
+    "lo": "I keep every rule",
+    "hi": "I break small ones often",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-292",
+    "deck": "love-sex",
+    "type": "scale",
+    "depth": 2,
+    "q": "Do you prefer big romantic gestures or small everyday ones?",
+    "qGuess": "Does {P} prefer big romantic gestures or small everyday ones?",
+    "lo": "Big gestures",
+    "hi": "Small everyday things",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-293",
+    "deck": "getting-married",
+    "type": "scale",
+    "depth": 2,
+    "q": "How involved do you want to be in planning a wedding?",
+    "qGuess": "How involved does {P} want to be in planning a wedding?",
+    "lo": "Just tell me the date",
+    "hi": "Involved in every detail",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-294",
+    "deck": "right-now",
+    "type": "scale",
+    "depth": 2,
+    "q": "Lately, how much energy have you had?",
+    "qGuess": "Lately, how much energy has {P} had?",
+    "lo": "Worn out",
+    "hi": "Full of energy",
+    "format": "spectrum",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "checkIn": true,
+    "research": "Mine, in Dave's format. Finding 7: knowing each other's hard feelings matters.",
+    "bankNote": "Mine. A check-in question: does the other person notice?",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-295",
+    "deck": "feelings-stress",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good a listener are you?",
+    "qGuess": "How good a listener is {P}?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Dave's question, 24 December. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Your example.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-296",
+    "deck": "feelings-stress",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at staying calm when things go wrong?",
+    "qGuess": "How good is {P} at staying calm when things go wrong?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-297",
+    "deck": "character",
+    "type": "scale",
+    "depth": 2,
+    "q": "How patient are you?",
+    "qGuess": "How patient is {P}?",
+    "lo": "Not at all",
+    "hi": "Very",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-298",
+    "deck": "character",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at keeping your promises?",
+    "qGuess": "How good is {P} at keeping promises?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-299",
+    "deck": "everyday-life",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good a driver are you?",
+    "qGuess": "How good a driver is {P}?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-300",
+    "deck": "everyday-life",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at finding your way in a new place?",
+    "qGuess": "How good is {P} at finding the way in a new place?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-301",
+    "deck": "fun",
+    "type": "scale",
+    "depth": 2,
+    "q": "How funny are you?",
+    "qGuess": "How funny is {P}?",
+    "lo": "Not at all",
+    "hi": "Very",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-302",
+    "deck": "fun",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good a dancer are you?",
+    "qGuess": "How good a dancer is {P}?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-303",
+    "deck": "work-money",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you with money?",
+    "qGuess": "How good is {P} with money?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-304",
+    "deck": "faith",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at talking about your faith with other people?",
+    "qGuess": "How good is {P} at talking about faith with other people?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-305",
+    "deck": "beliefs",
+    "type": "scale",
+    "depth": 2,
+    "q": "How well do you know the Bible?",
+    "qGuess": "How well does {P} know the Bible?",
+    "lo": "Not well",
+    "hi": "Very well",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-306",
+    "deck": "family",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at keeping in touch with your family?",
+    "qGuess": "How good is {P} at keeping in touch with family?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-307",
+    "deck": "marriage-roles",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at compromising?",
+    "qGuess": "How good is {P} at compromising?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-308",
+    "deck": "children",
+    "type": "scale",
+    "depth": 2,
+    "q": "How patient are you with children?",
+    "qGuess": "How patient is {P} with children?",
+    "lo": "Not at all",
+    "hi": "Very",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-309",
+    "deck": "big-issues",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at listening to a view you disagree with?",
+    "qGuess": "How good is {P} at listening to a view {P} disagrees with?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-310",
+    "deck": "love-sex",
+    "type": "scale",
+    "depth": 2,
+    "q": "How romantic are you?",
+    "qGuess": "How romantic is {P}?",
+    "lo": "Not at all",
+    "hi": "Very",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-311",
+    "deck": "love-sex",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at choosing gifts?",
+    "qGuess": "How good is {P} at choosing gifts?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-312",
+    "deck": "hopes",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at finishing what you start?",
+    "qGuess": "How good is {P} at finishing what {P} starts?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "friends",
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
+  },
+  {
+    "id": "NEW-313",
+    "deck": "us",
+    "type": "scale",
+    "depth": 2,
+    "q": "How good are you at making time for the two of us?",
+    "qGuess": "How good is {P} at making time for the two of you?",
+    "lo": "Not good",
+    "hi": "Very good",
+    "format": "rating",
+    "kinds": [
+      "know"
+    ],
+    "agreementMatters": false,
+    "guessable": true,
+    "stages": [
+      "relationship",
+      "engaged",
+      "married"
+    ],
+    "research": "Mine, in Dave's format. Finding 6: people are too sure of how well they know each other.",
+    "bankNote": "Mine, one for this topic.",
+    "source": "Bank rebuild",
+    "dateAdded": "2026-12-25"
   }
 ]

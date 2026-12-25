@@ -31,6 +31,8 @@ const tail = (s: string) => (/^I\b|^I['’]/.test(s) ? s : s.charAt(0).toLowerCa
  *  at heart" (or "Right in the middle"). */
 export function scaleText(q: Question, v: AnswerValue | null | undefined, t: T): string {
   const n = Number(v);
+  // A rating is its number: the one place an answer is said as "4 out of 5".
+  if (q.format === "rating" && Number.isInteger(n) && n >= 1 && n <= 5) return t(`${n} out of 5`, `${n} sur 5`);
   if (t("en", "fr") === "en" && q.steps?.length === 5 && Number.isInteger(n) && n >= 1 && n <= 5)
     return q.steps[n - 1];
   if (n === 3) return scaleWord(n, t);

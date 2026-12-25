@@ -115,6 +115,8 @@ async function playPart(uid: string, role: "host" | "guest", level: number, fini
       await assertSucceeds(
         set(ref(db, `private/${uid}/${CODE}/${under("guesses", q.id)}`), answerOf(role, i + 1)),
       );
+      // Where you expect your partner to put you: yours alone, like a guess.
+      await assertSucceeds(set(ref(db, `private/${uid}/${CODE}/${under("expects", q.id)}`), 3));
     }
     await assertSucceeds(
       set(ref(db, `private/${uid}/${CODE}/${under("importance", q.id)}`), 3),
@@ -283,6 +285,7 @@ describe("an unopened part: nobody reads the other's answers", () => {
       await assertFails(set(ref(asUser(HOST), at("importance", "host")), 9));
       await assertFails(set(ref(asUser(HOST), at("changed", "host")), "yes"));
       await assertFails(set(ref(asUser(HOST), at("guesses", "host")), 1));
+      await assertFails(set(ref(asUser(HOST), at("expects", "host")), 1));
       await assertFails(set(ref(asUser(HOST), `sessions/${CODE}/${under("answers", q)}`), { host: 1, guest: 1 }));
     });
   });

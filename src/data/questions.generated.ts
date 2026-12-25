@@ -33,6 +33,8 @@ export interface Question {
   complement?: boolean;
   /** A scale about the two of you ("I give more" … "you give more"): one partner's answer is flipped before comparing. */
   mirror?: boolean;
+  /** Answered in three steps: about you, about your partner, how your partner sees you. "spectrum" has two ends; "rating" runs 1 to 5. */
+  format?: "spectrum" | "rating";
   /** "Which of you": opts[0]/[1] are {A} (host) and {B} (guest); answered as "host"/"guest". */
   who?: boolean;
   /** Offers a first-class, unscored "Not yet" answer (brief §7). */
@@ -158,6 +160,16 @@ export const DECKS: Record<string, Deck> = {
           "FUN-014",
           "FUN-013",
           "FUN-015"
+        ]
+      },
+      {
+        "name": "This or that",
+        "qids": [
+          "NEW-268",
+          "NEW-269",
+          "NEW-270",
+          "NEW-301",
+          "NEW-302"
         ]
       }
     ],
@@ -694,6 +706,63 @@ export const DECKS: Record<string, Deck> = {
           "Both of us, equally",
           "Neither of us"
         ]
+      },
+      {
+        "id": "NEW-268",
+        "q": "On holiday, would you rather have adventure or rest?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "On holiday, would {P} rather have adventure or rest?",
+        "guessable": true,
+        "matters": true,
+        "format": "spectrum",
+        "lo": "All adventure",
+        "hi": "All rest"
+      },
+      {
+        "id": "NEW-269",
+        "q": "To relax, would you rather go out or stay at home?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "To relax, would {P} rather go out or stay at home?",
+        "guessable": true,
+        "matters": true,
+        "format": "spectrum",
+        "lo": "Go out",
+        "hi": "Stay at home"
+      },
+      {
+        "id": "NEW-270",
+        "q": "Do you joke a lot, or are you more serious?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Does {P} joke a lot, or is {P} more serious?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I joke a lot",
+        "hi": "I am mostly serious"
+      },
+      {
+        "id": "NEW-301",
+        "q": "How funny are you?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How funny is {P}?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not at all",
+        "hi": "Very"
+      },
+      {
+        "id": "NEW-302",
+        "q": "How good a dancer are you?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good a dancer is {P}?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
       }
     ]
   },
@@ -763,6 +832,16 @@ export const DECKS: Record<string, Deck> = {
           "NEW-113",
           "NEW-109",
           "NEW-110"
+        ]
+      },
+      {
+        "name": "Everyday habits",
+        "qids": [
+          "NEW-271",
+          "NEW-272",
+          "NEW-273",
+          "NEW-299",
+          "NEW-300"
         ]
       }
     ],
@@ -917,6 +996,7 @@ export const DECKS: Record<string, Deck> = {
         "depth": 1,
         "store": "health-lifestyle",
         "guessable": true,
+        "format": "spectrum",
         "core": true,
         "lo": "Early bird",
         "hi": "Night owl"
@@ -1403,6 +1483,63 @@ export const DECKS: Record<string, Deck> = {
         "stages": [
           "married"
         ]
+      },
+      {
+        "id": "NEW-271",
+        "q": "At home, do you like the TV on or off?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "At home, does {P} like the TV on or off?",
+        "guessable": true,
+        "matters": true,
+        "format": "spectrum",
+        "lo": "On most of the time",
+        "hi": "Off most of the time"
+      },
+      {
+        "id": "NEW-272",
+        "q": "Do you like music playing all the time or only at certain times?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Does {P} like music playing all the time or only at certain times?",
+        "guessable": true,
+        "matters": true,
+        "format": "spectrum",
+        "lo": "All the time",
+        "hi": "Only at certain times"
+      },
+      {
+        "id": "NEW-273",
+        "q": "Are you usually early or late?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Is {P} usually early or late?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "Always early",
+        "hi": "Always late"
+      },
+      {
+        "id": "NEW-299",
+        "q": "How good a driver are you?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good a driver is {P}?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
+      },
+      {
+        "id": "NEW-300",
+        "q": "How good are you at finding your way in a new place?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at finding the way in a new place?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
       }
     ]
   },
@@ -1460,6 +1597,19 @@ export const DECKS: Record<string, Deck> = {
           "NEW-201",
           "SELF-026",
           "SELF-039"
+        ]
+      },
+      {
+        "name": "What you are like",
+        "qids": [
+          "NEW-274",
+          "NEW-275",
+          "NEW-276",
+          "NEW-277",
+          "NEW-278",
+          "NEW-279",
+          "NEW-297",
+          "NEW-298"
         ]
       }
     ],
@@ -1647,6 +1797,7 @@ export const DECKS: Record<string, Deck> = {
         "store": "character-self-awareness",
         "ref": "Ephesians 5:16",
         "guessable": true,
+        "format": "spectrum",
         "lo": "Often disorganized",
         "hi": "Very organized and on top of it"
       },
@@ -1657,6 +1808,7 @@ export const DECKS: Record<string, Deck> = {
         "depth": 2,
         "store": "character-self-awareness",
         "guessable": true,
+        "format": "spectrum",
         "lo": "I tend to wait and follow",
         "hi": "I take charge and initiate"
       },
@@ -1807,6 +1959,94 @@ export const DECKS: Record<string, Deck> = {
           "My values more often",
           "My values almost always"
         ]
+      },
+      {
+        "id": "NEW-274",
+        "q": "When you make decisions, are you impulsive or cautious?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "When {P} makes decisions, is {P} impulsive or cautious?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "Impulsive",
+        "hi": "Cautious"
+      },
+      {
+        "id": "NEW-275",
+        "q": "How do you feel about change?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How does {P} feel about change?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I resist it",
+        "hi": "I enjoy it"
+      },
+      {
+        "id": "NEW-276",
+        "q": "Do you make plans and keep to them, or stay flexible?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Does {P} make plans and keep to them, or stay flexible?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "Plan and keep to it",
+        "hi": "Stay flexible"
+      },
+      {
+        "id": "NEW-277",
+        "q": "Are you more talkative or more quiet?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Is {P} more talkative or more quiet?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "Very quiet",
+        "hi": "Very talkative"
+      },
+      {
+        "id": "NEW-278",
+        "q": "Would you rather have a few close friends or a wide circle?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Would {P} rather have a few close friends or a wide circle?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "A few close friends",
+        "hi": "A wide circle"
+      },
+      {
+        "id": "NEW-279",
+        "q": "What comes first for you: getting things done or time with people?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "What comes first for {P}: getting things done or time with people?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "Getting things done",
+        "hi": "Time with people"
+      },
+      {
+        "id": "NEW-297",
+        "q": "How patient are you?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How patient is {P}?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not at all",
+        "hi": "Very"
+      },
+      {
+        "id": "NEW-298",
+        "q": "How good are you at keeping your promises?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at keeping promises?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
       }
     ]
   },
@@ -1829,7 +2069,8 @@ export const DECKS: Record<string, Deck> = {
           "NEW-046",
           "NEW-050",
           "NEW-051",
-          "FAITH-010"
+          "FAITH-010",
+          "NEW-288"
         ]
       },
       {
@@ -1852,7 +2093,8 @@ export const DECKS: Record<string, Deck> = {
           "FAITH-031",
           "FAITH-003",
           "NEW-048",
-          "NEW-049"
+          "NEW-049",
+          "NEW-304"
         ]
       },
       {
@@ -2004,6 +2246,18 @@ export const DECKS: Record<string, Deck> = {
         "type": "open",
         "depth": 1,
         "store": "faith-worship-practice"
+      },
+      {
+        "id": "NEW-288",
+        "q": "In worship, are you more still and quiet or loud and lively?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "In worship, is {P} more still and quiet or loud and lively?",
+        "guessable": true,
+        "matters": true,
+        "format": "spectrum",
+        "lo": "Still and quiet",
+        "hi": "Loud and lively"
       },
       {
         "id": "NEW-053",
@@ -2213,6 +2467,17 @@ export const DECKS: Record<string, Deck> = {
           "Less than 5%",
           "No fixed amount. We give when we can"
         ]
+      },
+      {
+        "id": "NEW-304",
+        "q": "How good are you at talking about your faith with other people?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at talking about faith with other people?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
       },
       {
         "id": "FAITH-020",
@@ -2588,7 +2853,8 @@ export const DECKS: Record<string, Deck> = {
           "NEW-081",
           "NEW-083",
           "THEO-013",
-          "NEW-076"
+          "NEW-076",
+          "NEW-305"
         ]
       },
       {
@@ -2811,6 +3077,17 @@ export const DECKS: Record<string, Deck> = {
           "The Bible tells us that God made it, not how",
           "I'm still working it out"
         ]
+      },
+      {
+        "id": "NEW-305",
+        "q": "How well do you know the Bible?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How well does {P} know the Bible?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not well",
+        "hi": "Very well"
       },
       {
         "id": "NEW-072",
@@ -3340,7 +3617,8 @@ export const DECKS: Record<string, Deck> = {
           "NEW-088",
           "NEW-094",
           "NEW-093",
-          "NEW-089"
+          "NEW-089",
+          "NEW-306"
         ]
       },
       {
@@ -3488,6 +3766,17 @@ export const DECKS: Record<string, Deck> = {
           "engaged",
           "married"
         ]
+      },
+      {
+        "id": "NEW-306",
+        "q": "How good are you at keeping in touch with your family?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at keeping in touch with family?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
       },
       {
         "id": "INLAW-013",
@@ -4183,7 +4472,9 @@ export const DECKS: Record<string, Deck> = {
           "NEW-022",
           "NEW-021",
           "FIN-025",
-          "FIN-011"
+          "FIN-011",
+          "NEW-286",
+          "NEW-303"
         ]
       },
       {
@@ -4459,6 +4750,28 @@ export const DECKS: Record<string, Deck> = {
         "guessable": true,
         "lo": "Never",
         "hi": "Very often"
+      },
+      {
+        "id": "NEW-286",
+        "q": "With money, do you hold on to it or give it away freely?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "With money, does {P} hold on to it or give it away freely?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I hold on to it",
+        "hi": "I give it away freely"
+      },
+      {
+        "id": "NEW-303",
+        "q": "How good are you with money?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} with money?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
       },
       {
         "id": "NEW-016",
@@ -5235,7 +5548,8 @@ export const DECKS: Record<string, Deck> = {
           "NEW-096",
           "ROLE-014",
           "ROLE-026",
-          "ROLE-027"
+          "ROLE-027",
+          "NEW-290"
         ]
       },
       {
@@ -5282,7 +5596,8 @@ export const DECKS: Record<string, Deck> = {
           "US-109",
           "US-108",
           "US-107",
-          "NEW-219"
+          "NEW-219",
+          "NEW-307"
         ]
       }
     ],
@@ -5711,6 +6026,17 @@ export const DECKS: Record<string, Deck> = {
           "Strongly: I believe the wife should normally take primary responsibility",
           "Very strongly: I see caring for the home and family as a central responsibility of the wife"
         ]
+      },
+      {
+        "id": "NEW-290",
+        "q": "At home, do you see what needs doing or wait to be asked?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "At home, does {P} see what needs doing or wait to be asked?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I see it and do it",
+        "hi": "I wait to be asked"
       },
       {
         "id": "ROLE-017",
@@ -6234,6 +6560,17 @@ export const DECKS: Record<string, Deck> = {
           "Separate if the relationship stayed emotionally dead long enough",
           "Divorce should be an option if love is really gone"
         ]
+      },
+      {
+        "id": "NEW-307",
+        "q": "How good are you at compromising?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at compromising?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
       }
     ]
   },
@@ -6279,7 +6616,8 @@ export const DECKS: Record<string, Deck> = {
           "NEW-212",
           "PAR-014",
           "NEW-211",
-          "PAR-016"
+          "PAR-016",
+          "NEW-308"
         ]
       },
       {
@@ -6700,6 +7038,17 @@ export const DECKS: Record<string, Deck> = {
           "Mostly comfortable",
           "Comfortable trusting their judgement"
         ]
+      },
+      {
+        "id": "NEW-308",
+        "q": "How patient are you with children?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How patient is {P} with children?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not at all",
+        "hi": "Very"
       },
       {
         "id": "NEW-124",
@@ -7357,6 +7706,19 @@ export const DECKS: Record<string, Deck> = {
           "PAST-034",
           "PAST-035"
         ]
+      },
+      {
+        "name": "How you talk and listen",
+        "qids": [
+          "NEW-280",
+          "NEW-281",
+          "NEW-282",
+          "NEW-283",
+          "NEW-284",
+          "NEW-285",
+          "NEW-295",
+          "NEW-296"
+        ]
       }
     ],
     "questions": [
@@ -7367,6 +7729,7 @@ export const DECKS: Record<string, Deck> = {
         "depth": 1,
         "store": "character-self-awareness",
         "guessable": true,
+        "format": "spectrum",
         "core": true,
         "lo": "I recharge around people",
         "hi": "I need lots of solitude"
@@ -7401,6 +7764,7 @@ export const DECKS: Record<string, Deck> = {
         "depth": 2,
         "store": "character-self-awareness",
         "guessable": true,
+        "format": "spectrum",
         "lo": "Guarded",
         "hi": "Very open"
       },
@@ -8396,6 +8760,94 @@ export const DECKS: Record<string, Deck> = {
           "engaged",
           "married"
         ]
+      },
+      {
+        "id": "NEW-280",
+        "q": "When you want something, do you hint or ask directly?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "When {P} wants something, does {P} hint or ask directly?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I hint",
+        "hi": "I ask directly"
+      },
+      {
+        "id": "NEW-281",
+        "q": "When you explain something, do you keep it general or give every detail?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "When {P} explains something, is it general or in every detail?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I keep it general",
+        "hi": "I give every detail"
+      },
+      {
+        "id": "NEW-282",
+        "q": "How loud are you when you talk?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How loud is {P} when talking?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "Very quiet",
+        "hi": "Very loud"
+      },
+      {
+        "id": "NEW-283",
+        "q": "In a conversation, do you wait your turn or tend to interrupt?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "In a conversation, does {P} wait for a turn or tend to interrupt?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I wait my turn",
+        "hi": "I tend to interrupt"
+      },
+      {
+        "id": "NEW-284",
+        "q": "When a conversation gets serious, do you stay relaxed or get tense?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "When a conversation gets serious, does {P} stay relaxed or get tense?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I stay relaxed",
+        "hi": "I get tense"
+      },
+      {
+        "id": "NEW-285",
+        "q": "When you disagree with someone, do you say so or stay quiet?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "When {P} disagrees with someone, does {P} say so or stay quiet?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I say so",
+        "hi": "I stay quiet"
+      },
+      {
+        "id": "NEW-295",
+        "q": "How good a listener are you?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good a listener is {P}?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
+      },
+      {
+        "id": "NEW-296",
+        "q": "How good are you at staying calm when things go wrong?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at staying calm when things go wrong?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
       }
     ]
   },
@@ -8417,7 +8869,8 @@ export const DECKS: Record<string, Deck> = {
           "US-102",
           "NEW-180",
           "NEW-167",
-          "NEW-168"
+          "NEW-168",
+          "NEW-313"
         ]
       },
       {
@@ -8638,6 +9091,22 @@ export const DECKS: Record<string, Deck> = {
           "When {P} includes me in their plans and decisions",
           "When {P} makes sacrifices for me"
         ]
+      },
+      {
+        "id": "NEW-313",
+        "q": "How good are you at making time for the two of us?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at making time for the two of you?",
+        "guessable": true,
+        "format": "rating",
+        "stages": [
+          "relationship",
+          "engaged",
+          "married"
+        ],
+        "lo": "Not good",
+        "hi": "Very good"
       },
       {
         "id": "NEW-221",
@@ -9453,7 +9922,9 @@ export const DECKS: Record<string, Deck> = {
           "DREAM-003",
           "DREAM-017",
           "DREAM-001",
-          "DREAM-004"
+          "DREAM-004",
+          "NEW-287",
+          "NEW-312"
         ]
       },
       {
@@ -9696,6 +10167,28 @@ export const DECKS: Record<string, Deck> = {
         "hi": "Much like my parents'"
       },
       {
+        "id": "NEW-287",
+        "q": "Do you plan your future or see where life leads?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Does {P} plan the future or see where life leads?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I plan it",
+        "hi": "I see where life leads"
+      },
+      {
+        "id": "NEW-312",
+        "q": "How good are you at finishing what you start?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at finishing what {P} starts?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
+      },
+      {
         "id": "DEAL-003",
         "q": "What's one thing you would never be willing to give up for a relationship?",
         "type": "open",
@@ -9821,7 +10314,9 @@ export const DECKS: Record<string, Deck> = {
           "VAL-032",
           "VAL-018",
           "NEW-133",
-          "VAL-019"
+          "VAL-019",
+          "NEW-291",
+          "NEW-309"
         ]
       },
       {
@@ -9973,6 +10468,28 @@ export const DECKS: Record<string, Deck> = {
           "I oppose it in principle because the state should not take life as punishment",
           "I'm unsure"
         ]
+      },
+      {
+        "id": "NEW-291",
+        "q": "Do you keep every rule, or break the small ones?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Does {P} keep every rule, or break the small ones?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "I keep every rule",
+        "hi": "I break small ones often"
+      },
+      {
+        "id": "NEW-309",
+        "q": "How good are you at listening to a view you disagree with?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at listening to a view {P} disagrees with?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
       },
       {
         "id": "VAL-014",
@@ -10480,7 +10997,8 @@ export const DECKS: Record<string, Deck> = {
           "CONF-040",
           "CONF-043",
           "US-035",
-          "US-038"
+          "US-038",
+          "NEW-311"
         ]
       },
       {
@@ -10492,7 +11010,8 @@ export const DECKS: Record<string, Deck> = {
           "NEW-171",
           "NEW-170",
           "US-058",
-          "US-016"
+          "US-016",
+          "NEW-310"
         ]
       },
       {
@@ -10529,7 +11048,8 @@ export const DECKS: Record<string, Deck> = {
           "INT-025",
           "INT-019",
           "INT-017",
-          "NEW-231"
+          "NEW-231",
+          "NEW-292"
         ]
       },
       {
@@ -10750,6 +11270,17 @@ export const DECKS: Record<string, Deck> = {
         "hi": "Actively push each other to grow"
       },
       {
+        "id": "NEW-311",
+        "q": "How good are you at choosing gifts?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How good is {P} at choosing gifts?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not good",
+        "hi": "Very good"
+      },
+      {
         "id": "US-008",
         "q": "What about {P} makes you proud?",
         "type": "open",
@@ -10820,6 +11351,17 @@ export const DECKS: Record<string, Deck> = {
         "type": "open",
         "depth": 3,
         "store": "us-compatibility"
+      },
+      {
+        "id": "NEW-310",
+        "q": "How romantic are you?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How romantic is {P}?",
+        "guessable": true,
+        "format": "rating",
+        "lo": "Not at all",
+        "hi": "Very"
       },
       {
         "id": "US-030",
@@ -11230,6 +11772,17 @@ export const DECKS: Record<string, Deck> = {
           "Only if I'm genuinely hurt",
           "Yes, it's a fair response"
         ]
+      },
+      {
+        "id": "NEW-292",
+        "q": "Do you prefer big romantic gestures or small everyday ones?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Does {P} prefer big romantic gestures or small everyday ones?",
+        "guessable": true,
+        "format": "spectrum",
+        "lo": "Big gestures",
+        "hi": "Small everyday things"
       },
       {
         "id": "LOYAL-009",
@@ -12326,7 +12879,8 @@ export const DECKS: Record<string, Deck> = {
           "US-080",
           "US-076",
           "US-077",
-          "US-004"
+          "US-004",
+          "NEW-293"
         ]
       },
       {
@@ -12442,6 +12996,21 @@ export const DECKS: Record<string, Deck> = {
           "relationship",
           "engaged"
         ]
+      },
+      {
+        "id": "NEW-293",
+        "q": "How involved do you want to be in planning a wedding?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "How involved does {P} want to be in planning a wedding?",
+        "guessable": true,
+        "format": "spectrum",
+        "stages": [
+          "relationship",
+          "engaged"
+        ],
+        "lo": "Just tell me the date",
+        "hi": "Involved in every detail"
       },
       {
         "id": "US-089",
@@ -12653,7 +13222,8 @@ export const DECKS: Record<string, Deck> = {
           "NOW-027",
           "NOW-022",
           "NOW-002",
-          "NOW-001"
+          "NOW-001",
+          "NEW-294"
         ]
       },
       {
@@ -12818,6 +13388,23 @@ export const DECKS: Record<string, Deck> = {
           "Some friction, nothing serious",
           "It's been smooth: we haven't been tested yet"
         ]
+      },
+      {
+        "id": "NEW-294",
+        "q": "Lately, how much energy have you had?",
+        "type": "scale",
+        "depth": 2,
+        "qGuess": "Lately, how much energy has {P} had?",
+        "guessable": true,
+        "format": "spectrum",
+        "checkIn": true,
+        "stages": [
+          "relationship",
+          "engaged",
+          "married"
+        ],
+        "lo": "Worn out",
+        "hi": "Full of energy"
       },
       {
         "id": "NOW-021",

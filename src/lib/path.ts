@@ -63,7 +63,7 @@ export function stepDeckData(session: Session, step: PathStepData): DeckData {
   for (const qid of step.qids) {
     const d = session.decks?.[deckOf(qid) ?? ""];
     if (!d) continue;
-    for (const kind of ["answers", "guesses", "importance", "changed", "talks", "mine", "mineImportance", "via"] as const) {
+    for (const kind of ["answers", "guesses", "expects", "importance", "changed", "talks", "mine", "mineImportance", "via"] as const) {
       const v = d[kind]?.[qid];
       if (v != null) (((out as Record<string, Record<string, unknown>>)[kind] ??= {})[qid] = v);
     }

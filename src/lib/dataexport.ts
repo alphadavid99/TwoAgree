@@ -51,6 +51,7 @@ type RawSession = {
     {
       answers?: Record<string, unknown>;
       guesses?: Record<string, unknown>;
+      expects?: Record<string, unknown>;
       importance?: Record<string, unknown>;
     }
   >;
@@ -227,7 +228,7 @@ export function renderReadableExport(data: ExportPayload, lang: Lang = "en"): st
     // by question and lay them out by topic. A question no longer asked is
     // still an answer you gave: it goes in a section of its own.
     const aud: Aud = { stage: toStage(s.stage) ?? DEFAULT_AUD.stage, children: s.children };
-    type Own = { a?: unknown; g?: unknown; imp?: unknown };
+    type Own = { a?: unknown; g?: unknown; e?: unknown; imp?: unknown };
     const own = new Map<string, Own>();
     for (const [store, deck] of Object.entries(s.decks ?? {})) {
       if (store === AT_TABLE) continue;
@@ -236,13 +237,16 @@ export function renderReadableExport(data: ExportPayload, lang: Lang = "en"): st
       };
       put("a", deck.answers);
       put("g", deck.guesses);
+      put("e", deck.expects);
       put("imp", deck.importance);
     }
     const rowOf = (qid: string, o: Own) => {
       const q = ALL(qid, aud);
       return `<tr><td>${esc(q ? withNames(q, names ?? NO_NAMES).q : qid)}</td><td>${esc(answerText(qid, o.a, aud, names))}${
         o.imp != null ? `<span class="q-src">${T("matters", "importance")} ${esc(o.imp)}/5</span>` : ""
-      }</td><td>${o.g == null ? "—" : esc(answerText(qid, o.g, aud, names, true))}</td></tr>`;
+      }</td><td>${o.g == null ? "—" : esc(answerText(qid, o.g, aud, names, true))}${
+        o.e != null ? `<span class="q-src">${T("you expected them to say about you", "vous pensiez qu’ils diraient de vous")}: ${esc(answerText(qid, o.e, aud, names))}</span>` : ""
+      }</td></tr>`;
     };
     const table = (title: string, rows: string[]) =>
       `<h4>${esc(title)}</h4><table><thead><tr><th>${T("Question", "Question")}</th><th>${T(

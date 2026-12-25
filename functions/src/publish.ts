@@ -18,7 +18,7 @@
 import { BANK, LEVELS } from "./questionBank.generated.js";
 
 export type Role = "host" | "guest";
-export const KINDS = ["answers", "guesses", "importance"] as const;
+export const KINDS = ["answers", "guesses", "expects", "importance"] as const;
 export type Kind = (typeof KINDS)[number];
 
 /** private/{uid}/{code} — one person's unpublished entries for one session. */
@@ -118,8 +118,9 @@ export function publishUpdates(
         if (kind === "importance" && v === undefined && was !== undefined && own(role, "answers") !== undefined)
           updates[`${base}/${kind}/${qid}/${role}`] = null;
         if (v === undefined || v === was) continue;
-        // A guess is about an answer you hadn't seen. Once made it stands.
-        if (kind === "guesses" && was !== undefined) continue;
+        // A guess is about an answer you hadn't seen, and so is where you
+        // expected your partner to put you. Once made they stand.
+        if ((kind === "guesses" || kind === "expects") && was !== undefined) continue;
         updates[`${base}/${kind}/${qid}/${role}`] = v;
         if (kind === "answers" && was !== undefined) updates[`${base}/changed/${qid}/${role}`] = true;
       }
@@ -133,7 +134,7 @@ export function publishUpdates(
  * opened, so a new partner in this session starts with nothing open. The one
  * who stays keeps all their own answers, moved back to their private space
  * (where theirs already are, the newest copy wins), and their "done" flags.
- * What was between the two of you (their guesses, their side of the talk list
+ * What was between the two of you (their guesses, where they expected to be put, their side of the talk list
  * with its notes) is kept for them too, in their private space under `before`
  * and in their export, but out of the session: it isn't about a new partner.
  */
@@ -156,7 +157,7 @@ export function closeForOneUpdates(
         const v = byRole?.[stays];
         if (v === undefined || v === null) continue;
         updates[`${base}/${kind}/${qid}/${stays}`] = null;
-        if (kind === "guesses") updates[`${before}/${store}/guesses/${qid}`] = v;
+        if (kind === "guesses" || kind === "expects") updates[`${before}/${store}/${kind}/${qid}`] = v;
         // An answer they changed since already has its own rating, or none.
         else if (kept?.[kind]?.[qid] == null && kept?.answers?.[qid] == null && typeof v !== "object")
           updates[`${mine}/decks/${store}/${kind}/${qid}`] = v;
@@ -172,8 +173,10 @@ export function closeForOneUpdates(
     for (const leaf of ["published", "publishedAt", "pick"]) updates[`${base}/${leaf}`] = null;
   }
   for (const [store, kept] of Object.entries(own?.decks ?? {})) {
-    for (const [qid, v] of Object.entries(kept?.guesses ?? {})) updates[`${before}/${store}/guesses/${qid}`] ??= v;
-    updates[`${mine}/decks/${store}/guesses`] = null;
+    for (const kind of ["guesses", "expects"] as const) {
+      for (const [qid, v] of Object.entries(kept?.[kind] ?? {})) updates[`${before}/${store}/${kind}/${qid}`] ??= v;
+      if (kind === "guesses" || kept?.[kind]) updates[`${mine}/decks/${store}/${kind}`] = null;
+    }
   }
   for (const node of ["pathPublished", "pathPick", "pathLamps", "invites"]) updates[`sessions/${code}/${node}`] = null;
   updates[`${mine}/pathLamps`] = null;

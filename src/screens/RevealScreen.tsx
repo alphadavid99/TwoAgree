@@ -454,6 +454,16 @@ export default function RevealScreen({
               q={withNames(localizeQuestion(q, lang), names)}
               mine={data.answers?.[q.id]?.[role]}
               theirs={data.answers?.[q.id]?.[other(role)]}
+              steps={
+                q.format
+                  ? {
+                      myGuess: data.guesses?.[q.id]?.[role],
+                      theirGuess: data.guesses?.[q.id]?.[other(role)],
+                      myExpect: data.expects?.[q.id]?.[role],
+                      theirExpect: data.expects?.[q.id]?.[other(role)],
+                    }
+                  : undefined
+              }
               r={scoreQ(q, data, role)}
               me={person(role)}
               them={person(other(role))}

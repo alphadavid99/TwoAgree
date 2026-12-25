@@ -32,7 +32,9 @@ export function QuestionInput({
           <span>{q.lo}</span>
           <span style={{ textAlign: "right" }}>{q.hi}</span>
         </div>
-        <div className="scale" role="group" aria-label={q.q}>
+        {/* A two-ended scale and a rating are five rings all alike (Dave, Dec
+            2026); the rating's carry their numbers. */}
+        <div className={`scale${q.format ? ` even ${q.format}` : ""}`} role="group" aria-label={q.q}>
           {[1, 2, 3, 4, 5].map((i) => (
             <button
               key={i}
@@ -44,7 +46,8 @@ export function QuestionInput({
             >
               {/* Five rings, deeper toward the top end; the chosen one fills
                   and takes a tick. */}
-              {value === i && (
+              {q.format === "rating" && i}
+              {value === i && q.format !== "rating" && (
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                   <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

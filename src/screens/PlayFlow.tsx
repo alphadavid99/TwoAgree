@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { writeAnswer, keepAnswer, leaveAnswer, withdrawAnswer, writeGuess, writeExpect, writeImportance, clearImportance } from "../lib/session";
 import { firstName, forGuess, fromPick, toPick, withNames, type Names } from "../lib/who";
-import { type Question } from "../lib/questions";
+import { ASKS_HOW_SEEN, type Question } from "../lib/questions";
 import { localizeQuestion } from "../lib/questions.fr";
 import { NOT_YET, asksImportance, isNotYet, other, type DeckData, type Role, type AnswerValue } from "../lib/scoring";
 import { myAnswer, type Via } from "../lib/privacy";
@@ -154,7 +154,9 @@ export default function PlayFlow({
   const guesses = (q: Question) =>
     !share && !!q.guessable && q.type !== "open" && deck?.answers?.[q.id]?.[other(role)] == null;
   // Three steps: only while there's still a guess to make.
-  const threeStep = (q: Question) => !!q.format && guesses(q);
+  const stepped = (q: Question) => !!q.format && guesses(q);
+  const threeStep = (q: Question) => ASKS_HOW_SEEN && stepped(q);
+  const STEPS = ASKS_HOW_SEEN ? 3 : 2;
   // Start at the first question you haven't been through here. Leaving between
   // banking an answer and locking the guess used to forfeit that guess for
   // good, so if the question just before is answered but unguessed, resume
@@ -517,7 +519,7 @@ export default function PlayFlow({
   // A two-ended scale or a rating says which of its three steps you're on.
   const stepChip = (n: number, about: string) => (
     <div className="stephead">
-      <span className="stepchip">{t(`${n} of 3 · ${about}`, `${n} sur 3 · ${about}`)}</span>
+      <span className="stepchip">{t(`${n} of ${STEPS} · ${about}`, `${n} sur ${STEPS} · ${about}`)}</span>
     </div>
   );
 
@@ -622,7 +624,7 @@ export default function PlayFlow({
               {t("Just to talk about. It is never scored.", "Juste pour en parler. Elle n’est jamais comptée.")}
             </p>
           )}
-          {threeStep(q) && stepChip(1, t("About you", "À propos de vous"))}
+          {stepped(q) && stepChip(1, t("About you", "À propos de vous"))}
           <div className={qtextClass(q.q)}>{q.q}</div>
         </div>
         <div ref={body} className={bodyClass(below)}>

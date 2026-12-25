@@ -32,3 +32,11 @@ export function storeOf(qid: string): string | undefined {
   const e = BY_ID.get(qid);
   return e && (e.q.store ?? e.slug);
 }
+
+/**
+ * A two-ended scale or a rating (`format`) is asked about you, then about your
+ * partner. A third step, "where would your partner put you?", was tried and
+ * found confusing (Dave and MRL, 25 Dec 2026); it is switched off here. What
+ * was answered then is kept, and shown nowhere.
+ */
+export const ASKS_HOW_SEEN: boolean = false;

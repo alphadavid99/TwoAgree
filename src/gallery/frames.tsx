@@ -535,11 +535,9 @@ export const FRAMES: FrameDef[] = [
   playFrame('play-long-scale', 'A long question: short ends, the full words under the pick', playAt((q) => q.id === 'FAITH-047'), [{ sel: '.orb', nth: 3 }], 'The ends show the part before the colon; picking shows what that point means. Importance glides up into view.'),
   playFrame('play-more-below', 'More answers below the button', playAt((q) => q.type === 'mc' && (q.opts?.length ?? 0) >= 5 && q.q.length > 90), [], '“More below” says the card runs on under the pinned button.'),
   // Two-ended scales and ratings (Dec 2026): three steps, five rings all alike.
-  playFrame('play-spectrum-1', 'Two-ended scale, 1 of 3: about you', playAt((q) => q.id === 'NEW-268'), [{ sel: '.orb', nth: 1 }]),
-  playFrame('play-spectrum-2', 'Two-ended scale, 2 of 3: about Judah', playAt((q) => q.id === 'NEW-268'), [{ sel: '.orb', nth: 1 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 3 }]),
-  playFrame('play-spectrum-3', 'Two-ended scale, 3 of 3: how Judah sees you', playAt((q) => q.id === 'NEW-268'), [{ sel: '.orb', nth: 1 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 3 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 2 }], 'Your own answer is marked softly, so you can see where you put yourself.'),
-  playFrame('play-rating-1', 'Rating, 1 of 3: about you', playAt((q) => q.format === 'rating'), [{ sel: '.orb', nth: 3 }]),
-  playFrame('play-rating-3', 'Rating, 3 of 3: how Judah would rate you', playAt((q) => q.format === 'rating'), [{ sel: '.orb', nth: 3 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 4 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 2 }]),
+  playFrame('play-spectrum-1', 'Two-ended scale, 1 of 2: about you', playAt((q) => q.id === 'NEW-268'), [{ sel: '.orb', nth: 1 }]),
+  playFrame('play-spectrum-2', 'Two-ended scale, 2 of 2: about Judah', playAt((q) => q.id === 'NEW-268'), [{ sel: '.orb', nth: 1 }, { click: /Next/ }, { wait: 250 }, { sel: '.orb', nth: 3 }]),
+  playFrame('play-rating-1', 'Rating, 1 of 2: about you', playAt((q) => q.format === 'rating'), [{ sel: '.orb', nth: 3 }]),
   playFrame('play-scale-end', 'Scale: short ends, the bubble sized to its words', playAt((q) => q.id === 'US-029'), [{ sel: '.orb', nth: 0 }]),
   playFrame('play-scale-say', 'Scale: one line for the chosen point', playAt((q) => q.id === 'ROLE-015'), [{ sel: '.orb', nth: 0 }]),
   playFrame('play-back', 'Back: the previous question with its answer still picked', playAt((q) => q.type === 'mc' && !q.who && !asksImportance(q) && !q.guessable), [{ sel: '.opt', nth: 1 }, { click: /Next/ }, { wait: 300 }, { click: /Back to the previous question/ }, { wait: 300 }]),
@@ -637,7 +635,7 @@ export const FRAMES: FrameDef[] = [
     (['me', 'them'] as const).map((about): FrameDef => ({
       id: `reveal-${format}-${about}`, flow: 'reveal',
       title: `Your answers: a ${format === 'spectrum' ? 'two-ended scale' : 'rating'}, about ${about === 'me' ? 'you' : 'Judah'}`,
-      note: 'One of you at a time. What you said, what the other said about you, and what you expected. No totals.',
+      note: 'One of you at a time. What you said, and what the other said about you. No totals.',
       db: dbWith((c) => sessionOf(seat(c))),
       steps: about === 'them' ? [{ wait: 300 }, { click: /About Judah/ }, { wait: 200 }] : [{ wait: 300 }],
       render: (c) => {
@@ -652,7 +650,7 @@ export const FRAMES: FrameDef[] = [
   ),
   {
     id: 'reveal-spectrum-same', flow: 'reveal', title: 'Your answers: a two-ended scale, all on the same point',
-    note: 'Judah’s ring sits just outside Sarah’s, and what she expected is the dashed ring inside.',
+    note: 'Judah’s ring sits just outside Sarah’s.',
     db: dbWith((c) => sessionOf(seat(c))),
     steps: [{ wait: 300 }],
     render: (c) => {

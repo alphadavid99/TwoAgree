@@ -7,7 +7,7 @@ import { answerText } from "../lib/discoveries";
 import { scaleText, scaleWord } from "../lib/answerWords";
 import { iconLine } from "../lib/iconLine";
 import { useT } from "../lib/i18n";
-import type { Question } from "../lib/questions";
+import { ASKS_HOW_SEEN, type Question } from "../lib/questions";
 import { inMyFrame, isMirror, isNotYet, type AnswerValue, type Role, type ScoreResult } from "../lib/scoring";
 import { asTheirs, firstName, optText } from "../lib/who";
 
@@ -183,7 +183,7 @@ function ThreeStep({
   const words = mineTab ? q : tq;
   const self = mineTab ? mine : theirs;
   const seen = mineTab ? steps.theirGuess : steps.myGuess;
-  const expected = mineTab ? steps.myExpect : steps.theirExpect;
+  const expected = !ASKS_HOW_SEEN ? undefined : mineTab ? steps.myExpect : steps.theirExpect;
   // Each of you keeps your colour: a ring in it on the point you chose, yours
   // then theirs pulsing in turn. What was expected is a dashed ring.
   const tint = (p: Person) => (p.role === "host" ? "var(--app-mauve-deep)" : "var(--honeyD)");

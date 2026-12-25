@@ -651,6 +651,20 @@ export const FRAMES: FrameDef[] = [
     })),
   ),
   {
+    id: 'reveal-spectrum-same', flow: 'reveal', title: 'Your answers: a two-ended scale, all on the same point',
+    note: 'Judah’s ring sits just outside Sarah’s, and what she expected is the dashed ring inside.',
+    db: dbWith((c) => sessionOf(seat(c))),
+    steps: [{ wait: 300 }],
+    render: (c) => {
+      const q = TOPICS.flatMap((sl) => levelList(sl, AUD).flatMap((l) => lvlQs(sl, l, AUD))).find((x) => x.format === 'spectrum' && !!x.qGuess)!
+      return (
+        <RevealScreen slug={deckOf(q.id)!} level={0} role="host" myName="Sarah" partnerName="Judah" questions={[q]}
+          deck={{ answers: { [q.id]: { host: 2, guest: 4 } }, guesses: { [q.id]: { host: 4, guest: 2 } }, expects: { [q.id]: { host: 2, guest: 4 } } }}
+          review code={c.code} onDone={() => {}} />
+      )
+    },
+  },
+  {
     id: 'reveal-list', flow: 'reveal', title: 'Your answers: all the questions, to jump to one', note: 'Tap the thin line at the top. The filters live here.',
     db: dbWith((c) => sessionOf(seat(c))),
     steps: [{ wait: 300 }, { click: /See all the questions/ }, { wait: 500 }],

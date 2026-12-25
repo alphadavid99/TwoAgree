@@ -10568,22 +10568,81 @@ html .tgcard .revcard-pill svg {
   border: 2px solid var(--app-mauve-tint);
   background: var(--ta-white);
 }
-.ts-rings > span.on {
-  border-color: var(--app-mauve);
+.ts-rings > span {
+  position: relative;
 }
-.ts-rings > span > span + span {
-  margin-left: -8px;
+/* Yours, then theirs: each ring pulses outwards in turn. */
+.ts-rings > span.a {
+  border: 3px solid var(--self);
+  color: var(--self);
+  animation: ts-first 3.6s ease-out infinite;
+}
+.ts-rings > span.b:not(.a) {
+  border: 3px solid var(--seen);
+  color: var(--seen);
+  animation: ts-second 3.6s ease-out infinite;
+}
+/* On the same point, theirs sits just outside yours. */
+.ts-rings > span.a.b::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 3px solid var(--seen);
+  color: var(--seen);
+  animation: ts-second 3.6s ease-out infinite;
+}
+/* What was expected: a dashed ring, inside the others where they share. */
+.ts-rings > span.e:not(.a):not(.b) {
+  border: 2px dashed var(--app-mauve-deep);
+}
+.ts-rings > span.e.a::after,
+.ts-rings > span.e.b::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 2px dashed var(--app-mauve-deep);
+}
+@keyframes ts-first {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
+  40%,
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+@keyframes ts-second {
+  0%,
+  50% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50.1% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  90%,
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-rings > span,
+  .ts-rings > span::before {
+    animation: none !important;
+  }
 }
 .ts-card .rv-ends {
-  margin-top: 10px;
+  margin-top: 14px;
 }
-/* Where you expected to be put: the same face, in a dashed ring. */
-.ts-exp {
-  display: inline-flex;
-  padding: 2px;
+.ts-key {
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 1.5px dashed var(--app-mauve-deep);
-  background: var(--ta-white);
+  border: 3px solid;
+}
+.ts-key.exp {
+  border: 2px dashed var(--app-mauve-deep);
 }
 .ts-rows {
   list-style: none;

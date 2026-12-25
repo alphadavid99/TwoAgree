@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Check, Pencil, Sparkle } from "lucide-react";
 import { Avatar, toneFor } from "./Avatar";
 import { Sheet } from "./Sheet";
@@ -87,7 +87,7 @@ export function AnswerPage({
   );
   const face = (p: Person, size: number) => <Avatar name={p.name} photo={p.photo} tone={toneFor(p.role)} size={size} />;
   if (q.format && steps && !waiting && mine != null && theirs != null)
-    return <ThreeStep q={q} tq={tq} mine={mine} theirs={theirs} steps={steps} me={me} them={them} face={face} pen={pen} say={say} />;
+    return <ThreeStep q={q} tq={tq} mine={mine} theirs={theirs} steps={steps} me={me} them={them} pen={pen} say={say} />;
   const bubble = (p: Person, text: string, own: boolean) => (
     <div className={`rv-row${own ? " own" : ""}`}>
       {!track && face(p, 40)}
@@ -148,8 +148,9 @@ export interface Steps {
 }
 
 // A two-ended scale or a rating (Dave, Dec 2026): one of you at a time, on the
-// same five circles as the question. Three marks: what you said about
-// yourself, what the other said about you, and what you expected them to say.
+// same five circles as the question. A ring in each one's colour, pulsing in
+// turn, for what you said about yourself and what the other said about you;
+// a dashed ring for what you expected them to say (Dave, 25 Dec).
 // No totals, and never the two of you side by side.
 function ThreeStep({
   q,
@@ -159,7 +160,6 @@ function ThreeStep({
   steps,
   me,
   them,
-  face,
   pen,
   say,
 }: {
@@ -170,7 +170,6 @@ function ThreeStep({
   steps: Steps;
   me: Person;
   them: Person;
-  face: (p: Person, size: number) => ReactNode;
   pen: ReactNode;
   say: (as: Question, v: AnswerValue | undefined) => string;
 }) {
@@ -185,27 +184,27 @@ function ThreeStep({
   const self = mineTab ? mine : theirs;
   const seen = mineTab ? steps.theirGuess : steps.myGuess;
   const expected = mineTab ? steps.myExpect : steps.theirExpect;
+  // Each of you keeps your colour: a ring in it on the point you chose, yours
+  // then theirs pulsing in turn. What was expected is a dashed ring.
+  const tint = (p: Person) => (p.role === "host" ? "var(--app-mauve-deep)" : "var(--honeyD)");
+  const key = (p: Person) => <i className="ts-key" style={{ borderColor: tint(p) }} />;
   const rows: { key: string; who: ReactNode; label: string; value: string; pen?: ReactNode }[] = [
-    { key: "self", who: face(subject, 32), label: mineTab ? t("You said", "Vous avez dit") : t(`${their} said`, `${their} a dit`), value: say(words, self), pen: mineTab ? pen : null },
+    { key: "self", who: key(subject), label: mineTab ? t("You said", "Vous avez dit") : t(`${their} said`, `${their} a dit`), value: say(words, self), pen: mineTab ? pen : null },
     ...(seen != null
-      ? [{ key: "seen", who: face(viewer, 32), label: mineTab ? t(`${their} said about you`, `${their} a dit de vous`) : t(`You said about ${their}`, `Vous avez dit de ${their}`), value: say(words, seen) }]
+      ? [{ key: "seen", who: key(viewer), label: mineTab ? t(`${their} said about you`, `${their} a dit de vous`) : t(`You said about ${their}`, `Vous avez dit de ${their}`), value: say(words, seen) }]
       : []),
     ...(expected != null
       ? [
           {
             key: "expected",
-            who: <span className="ts-exp">{face(subject, 28)}</span>,
+            who: <i className="ts-key exp" />,
             label: mineTab ? t(`You expected ${their} to say`, `Vous pensiez que ${their} dirait`) : t(`${their} expected you to say`, `${their} pensait que vous diriez`),
             value: say(words, expected),
           },
         ]
       : []),
   ];
-  const marks = (n: number) => [
-    ...(Number(self) === n ? [<span key="self">{face(subject, 26)}</span>] : []),
-    ...(Number(seen) === n ? [<span key="seen">{face(viewer, 26)}</span>] : []),
-    ...(Number(expected) === n ? [<span key="expected" className="ts-exp">{face(subject, 22)}</span>] : []),
-  ];
+  const marks = (n: number) => [Number(self) === n && "a", Number(seen) === n && "b", Number(expected) === n && "e"].filter(Boolean).join(" ");
   const tab = (key: "me" | "them", label: string) => (
     <button type="button" role="tab" aria-selected={about === key} onClick={() => setAbout(key)}>
       {label}
@@ -222,15 +221,15 @@ function ThreeStep({
           {tab("them", t(`About ${their}`, `À propos de ${their}`))}
         </div>
         <div className="ts-card" role="tabpanel">
-          <div className="ts-rings" role="img" aria-label={rows.map((r) => `${r.label}: ${r.value}.`).join(" ")}>
-            {[1, 2, 3, 4, 5].map((n) => {
-              const here = marks(n);
-              return (
-                <span key={n} className={here.length ? "on" : ""}>
-                  {here}
-                </span>
-              );
-            })}
+          <div
+            className="ts-rings"
+            role="img"
+            aria-label={rows.map((r) => `${r.label}: ${r.value}.`).join(" ")}
+            style={{ "--self": tint(subject), "--seen": tint(viewer) } as CSSProperties}
+          >
+            {[1, 2, 3, 4, 5].map((n) => (
+              <span key={n} className={marks(n)} />
+            ))}
           </div>
           <div className="rv-ends">
             <span>{words.lo}</span>

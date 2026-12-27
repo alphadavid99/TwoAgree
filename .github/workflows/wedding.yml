@@ -4,8 +4,16 @@ name: Deploy wedding list
 # twoagreeapp project, with its data in Firestore, which the TwoAgree app does
 # not use. This workflow only ever touches that site and the Firestore rules.
 # It never deploys the TwoAgree site, its database rules or its functions.
+# A push whose commit message contains [preview] is NOT put live: it goes to a
+# preview link (a Hosting channel of the wedding site, kept 14 days) and the
+# Firestore rules are left alone. The preview reads and writes the real data.
 on:
   workflow_dispatch:
+    inputs:
+      preview:
+        description: Deploy to the preview link instead of live
+        type: boolean
+        default: false
   push:
     branches: [ccr-5bb3dd2d-yfmpbu]
     paths: ['wedding-site/**', '.github/workflows/wedding.yml']
@@ -33,6 +41,14 @@ jobs:
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
           gcloud auth activate-service-account --key-file="$RUNNER_TEMP/sa.json" --quiet
+
+      - id: mode
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          ASKED: ${{ inputs.preview }}
+        run: |
+          case "$MSG" in *"[preview]"*) ASKED=true;; esac
+          echo "preview=${ASKED:-false}" >> "$GITHUB_OUTPUT"; echo "preview: ${ASKED:-false}"
 
       - uses: actions/setup-node@v4
         with:
@@ -80,7 +96,14 @@ jobs:
             echo "missing=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Deploy to the preview link
+        if: steps.mode.outputs.preview == 'true'
+        run: |
+          npx firebase hosting:channel:deploy preview --only "$SITE" --expires 14d --project "$PID" --non-interactive | tee "$RUNNER_TEMP/ch.txt"
+          echo "### Preview link" >> "$GITHUB_STEP_SUMMARY"; grep -o 'https://[^ ]*--preview-[^ ]*' "$RUNNER_TEMP/ch.txt" | head -1 >> "$GITHUB_STEP_SUMMARY"
+
       - name: Deploy Firestore rules, then the wedding site
+        if: steps.mode.outputs.preview != 'true'
         env:
           DB_MISSING: ${{ steps.db.outputs.missing }}
         run: |
@@ -90,6 +113,7 @@ jobs:
           npx firebase deploy --only "hosting:$SITE" --project "$PID" --non-interactive
 
       - name: Check the live site
+        if: steps.mode.outputs.preview != 'true'
         run: |
           site="https://$SITE.web.app"
           fail=0

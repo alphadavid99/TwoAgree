@@ -254,6 +254,7 @@ en: {
   remove:"Remove from the list", restore:"Put back on the list",
   /* money */
   howMoney:"Add each supplier or cost as quotes come in. Totals use the final price where you have one and the estimate where you don't.",
+  bkTitle:"Download a backup", bkSub:"Everything you have entered, saved as one file on this device", bkFail:"The backup could not be made. Check your connection and try again.",
   mBudget:"Budget", mPlanned:"Planned", mPaid:"Paid", mToPay:"Still to pay", mLeft:"Left in budget", mOver:"Over budget", mSet:"Set budget", byCat:"By category",
   edCost:"Cost or supplier", newCost:"New cost or supplier", fCostTitle:"Supplier or item", fCat:"Category", fStatus:"Status", fEst:"Estimate", fCost:"Final price", fPaid:"Paid so far", fPayDue:"Next payment due", fContact:"Contact details",
   paid:"{0} paid", eMoney:"No costs yet. Tap Add to put in your first quote or booking.",
@@ -299,6 +300,7 @@ fr: {
   ctxWhat:"C'est quoi ?", ctxNotes:"Vos notes de la liste d'envies", ctxHelp:"Bon à savoir",
   remove:"Retirer de la liste", restore:"Remettre dans la liste",
   howMoney:"Ajoute chaque prestataire ou dépense au fil des devis. Les totaux prennent le prix final quand il est connu, sinon l'estimation.",
+  bkTitle:"Télécharger une sauvegarde", bkSub:"Tout ce que vous avez saisi, enregistré dans un fichier sur cet appareil", bkFail:"La sauvegarde a échoué. Vérifiez votre connexion et réessayez.",
   mBudget:"Budget", mPlanned:"Prévu", mPaid:"Payé", mToPay:"Reste à payer", mLeft:"Reste dans le budget", mOver:"Au-dessus du budget", mSet:"Fixer le budget", byCat:"Par catégorie",
   edCost:"Dépense ou prestataire", newCost:"Nouvelle dépense ou prestataire", fCostTitle:"Prestataire ou dépense", fCat:"Catégorie", fStatus:"Statut", fEst:"Estimation", fCost:"Prix final", fPaid:"Déjà payé", fPayDue:"Prochain paiement le", fContact:"Coordonnées",
   paid:"{0} payé", eMoney:"Aucune dépense pour l'instant. Touche Ajouter pour saisir un premier devis ou une réservation.",
@@ -688,6 +690,29 @@ function gPass(side, state, names){
   if (q && names.join(" ").toLowerCase().indexOf(q) < 0) return false;
   return f === "all" || (f === "dave" && side !== "marilou") || (f === "marilou" && side !== "dave") || state === f;
 }
+/* A copy of everything the two of you have entered, saved to this phone or computer as one file: the Planner's lists,
+   the wish-list picks, every invitation with its reply, the guest updates and venue details. Photos and videos are
+   left out (they are large and are your own files already). It reads only; nothing in the database changes. */
+async function backup(btn){
+  if (!db || btn.disabled) return;
+  btn.disabled = true;
+  try {
+    var out = { made:nowIso(), by:me || "", what:"D&M wedding planner backup", vault:{}, inv:{}, news:null };
+    for (var c of ["picks","items","tasks","costs","guests","households","timeline","plan"]) {
+      var snap = await db.collection(c).get(); out.vault[c] = {};
+      snap.forEach(function(d){ out.vault[c][d.id] = d.data(); });
+    }
+    for (var code of Object.keys(out.vault.households)) {
+      try { var d = await fdb.doc("inv/" + code).get(); if (d.exists) { var x = d.data(); delete x.nx; out.inv[code] = x; } } catch (e) { console.warn(e); }
+    }
+    var n = await fdb.doc("news/main").get(); if (n.exists) { out.news = n.data(); delete out.news.nx; }
+    var url = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type:"application/json" }));
+    var a = h("a", { href:url, download:"wedding-backup-" + out.made.slice(0, 10) + ".json" }); document.body.append(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    lsSet("wed-plan-backup", out.made);
+  } catch (e) { console.error(e); alert(T("bkFail")); }
+  btn.disabled = false;
+}
 function viewMore(v){
   var list = h("div", {});
   [["days","tDays","moDays"],["media","tMedia","moMedia"],["news","tNews","moNews"],["venue","vdTitle","moVenue"]].forEach(function(r){
@@ -698,7 +723,9 @@ function viewMore(v){
   w.insertAdjacentHTML("afterbegin", document.querySelector('#tabs [data-tab="todo"] svg').outerHTML);
   var st = h("button", { type:"button", class:"more-row", onclick:openWho }, h("span", {}, h("b", { text:T("settings") }), h("small", { text:T("moSet") })));
   st.insertAdjacentHTML("afterbegin", document.querySelector('#tabs [data-tab="more"] svg').outerHTML);
-  list.append(w, st);
+  var bk = h("button", { type:"button", class:"more-row", onclick:function(){ backup(bk); } }, h("span", {}, h("b", { text:T("bkTitle") }), h("small", { text:T("bkSub") })));
+  bk.insertAdjacentHTML("afterbegin", document.querySelector('#tabs [data-tab="money"] svg').outerHTML);
+  list.append(w, st, bk);
   v.append(h("section", { class:"card" }, list));
 }
 function renderFilters(){
